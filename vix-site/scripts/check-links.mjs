@@ -8,6 +8,9 @@ async function walk(dir) {
     if (item.isDirectory()) await walk(path);
     else if (item.name.endsWith('.html')) {
       const html = await readFile(path, 'utf8');
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
+      if (!canonical || !canonical[1].startsWith('https://vixcpp.com/'))
+        broken.push(`${relative(out, path)} -> invalid canonical URL`);
       for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
         const url = match[1].split(/[?#]/, 1)[0];
         const target = join(out, decodeURIComponent(url));
@@ -19,5 +22,8 @@ async function walk(dir) {
   }
 }
 await walk(out);
+const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
+if (sitemap.includes('vixcpp.comdocs') || sitemap.includes('vixcpp.comlearn'))
+  broken.push('sitemap.xml -> malformed absolute URL');
 if (broken.length) { console.error(broken.join('\n')); process.exit(1); }
 console.log('Internal links and asset paths resolve');
