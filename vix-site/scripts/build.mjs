@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, readdir, cp, rm } from 'node:fs/promises';
 import { resolve, relative, dirname, join, extname } from 'node:path';
 import { marked } from 'marked';
+import { renderDownloads } from './downloads.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const pagesRoot = join(root, 'content/pages');
@@ -39,13 +40,13 @@ function links(current) {
 function sidebar(current) {
   return `<aside class="sidebar" aria-label="Documentation sections"><div class="sidebar-inner">${docGroups.map(([group, items]) => `<div class="sidebar-group"><h2>${group}</h2>${items.map(([label, href]) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</div>`).join('')}</div></aside>`;
 }
-function shell({ route, title, description, body, isDocs = false, isHome = false }) {
+function shell({ route, title, description, body, isDocs = false, isHome = false, isDownloads = false }) {
   const fullTitle = title === 'Vix' ? 'Vix — C++ programming platform' : `${title} | Vix`;
   const canonical = `${origin}${route}`;
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-fox-blue.svg"><link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg"><link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="/" aria-label="Vix home"><img src="/assets/vix-logo.svg" alt="" width="42" height="30"><span>Vix</span></a><div class="mast-actions"><a href="https://registry.vixcpp.com">Registry<span aria-hidden="true"> ↗</span></a><a href="https://github.com/vixcpp/vix">GitHub<span aria-hidden="true"> ↗</span></a><button id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button></div></div><nav class="main-nav" aria-label="Main navigation"><div class="wrap nav-inner">${links(route)}</div></nav></header>
-<div class="page-shell wrap ${isDocs ? 'with-sidebar' : ''}">${isDocs ? sidebar(route) : ''}<main id="main" class="content ${isHome ? 'home' : ''}">${body}</main></div>
+<div class="page-shell wrap ${isDocs ? 'with-sidebar' : ''}">${isDocs ? sidebar(route) : ''}<main id="main" class="content ${isHome ? 'home' : ''}${isDownloads ? ' downloads' : ''}">${body}</main></div>
 <footer class="site-footer"><div class="wrap"><p>Vix is a C++ programming platform. Documentation describes the supported contract and its limits.</p><nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/downloads/">Downloads</a><a href="/community/">Community</a><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/next/LICENSE">License</a></nav></div></footer></body></html>`;
 }
 
@@ -63,9 +64,15 @@ for (const file of await walk(pagesRoot)) {
   let body = marked.parse(source, { gfm: true });
   if (route === '/') {
     const [intro, ...following] = source.split('<!-- home-split -->');
-    body = `<div class="home-hero"><div class="hero-copy">${marked.parse(intro, { gfm: true })}</div><img src="/assets/vix-fox-blue.svg" alt="Official Vix fox" width="300" height="215"></div>${marked.parse(following.join(''), { gfm: true })}`;
+    body = `<div class="home-hero"><div class="hero-copy">${marked.parse(intro, { gfm: true })}</div><img src="/assets/vix-logo.svg" alt="Official Vix fox" width="300" height="215"></div>${marked.parse(following.join(''), { gfm: true })}`;
   }
-  const html = shell({ route, title, description, body: `<article class="prose">${body}</article>`, isDocs, isHome: route === '/' });
+  if (route === '/downloads/') {
+    const downloads = await renderDownloads(root);
+    body += downloads.html;
+    await mkdir(join(out, 'downloads'), { recursive: true });
+    await writeFile(join(out, 'downloads/index.json'), `${JSON.stringify(downloads.index, null, 2)}\n`);
+  }
+  const html = shell({ route, title, description, body: `<article class="prose">${body}</article>`, isDocs, isHome: route === '/', isDownloads: route === '/downloads/' });
   const target = join(out, route.slice(1), 'index.html');
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);

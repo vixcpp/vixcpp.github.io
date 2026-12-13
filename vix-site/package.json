@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check-links.mjs"
+    "check": "node scripts/check-links.mjs && node scripts/check-downloads.mjs",
+    "sync:releases": "node scripts/sync-releases.mjs"
   },
   "dependencies": {
     "marked": "17.0.1"
