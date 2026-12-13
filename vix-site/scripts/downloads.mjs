@@ -81,7 +81,9 @@ export async function renderDownloads(root) {
   const legacy = releases.find(release => !release.prerelease && major(release) < 3);
   const development = releases.filter(release => release.prerelease);
   const legacyKeyValue = await legacyKey(root);
-  const currentRows = current ? verifyCurrentRelease(current, trust) : [];
+  const verifiedCurrent = new Map(releases.filter(item => !item.prerelease && major(item) >= 3)
+    .map(release => [release.tag, verifyCurrentRelease(release, trust)]));
+  const currentRows = current ? verifiedCurrent.get(current.tag) : [];
   const hosts = currentRows.filter(row => row.kind === 'host').map(row => ({ ...row, os: 'Linux', arch: 'x86_64' }));
   const targets = currentRows.filter(row => row.kind === 'target-sdk').map(row => ({ ...row, os: row.target, arch: row.target.startsWith('wasm32-') ? 'wasm32' : row.target.split('-')[1] }));
   const legacyRows = legacy ? legacyDistributions(legacy) : { hosts: [], legacySdks: [] };
