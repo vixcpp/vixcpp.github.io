@@ -72,6 +72,13 @@ try {
   assert.equal(verified.index.latest_stable.tag, tag);
   assert.equal(verified.index.latest_stable.target_sdks.length, 3);
   assert.ok(verified.html.includes('Published Vix 3.0.0.'));
+  const withPrerelease = structuredClone(fixtureSource);
+  withPrerelease.releases.unshift({ tag: 'v3.1.0-rc1', published_at: '2026-12-14T00:00:00Z',
+    prerelease: true, url: 'https://github.com/vixcpp/vix/releases/tag/v3.1.0-rc1', notes: 'Preview.', assets: [] });
+  await writeSource(withPrerelease);
+  const separated = await renderDownloads(fixture);
+  assert.equal(separated.index.latest_stable.tag, tag);
+  assert.equal(separated.index.development_builds[0].tag, 'v3.1.0-rc1');
   const changed = structuredClone(fixtureSource);
   changed.releases[0].manifest_text = changed.releases[0].manifest_text.replace('sequence = 1', 'sequence = 2');
   await writeSource(changed);

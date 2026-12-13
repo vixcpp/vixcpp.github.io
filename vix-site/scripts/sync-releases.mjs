@@ -57,7 +57,8 @@ for (const release of releases) {
   release.signature_text = await readAsset(signature);
   verifyCurrentRelease(release, trust);
 }
-const latest = releases.find(release => !release.prerelease);
+const latest = releases.find(release => !release.prerelease && Number(release.tag.match(/^v(\d+)/)?.[1]) >= 3) ||
+  releases.find(release => !release.prerelease);
 const latestLinks = { release_notes: null, documentation: null };
 if (latest) {
   for (const [field, path] of [['release_notes', 'CHANGELOG.md'], ['documentation', 'docs']]) {
