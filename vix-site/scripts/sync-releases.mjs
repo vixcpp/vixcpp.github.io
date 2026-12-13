@@ -49,7 +49,11 @@ for (const release of releases) {
   const signature = release.assets.find(asset => asset.name === 'release-signature.toml');
   if (!manifest || !signature) throw new Error(`Current release lacks signed metadata: ${release.tag}`);
   const readAsset = async asset => {
-    const response = await fetch(asset.url, { headers });
+    if (asset.url !== `https://github.com/${repository}/releases/download/${release.tag}/${asset.name}`)
+      throw new Error(`Unexpected release metadata URL: ${release.tag}/${asset.name}`);
+    // Published assets are public. Never forward the API token to a download
+    // redirect or another host.
+    const response = await fetch(asset.url, { headers: { 'User-Agent': headers['User-Agent'] } });
     if (!response.ok) throw new Error(`Release metadata download failed (${response.status}): ${release.tag}/${asset.name}`);
     return response.text();
   };
