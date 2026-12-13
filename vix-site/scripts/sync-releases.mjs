@@ -62,8 +62,9 @@ const latestLinks = { release_notes: null, documentation: null };
 if (latest) {
   for (const [field, path] of [['release_notes', 'CHANGELOG.md'], ['documentation', 'docs']]) {
     try {
-      await github(`contents/${path}?ref=${encodeURIComponent(latest.tag)}`);
-      latestLinks[field] = `https://github.com/${repository}/${path === 'docs' ? 'tree' : 'blob'}/${latest.tag}/${path}`;
+      const content = await github(`contents/${path}?ref=${encodeURIComponent(latest.tag)}`);
+      if (path !== 'docs' || Array.isArray(content) && content.some(entry => entry.name !== 'README.md'))
+        latestLinks[field] = `https://github.com/${repository}/${path === 'docs' ? 'tree' : 'blob'}/${latest.tag}/${path}`;
     } catch (error) {
       if (!error.message.includes('(404)')) throw error;
     }
