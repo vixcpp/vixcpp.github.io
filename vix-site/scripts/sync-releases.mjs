@@ -1,8 +1,10 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { verifyCurrentRelease } from './verify-current-release.mjs';
 
 const repository = 'vixcpp/vix';
 const output = resolve(import.meta.dirname, '../content/releases.json');
+const trust = JSON.parse(await readFile(resolve(import.meta.dirname, '../content/release-trust.json'), 'utf8'));
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const headers = {
   Accept: 'application/vnd.github+json',
@@ -29,16 +31,32 @@ for (let page = 1; ; page++) {
       published_at: release.published_at,
       url: release.html_url,
       prerelease: release.prerelease,
+      notes: release.body || null,
       assets: release.assets.map(asset => ({
         name: asset.name,
         size: asset.size,
         url: asset.browser_download_url,
+        digest: asset.digest || null,
       })),
     });
   }
   if (batch.length < 100) break;
 }
 releases.sort((a, b) => b.published_at.localeCompare(a.published_at));
+for (const release of releases) {
+  if (release.prerelease || Number(release.tag.match(/^v(\d+)/)?.[1]) < 3) continue;
+  const manifest = release.assets.find(asset => asset.name === 'release-manifest.toml');
+  const signature = release.assets.find(asset => asset.name === 'release-signature.toml');
+  if (!manifest || !signature) throw new Error(`Current release lacks signed metadata: ${release.tag}`);
+  const readAsset = async asset => {
+    const response = await fetch(asset.url, { headers });
+    if (!response.ok) throw new Error(`Release metadata download failed (${response.status}): ${release.tag}/${asset.name}`);
+    return response.text();
+  };
+  release.manifest_text = await readAsset(manifest);
+  release.signature_text = await readAsset(signature);
+  verifyCurrentRelease(release, trust);
+}
 const latest = releases.find(release => !release.prerelease);
 const latestLinks = { release_notes: null, documentation: null };
 if (latest) {
@@ -51,5 +69,12 @@ if (latest) {
     }
   }
 }
-await writeFile(output, `${JSON.stringify({ source: `https://api.github.com/repos/${repository}/releases`, synced_at: new Date().toISOString(), latest_links: latestLinks, releases }, null, 2)}\n`);
-console.log(`Synchronized ${releases.length} published releases`);
+const catalog = { source: `https://api.github.com/repos/${repository}/releases`, latest_links: latestLinks, releases };
+let previous;
+try { previous = JSON.parse(await readFile(output, 'utf8')); } catch { /* first sync */ }
+if (previous && JSON.stringify({ source: previous.source, latest_links: previous.latest_links, releases: previous.releases }) === JSON.stringify(catalog)) {
+  console.log(`Release catalog unchanged (${releases.length} published releases)`);
+} else {
+  await writeFile(output, `${JSON.stringify({ ...catalog, synced_at: new Date().toISOString() }, null, 2)}\n`);
+  console.log(`Synchronized ${releases.length} published releases`);
+}

@@ -1,0 +1,50 @@
+name: Refresh published downloads
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-published-downloads
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vix-site/package-lock.json
+      - name: Install website dependencies
+        working-directory: vix-site
+        run: npm ci
+      - name: Refresh GitHub Releases metadata
+        working-directory: vix-site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run sync:releases
+      - name: Build and validate catalog
+        working-directory: vix-site
+        run: |
+          npm run build
+          npm run check
+      - name: Publish changed metadata snapshot
+        run: |
+          if git diff --quiet -- vix-site/content/releases.json; then
+            echo 'Published releases unchanged.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add vix-site/content/releases.json
+          git commit -m 'Refresh published Vix release catalog'
+          git push origin HEAD:main

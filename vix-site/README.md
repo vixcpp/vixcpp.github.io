@@ -15,4 +15,8 @@ Serve `vix-site/dist` with any static HTTP server to inspect the output. The bui
 
 `install.sh` and `install.ps1` at the repository root remain compatibility endpoints. The site build copies them into the static output. Release artifacts and verification data must be published separately; the website does not advertise development-stage builds as official distributions.
 
+The Downloads catalog and `/downloads/index.json` are generated from `content/releases.json`. The `Refresh published downloads` workflow queries the GitHub Releases API hourly and after a manual dispatch. It excludes drafts, keeps prereleases separate from the latest stable release, and records the API's publication dates, release notes, asset names, sizes, digests, and direct download URLs. It commits the snapshot only when published metadata changes, so the normal website deployment refreshes the catalog without hand editing release entries. For local refresh, run `GITHUB_TOKEN=... npm run sync:releases` before the build.
+
+Current releases are listed as installable only after their published manifest verifies against the public Ed25519 authority in `content/release-trust.json`, and every current distribution agrees with the signed manifest and GitHub asset metadata. The older Minisign key remains limited to previous-series archives. Changes to the public authority key require an explicit trust review; release automation does not create or replace it.
+
 Public pages should state implemented behavior and its qualification limits. Specifications, decisions, proposals, technical reports, and research papers must keep distinct statuses. Official performance results require a controlled published environment and raw measurement data.
