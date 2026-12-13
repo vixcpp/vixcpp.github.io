@@ -48,32 +48,41 @@ export function verifyCurrentRelease(release, trust) {
   requireKeys(header, ['format', 'generation', 'version', 'channel', 'sequence']);
   if (header.format !== 1 || header.generation !== 'current' || header.channel !== 'stable' ||
       header.version !== release.tag.slice(1) || !Number.isSafeInteger(header.sequence) || header.sequence < 1 ||
-      artifacts.length !== 1 || components.length !== 3)
+      artifacts.length < 1)
     throw new Error(`Signed release identity or distribution set is invalid: ${release.tag}`);
   const published = new Map(release.assets.map(asset => [asset.name, asset]));
-  const expectedTargets = new Set(['android-arm64-v8a-api21', 'android-x86_64-api21', 'wasm32-wasip2']);
+  const seenHosts = new Set();
+  const seenTargets = new Set();
+  const seenLocations = new Set();
+  const seenIds = new Set();
   const rows = [];
   for (const [kind, entries] of [['host', artifacts], ['target-sdk', components]]) {
     for (const item of entries) {
       requireKeys(item, kind === 'host'
         ? ['id', 'host', 'location', 'archive', 'digest', 'size']
         : ['id', 'kind', 'target', 'location', 'archive', 'digest', 'size', 'install-path']);
-      if (item.archive !== 'tar.gz' || !/^sha256:[0-9a-f]{64}$/.test(item.digest) ||
+      if (!/^[A-Za-z0-9._-]+$/.test(item.id) || seenIds.has(item.id) ||
+          !['tar.gz', 'zip'].includes(item.archive) || !/^sha256:[0-9a-f]{64}$/.test(item.digest) ||
           !Number.isSafeInteger(item.size) || item.size <= 0 ||
-          (kind === 'host' && item.host !== 'x86_64-linux-gnu') ||
-          (kind === 'target-sdk' && (item.kind !== 'target-sdk' || !expectedTargets.delete(item.target) || item['install-path'] !== 'target-sdks')))
+          (kind === 'host' && (!/^[a-z0-9_]+-(linux|macos|windows)(?:-[a-z0-9._-]+)?$/.test(item.host) || seenHosts.has(item.host))) ||
+          (kind === 'target-sdk' && (item.kind !== 'target-sdk' || !/^[a-z0-9][a-z0-9._-]+$/.test(item.target) ||
+            seenTargets.has(item.target) || item['install-path'] !== 'target-sdks')))
         throw new Error(`Signed release component is unsupported: ${release.tag}/${item.id}`);
       const prefix = `${releaseBase}${release.tag}/`;
       if (!item.location.startsWith(prefix)) throw new Error('Signed release location is outside its published tag');
       const name = item.location.slice(prefix.length);
       const asset = published.get(name);
-      if (!asset || !/^[A-Za-z0-9._-]+$/.test(name) || asset.url !== item.location ||
+      if (!asset || !/^[A-Za-z0-9._-]+$/.test(name) || !name.endsWith(item.archive === 'zip' ? '.zip' : '.tar.gz') ||
+          seenLocations.has(item.location) || asset.url !== item.location ||
           asset.size !== item.size || asset.digest !== item.digest)
         throw new Error(`Published asset differs from its signed metadata: ${release.tag}/${name}`);
+      if (kind === 'host') seenHosts.add(item.host);
+      else seenTargets.add(item.target);
+      seenIds.add(item.id);
+      seenLocations.add(item.location);
       rows.push({ kind, target: kind === 'host' ? item.host : item.target, name, url: asset.url,
         size: item.size, digest: item.digest, signature: signatureAsset.url, manifest: manifestAsset.url });
     }
   }
-  if (expectedTargets.size) throw new Error(`Signed release is missing target SDKs: ${release.tag}`);
   return rows;
 }

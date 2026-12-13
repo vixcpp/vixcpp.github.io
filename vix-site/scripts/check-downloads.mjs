@@ -18,8 +18,7 @@ assert.ok(!html.includes('3.0.0-dev.'));
 assert.ok(index.history.every(release => release.notes === source.releases.find(item => item.tag === release.tag).notes));
 if (index.latest_stable?.series === 'current') {
   assert.equal(index.latest_stable.tag, source.releases.find(release => !release.prerelease && /^v[3-9]/.test(release.tag)).tag);
-  assert.equal(index.latest_stable.host_distributions.length, 1);
-  assert.equal(index.latest_stable.target_sdks.length, 3);
+  assert.ok(index.latest_stable.host_distributions.length >= 1);
   for (const row of [...index.latest_stable.host_distributions, ...index.latest_stable.target_sdks]) {
     assert.ok(html.includes(row.name));
     assert.ok(source.releases.find(release => release.tag === index.latest_stable.tag).assets.some(asset => asset.url === row.url && asset.size === row.size));
@@ -46,6 +45,7 @@ try {
   const digest = `sha256:${'a'.repeat(64)}`;
   const entries = [
     { kind: 'host', id: 'host-x86_64-linux-gnu', host: 'x86_64-linux-gnu', name: 'vix-x86_64-linux-gnu-3.0.0.tar.gz' },
+    { kind: 'host', id: 'host-aarch64-macos', host: 'aarch64-macos', name: 'vix-aarch64-macos-3.0.0.tar.gz' },
     ...['android-arm64-v8a-api21', 'android-x86_64-api21', 'wasm32-wasip2'].map(target =>
       ({ kind: 'target-sdk', id: target, target, name: `vix-sdk-${target}-3.0.0.tar.gz` })),
   ];
@@ -73,6 +73,8 @@ try {
   await writeSource(fixtureSource);
   const verified = await renderDownloads(fixture);
   assert.equal(verified.index.latest_stable.tag, tag);
+  assert.equal(verified.index.latest_stable.host_distributions.length, 2);
+  assert.equal(verified.index.latest_stable.host_distributions[1].os, 'macos');
   assert.equal(verified.index.latest_stable.target_sdks.length, 3);
   assert.ok(verified.html.includes('Published Vix 3.0.0.'));
   const withPrerelease = structuredClone(fixtureSource);

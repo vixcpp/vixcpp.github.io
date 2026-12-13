@@ -84,7 +84,10 @@ export async function renderDownloads(root) {
   const verifiedCurrent = new Map(releases.filter(item => !item.prerelease && major(item) >= 3)
     .map(release => [release.tag, verifyCurrentRelease(release, trust)]));
   const currentRows = current ? verifiedCurrent.get(current.tag) : [];
-  const hosts = currentRows.filter(row => row.kind === 'host').map(row => ({ ...row, os: 'Linux', arch: 'x86_64' }));
+  const hosts = currentRows.filter(row => row.kind === 'host').map(row => {
+    const [, arch, os] = row.target.match(/^([a-z0-9_]+)-(linux|macos|windows)/);
+    return { ...row, os, arch };
+  });
   const targets = currentRows.filter(row => row.kind === 'target-sdk').map(row => ({ ...row, os: row.target, arch: row.target.startsWith('wasm32-') ? 'wasm32' : row.target.split('-')[1] }));
   const legacyRows = legacy ? legacyDistributions(legacy) : { hosts: [], legacySdks: [] };
   if (legacy && !legacyRows.hosts.length) throw new Error(`No verified host distributions for ${legacy.tag}`);
