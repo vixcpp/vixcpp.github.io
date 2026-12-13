@@ -16,7 +16,7 @@ assert.match(html, /Version-specific documentation/);
 assert.match(html, /minisign -Vm/);
 assert.ok(!html.includes('3.0.0-dev.'));
 assert.ok(index.history.every(release => release.notes === source.releases.find(item => item.tag === release.tag).notes));
-if (index.latest_stable) {
+if (index.latest_stable?.series === 'current') {
   assert.equal(index.latest_stable.tag, source.releases.find(release => !release.prerelease && /^v[3-9]/.test(release.tag)).tag);
   assert.equal(index.latest_stable.host_distributions.length, 1);
   assert.equal(index.latest_stable.target_sdks.length, 3);
@@ -25,6 +25,9 @@ if (index.latest_stable) {
     assert.ok(source.releases.find(release => release.tag === index.latest_stable.tag).assets.some(asset => asset.url === row.url && asset.size === row.size));
   }
 } else {
+  assert.equal(index.latest_stable?.series, 'legacy');
+  assert.equal(index.latest_stable?.tag, source.releases.find(release => !release.prerelease).tag);
+  assert.ok(index.latest_stable.host_distributions.length > 0);
   assert.match(html, /No current Vix distribution has been published/);
 }
 

@@ -97,6 +97,11 @@ export async function renderDownloads(root) {
       tag: current.tag, published_at: current.published_at, series: 'current', url: current.url,
       notes: current.notes, release_notes: current.url, documentation: source.latest_links?.documentation || null,
       host_distributions: hosts, target_sdks: targets, legacy_sdk_bundles: [],
+    } : legacy ? {
+      tag: legacy.tag, published_at: legacy.published_at, series: 'legacy', url: legacy.url,
+      notes: legacy.notes, release_notes: source.latest_links?.release_notes || legacy.url,
+      documentation: source.latest_links?.documentation || null,
+      host_distributions: legacyRows.hosts, target_sdks: [], legacy_sdk_bundles: legacyRows.legacySdks,
     } : null,
     previous_series: legacy ? {
       tag: legacy.tag, published_at: legacy.published_at, url: legacy.url, notes: legacy.notes,
