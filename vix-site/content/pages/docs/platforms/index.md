@@ -1,0 +1,7 @@
+# Platform support and limitations
+
+Platform support is a statement about a specific distribution, compiler, ABI, and capability, not a claim that all Vix interfaces behave identically everywhere. The current qualified native Engine default covers Linux x86-64 within its documented compiler and SDK identity constraints. Other native platforms retain their validated compatibility paths. Android NDK and WASI Preview 2 have distinct host capabilities and cannot inherit every native process, filesystem, or network promise.
+
+TLS and HTTP are official integrated Domains. Their available operations and tested configurations are narrower than universal production readiness. Cross-compilation, external CMake-config packages, shared-library deployment, and host permissions require explicit configuration or qualification for each target environment.
+
+The next release's exact support matrix will be published with its distribution artifacts on [Downloads](/downloads/). This page intentionally does not turn development CI coverage into a promise of general production support.
