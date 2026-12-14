@@ -165,18 +165,23 @@ for (const file of pageFiles) {
     const [intro, ...following] = source.split('<!-- home-split -->');
     body = `<div class="home-hero"><div class="hero-copy">${markdown.parse(intro)}</div><img src="/assets/vix-logo.svg" alt="Official Vix fox" width="300" height="215"></div>${markdown.parse(following.join(''))}`;
   }
-  if (route === '/downloads/') {
+  if (route === '/downloads/' || route === '/downloads/archive/') {
     const downloads = await renderDownloads(root);
-    body += downloads.html;
+    body += route === '/downloads/' ? downloads.html : downloads.archiveHtml;
     await mkdir(join(out, 'downloads'), { recursive: true });
-    await writeFile(join(out, 'downloads/index.json'), `${JSON.stringify(downloads.index, null, 2)}\n`);
+    if (route === '/downloads/')
+      await writeFile(join(out, 'downloads/index.json'), `${JSON.stringify(downloads.index, null, 2)}\n`);
+    else {
+      await mkdir(join(out, 'downloads/archive'), { recursive: true });
+      await writeFile(join(out, 'downloads/archive/index.json'), `${JSON.stringify(downloads.archiveIndex, null, 2)}\n`);
+    }
   }
   const position = docSequence.findIndex(([, href]) => href === route);
   const neighbors = position < 0 ? [] : [
     ...(position > 0 ? [[docSequence[position - 1][0], docSequence[position - 1][1], 'Previous']] : []),
     ...(position + 1 < docSequence.length ? [[docSequence[position + 1][0], docSequence[position + 1][1], 'Next']] : []),
   ];
-  const html = shell({ route, title, description, body, available, toc: headings, neighbors, isDocs, isHome: route === '/', isDownloads: route === '/downloads/' });
+  const html = shell({ route, title, description, body, available, toc: headings, neighbors, isDocs, isHome: route === '/', isDownloads: route.startsWith('/downloads/') });
   const target = join(out, route.slice(1), 'index.html');
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);
