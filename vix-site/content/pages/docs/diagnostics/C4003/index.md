@@ -1,0 +1,44 @@
+# C4003 — Template candidate rejected by substitution
+
+`compiler.template_substitution_rejected` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Template candidate rejected by substitution. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+No-matching-call primary error with a related compiler note explicitly reporting substitution failure. Supported evidence sources: GCC|Clang. Permitted severities: error.
+
+## Common cause
+
+The supplied type does not meet the candidate's substitution requirements in this example.
+
+## Example
+
+Incorrect C++20:
+
+```cpp
+template<class T> auto read(const T&) -> typename T::value_type;
+int main() { read(42); }
+```
+
+## What to check
+
+Corrected example:
+
+```cpp
+#include <vector>
+template<class T> auto read(const T&) -> typename T::value_type;
+int main() { read(std::vector<int>{1}); }
+```
+
+## Related diagnostics
+
+[C3001](/docs/diagnostics/C3001/) covers an ordinary no-matching-overload finding; [C4004](/docs/diagnostics/C4004/) may describe a separately reported invalid dependent type.
+
+## Limits of this classification
+
+An ordinary overload failure remains C3001. A constraint failure or a generic `candidate template ignored` note does not independently establish substitution failure. GCC may also report a separate invalid dependent type at the substitution site; Vix.cpp retains that finding.
+
+The catalog also records: other candidates may also be nonviable; does not imply a constraint failure. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

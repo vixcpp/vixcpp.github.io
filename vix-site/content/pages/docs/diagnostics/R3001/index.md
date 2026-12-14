@@ -1,0 +1,37 @@
+# R3001 — Data race
+
+`runtime.thread_data_race` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Data race. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Corroborated data race report. Supported evidence sources: ThreadSanitizer. Permitted severities: error|warning.
+
+## Common cause
+
+Unsynchronized conflicting accesses to shared memory.
+
+## Example
+
+```cpp
+#include <thread>
+int value = 0;
+int main() { std::thread a([]{ ++value; }); ++value; a.join(); }
+```
+
+## What to check
+
+For this counter, include `<atomic>` and use `std::atomic<int> value{0};` with atomic increments, or guard all accesses with the same mutex. Atomic counters do not repair every shared-state protocol.
+
+## Related diagnostics
+
+[R0000](/docs/diagnostics/R0000/)
+
+## Limits of this classification
+
+Corroborated sanitizer attribution is implemented for supported POSIX report destinations. Windows sanitizer report attribution remains unsupported: preserve raw backend output. Same-privilege child code can forge artifacts; operational provenance is not authentication. Missing reports, runtime initialization failure or sanitizer-shaped stdout/stderr do not justify a specialized runtime identity. Source columns are shown only when reported. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: TSan availability depends on host. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

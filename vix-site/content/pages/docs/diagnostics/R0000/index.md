@@ -1,0 +1,37 @@
+# R0000 — Runtime diagnostic
+
+`runtime.unrecognized` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Runtime diagnostic. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Observed failure without a supported narrower predicate. Supported evidence sources: process|corroborated sanitizer report. Permitted severities: error|warning|note.
+
+## Common cause
+
+Use the original message, retained domain issue code and backend evidence to determine the cause; the code alone cannot identify it.
+
+## Example
+
+```text
+A Vix.cpp-owned execution failure with no more precise supported identity. A normal nonzero application exit is not sufficient.
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+There is no universal correction. Address the observed issue after reviewing its evidence. Do not change source or configuration based only on this fallback code.
+
+## Related diagnostics
+
+[R1004](/docs/diagnostics/R1004/), [R2001](/docs/diagnostics/R2001/), [R3001](/docs/diagnostics/R3001/)
+
+## Limits of this classification
+
+Corroborated sanitizer attribution is implemented for supported POSIX report destinations. Windows sanitizer report attribution remains unsupported: preserve raw backend output. Same-privilege child code can forge artifacts; operational provenance is not authentication. Missing reports, runtime initialization failure or sanitizer-shaped stdout/stderr do not justify a specialized runtime identity. Source columns are shown only when reported. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not establish a specific cause. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

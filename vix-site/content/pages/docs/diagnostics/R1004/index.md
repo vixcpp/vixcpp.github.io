@@ -1,0 +1,35 @@
+# R1004 — Use of freed heap memory
+
+`runtime.address_use_after_free` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Use of freed heap memory. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Corroborated heap-use-after-free report. Supported evidence sources: AddressSanitizer. Permitted severities: error.
+
+## Common cause
+
+Access to storage after its heap lifetime ends.
+
+## Example
+
+```cpp
+int main() { int* value = new int(42); delete value; return *value; }
+```
+
+## What to check
+
+Read while the object is alive: `int main() { int* value = new int(42); int result = *value; delete value; return result == 42 ? 0 : 1; }`. Review ownership beyond this minimal example.
+
+## Related diagnostics
+
+[R0000](/docs/diagnostics/R0000/)
+
+## Limits of this classification
+
+Corroborated sanitizer attribution is implemented for supported POSIX report destinations. Windows sanitizer report attribution remains unsupported: preserve raw backend output. Same-privilege child code can forge artifacts; operational provenance is not authentication. Missing reports, runtime initialization failure or sanitizer-shaped stdout/stderr do not justify a specialized runtime identity. Source columns are shown only when reported. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: same-privilege child may forge report artifacts. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

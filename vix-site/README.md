@@ -1,4 +1,4 @@
-# Vix official website
+# Vix.cpp official website
 
 This repository contains the source for [vixcpp.com](https://vixcpp.com). The maintained public documentation, engineering pages, and download information are built from `vix-site/content/pages` as a static website. Historical Vix repository documents are preserved under `vix-site/content/archive/vix-repository`; archive presence does not make a record current or normative.
 
@@ -20,3 +20,7 @@ The Downloads catalog and `/downloads/index.json` are generated from `content/re
 Current releases are listed as installable only after their published manifest verifies against the public Ed25519 authority in `content/release-trust.json`, and every current distribution agrees with the signed manifest and GitHub asset metadata. The older Minisign key remains limited to previous-series archives. Changes to the public authority key require an explicit trust review; release automation does not create or replace it.
 
 Public pages should state implemented behavior and its qualification limits. Specifications, decisions, proposals, technical reports, and research papers must keep distinct statuses. Official performance results require a controlled published environment and raw measurement data.
+
+Documentation pages live under `content/pages/docs` and `content/pages/learn`. The build generates hierarchical navigation, a heading-aware search index, page anchors, previous/next links, and code-copy controls from these sources. `content/coverage-inventory.json` records the released source commit, public SDK headers, CLI commands and help options, configuration files, and diagnostic identities mapped to their maintained pages. Update that inventory against each new release; do not mark a concept guide as a completed declaration-level API reference. `npm run check` verifies the inventory routes and internal heading anchors.
+
+The source archive intentionally omits the internal package architecture audit. That record remains in the owner's private engineering documents and must not be copied into public pages without a separate sensitivity review. Other archived files remain provenance, not automatically adopted specifications.

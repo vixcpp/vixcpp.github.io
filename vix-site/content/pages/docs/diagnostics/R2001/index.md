@@ -1,0 +1,36 @@
+# R2001 — Signed integer overflow
+
+`runtime.undefined_signed_overflow` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Signed integer overflow. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Corroborated signed integer overflow report. Supported evidence sources: UndefinedBehaviorSanitizer. Permitted severities: error.
+
+## Common cause
+
+Signed arithmetic exceeds the representable range.
+
+## Example
+
+```cpp
+#include <climits>
+int main() { volatile int n = INT_MAX; return n + 1; }
+```
+
+## What to check
+
+Check bounds before arithmetic, or choose a wider representation that is sufficient for the application. For this example, reject `n == INT_MAX` before adding one.
+
+## Related diagnostics
+
+[R0000](/docs/diagnostics/R0000/)
+
+## Limits of this classification
+
+Corroborated sanitizer attribution is implemented for supported POSIX report destinations. Windows sanitizer report attribution remains unsupported: preserve raw backend output. Same-privilege child code can forge artifacts; operational provenance is not authentication. Missing reports, runtime initialization failure or sanitizer-shaped stdout/stderr do not justify a specialized runtime identity. Source columns are shown only when reported. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: combined-mode report transport may be absent. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

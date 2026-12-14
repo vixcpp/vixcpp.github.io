@@ -1,0 +1,35 @@
+# R1002 — Heap buffer overflow
+
+`runtime.heap_buffer_overflow` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Heap buffer overflow. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Corroborated heap-buffer-overflow report. Supported evidence sources: AddressSanitizer. Permitted severities: error.
+
+## Common cause
+
+An index, pointer increment, or size calculation crossed an allocation boundary.
+
+## Example
+
+```cpp
+int main() { int* values = new int[1]; values[1] = 2; delete[] values; }
+```
+
+## What to check
+
+Use an in-bounds index: `int* values = new int[1]; values[0] = 2; delete[] values;`. Prefer a container whose size can be checked at the call site.
+
+## Related diagnostics
+
+[R0000](/docs/diagnostics/R0000/), [R1004](/docs/diagnostics/R1004/)
+
+## Limits of this classification
+
+The identity does not determine the intended allocation size or prove that every out-of-bounds access is detectable.
+
+The catalog also records: does not identify intended bounds. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

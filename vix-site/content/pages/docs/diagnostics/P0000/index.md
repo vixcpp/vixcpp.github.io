@@ -1,0 +1,37 @@
+# P0000 — Package diagnostic
+
+`package.unrecognized` is a package diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Package diagnostic. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Package issue without a supported narrower predicate. Supported evidence sources: Vix.cpp package resolver. Permitted severities: error|warning|note.
+
+## Common cause
+
+Examples include invalid/stale locks, content acquisition or materialization failures, corrupt cached content and dependency mutation issues. `lock_missing` and `offline_content_missing` have P1001/P1002; other structured issue codes remain available without inventing more precise display codes.
+
+## Example
+
+```text
+A structured dependency mutation/install issue without a more specific catalog assignment.
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+There is no universal correction. Address the observed issue after reviewing its evidence. Do not change source or configuration based only on this fallback code.
+
+## Related diagnostics
+
+[P1001](/docs/diagnostics/P1001/), [P1002](/docs/diagnostics/P1002/)
+
+## Limits of this classification
+
+The code applies only where the existing adapter establishes its category/identity. Other routes can preserve a category fallback and the original structured issue. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not identify a particular package. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

@@ -1,0 +1,37 @@
+# T1001 — Compiler unavailable
+
+`toolchain.compiler_missing` is a toolchain diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Compiler unavailable. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Compiler discovery reports missing executable. Supported evidence sources: Vix.cpp|CMake. Permitted severities: error.
+
+## Common cause
+
+The compiler path or environment is incorrect, or the compiler is not installed.
+
+## Example
+
+```text
+CMake Error: No CMAKE_CXX_COMPILER could be found.
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+Install/select the intended supported compiler and correct the build environment. Do not silently substitute a different compiler or disable requested instrumentation.
+
+## Related diagnostics
+
+[T0000](/docs/diagnostics/T0000/), [B0000](/docs/diagnostics/B0000/)
+
+## Limits of this classification
+
+The code applies only where the existing adapter establishes its category/identity. Other routes can preserve a category fallback and the original structured issue. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not establish C++ source failure. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

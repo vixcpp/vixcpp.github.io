@@ -1,0 +1,35 @@
+# R1001 — Null pointer access
+
+`runtime.null_pointer_access` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Null pointer access. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Corroborated load/store/member access through null. Supported evidence sources: UndefinedBehaviorSanitizer. Permitted severities: error.
+
+## Common cause
+
+A pointer that can be null was used without establishing that it points to a live object.
+
+## Example
+
+```cpp
+int main() { int* value = nullptr; return *value; }
+```
+
+## What to check
+
+Establish a valid object before access: `int value = 1; int* pointer = &value; return *pointer;`. If null is a valid input, check it explicitly and handle that case.
+
+## Related diagnostics
+
+[R0000](/docs/diagnostics/R0000/), [R4002](/docs/diagnostics/R4002/)
+
+## Limits of this classification
+
+Combined ASan+UBSan may emit genuine raw UBSan stderr without a private report. Vix.cpp retains that evidence without assigning R1001. A segmentation fault alone does not prove null access.
+
+The catalog also records: SIGSEGV alone is insufficient. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

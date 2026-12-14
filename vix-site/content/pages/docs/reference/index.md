@@ -1,6 +1,6 @@
 # Reference
 
-The public headers in a matching Vix SDK are the exact API reference for that distribution. This website provides stable entry points and explanations for the Standard and the six integrated Domains; a reviewed symbol-by-symbol reference will be added progressively.
+The public headers in a matching Vix.cpp SDK define the exact callable interface for that distribution. The guides below explain the contracts behind those declarations. They are organized by the header groups that actually ship with the released SDK; they are not yet a complete symbol-by-symbol reference.
 
 - [Standard](/docs/standard/)
 - [Files](/docs/domains/files/)
@@ -10,4 +10,6 @@ The public headers in a matching Vix SDK are the exact API reference for that di
 - [TLS](/docs/domains/tls/)
 - [HTTP](/docs/domains/http/)
 
-Use a version-matched SDK header for overloads, error identities, and availability details. This introduction does not manufacture signatures that the installed distribution may not expose.
+The Standard exposes results, errors, completion, cancellation, deadlines, clocks, input, output, and argument access through `<vix/*.hpp>` headers. Files, Process, Network, Concurrency, TLS, and HTTP are separate header groups under `<vix/<domain>/...>`. The HTTP headers include the HTTP and HTTPS compositions. Import only the capability your target needs, and use a version-matched SDK for the precise overloads and error identities.
+
+The [documentation coverage inventory](/docs/reference/coverage/) maps every released public header to its maintained guide and records where individual declarations still need deeper documentation. It is deliberately explicit about partial coverage rather than implying that a Domain overview documents every overload.

@@ -1,8 +1,8 @@
-# Vix
+# Vix.cpp
 
 A C++ programming platform for software that works directly with files, processes, networks, and concurrent operations.
 
-Vix combines a shared Standard, six system Domains, and a native Toolchain. Write ordinary C++20, begin with one source file, and add a project manifest when the program needs more structure. The public documentation describes each capability together with its ownership and platform limits.
+Vix.cpp combines a shared Standard, six system Domains, and a native Toolchain. Write ordinary C++20, begin with one source file, and add a project manifest when the program needs more structure. The public documentation describes each capability together with its ownership and platform limits.
 
 [Get started](/learn/) · [Read the documentation](/docs/) · [Explore downloads](/downloads/)
 

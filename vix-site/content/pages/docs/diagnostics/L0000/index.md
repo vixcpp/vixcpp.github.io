@@ -1,0 +1,37 @@
+# L0000 — Linker diagnostic
+
+`linker.unrecognized` is a linker diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Linker diagnostic. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Linker finding without a supported narrower predicate. Supported evidence sources: linker. Permitted severities: error|warning|note.
+
+## Common cause
+
+Use the original message, retained domain issue code and backend evidence to determine the cause; the code alone cannot identify it.
+
+## Example
+
+```text
+linker: backend-specific failure
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+There is no universal correction. Address the observed issue after reviewing its evidence. Do not change source or configuration based only on this fallback code.
+
+## Related diagnostics
+
+[L1001](/docs/diagnostics/L1001/), [L2001](/docs/diagnostics/L2001/)
+
+## Limits of this classification
+
+Compiler/linker text recognition is backend- and wording-dependent. The supported captured forms are principally GCC/Clang and recognized GNU/Clang linker forms; a successful MSVC runtime test is not proof of a complete MSVC diagnostic grammar. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not identify the missing input. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

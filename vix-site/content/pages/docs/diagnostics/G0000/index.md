@@ -1,0 +1,37 @@
+# G0000 — Acquisition diagnostic
+
+`registry.unrecognized` is a registry diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Acquisition diagnostic. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Acquisition or Registry issue without a supported narrower predicate. Supported evidence sources: Vix.cpp acquisition|Registry. Permitted severities: error|warning|note.
+
+## Common cause
+
+Use the original message, retained domain issue code and backend evidence to determine the cause; the code alone cannot identify it.
+
+## Example
+
+```text
+A Vix.cpp-owned Registry operation failure outside RegistryDirectoryIssue adaptation.
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+There is no universal correction. Address the observed issue after reviewing its evidence. Do not change source or configuration based only on this fallback code.
+
+## Related diagnostics
+
+[G1001](/docs/diagnostics/G1001/)
+
+## Limits of this classification
+
+The code applies only where the existing adapter establishes its category/identity. Other routes can preserve a category fallback and the original structured issue. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not imply a Git failure. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

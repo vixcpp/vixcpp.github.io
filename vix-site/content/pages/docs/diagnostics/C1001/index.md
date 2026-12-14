@@ -1,0 +1,36 @@
+# C1001 — Header not found
+
+`compiler.missing_header` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Header not found. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Compiler reports a missing included header. Supported evidence sources: GCC|Clang. Permitted severities: error.
+
+## Common cause
+
+An include cannot be resolved in the configured search paths.
+
+## Example
+
+```cpp
+#include "vix_missing_example.hpp"
+int main() {}
+```
+
+## What to check
+
+Provide the intended header and include directory, or remove the erroneous include. Do not create an unrelated empty header to conceal the error.
+
+## Related diagnostics
+
+[C0000](/docs/diagnostics/C0000/), [B0000](/docs/diagnostics/B0000/)
+
+## Limits of this classification
+
+Compiler/linker text recognition is backend- and wording-dependent. The supported captured forms are principally GCC/Clang and recognized GNU/Clang linker forms; a successful MSVC runtime test is not proof of a complete MSVC diagnostic grammar. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: a missing file is not necessarily a missing dependency. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

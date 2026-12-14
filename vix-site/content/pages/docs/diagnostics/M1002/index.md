@@ -1,0 +1,37 @@
+# M1002 — Manifest missing
+
+`manifest.missing` is a manifest diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Manifest missing. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Vix.cpp project requires absent vix.toml. Supported evidence sources: Vix.cpp project discovery. Permitted severities: error.
+
+## Common cause
+
+Package installation was invoked without the required native project manifest.
+
+## Example
+
+```text
+Native install fixture: select a directory without vix.toml.
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+Select the actual native project directory or initialize a valid project using the existing documented workflow; do not create an empty manifest as a substitute.
+
+## Related diagnostics
+
+[M0000](/docs/diagnostics/M0000/), [B1001](/docs/diagnostics/B1001/)
+
+## Limits of this classification
+
+The code applies only where the existing adapter establishes its category/identity. Other routes can preserve a category fallback and the original structured issue. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: standalone source does not require manifest. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

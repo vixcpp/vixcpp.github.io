@@ -1,5 +1,9 @@
 # Executable plugins
 
-Plugins are separately installed native executables that extend Toolchain commands. `vix plugin install <git-url>` fetches and builds an explicitly selected source, so the source and its dependencies must be trusted. `vix plugin list`, `update`, and `remove` manage installed plugins under their existing names.
+An executable plugin is a separately installed native project with a small `vix.plugin.toml` contract. The plugin manifest names one public command and one executable target from its `vix.toml`. It does not introduce a new language, overwrite built-in commands, or change a consuming project's package graph.
 
-The CLI owns installation and invocation; a plugin is not a hidden built-in command and does not change the native project's dependency graph. Open a workspace or run an unrelated Vix command without triggering a plugin installation. Consult `vix plugin --help` for supported Git revision selectors and platform-specific installation behavior.
+`vix plugin install <git-url>` explicitly acquires a selected Git revision, validates the plugin and its native dependency closure, locks its packages, builds its named executable, and publishes a managed installation generation. `--branch`, `--tag`, and `--commit` select a Git revision; a full commit ID is the most specific source reference. `vix plugin list`, `update <name>`, and `remove <name>` inspect and manage installed plugins. The CLI retains a prior valid generation if a new build fails rather than treating a partial build as installed.
+
+The plugin executable receives arguments according to its own command contract. Vix.cpp forwards tokens rather than evaluating a shell script. The plugin still runs with your user privileges and may read or write files or access the network as that user. Verified content identity does not establish that third-party code is safe. Review its source, dependencies, and selected revision before installation or update. Workspace activation alone never installs or updates a plugin.
+
+Use the [plugin command reference](/docs/toolchain/commands/plugin/) for exact syntax and the [manifest reference](/docs/toolchain/manifests/vix-plugin-toml/) for all accepted fields. Plugin build and runtime support is bounded by the published host distribution and its compatible compiler, SDK, and operating system.

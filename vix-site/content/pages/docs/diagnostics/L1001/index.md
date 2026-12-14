@@ -1,0 +1,36 @@
+# L1001 — Unresolved symbol
+
+`linker.unresolved_symbol` is a linker diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Unresolved symbol. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Linker reports undefined reference or symbol. Supported evidence sources: linker. Permitted severities: error.
+
+## Common cause
+
+A required definition or linked object/library is absent, or declarations and definitions differ.
+
+## Example
+
+```cpp
+int missing();
+int main() { return missing(); }
+```
+
+## What to check
+
+Provide the matching definition: `int missing() { return 0; }`. Link the object/library containing the intended implementation.
+
+## Related diagnostics
+
+[L2001](/docs/diagnostics/L2001/), [L0000](/docs/diagnostics/L0000/)
+
+## Limits of this classification
+
+Compiler/linker text recognition is backend- and wording-dependent. The supported captured forms are principally GCC/Clang and recognized GNU/Clang linker forms; a successful MSVC runtime test is not proof of a complete MSVC diagnostic grammar. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not prove which library is missing. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

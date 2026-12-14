@@ -1,0 +1,36 @@
+# C3001 — No matching overload
+
+`compiler.no_matching_overload` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+No matching overload. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Compiler reports no matching call. Supported evidence sources: GCC|Clang. Permitted severities: error.
+
+## Common cause
+
+No viable overload for the supplied argument types or count.
+
+## Example
+
+```cpp
+template<class T> void take(T) {}
+int main() { take(); }
+```
+
+## What to check
+
+For this example: `template<class T> void take(T) {} int main() { take(1); }`.
+
+## Related diagnostics
+
+[C2002](/docs/diagnostics/C2002/), [C0000](/docs/diagnostics/C0000/)
+
+## Limits of this classification
+
+Compiler/linker text recognition is backend- and wording-dependent. The supported captured forms are principally GCC/Clang and recognized GNU/Clang linker forms; a successful MSVC runtime test is not proof of a complete MSVC diagnostic grammar. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: may arise from templates or constraints. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

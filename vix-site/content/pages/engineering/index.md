@@ -7,4 +7,4 @@ This section separates the platform's normative contracts from the reasoning and
 - [Papers](/engineering/papers/)
 - [Benchmarks](/engineering/benchmarks/)
 
-Historical engineering and specification source files were archived in this website repository before removal from the Vix root. Their presence in the archive does not make them current normative documentation. The maintained public contract is under [Documentation](/docs/).
+Historical engineering and specification source files were archived in this website repository before removal from the Vix.cpp root. Their presence in the archive does not make them current normative documentation. The maintained public contract is under [Documentation](/docs/).

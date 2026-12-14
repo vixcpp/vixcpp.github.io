@@ -1,0 +1,681 @@
+{
+  "baseline": {
+    "version": "3.0.0",
+    "rootCommit": "fa7bbb0153c202f32dbd1630473c537d0ac762c8"
+  },
+  "depths": {
+    "concept-and-contract": "Concept and ownership guide; individual declarations remain to be reviewed",
+    "command-guide": "Individual command guide, checked against released help; not every platform variant exercised",
+    "format-guide": "Format guide; field-level completeness requires further parser audit",
+    "identity-page": "Catalog identity, evidence, and limitations; codes remain provisional"
+  },
+  "headers": [
+    {
+      "header": "<vix/concurrency.hpp>",
+      "group": "Concurrency",
+      "route": "/docs/domains/concurrency/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/concurrency/ExecutionResource.hpp>",
+      "group": "Concurrency",
+      "route": "/docs/domains/concurrency/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/files/DirectoryIterator.hpp>",
+      "group": "Files",
+      "route": "/docs/domains/files/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/files/Errors.hpp>",
+      "group": "Files",
+      "route": "/docs/domains/files/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/files/File.hpp>",
+      "group": "Files",
+      "route": "/docs/domains/files/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/files/FileInfo.hpp>",
+      "group": "Files",
+      "route": "/docs/domains/files/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/files/Files.hpp>",
+      "group": "Files",
+      "route": "/docs/domains/files/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/files/Options.hpp>",
+      "group": "Files",
+      "route": "/docs/domains/files/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/files/Path.hpp>",
+      "group": "Files",
+      "route": "/docs/domains/files/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/http/Http.hpp>",
+      "group": "Http",
+      "route": "/docs/domains/http/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/http/Https.hpp>",
+      "group": "Http",
+      "route": "/docs/domains/http/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/network/Address.hpp>",
+      "group": "Network",
+      "route": "/docs/domains/network/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/network/Endpoint.hpp>",
+      "group": "Network",
+      "route": "/docs/domains/network/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/network/Errors.hpp>",
+      "group": "Network",
+      "route": "/docs/domains/network/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/network/Operation.hpp>",
+      "group": "Network",
+      "route": "/docs/domains/network/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/network/Provider.hpp>",
+      "group": "Network",
+      "route": "/docs/domains/network/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/network/TcpConnection.hpp>",
+      "group": "Network",
+      "route": "/docs/domains/network/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/network/TcpListener.hpp>",
+      "group": "Network",
+      "route": "/docs/domains/network/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/ChildInput.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/ChildOutput.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/Environment.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/Errors.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/Executable.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/ExitStatus.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/Process.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/ProcessDomain.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/ProcessSpec.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/process/Stdio.hpp>",
+      "group": "Process",
+      "route": "/docs/domains/process/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Args.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Cancellation.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Completion.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Deadline.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Duration.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Error.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/ErrorIdentity.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Input.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/MonotonicClock.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/MonotonicInstant.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Print.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/Result.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/WallClock.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/WallInstant.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/standard.hpp>",
+      "group": "Standard",
+      "route": "/docs/standard/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/tls/Errors.hpp>",
+      "group": "Tls",
+      "route": "/docs/domains/tls/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/tls/TlsChannel.hpp>",
+      "group": "Tls",
+      "route": "/docs/domains/tls/",
+      "depth": "concept-and-contract"
+    },
+    {
+      "header": "<vix/tls/TlsConfig.hpp>",
+      "group": "Tls",
+      "route": "/docs/domains/tls/",
+      "depth": "concept-and-contract"
+    }
+  ],
+  "commands": [
+    {
+      "command": "add",
+      "route": "/docs/toolchain/commands/add/",
+      "options": [
+        "--branch",
+        "--commit",
+        "--registry",
+        "--tag",
+        "--version"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "build",
+      "route": "/docs/toolchain/commands/build/",
+      "options": [
+        "--asan",
+        "--clean",
+        "--cmake",
+        "--compiler",
+        "--dir",
+        "--help",
+        "--jobs",
+        "--linker",
+        "--out",
+        "--platform",
+        "--quiet",
+        "--release",
+        "--san",
+        "--tsan",
+        "--ubsan",
+        "--verbose"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "dev",
+      "route": "/docs/toolchain/commands/dev/",
+      "options": [
+        "--asan",
+        "--cmake",
+        "--cwd",
+        "--diagnostics=off",
+        "--dir",
+        "--env",
+        "--help",
+        "--quiet",
+        "--release",
+        "--san",
+        "--tsan",
+        "--ubsan",
+        "--verbose"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "fmt",
+      "route": "/docs/toolchain/commands/fmt/",
+      "options": [
+        "--check",
+        "--dir",
+        "--help",
+        "--quiet",
+        "--verbose"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "init",
+      "route": "/docs/toolchain/commands/init/",
+      "options": [],
+      "depth": "command-guide"
+    },
+    {
+      "command": "install",
+      "route": "/docs/toolchain/commands/install/",
+      "options": [
+        "--offline"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "new",
+      "route": "/docs/toolchain/commands/new/",
+      "options": [],
+      "depth": "command-guide"
+    },
+    {
+      "command": "plugin",
+      "route": "/docs/toolchain/commands/plugin/",
+      "options": [
+        "--branch",
+        "--commit",
+        "--tag"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "publish",
+      "route": "/docs/toolchain/commands/publish/",
+      "options": [],
+      "depth": "command-guide"
+    },
+    {
+      "command": "remove",
+      "route": "/docs/toolchain/commands/remove/",
+      "options": [
+        "--registry"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "run",
+      "route": "/docs/toolchain/commands/run/",
+      "options": [
+        "--asan",
+        "--cmake",
+        "--compiler",
+        "--cwd",
+        "--diagnostics=off",
+        "--dir",
+        "--env",
+        "--help",
+        "--linker",
+        "--quiet",
+        "--release",
+        "--san",
+        "--tsan",
+        "--ubsan",
+        "--verbose"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "test",
+      "route": "/docs/toolchain/commands/test/",
+      "options": [
+        "--asan",
+        "--ctest",
+        "--diagnostics=off",
+        "--dir",
+        "--fail-fast",
+        "--help",
+        "--list",
+        "--quiet",
+        "--san",
+        "--tsan",
+        "--ubsan",
+        "--verbose",
+        "--watch"
+      ],
+      "depth": "command-guide"
+    },
+    {
+      "command": "update",
+      "route": "/docs/toolchain/commands/update/",
+      "options": [],
+      "depth": "command-guide"
+    },
+    {
+      "command": "upgrade",
+      "route": "/docs/toolchain/commands/upgrade/",
+      "options": [],
+      "depth": "command-guide"
+    }
+  ],
+  "formats": [
+    {
+      "file": "vix.toml",
+      "route": "/docs/toolchain/manifests/vix-toml/",
+      "depth": "format-guide"
+    },
+    {
+      "file": "vix.lock",
+      "route": "/docs/toolchain/manifests/vix-lock/",
+      "depth": "format-guide"
+    },
+    {
+      "file": "vix.package.toml",
+      "route": "/docs/toolchain/manifests/vix-package-toml/",
+      "depth": "format-guide"
+    },
+    {
+      "file": "vix.plugin.toml",
+      "route": "/docs/toolchain/manifests/vix-plugin-toml/",
+      "depth": "format-guide"
+    },
+    {
+      "file": "registries.toml",
+      "route": "/docs/toolchain/manifests/registries-toml/",
+      "depth": "format-guide"
+    },
+    {
+      "file": "publishing.toml",
+      "route": "/docs/toolchain/manifests/publishing-toml/",
+      "depth": "format-guide"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "A0000",
+      "route": "/docs/diagnostics/A0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "B0000",
+      "route": "/docs/diagnostics/B0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "B1001",
+      "route": "/docs/diagnostics/B1001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C0000",
+      "route": "/docs/diagnostics/C0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C1001",
+      "route": "/docs/diagnostics/C1001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C1002",
+      "route": "/docs/diagnostics/C1002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C2001",
+      "route": "/docs/diagnostics/C2001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C2002",
+      "route": "/docs/diagnostics/C2002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C3001",
+      "route": "/docs/diagnostics/C3001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C4001",
+      "route": "/docs/diagnostics/C4001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C4002",
+      "route": "/docs/diagnostics/C4002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C4003",
+      "route": "/docs/diagnostics/C4003/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C4004",
+      "route": "/docs/diagnostics/C4004/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "C5001",
+      "route": "/docs/diagnostics/C5001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "G0000",
+      "route": "/docs/diagnostics/G0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "G1001",
+      "route": "/docs/diagnostics/G1001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "L0000",
+      "route": "/docs/diagnostics/L0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "L1001",
+      "route": "/docs/diagnostics/L1001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "L2001",
+      "route": "/docs/diagnostics/L2001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "M0000",
+      "route": "/docs/diagnostics/M0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "M1001",
+      "route": "/docs/diagnostics/M1001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "M1002",
+      "route": "/docs/diagnostics/M1002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "P0000",
+      "route": "/docs/diagnostics/P0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "P1001",
+      "route": "/docs/diagnostics/P1001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "P1002",
+      "route": "/docs/diagnostics/P1002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R0000",
+      "route": "/docs/diagnostics/R0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R1001",
+      "route": "/docs/diagnostics/R1001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R1002",
+      "route": "/docs/diagnostics/R1002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R1004",
+      "route": "/docs/diagnostics/R1004/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R2001",
+      "route": "/docs/diagnostics/R2001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R2002",
+      "route": "/docs/diagnostics/R2002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R3001",
+      "route": "/docs/diagnostics/R3001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R3002",
+      "route": "/docs/diagnostics/R3002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R3003",
+      "route": "/docs/diagnostics/R3003/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R4001",
+      "route": "/docs/diagnostics/R4001/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "R4002",
+      "route": "/docs/diagnostics/R4002/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "T0000",
+      "route": "/docs/diagnostics/T0000/",
+      "depth": "identity-page"
+    },
+    {
+      "code": "T1001",
+      "route": "/docs/diagnostics/T1001/",
+      "depth": "identity-page"
+    }
+  ]
+}

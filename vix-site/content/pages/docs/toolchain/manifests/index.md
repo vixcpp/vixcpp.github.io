@@ -1,6 +1,8 @@
-# Native project manifests
+# Project and package files
 
-A native project's `vix.toml` names its project and targets. The current generator creates a C++20 executable with a small format-1 manifest:
+Vix.cpp uses separate declarative files for different ownership boundaries. Developers edit `vix.toml` to describe a native project and `vix.package.toml` to publish exports. The Toolchain generates `vix.lock` as exact resolution evidence. A separately installed executable plugin declares its command and target in `vix.plugin.toml`. These formats are not scripts; the parser rejects unknown fields and unsupported shapes rather than guessing their intent.
+
+A generated project begins with a small format-1 `vix.toml`:
 
 ```toml
 format = 1
@@ -15,6 +17,6 @@ kind = 'executable'
 sources = ['src/main.cpp']
 ```
 
-Other native target kinds include static, shared, and interface libraries. Target dependencies should reflect what each target actually uses. A library can expose a public requirement to consumers or keep a private implementation requirement. SDK component requirements can be declared for a target with `[targets.sdk]` and `public` or `private` lists; the installed SDK metadata supplies the component usage and transitive link information.
+Read the individual references for [native projects](/docs/toolchain/manifests/vix-toml/), the [lockfile](/docs/toolchain/manifests/vix-lock/), [package contracts](/docs/toolchain/manifests/vix-package-toml/), and [plugins](/docs/toolchain/manifests/vix-plugin-toml/). A native manifest may describe executable, static, shared, or interface targets and target-scoped public or private relationships. The installed SDK's versioned metadata supplies component usage; a manifest does not need to encode Vix.cpp's internal linker ordering.
 
-The manifest is not a script. The CLI validates its fields and records package resolution in `vix.lock`. Use the installed command's help and repository examples when adding target kinds or fields beyond this introduction; arbitrary CMake configuration is not inferred from native TOML.
+The CLI remains the final validation authority. Keep a generated lockfile with an application when reproducibility matters, but change requirements through the manifest or the package commands rather than editing internal node identities by hand. External CMake configuration remains a distinct compatibility route; arbitrary CMake scripts are not interpreted as native TOML.

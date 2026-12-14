@@ -1,6 +1,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join, relative } from 'node:path';
 const out = resolve(import.meta.dirname, '../dist');
+const root = resolve(import.meta.dirname, '..');
 const broken = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -8,6 +9,9 @@ async function walk(dir) {
     if (item.isDirectory()) await walk(path);
     else if (item.name.endsWith('.html')) {
       const html = await readFile(path, 'utf8');
+      const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+      for (const id of ids.filter((id, index) => ids.indexOf(id) !== index))
+        broken.push(`${relative(out, path)} -> duplicate anchor #${id}`);
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
       if (!canonical || !canonical[1].startsWith('https://vixcpp.com/'))
         broken.push(`${relative(out, path)} -> invalid canonical URL`);
@@ -18,10 +22,31 @@ async function walk(dir) {
         if (!(await Promise.any(candidates.map(async candidate => { await stat(candidate); return candidate; })).catch(() => null)))
           broken.push(`${relative(out, path)} -> ${url}`);
       }
+      for (const match of html.matchAll(/href="((?:\/[^"#]*)?#([^"\s]+))"/g)) {
+        const pathname = match[1].startsWith('/') ? match[1].split('#', 1)[0] : null;
+        const fragment = decodeURIComponent(match[2]);
+        const target = pathname ? join(out, pathname, 'index.html') : path;
+        const targetHtml = target === path ? html : await readFile(target, 'utf8').catch(() => '');
+        if (!targetHtml.includes(`id="${fragment}"`))
+          broken.push(`${relative(out, path)} -> ${match[1]}`);
+      }
     }
   }
 }
 await walk(out);
+const coverage = JSON.parse(await readFile(join(root, 'content/coverage-inventory.json'), 'utf8'));
+const coverageEntries = [...coverage.headers, ...coverage.commands, ...coverage.formats, ...coverage.diagnostics];
+for (const entry of coverageEntries) {
+  if (!coverage.depths[entry.depth]) broken.push(`coverage inventory -> unknown depth ${entry.depth}`);
+  if (!(await stat(join(out, entry.route, 'index.html')).catch(() => null)))
+    broken.push(`coverage inventory -> ${entry.route}`);
+}
+if (new Set(coverage.headers.map(entry => entry.header)).size !== coverage.headers.length)
+  broken.push('coverage inventory -> duplicate header');
+if (new Set(coverage.commands.map(entry => entry.command)).size !== coverage.commands.length)
+  broken.push('coverage inventory -> duplicate command');
+if (new Set(coverage.diagnostics.map(entry => entry.code)).size !== coverage.diagnostics.length)
+  broken.push('coverage inventory -> duplicate diagnostic code');
 const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
 if (sitemap.includes('vixcpp.comdocs') || sitemap.includes('vixcpp.comlearn'))
   broken.push('sitemap.xml -> malformed absolute URL');

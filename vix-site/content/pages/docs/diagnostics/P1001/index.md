@@ -1,0 +1,37 @@
+# P1001 — Package lock missing
+
+`package.lock_missing` is a package diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Package lock missing. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Locked package operation requires absent lock. Supported evidence sources: Vix.cpp package resolver. Permitted severities: error.
+
+## Common cause
+
+Installation requires a package lock that is unavailable.
+
+## Example
+
+```text
+Structured fixture: NativePackageInstallIssue{code = lock_missing, subject = "vix.lock", message = "package lock missing"}.
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+Restore or regenerate the lock through the supported dependency workflow. Do not hand-invent resolved package hashes or versions.
+
+## Related diagnostics
+
+[P0000](/docs/diagnostics/P0000/), [P1002](/docs/diagnostics/P1002/)
+
+## Limits of this classification
+
+The code applies only where the existing adapter establishes its category/identity. Other routes can preserve a category fallback and the original structured issue. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not prove content unavailable. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.

@@ -1,0 +1,37 @@
+# G1001 — Invalid Registry routing configuration
+
+`registry.invalid_directory` is a registry diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
+
+## Meaning
+
+Invalid Registry routing configuration. The instance message and retained evidence provide the specific details.
+
+## Required evidence
+
+Registry routing directory invalid. Supported evidence sources: Vix.cpp Registry configuration. Permitted severities: error.
+
+## Common cause
+
+Registry routing configuration is invalid or ambiguous.
+
+## Example
+
+```text
+Structured fixture: RegistryDefinition{id = "", locations = {}} passed to build_registry_directory.
+```
+
+This is a representative input or fixture, not a transcript of a successful external operation.
+
+## What to check
+
+Provide a valid unique registry ID and supported nonempty metadata locations; remove duplicate locations. Keep content mirrors separate from metadata authority.
+
+## Related diagnostics
+
+[G0000](/docs/diagnostics/G0000/)
+
+## Limits of this classification
+
+The code applies only where the existing adapter establishes its category/identity. Other routes can preserve a category fallback and the original structured issue. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
+
+The catalog also records: does not imply Git failure. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
