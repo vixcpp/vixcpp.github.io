@@ -13,3 +13,11 @@ token_env = "VIX_PRIVATE_REGISTRY_TOKEN"
 ```
 
 The logical ID must match the package's declared Registry. Publication rejects an invalid endpoint, unknown ID, missing token, or malformed field rather than attempting another Registry. The official interactive browser-assisted flow is available without this private configuration when its deployed authority and frontend are configured. CI should use `VIX_REGISTRY_TOKEN` or the configured token environment mechanism and must not enter an interactive browser wait.
+
+| Field | Requirement | Meaning |
+| --- | --- | --- |
+| `format` | Required integer `1` | Configuration grammar. |
+| `[registries.<id>].endpoint` | Required HTTPS URL | Publication API base for that logical Registry. |
+| `[registries.<id>].token_env` | Optional valid environment-variable name | Where the CLI reads the token value at invocation time. |
+
+The file selects an endpoint and names a credential source. It is not itself a credential store. An explicit `VIX_PUBLISH_CONFIG` path that cannot be read is an error, not permission to silently publish elsewhere.

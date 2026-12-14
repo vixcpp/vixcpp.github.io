@@ -40,3 +40,24 @@ For a Git package, `[package]` contains only `source = "git"`; its exact identit
 The compatibility integration `type = "cmake-config"` instead requires `config-name`; each export uses `cmake-target` instead of `project-target`. This route preserves external CMake package semantics. The native Engine does not guess arbitrary CMake configuration behavior, and a graph explicitly requiring such an export selects the CMake compatibility route before compilation.
 
 Publication validates package content and writes a signed immutable version through the Registry protocol. Inspect [Registry publication](/docs/toolchain/registry/) for authorization, integrity, and lifecycle rules.
+
+## Field reference
+
+| Field | Type and requirement | Meaning |
+| --- | --- | --- |
+| `format` | Required integer `1` | Package contract grammar version. |
+| `[package].source` | Required `registry` or `git` | Acquisition identity model. |
+| `[package].registry`, `publisher`, `name`, `version` | Required strings for Registry source; forbidden for Git source | Immutable Registry version identity. |
+| `[package].description` | Optional single-line string, at most 240 bytes, Registry only | Version-specific description. |
+| `[package].license` | Optional SPDX expression string, at most 256 bytes, Registry only | Declared license expression; no legal audit is implied. |
+| `[package].repository`, `homepage` | Optional HTTP(S) URLs, at most 2048 bytes, Registry only | Declared source and project links, without embedded credentials. |
+| `[package].keywords` | Optional array of up to 12 unique lowercase ASCII identifiers, Registry only | Searchable, version-specific keywords. |
+| `[[packages]]` | Optional package requirement tables | Transitive Git or Registry requirements, with the same source-specific shape as `vix.toml`. |
+| `[integration].type` | Required `native-vix` or `cmake-config` | Determines how exports are interpreted. |
+| `[integration].include-roots` | Required string array for `native-vix` | Published, normalized include roots inside the package. |
+| `[integration].config-name` | Required string for `cmake-config` | External CMake package configuration identity. |
+| `[[exports]].name` | Required unique lowercase name | Public export selected by consumers. |
+| `[[exports]].project-target` | Required for `native-vix`; forbidden for `cmake-config` | Native target named in the package's `vix.toml`. |
+| `[[exports]].cmake-target` | Required for `cmake-config`; forbidden for `native-vix` | External CMake target name. |
+
+The parser rejects unknown fields and source-specific fields placed in the wrong table. A package cannot quietly switch integration models by adding a second set of export fields. Repository and homepage URLs are declarations by the publisher, not a separate authentication authority for package acquisition.

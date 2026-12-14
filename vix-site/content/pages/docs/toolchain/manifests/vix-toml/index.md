@@ -65,3 +65,41 @@ visibility = "private"
 ```
 
 The `package-uses` table belongs to the preceding `[[targets]]` entry. Keep TOML table scope in mind when editing a manifest; placing it after another target changes which target owns it. The [package guide](/docs/toolchain/dependencies/) explains resolution and locking.
+
+## Field reference
+
+The root accepts only the fields shown here. An omitted optional array has no entries; omitting `cxx-standard` selects C++20 in the qualified native planner.
+
+| Field | Type and requirement | Meaning |
+| --- | --- | --- |
+| `format` | Required integer `1` | Selects the manifest grammar. |
+| `[project].name` | Required nonempty string | Native project identity. |
+| `[project].cxx-standard` | Optional `c++20` or `c++23` | Default language mode for targets. |
+| `[[packages]]` | Optional array of tables | Root Git or Registry requirements. |
+| `[[targets]]` | Required nonempty array of tables | The project's build targets. |
+| `[[tests]]` | Optional array of tables | Each entry requires `name` and `target`, referring to an executable. |
+
+Each target has the following fields. Visibility tables use string arrays named `private`, `public`, or `interface`, except `[targets.sdk]`, which accepts only `private` and `public`.
+
+| Target field | Type and requirement | Meaning |
+| --- | --- | --- |
+| `name` | Required unique nonempty string | Target identity for Build, Run, Test, and relationships. |
+| `kind` | Required `executable`, `static`, `shared`, or `interface` | Artifact and usage semantics. |
+| `sources` | Array of project-relative strings; nonempty for compiled kinds | Translation units; an interface target cannot declare compiled sources. |
+| `cxx-standard` | Optional `c++20` or `c++23` | Overrides the project language mode. |
+| `[targets.includes]` | Optional visibility table | Project-relative include directories. |
+| `[targets.uses]` | Optional visibility table | Names of other project targets. |
+| `[targets.definitions]` | Optional visibility table | Logical `NAME` or `NAME=value` definitions. |
+| `[[targets.package-uses]]` | Optional array; each requires `package`, `target`, and `visibility` | Binds one package alias and export to this target. |
+| `[targets.sdk]` | Optional `private` and `public` arrays | Names of built-in SDK components. |
+
+Executables accept `private` usage, interface targets accept `interface` usage for includes, definitions, target uses, and package uses, and static or shared libraries can use all three visibilities. An interface target declares public SDK requirements for its consumers. Unknown, duplicate, and conflicting SDK component names fail validation.
+
+| Package field | Registry requirement | Git requirement |
+| --- | --- | --- |
+| `alias` | Required unique project-local name | Required unique project-local name |
+| `source` | `registry` | `git` |
+| `registry`, `publisher`, `name` | Required logical Registry and package identity | Not accepted |
+| `requirement` | Required table with exactly one `exact` or `compatible` version | Not accepted |
+| `repository` | Not accepted | Required Git locator |
+| `revision` | Not accepted | Required table with exactly one `commit`, `tag`, or `branch` |

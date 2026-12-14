@@ -7,3 +7,12 @@ Each `[[registry]]` entry requires a logical `id`, an `authority-id`, and a none
 Each `[[trusted-key]]` entry requires `authority-id`, `key-id`, `algorithm = "ed25519"`, and a 64-character lowercase hexadecimal `public-key`. Each `[[recovery-key]]` entry requires `authority-id`, `algorithm = "ed25519"`, and its own public key in the same encoding. A recovery key is independently pinned authority for authorized signing-key transitions; the currently active signing key cannot authorize its own replacement. Configure real keys obtained through an authenticated operator channel. Never copy example or test keys into production trust.
 
 An absent file can leave built-in routing available, but no endpoint is entitled to bypass signature verification. A malformed file fails rather than silently dropping a trust anchor. The CLI also persists authenticated lifecycle and trust state; removing a local object or switching offline does not erase a previously authenticated terminal revocation. See the [Registry guide](/docs/toolchain/registry/) for the trust and freshness policy.
+
+| Table | Required fields | Purpose |
+| --- | --- | --- |
+| Root | `format = 1` | Selects the configuration grammar. |
+| `[[registry]]` | `id`, `authority-id`, `locations` | Routes one logical Registry to one signing authority and one or more locations. |
+| `[[trusted-key]]` | `authority-id`, `key-id`, `algorithm`, `public-key` | Pins an Ed25519 metadata signing key. |
+| `[[recovery-key]]` | `authority-id`, `algorithm`, `public-key` | Pins an independent Ed25519 recovery authority. |
+
+All table names and fields above are literal. The key values are public keys; private signing or recovery material must never be placed in this client file. A route is not a trust anchor by itself.
