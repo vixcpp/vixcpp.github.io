@@ -4,6 +4,7 @@ This section separates the platform's normative contracts from the reasoning and
 
 - [Decisions](/engineering/decisions/)
 - [Proposals](/engineering/proposals/)
+- [Technical reports](/engineering/reports/)
 - [Papers](/engineering/papers/)
 - [Benchmarks](/engineering/benchmarks/)
 
