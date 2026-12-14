@@ -84,7 +84,7 @@ function sidebar(current, available) {
   const item = ([label, href, children]) => {
     const own = available.has(href) ? `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${esc(label)}</a>` : '';
     if (!children.length) return own;
-    return `<div class="sidebar-section">${own}<details${current === href || children.some(([, path]) => path === current) ? ' open' : ''}><summary>${esc(label)} reference</summary><div class="sidebar-children">${children.map(([name, path]) => `<a href="${path}"${current === path ? ' aria-current="page"' : ''}>${esc(name)}</a>`).join('')}</div></details></div>`;
+    return `<div class="sidebar-section">${own}<details${current === href || children.some(([, path]) => path === current) ? ' open' : ''}><summary aria-label="Browse ${esc(label)} pages">Pages</summary><div class="sidebar-children">${children.map(([name, path]) => `<a href="${path}"${current === path ? ' aria-current="page"' : ''}>${esc(name)}</a>`).join('')}</div></details></div>`;
   };
   return `<aside class="sidebar" aria-label="Documentation sections"><div class="sidebar-inner"><label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group"${items.some(([, href, children]) => current === href || children.some(([, path]) => path === current)) ? ' open' : ''}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map(item).join('')}</nav></details>`).join('')}</div></aside>`;
 }
