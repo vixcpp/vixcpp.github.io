@@ -14,10 +14,13 @@ const archive = JSON.parse(await readFile(join(root, 'dist/downloads/archive/ind
 const archiveHtml = await readFile(join(root, 'dist/downloads/archive/index.html'), 'utf8');
 
 assert.equal(index.format, 2);
-assert.match(html, /Before installing: migrate earlier Vix installations/);
-assert.match(html, /vix uninstall --dry-run/);
-assert.match(html, /vix uninstall<\/code> is not a command in the 3\.0\.0 CLI/);
-assert.ok(html.indexOf('Before installing') < html.indexOf('Install the host distribution'));
+assert.match(html, /Official Vix\.cpp releases and SDK distributions/);
+assert.match(html, /Upgrading from an earlier version\?/);
+assert.ok(html.indexOf('Upgrading from an earlier version?') < html.indexOf('Host distributions'));
+assert.ok(html.indexOf('Host distributions') < html.indexOf('Target SDKs'));
+assert.ok(html.indexOf('Target SDKs') < html.indexOf('Source code'));
+assert.doesNotMatch(html, /curl -fL|mkdir -p|sha256sum -c|node verify\.mjs|type -a vix/);
+assert.doesNotMatch(html, />Theme<\/button>/);
 assert.doesNotMatch(html, /Legacy signing key|Obsolete SDK profile archives|Historical prereleases|Full release history/);
 assert.match(archiveHtml, /Legacy signing key/);
 assert.match(archiveHtml, /minisign -Vm/);
@@ -25,12 +28,28 @@ assert.equal(archive.previous_generation.length + archive.earlier_current_releas
   archive.historical_prereleases.length + (index.latest_stable ? 1 : 0) + index.development_builds.length,
   source.releases.length);
 if (index.latest_stable) {
-  assert.equal(index.latest_stable.tag, source.releases.find(release => !release.prerelease && /^v[3-9]/.test(release.tag)).tag);
+  const stableSource = source.releases.find(release => !release.prerelease && Number(release.tag.match(/^v(\d+)/)?.[1]) >= 3);
+  assert.equal(index.latest_stable.tag, stableSource.tag);
   assert.equal(index.latest_stable.notes, source.releases.find(release => release.tag === index.latest_stable.tag).notes);
-  assert.ok(!html.includes(index.latest_stable.notes));
-  assert.ok(index.latest_stable.host_distributions.length >= 1);
-  assert.ok(index.latest_stable.installer);
-  assert.ok(html.includes(index.latest_stable.installer.name));
+  assert.doesNotMatch(html, /class="release-notes"/);
+  const installerAssets = stableSource.assets.filter(asset => asset.name.startsWith('vix-installer-') &&
+    asset.name.includes(stableSource.tag.slice(1)) && /\.(?:tar\.gz|zip)$/.test(asset.name));
+  assert.equal(index.latest_stable.installers.length, installerAssets.length);
+  if (installerAssets.length) {
+    assert.equal(index.latest_stable.installer.name, installerAssets[0].name);
+    if (installerAssets[0].digest) assert.match(html, /GitHub SHA-256/);
+  } else {
+    assert.equal(index.latest_stable.installer, null);
+  }
+  assert.match(html, /Source code/);
+  assert.match(html, /Release verification/);
+  assert.match(html, /Previous releases/);
+  assert.match(html, /Platform support/);
+  assert.equal(index.latest_stable.source_tarball_url, stableSource.source_tarball_url);
+  assert.equal(index.latest_stable.source_zipball_url, stableSource.source_zipball_url);
+  if (stableSource.source_tarball_url) assert.ok(html.includes(stableSource.source_tarball_url));
+  if (stableSource.source_zipball_url) assert.ok(html.includes(stableSource.source_zipball_url));
+  assert.equal(index.latest_stable.published_at, source.releases.find(release => release.tag === index.latest_stable.tag).published_at);
   for (const row of [...index.latest_stable.host_distributions, ...index.latest_stable.target_sdks]) {
     assert.ok(html.includes(row.name));
     assert.ok(source.releases.find(release => release.tag === index.latest_stable.tag).assets.some(asset => asset.url === row.url && asset.size === row.size));
@@ -38,7 +57,7 @@ if (index.latest_stable) {
 } else {
   assert.match(html, /No current-generation stable distribution is published/);
 }
-assert.ok(index.development_builds.every(release => release.prerelease && /^v[3-9]/.test(release.tag) && release.assets.length));
+assert.ok(index.development_builds.every(release => release.prerelease && Number(release.tag.match(/^v(\d+)/)?.[1]) >= 3 && release.assets.length));
 
 const fixture = await mkdtemp(join(tmpdir(), 'vix-download-catalog-'));
 try {
@@ -89,6 +108,15 @@ try {
   assert.equal(verified.index.latest_stable.target_sdks.length, 3);
   assert.ok(!verified.html.includes('Published Vix 3.0.0.'));
   assert.equal(verified.index.latest_stable.installer, null);
+  const withInstaller = structuredClone(fixtureSource);
+  withInstaller.releases[0].assets.push({ name: 'vix-installer-aarch64-macos-3.0.0.zip',
+    url: `${base}vix-installer-aarch64-macos-3.0.0.zip`, size: 100, digest });
+  await writeSource(withInstaller);
+  const installerCatalog = await renderDownloads(fixture);
+  assert.equal(installerCatalog.index.latest_stable.installers[0].os, 'macos');
+  assert.equal(installerCatalog.index.latest_stable.installers[0].arch, 'aarch64');
+  assert.match(installerCatalog.html, /vix-installer-aarch64-macos-3\.0\.0\.zip/);
+  await writeSource(fixtureSource);
   const manifestFile = join(fixture, 'release-manifest.toml');
   const signatureFile = join(fixture, 'release-signature.toml');
   const archiveFile = join(fixture, entries[0].name);
@@ -124,6 +152,10 @@ try {
   mismatch.releases[0].assets[0].size = 101;
   await writeSource(mismatch);
   await assert.rejects(renderDownloads(fixture), /differs from its signed metadata/);
+  const badSource = structuredClone(fixtureSource);
+  badSource.releases[0].source_tarball_url = 'https://example.invalid/source.tar.gz';
+  await writeSource(badSource);
+  await assert.rejects(renderDownloads(fixture), /Invalid published release metadata/);
   const missingSignature = structuredClone(fixtureSource);
   missingSignature.releases[0].assets = missingSignature.releases[0].assets.filter(asset => asset.name !== 'release-signature.toml');
   await writeSource(missingSignature);

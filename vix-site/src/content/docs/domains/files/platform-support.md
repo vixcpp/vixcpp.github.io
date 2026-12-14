@@ -1,0 +1,146 @@
+# Platform support
+
+Files exposes the same public C++ interface on its supported targets, but filesystem operations are performed by the native provider selected at build time. The provider determines how paths are interpreted, files are opened, directory entries are obtained and native errors are translated into Vix errors. A program that compiles on two targets may still encounter different filesystem behavior on each of them.
+
+Files requires C++20 and links against Vix Standard. It does not require the Network, Process, Concurrency, HTTP or TLS domains.
+
+## Target selection
+
+The provider is selected by the domain's `CMakeLists.txt`. There is no runtime provider selection in the public interface.
+
+| Target | Provider | Conditions imposed by the Files build configuration |
+| --- | --- | --- |
+| Linux | POSIX | `CMAKE_SYSTEM_NAME=Linux` |
+| macOS | POSIX | `CMAKE_SYSTEM_NAME=Darwin` |
+| Windows | Windows | `WIN32` |
+| Android | POSIX | `arm64-v8a` or `x86_64`; API level 21 or later |
+| WASI Preview 2 | POSIX through wasi-libc | `CMAKE_SYSTEM_NAME=WASI`; compiler target `wasm32-wasip2` |
+
+The configuration rejects other systems rather than selecting a fallback provider. In particular, there is no configured provider for FreeBSD, iOS, bare-metal targets or an RTOS. The WASI branch does not accept `wasm32-wasip1`.
+
+The Linux, macOS and Windows branches do not define their own architecture allowlists. This does not mean that every architecture, compiler or ABI has been tested, nor that an official SDK distribution exists for each combination. Consult the [platform documentation](/docs/platforms/) for the supported distribution targets of the Vix release being used.
+
+The CMake target is `vix::files`. It carries the C++20 requirement, public include directories and the dependency on `vix::standard` when used through the source build. The domain installs its public headers and library target; its internal `detail` headers are excluded from the public installation.
+
+## Native providers
+
+Linux, macOS and Android use `FilesPosix.cpp`. On WASI, the same source is compiled against the filesystem facilities exposed by wasi-libc. Windows uses `FilesWindows.cpp`, which combines Win32 APIs, the C runtime and `std::filesystem`. Whole-file reads, writes and UTF-8 validation are implemented in the common source, `FilesCommon.cpp`.
+
+The following table describes the current implementation rather than imposing additional requirements on future providers.
+
+| Operation | POSIX provider | Windows provider |
+| --- | --- | --- |
+| Open a file | `open()` and `fstat()` | `CreateFileW()`, handle inspection and `_open_osfhandle()` |
+| Transfer bytes | `read()`, `write()` | `_read()`, `_write()` |
+| Position a file | `lseek()` | `_lseeki64()` |
+| Synchronize writes | `fsync()` | `_commit()` |
+| Close a file | `close()` | `_close()` |
+| Inspect metadata | `stat()` | `std::filesystem` status, size and modification time |
+| Enumerate a directory | `opendir()`, `readdir()` | `std::filesystem::directory_iterator` |
+| Rename an entry | `rename()` | `MoveFileExW()` |
+
+These mappings explain some observable differences. On POSIX, for example, the directory iterator can report an error from an explicit `closedir()` call. The Windows implementation releases its `std::filesystem::directory_iterator` without exposing an equivalent native close result. The public ownership model is shared, but the current providers do not offer identical close-time diagnostics.
+
+The Windows provider opens files in binary mode. Files does not perform text-mode newline translation or convert file contents to a platform-specific text encoding. `read_utf8()` and `write_utf8()` validate UTF-8 independently of the native path representation.
+
+## Paths and filenames
+
+On POSIX, a path is stored as a sequence of native bytes. The public `Path::from_utf8()` constructor accepts valid UTF-8 without embedded NUL characters. Directory traversal may nevertheless discover a native filename that cannot be represented as UTF-8. Such an entry can be retained as a `Path` and used in subsequent filesystem operations; calling `to_utf8()` on it fails with `errors::path_not_utf8`.
+
+Windows converts public UTF-8 paths to wide-character paths for native access. Directory iteration converts native names back to UTF-8 and reports an error if that conversion cannot be performed without loss. Applications should handle conversion failures instead of substituting a diagnostic representation for a path.
+
+Path classification also differs between providers.
+
+| Path text | POSIX classification | Windows classification in Files |
+| --- | --- | --- |
+| `data/file.txt` | Relative | Relative |
+| `/data/file.txt` | Absolute | Absolute |
+| `C:/data/file.txt` | Relative | Absolute |
+| `C:data.txt` | Relative | Relative |
+| `data\file.txt` | Relative; backslash is a literal byte | Relative; backslash is a separator |
+| `//server/share/file.txt` | Absolute | Absolute |
+
+On Windows, a leading separator alone does not necessarily identify a fully qualified path independent of the current drive. The `is_absolute()` classification is lexical and must not be interpreted as proof that resolution is independent of process state.
+
+For paths assembled by an application, prefer `Path::joined()` over manual concatenation of separators. The right-hand argument must satisfy the relative-path precondition. Joining and normalizing paths do not check filesystem permissions, establish containment or resolve symbolic links.
+
+Filename restrictions, maximum path lengths, reserved names, case sensitivity and Unicode normalization are properties of the target environment. A valid UTF-8 path may be rejected by the operating system. Likewise, two different path representations may refer to the same native object. See [Paths](/docs/domains/files/paths/) for the lexical operations and their current edge cases.
+
+## Permissions and opening files
+
+On POSIX, the provider requests mode `0666` when creating a file and mode `0777` when creating a directory. The resulting permissions are subject to the process umask, inherited permissions and filesystem rules. The public options do not provide an explicit mode or ACL parameter.
+
+On Windows, the provider uses the default security attributes for creation and requests `FILE_SHARE_READ`, `FILE_SHARE_WRITE` and `FILE_SHARE_DELETE` when opening a file. Other open handles, ACLs and native sharing restrictions can still prevent access or replacement. Ownership of a `File` is not an exclusive lock on the underlying filesystem object.
+
+The POSIX provider uses `O_APPEND` for append dispositions. The Windows provider passes `_O_APPEND` to the C runtime. Applications should not infer a portable guarantee that a record written through several calls will be indivisible when multiple writers are active.
+
+Writable opens request final-component link protection using `O_NOFOLLOW` on POSIX and `FILE_FLAG_OPEN_REPARSE_POINT` on Windows, followed by native type checks. These mechanisms do not establish a security boundary for an entire path. Some checks occur after opening the resource, and there are known defects in the current destructive operations. See [Security considerations](/docs/domains/files/security/) before using paths that are influenced by external input.
+
+## Android
+
+Android uses the POSIX provider through the NDK and Bionic. The build configuration accepts `arm64-v8a` and `x86_64`, and rejects an API level below 21. It also rejects configurations in which the API level cannot be determined from the active toolchain.
+
+The domain operates on filesystem paths available to the process. It does not request Android runtime permissions, grant access to shared storage, or implement the Storage Access Framework. A content URI is not a native filesystem path that can be passed directly to `Path::from_utf8()` and opened through Files. Applications that receive resources through Android-specific interfaces must handle that integration separately.
+
+Choose an application storage location using the facilities of the Android application environment. A path accessible to a native executable launched during development may not be accessible to an installed application with different permissions. A successful build for an Android ABI is not evidence that the application has the storage access it needs.
+
+The domain includes an Android public-consumer test as well as the common functional test. The consumer test constructs a UTF-8 path containing non-ASCII characters and verifies its round trip through `to_utf8()`. It does not validate Android storage permissions or exercise every filesystem operation.
+
+## WASI Preview 2
+
+WASI is a capability-based execution environment. The POSIX-looking filesystem calls used by Files are mapped by wasi-libc to the resources made available by the host. A guest path that begins with `/` does not imply access to the host's root filesystem.
+
+The Files build requires the `wasm32-wasip2` compiler target. The domain's WASI test fixture expects wasi-sdk 34.0 in its configuration instructions and requires a `WASMTIME_EXECUTABLE` when tests are enabled. It registers a capability test and the common functional test, each with an explicitly preopened directory mapped to `/workspace`.
+
+A path constructed successfully inside a guest program may still fail to open because the host has not granted the necessary capability. The POSIX error translation maps `ENOTCAPABLE` to `errors::permission_denied` when that native error constant is available, and also translates `EACCES` and `EPERM` to the same identity.
+
+The capability fixture exercises creation, reading, writing, synchronization, metadata, directory iteration, renaming and removal within its preopened directory. It also expects a permission error for access outside the granted directory. These are the assertions present in the source fixture; they are not results of a WASI execution performed during this documentation audit.
+
+Host grants and runtime behavior determine which filesystem operations can succeed. Files does not create those grants or provide a second isolation mechanism of its own.
+
+## Metadata and file positioning
+
+The POSIX provider obtains the modification timestamp from `st_mtimespec` on macOS and `st_mtim` on its other targets. Windows uses `std::filesystem::last_write_time()` and converts the filesystem clock to the system clock. This conversion currently uses observations of both clocks and should not be treated as an exact cross-platform timestamp conversion.
+
+`FileInfo::last_modified()` is optional. Its `WallInstant` representation uses signed 64-bit nanoseconds since the Unix epoch, but the native timestamp precision and range may differ. The POSIX conversion has an outstanding arithmetic edge case near the limits of that representation. The Windows conversion also requires further validation at extreme values. See [Metadata](/docs/domains/files/metadata/).
+
+`File::seek()` accepts a signed 64-bit offset and returns an unsigned 64-bit position on success. The POSIX provider converts the offset to native `off_t`; Windows passes it to `_lseeki64()`. Support for every possible public offset is not guaranteed. The native offset type, filesystem maximum size and operating-system restrictions can impose narrower bounds.
+
+Files larger than 4 GiB and sparse-file positioning were exercised on Linux x86-64 during the audit. This is not a validation of large-file behavior on every target. Files exposes logical file size, not physical disk allocation or a portable sparse-file management interface.
+
+## Errors and native behavior
+
+The public error identities are shared across providers. The current implementations translate native failures using different sets of error codes: POSIX uses `errno`, while Windows uses Win32 errors, C runtime errors and `std::error_code` values depending on the operation.
+
+For example, the POSIX translation contains explicit mappings for interrupted operations, device I/O failures, read-only filesystems and quota exhaustion when available. Not all of those conditions have equivalent mappings in the Windows implementation. Unrecognized native failures can retain the operation-specific fallback identity.
+
+Handle an error identity when the application has a defined recovery policy for that condition, and retain a fallback for other failures. Diagnostic messages are not a portable error-classification interface. See [Error handling](/docs/domains/files/error-handling/).
+
+The POSIX provider uses `rename()`; the Windows provider uses `MoveFileExW()` with replacement and write-through flags, without enabling a copy fallback. Files does not implement cross-filesystem moves as a copy followed by removal. The Windows flags do not establish a portable crash-durability guarantee for a rename.
+
+## Filesystem capabilities
+
+A supported operating system can mount filesystems with very different semantics. File-size limits, directory-entry types, timestamp precision, link support, caching and the behavior of concurrent operations can depend on the mounted filesystem, not just the operating system.
+
+Do not infer support for symbolic links, sparse allocation, atomic replacement or a specific durability property from the platform name alone. In particular, a successful `flush()` requests native synchronization; it is not a complete crash-recovery protocol. Network-backed filesystems, removable storage and host-provided WASI resources may have different operational properties from a local disk.
+
+Files is synchronous on every configured provider. None of these targets adds a Files cancellation interface, deadline, portable file locking mechanism or hard real-time latency guarantee.
+
+## Validation scope
+
+The following records the evidence from the Files documentation audit of the supplied source snapshot. It is not a substitute for the release's platform qualification matrix.
+
+| Target | Evidence available in this audit |
+| --- | --- |
+| Linux x86-64 | Native builds and functional tests; targeted I/O, resource and error-handling experiments |
+| Other Linux architectures | Provider configured; no native execution established here |
+| macOS | Shared provider and Apple-specific timestamp branch inspected; no native execution established here |
+| Windows | Windows provider inspected; no native execution established here |
+| Android | Target checks and public-consumer fixture inspected; no Android device or emulator execution established here |
+| WASI Preview 2 | Target checks and capability fixture inspected; no WASI execution established here |
+
+The common functional test was rerun on Linux x86-64 with GCC 14.2 in a Debug build while preparing this page. The Unicode round-trip program in `tests/public_consumer.cpp` also compiled and exited successfully on that host. Running that program on Linux does not validate the Android toolchain or Windows path conversion.
+
+The domain has outstanding integrity and recursive-removal defects, as well as provider-specific limitations involving native resource handling. Configured target support does not imply that those defects are absent on other systems. Consult [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) and the release's known issues before deploying destructive operations.
+
+When qualifying a new target, run the functional tests with the intended compiler and runtime, then exercise the application's actual storage locations, permissions, filename conventions, maximum file sizes and failure conditions. Cross-compilation checks the build; runtime tests establish behavior in the deployment environment.

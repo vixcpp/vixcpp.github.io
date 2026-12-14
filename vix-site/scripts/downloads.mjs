@@ -7,12 +7,22 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`;
 const size = bytes => `${(bytes / 1048576).toFixed(2)} MiB`;
 const date = value => value?.slice(0, 10) || 'Unknown';
+const longDate = value => value ? new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(value)) : 'Publication date unavailable';
 const major = release => Number(release.tag.match(/^v(\d+)/)?.[1]);
+const osName = value => ({ linux: 'Linux', windows: 'Windows', macos: 'macOS' })[value] || value;
+const hostParts = value => {
+  const match = value.match(/^(.+?)-(linux|windows|macos)(?:-|$)/);
+  return match ? { os: match[2], arch: match[1] } : { os: value, arch: '—' };
+};
 
 function validateRelease(release) {
   if (!/^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(release.tag) ||
       !/^\d{4}-\d\d-\d\dT/.test(release.published_at) ||
       release.url !== `${repository}/releases/tag/${release.tag}` ||
+      (release.source_tarball_url !== undefined && release.source_tarball_url !== null &&
+        release.source_tarball_url !== `https://api.github.com/repos/vixcpp/vix/tarball/${release.tag}`) ||
+      (release.source_zipball_url !== undefined && release.source_zipball_url !== null &&
+        release.source_zipball_url !== `https://api.github.com/repos/vixcpp/vix/zipball/${release.tag}`) ||
       typeof release.prerelease !== 'boolean' ||
       (release.notes !== null && typeof release.notes !== 'string') || !Array.isArray(release.assets))
     throw new Error(`Invalid published release metadata: ${release.tag}`);
@@ -62,6 +72,19 @@ function table(rows, current = false) {
   return `<div class="download-table-wrap"><table class="download-table"><thead><tr><th scope="col">OS / target</th><th scope="col">Architecture</th><th scope="col">Filename</th><th scope="col">Verification</th><th scope="col">Size</th></tr></thead><tbody>${rows.map(row => `<tr><td>${escape(row.os === 'macos' ? 'macOS' : row.os === 'windows' ? 'Windows' : row.os === 'linux' ? 'Linux' : row.os)}</td><td>${escape(row.arch)}</td><td>${link(row.url, row.name)}</td><td>${current ? `${link(row.manifest, 'signed manifest')} · ${link(row.signature, 'signature')}` : `${link(row.signature, 'minisig')} · ${link(row.sha256, 'SHA-256')}`}</td><td>${size(row.size)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+function currentTable(rows, target = false, installer = false) {
+  if (!rows.length) return '<p>No distribution is published in this category.</p>';
+  const heading = target ? 'Target' : 'Operating system';
+  const body = rows.map(row => {
+    const verification = installer
+      ? row.digest ? `<a href="/downloads/index.json" title="${escape(row.digest)}">GitHub SHA-256</a> <code>${escape(row.digest.slice(7, 23))}…</code>` : 'No published digest'
+      : link(row.manifest, 'Signed manifest');
+    return `<tr><td>${escape(target ? row.target : osName(row.os))}</td><td>${escape(row.arch)}</td>` +
+      `<td class="download-filename">${link(row.url, row.name)}</td><td>${verification}</td><td class="download-size">${size(row.size)}</td></tr>`;
+  }).join('');
+  return `<div class="download-table-wrap" role="region" aria-label="${target ? 'Target SDKs' : installer ? 'Installers' : 'Host distributions'}" tabindex="0"><table class="download-table"><thead><tr><th scope="col">${heading}</th><th scope="col">Architecture</th><th scope="col">Download</th><th scope="col">Verification</th><th scope="col">Size</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 export async function renderDownloads(root) {
   const source = JSON.parse(await readFile(join(root, 'content/releases.json'), 'utf8'));
   const trust = JSON.parse(await readFile(join(root, 'content/release-trust.json'), 'utf8'));
@@ -86,13 +109,16 @@ export async function renderDownloads(root) {
     .map(release => [release.tag, verifyCurrentRelease(release, trust)]));
   const rows = current ? verifiedCurrent.get(current.tag) : [];
   const hosts = rows.filter(row => row.kind === 'host').map(row => {
-    const [, arch, os] = row.target.match(/^([a-z0-9_]+)-(linux|macos|windows)/);
-    return { ...row, os, arch };
+    return { ...row, ...hostParts(row.target) };
   });
   const targets = rows.filter(row => row.kind === 'target-sdk').map(row =>
     ({ ...row, os: row.target, arch: row.target.startsWith('wasm32-') ? 'wasm32' : row.target.split('-')[1] }));
-  const installer = current?.assets.find(asset => /^vix-installer-[A-Za-z0-9._-]+\.tar\.gz$/.test(asset.name) &&
-    /^sha256:[0-9a-f]{64}$/.test(asset.digest || '')) || null;
+  const installers = current?.assets.flatMap(asset => {
+    const match = asset.name.match(/^vix-installer-(.+)-(\d+\.\d+\.\d+)\.(?:tar\.gz|zip)$/);
+    return match && match[2] === current.tag.slice(1)
+      ? [{ ...asset, ...hostParts(match[1]) }] : [];
+  }) || [];
+  const installer = installers[0] || null;
   const latestLegacy = previousGeneration[0];
   const legacyRows = latestLegacy ? legacyDistributions(latestLegacy) : { hosts: [], legacySdks: [] };
   const manifest = current?.assets.find(asset => asset.name === 'release-manifest.toml');
@@ -110,7 +136,9 @@ export async function renderDownloads(root) {
       tag: current.tag, published_at: current.published_at, url: current.url,
       notes: current.notes, release_notes: current.url, documentation: '/docs/',
       version_specific_documentation: source.latest_links?.documentation || null,
-      installer, manifest: manifest.url, signature: signature.url,
+      source_tarball_url: current.source_tarball_url || null,
+      source_zipball_url: current.source_zipball_url || null,
+      installer, installers, manifest: manifest.url, signature: signature.url,
       checksums: checksums?.url || null, host_distributions: hosts, target_sdks: targets,
     } : null,
     development_builds: development,
@@ -127,75 +155,34 @@ export async function renderDownloads(root) {
   const releaseList = items => items.length
     ? `<ol class="release-history">${items.map(release => `<li>${link(release.url, release.tag)} <time datetime="${date(release.published_at)}">${date(release.published_at)}</time></li>`).join('')}</ol>`
     : '<p>No releases are published in this group.</p>';
-  const currentHeading = current
-    ? `<section><h2>Latest stable release: ${escape(current.tag)}</h2><p>Published <time datetime="${date(current.published_at)}">${date(current.published_at)}</time> · ${link(current.url, 'Release notes')} · ${source.latest_links?.documentation ? link(source.latest_links.documentation, 'Version-specific documentation') : '<a href="/docs/">Current documentation</a> (no version-specific snapshot published)'}</p></section>`
-    : '<section><h2>Current stable release</h2><p>No current-generation stable distribution is published.</p></section>';
-  const migration = '<aside class="migration-notice" role="note"><h2>Before installing: migrate earlier Vix installations</h2>' +
-    '<p>If an earlier Vix release is on your PATH, uninstall that installation before activating the current Vix.cpp release. ' +
-    'The signed 2.9.0 CLI supports <code>vix uninstall --dry-run</code> to inspect its plan, followed by <code>vix uninstall</code> for the old CLI. ' +
-    'Check <code>vix uninstall --sdk-list</code> and use <code>vix uninstall --sdk-all</code> to remove obsolete SDK profiles if you installed them. Do not use <code>--purge</code> unless you intend to remove local Vix data.</p>' +
-    '<p><code>vix uninstall</code> is not a command in the 3.0.0 CLI. If the old command is unavailable, remove the old installation using its original installation method. ' +
-    'Run <code>type -a vix</code> afterward and ensure no earlier executable precedes the new one. An isolated old versioned directory that is absent from PATH can remain as an archive.</p></aside>';
-
-  let html = currentHeading + migration;
+  let html = current
+    ? `<section class="release-summary"><h2>Vix ${escape(current.tag.slice(1))}</h2><p><time datetime="${date(current.published_at)}">${longDate(current.published_at)}</time></p><p class="release-links">${link(current.url, 'Release notes')} · <a href="/docs/">Documentation</a> · <a href="/docs/platforms/">Platform support</a></p></section>`
+    : '<section><h2>Latest stable release</h2><p>No current-generation stable distribution is published.</p></section>';
+  html += '<aside class="migration-notice" role="note"><strong>Upgrading from an earlier version?</strong> ' +
+    'Remove previous Vix installations before installing the current release to avoid conflicts. ' +
+    'Use <code>vix uninstall</code> if supported by your existing installation. ' +
+    '<a href="/docs/installation/migration/">Migration guide</a>.</aside>';
   if (current) {
-    html += '<section><h2>Install the host distribution</h2><p>The host archive includes the Vix.cpp CLI and its matching SDK. ' +
-      'The separately listed target SDKs are cross-compilation inputs, not host installers. The published managed installer is available for the listed Linux host:</p>';
-    if (installer) {
-      const dir = 'vix-installer-' + current.tag.slice(1);
-      html += `<p><strong>${link(installer.url, installer.name)}</strong> · ${size(installer.size)} · GitHub asset SHA-256: <code>${escape(installer.digest.slice(7))}</code></p>`;
-      html += '<pre><code>' + escape(
-        'curl -fL -o ' + installer.name + ' ' + installer.url + '\n' +
-        "printf '%s  %s\\n' '" + installer.digest.slice(7) + "' '" + installer.name + "' | sha256sum -c -\n" +
-        'mkdir -p ' + dir + '\n' +
-        'tar -xzf ' + installer.name + ' -C ' + dir + '\n' +
-        './' + dir + '/bin/vix-installer --validate-provisioning\n' +
-        './' + dir + '/bin/vix-installer\n' +
-        'command -v vix\nvix --version'
-      ) + '</code></pre>';
-      html += '<p>The installer checks its provisioned release authority, fetches the stable signed manifest and host archive, verifies them, then activates a managed user-local installation. ' +
-        'By default it exposes <code>~/.local/bin/vix</code> and stores generations under <code>~/.local/share/vix</code>. ' +
-        'Its bootstrap archive is not an entry in the signed release manifest: the SHA-256 above is GitHub asset metadata, while the subsequent distribution is authenticated by the pinned Ed25519 key. ' +
-        'For an independently verified bootstrap, use the signed host-archive procedure below.</p>';
-    } else {
-      html += '<p>No managed installer artifact is published for this release. Verify and extract a host archive directly.</p>';
+    html += '<section><h2>Host distributions</h2><p>Vix tools and the matching SDK for the developer’s host environment. ' +
+      '<a href="/docs/installation/">Installation guidance</a> is available if needed.</p>' + currentTable(hosts) + '</section>';
+    if (installers.length) {
+      html += '<section><h2>Installers</h2><p>Optional installation packages. Their GitHub SHA-256 digests identify downloaded bytes; ' +
+        'the installer bootstrap is outside the signed distribution manifest. <a href="/docs/installation/verification/#installer-bootstrap">Verification details</a>.</p>' +
+        currentTable(installers, false, true) + '</section>';
     }
-    html += '<h3>Install from a verified host archive</h3><p>After verifying the archive with the signed manifest, extract it into a versioned directory and run its CLI directly. ' +
-      'Add that directory’s <code>bin</code> to PATH only after checking for earlier Vix executables.</p>';
-    if (hosts[0]) {
-      const host = hosts[0], version = current.tag.slice(1);
-      html += '<pre><code>' + escape(
-        'mkdir -p "$HOME/.local/opt/vix/' + version + '"\n' +
-        'tar -xzf ' + host.name + ' -C "$HOME/.local/opt/vix/' + version + '"\n' +
-        '"$HOME/.local/opt/vix/' + version + '/bin/vix" --version'
-      ) + '</code></pre>';
-    }
-    html += '</section>';
-    html += '<section><h2>Host distributions</h2><p>Install one host distribution matching the operating system and architecture shown. ' +
-      'A compatible C++ compiler and operating-system runtime are still required for development.</p>' + table(hosts, true) + '</section>';
-    html += '<section><h2>Target SDKs</h2><p>These archives provide target-side SDK content for cross-compilation. ' +
-      'They do not contain a native Vix.cpp CLI or the platform compiler.</p>' + table(targets, true) + '</section>';
-    html += `<section><h2>Verify a signed archive</h2><p>The current Ed25519 authority key ID is <code>${escape(trust.key_id)}</code>. Its 32-byte public key is:</p><pre><code>${escape(trust.public_key_hex)}</code></pre>`;
-    html += `<p>Download the ${link(manifest.url, 'signed manifest')}, ${link(signature.url, 'signature')}${checksums ? ', and ' + link(checksums.url, 'checksums') : ''} from the same release. Check the public key against a trusted independent source. The <a href="/downloads/verify.mjs">standalone Node.js verifier</a> checks the Ed25519 signature, expected version, signed archive size, and SHA-256 digest. It requires Node.js 20 or newer and does not install anything.</p>`;
-    if (hosts[0]) {
-      html += '<pre><code>' + escape(
-        'curl -fL -o verify.mjs https://vixcpp.com/downloads/verify.mjs\n' +
-        'curl -fL -O ' + manifest.url + '\n' +
-        'curl -fL -O ' + signature.url + '\n' +
-        'curl -fL -O ' + hosts[0].url + '\n' +
-        'node verify.mjs ' + trust.key_id + ' ' + trust.public_key_hex + ' ' + current.tag.slice(1) +
-        ' release-manifest.toml release-signature.toml ' + hosts[0].name
-      ) + '</code></pre>';
-    }
-    html += '<p>A matching checksum alone detects corruption but does not authenticate the publisher. ' +
-      'The signed manifest covers the host and target SDK archives listed above; it does not cover the managed installer bootstrap archive.</p></section>';
+    html += '<section><h2>Target SDKs</h2><p>SDK distributions for cross-compilation. ' +
+      '<a href="/docs/platforms/">Platform capabilities</a> depend on the selected target.</p>' + currentTable(targets, true) + '</section>';
+    html += `<section><h2>Source code</h2><p>${current.source_tarball_url ? link(current.source_tarball_url, 'GitHub source archive (.tar.gz)') + ' · ' : ''}${current.source_zipball_url ? link(current.source_zipball_url, 'GitHub source archive (.zip)') + ' · ' : ''}${link(`${repository}/tree/${current.tag}`, 'Repository at this release')}</p>` +
+      '<p>GitHub generates these source archives from the release tag. They are separate from the Vix-signed distribution archives.</p></section>';
+    html += `<section><h2>Release verification</h2><p>${link(manifest.url, 'Signed release manifest')} · ${link(signature.url, 'Release signature')}${checksums ? ' · ' + link(checksums.url, 'SHA-256 checksums') : ''} · <a href="/docs/installation/verification/">Verification guide</a></p>` +
+      `<p>Ed25519 public key <code>${escape(trust.key_id)}</code>:</p><p class="release-key"><code>${escape(trust.public_key_hex)}</code></p></section>`;
   }
   if (development.length) {
-    html += '<section><h2>Development builds</h2><p>These current-generation prereleases have actual published distribution artifacts. ' +
-      'They are not the stable channel.</p>' + releaseList(development) + '</section>';
+    html += '<section><h2>Development builds</h2><p>Published prerelease distributions for the current generation.</p>' +
+      releaseList(development) + '</section>';
   }
-  html += '<p>Find previous-generation releases, obsolete SDK profiles, historical prereleases, and the legacy signing key in the ' +
-    '<a href="/downloads/archive/">release archive</a>. The current <a href="/downloads/index.json">JSON catalog</a> is generated from the same published release metadata.</p>';
+  html += '<section class="download-secondary"><h2>Previous releases</h2><p><a href="/downloads/archive/">Browse the release archive</a> for older distributions and signing information.</p>' +
+    '<p><a href="/downloads/index.json">Machine-readable JSON catalog</a></p></section>';
 
   let archiveHtml = '<section><h2>Previous-generation releases</h2><p>These releases use their own distribution and signing contracts. ' +
     'They are retained for historical access and should not be mixed with the current host installation.</p>';

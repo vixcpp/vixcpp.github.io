@@ -33,4 +33,4 @@ vix-site/.env
 # Local documentation migration drafts retained outside the published site.
 vix-docs-3/
 vix-site/.vix-docs-backup/
-vix-site/src/
+#vix-site/src/

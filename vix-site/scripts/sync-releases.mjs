@@ -32,6 +32,8 @@ for (let page = 1; ; page++) {
       url: release.html_url,
       prerelease: release.prerelease,
       notes: release.body || null,
+      source_tarball_url: release.tarball_url || null,
+      source_zipball_url: release.zipball_url || null,
       assets: release.assets.map(asset => ({
         name: asset.name,
         size: asset.size,

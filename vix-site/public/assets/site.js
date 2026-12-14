@@ -1,12 +1,17 @@
 (() => {
   const root = document.documentElement;
-  const saved = localStorage.getItem('vix-theme');
-  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-  document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-    const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
+  const themeButton = document.querySelector('#theme-toggle');
+  const describeThemeAction = () => {
+    const label = root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+    themeButton?.setAttribute('aria-label', label);
+    themeButton?.setAttribute('title', label);
+  };
+  describeThemeAction();
+  themeButton?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
-    localStorage.setItem('vix-theme', next);
+    try { localStorage.setItem('vix-theme', next); } catch { /* browsing without storage */ }
+    describeThemeAction();
   });
   for (const block of document.querySelectorAll('.prose pre')) {
     const code = block.querySelector('code');
@@ -28,12 +33,18 @@
   const input = document.querySelector('#docs-search');
   const results = document.querySelector('#search-results');
   if (!input || !results) return;
-  let index;
+  let indexPromise;
   const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const search = async () => {
-    if (!index) index = await fetch('/search-index.json').then(response => response.ok ? response.json() : []);
     const terms = input.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!terms.length) { results.innerHTML = ''; return; }
+    indexPromise ||= fetch('/search-index.json').then(response => {
+      if (!response.ok) throw new Error('Search index unavailable');
+      return response.json();
+    });
+    let index;
+    try { index = await indexPromise; }
+    catch { results.innerHTML = '<li>Documentation search is unavailable.</li>'; return; }
     const matches = index.flatMap(page => {
       const title = page.title.toLocaleLowerCase();
       const body = page.text.toLocaleLowerCase();
@@ -46,4 +57,11 @@
     results.innerHTML = matches.length ? matches.map(({ page, heading }) => `<li><a href="${page.route}${heading ? `#${heading.id}` : ''}">${escape(page.title)}${heading ? ` · ${escape(heading.label)}` : ''}</a><small>${escape(page.description)}</small></li>`).join('') : '<li>No matching documentation pages.</li>';
   };
   input.addEventListener('input', search);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { input.value = ''; results.innerHTML = ''; }
+    if (event.key === 'ArrowDown') {
+      const first = results.querySelector('a');
+      if (first) { event.preventDefault(); first.focus(); }
+    }
+  });
 })();
