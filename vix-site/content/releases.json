@@ -1,10 +1,111 @@
 {
   "source": "https://api.github.com/repos/vixcpp/vix/releases",
   "latest_links": {
-    "release_notes": "https://github.com/vixcpp/vix/blob/v2.9.0/CHANGELOG.md",
-    "documentation": "https://github.com/vixcpp/vix/tree/v2.9.0/docs"
+    "release_notes": "https://github.com/vixcpp/vix/blob/v3.0.0/CHANGELOG.md",
+    "documentation": null
   },
   "releases": [
+    {
+      "tag": "v3.0.0",
+      "published_at": "2026-12-14T04:15:55Z",
+      "url": "https://github.com/vixcpp/vix/releases/tag/v3.0.0",
+      "prerelease": false,
+      "notes": "\nVix 3.0.0 brings the Vix Standard, the Files, Process, Network, Concurrency, TLS, and HTTP Domains, and the native Toolchain into one versioned distribution.\n\nThe Toolchain builds and runs standalone C++ sources and native `vix.toml` projects. It supports Git and Registry dependencies with reproducible lockfiles, testing and development workflows, and structured diagnostics. External CMake projects and explicitly required CMake-config packages retain their compatibility route.\n\nThe initial official host archive targets Linux x86-64 GNU. Separately qualified target SDK archives cover Android arm64-v8a API 21, Android x86-64 API 21, and WASI Preview 2. Their platform toolchains are supplied separately. Windows and macOS source and SDK CI qualification does not imply a published host distribution for those systems.\n\nThe release includes SHA-256 inventories, GitHub provenance attestations, and Ed25519-signed release metadata. Verify the archives and signing key using the official Downloads page before installation.\n\nMaintained public documentation is at [vixcpp.com/docs](https://vixcpp.com/docs). Earlier engineering records are archived in the website repository for review.\n",
+      "assets": [
+        {
+          "name": "release-build-info.toml",
+          "size": 300,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/release-build-info.toml",
+          "digest": "sha256:14fa16f12cbe57d4629782b7ad146973cd61cde935d2b27cbe0ba8280745adb1"
+        },
+        {
+          "name": "release-manifest.toml",
+          "size": 1415,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/release-manifest.toml",
+          "digest": "sha256:81a09b94a052e02a3ff76818ad484e05f504ef0e5281d4aa536caa507ad3a342"
+        },
+        {
+          "name": "release-signature.toml",
+          "size": 207,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/release-signature.toml",
+          "digest": "sha256:4e62b3ff2655f6fa215b5072bd64fdddf39546a4a74af64df77c325a998ae3c2"
+        },
+        {
+          "name": "runtime-dependencies-ldd.txt",
+          "size": 1699,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/runtime-dependencies-ldd.txt",
+          "digest": "sha256:76dc0d52191206d5e1e8382d7c1e864ccef9feac184825f40d1bde8ee3ad48bb"
+        },
+        {
+          "name": "runtime-dependencies-readelf.txt",
+          "size": 5862,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/runtime-dependencies-readelf.txt",
+          "digest": "sha256:b942e86512df2b0d3a30130002583aba68ce56b803211a598ed6a83439a68106"
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 300,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/SHA256SUMS",
+          "digest": "sha256:6f4b962305852814caeb8e916eb76e6330997678150a859fab3b0e84f0f05d1e"
+        },
+        {
+          "name": "staged-runtime-check.txt",
+          "size": 1488,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/staged-runtime-check.txt",
+          "digest": "sha256:fd3f930c2bc427aa9c4758dc5bced5474d2b67695da8cc2aa3fe925c9c28c5dd"
+        },
+        {
+          "name": "vix-installer-x86_64-linux-gnu-3.0.0.tar.gz",
+          "size": 4959116,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-installer-x86_64-linux-gnu-3.0.0.tar.gz",
+          "digest": "sha256:5c62d9fae4a396d3e70cd6109f47adb38d2367facf0855ce31ea3eebea03b859"
+        },
+        {
+          "name": "vix-sdk-android-arm64-v8a-api21-3.0.0.tar.gz",
+          "size": 2755551,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-android-arm64-v8a-api21-3.0.0.tar.gz",
+          "digest": "sha256:fe531da894ada11379512a63e1c4005f12b74d1f1753977d907a5764605ce97a"
+        },
+        {
+          "name": "vix-sdk-android-arm64-v8a-api21-3.0.0.tar.gz.sha256",
+          "size": 111,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-android-arm64-v8a-api21-3.0.0.tar.gz.sha256",
+          "digest": "sha256:2a6ae6be65be43c1db491a3236fccc9fafbb2df368e651941e1169089b6cd8b8"
+        },
+        {
+          "name": "vix-sdk-android-x86_64-api21-3.0.0.tar.gz",
+          "size": 2608828,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-android-x86_64-api21-3.0.0.tar.gz",
+          "digest": "sha256:83615873e56089e99990da24970a4bdef98d06257ad2eceed4a5cb4efb1c7aec"
+        },
+        {
+          "name": "vix-sdk-android-x86_64-api21-3.0.0.tar.gz.sha256",
+          "size": 108,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-android-x86_64-api21-3.0.0.tar.gz.sha256",
+          "digest": "sha256:16e9d0459b1f8f3e5556a07fb7fb3750e7f820f4a1838be4aad4be97bbebf896"
+        },
+        {
+          "name": "vix-sdk-wasm32-wasip2-3.0.0.tar.gz",
+          "size": 736023,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-wasm32-wasip2-3.0.0.tar.gz",
+          "digest": "sha256:97ccdce9f9a07da60f9d2f7d59b65c7f393fbbc7550f9e9c25238fd99961207f"
+        },
+        {
+          "name": "vix-sdk-wasm32-wasip2-3.0.0.tar.gz.sha256",
+          "size": 101,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-wasm32-wasip2-3.0.0.tar.gz.sha256",
+          "digest": "sha256:b6861443ad65ec00b30597011c110ab884c4c2f2461afcee754305f158becd61"
+        },
+        {
+          "name": "vix-x86_64-linux-gnu-3.0.0.tar.gz",
+          "size": 12681469,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-x86_64-linux-gnu-3.0.0.tar.gz",
+          "digest": "sha256:20871d7d4c9bff404e77bd2e18520cfb778785a870cf4e5076a74f9fe62bd260"
+        }
+      ],
+      "manifest_text": "format = 1\ngeneration = \"current\"\nversion = \"3.0.0\"\nchannel = \"stable\"\nsequence = 192\n\n[[artifact]]\nid = \"host-x86_64-linux-gnu\"\nhost = \"x86_64-linux-gnu\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-x86_64-linux-gnu-3.0.0.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:20871d7d4c9bff404e77bd2e18520cfb778785a870cf4e5076a74f9fe62bd260\"\nsize = 12681469\n\n[[component]]\nid = \"android-arm64-v8a-api21\"\nkind = \"target-sdk\"\ntarget = \"android-arm64-v8a-api21\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-android-arm64-v8a-api21-3.0.0.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:fe531da894ada11379512a63e1c4005f12b74d1f1753977d907a5764605ce97a\"\nsize = 2755551\ninstall-path = \"target-sdks\"\n\n[[component]]\nid = \"android-x86_64-api21\"\nkind = \"target-sdk\"\ntarget = \"android-x86_64-api21\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-android-x86_64-api21-3.0.0.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:83615873e56089e99990da24970a4bdef98d06257ad2eceed4a5cb4efb1c7aec\"\nsize = 2608828\ninstall-path = \"target-sdks\"\n\n[[component]]\nid = \"wasm32-wasip2\"\nkind = \"target-sdk\"\ntarget = \"wasm32-wasip2\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.0/vix-sdk-wasm32-wasip2-3.0.0.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:97ccdce9f9a07da60f9d2f7d59b65c7f393fbbc7550f9e9c25238fd99961207f\"\nsize = 736023\ninstall-path = \"target-sdks\"\n",
+      "signature_text": "format = 1\nalgorithm = \"ed25519\"\nkey-id = \"vix-release-2026-01\"\nsignature = \"41983ebcac5d4b8d87d69c824ba3a7ec70695c2b4951d10cf8dd8e247b64e29528718d3e5b6788f1d26bcb5fa034ba9ff8a757d182483ec4172e82091fc5ec09\"\n"
+    },
     {
       "tag": "v2.9.0",
       "published_at": "2026-09-17T17:22:56Z",
@@ -10262,5 +10363,5 @@
       "assets": []
     }
   ],
-  "synced_at": "2026-12-13T19:52:45.435Z"
+  "synced_at": "2026-12-14T04:17:24.184Z"
 }
