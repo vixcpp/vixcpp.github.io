@@ -18,4 +18,4 @@ TCP carries bytes rather than messages. It does not preserve application write b
 
 ## Failure boundaries
 
-Bind can fail for an address conflict, permissions, or another operating-system reason; preserve the actual error and endpoint. Connect, receive, send, cancellation, deadline, and peer closure have different meanings. A timeout is not proof of a deadlock, and a TCP EOF is not an authenticated TLS shutdown. The available native network backend and supported families are platform-specific; the initial published host distribution is Linux x86-64 GNU.
+Bind can fail for an address conflict, permissions, or another operating-system reason; preserve the actual error and endpoint. Connect, receive, send, cancellation, deadline, and peer closure have different meanings. A timeout is not proof of a deadlock, and a TCP EOF is not an authenticated TLS shutdown. The available native network backend and supported families are platform-specific; the 3.0.0 release publishes five native host archives, with operation-specific guarantees described on this page and in [platform support](/docs/platforms/).

@@ -27,3 +27,7 @@ Choose one lock acquisition order and apply it consistently. For simultaneous ow
 This identity must never be titled “deadlock” because the report says potential deadlock. A silent or blocked application alone does not establish a lock-order inversion. ThreadSanitizer availability and lock-order detection depend on the host and runtime options. Arbitrary application stderr is insufficient, and same-privilege child code can forge report artifacts. See [presentation and evidence policy](/docs/diagnostics/presentation/).
 
 The catalog also records: potential deadlock report does not prove an actual deadlock. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L57). [Classification or emission: `src/diagnostics/SanitizerDiagnostic.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L116).

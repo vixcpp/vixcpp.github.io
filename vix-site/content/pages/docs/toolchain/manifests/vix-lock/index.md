@@ -19,3 +19,15 @@ Removing a root prunes unreachable nodes while retaining valid locked identities
 | Node `[[nodes.dependencies]]` | `alias`, `node` | Package-local dependency alias and destination node; omitted when there are no edges. |
 
 The IDs and digests are machine-generated identities. A lock entry alone does not authenticate a Registry version: the client also checks trusted metadata and persisted lifecycle state. The CLI owns this file's updates. If it is malformed or no longer matches the declarations, use the package commands to obtain a valid graph rather than editing node IDs or digests by hand.
+
+## Declared root and graph details
+
+Each `[[roots]]` entry binds a project alias to both its normalized `declared` requirement and a selected `node` ID. A Registry `declared` table contains `source = "registry"`, `registry`, `publisher`, `name`, and exactly one of `exact` or `compatible`. A Git `declared` table contains `source = "git"`, `repository`, and exactly one of `commit`, `tag`, or `branch`. These are the requirement that was resolved, not proof that a remote tag or branch will continue to point to the same commit later.
+
+A Registry `[[nodes]]` entry fixes `id`, `source`, `registry`, `publisher`, `name`, `version`, and `digest`. A Git node fixes `id`, `source`, `repository`, `commit`, and `digest`. A nonempty `[[nodes.dependencies]]` list contains `alias` and destination `node` for each outgoing edge; omit the list when there are no edges. The parser rejects an explicitly empty dependency table array because it is ambiguous with a malformed graph encoding. Vix validates that references and content satisfy the graph before use.
+
+The root `root-requirements-digest` binds this generated graph to the current manifest's declared roots. It does not make future remote state available offline. Online Install can refresh authenticated Registry lifecycle metadata while preserving the locked versions and content; offline Install uses verified local content and authenticated state previously received. A terminal revocation remains effective in either mode. These rules explain why two clients with identical lockfiles can differ in their knowledge of a newly published revocation while disconnected.
+
+## Source at the documented revision
+
+[src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp).

@@ -1,18 +1,17 @@
 # Platform support and limitations
 
-Platform support is a statement about a specific distribution, compiler, ABI, and capability, not a claim that all Vix.cpp interfaces behave identically everywhere. The current qualified native Engine default covers Linux x86-64 within its documented compiler and SDK identity constraints. Other native platforms retain their validated compatibility paths. Android NDK and WASI Preview 2 have distinct host capabilities and cannot inherit every native process, filesystem, or network promise.
+The Vix.cpp 3.0.0 release publishes five independently qualified **native host distributions**. Each contains a matching CLI and SDK plus the three target SDKs. The presence of a target SDK does not mean Vix can execute its host CLI on that target, and the presence of an archive does not establish support for every historical operating-system version.
 
-TLS and HTTP are official integrated Domains. Their available operations and tested configurations are narrower than universal production readiness. Cross-compilation, external CMake-config packages, shared-library deployment, and host permissions require explicit configuration or qualification for each target environment.
+| Host | Published 3.0.0 archive | Qualification boundary |
+| --- | --- | --- |
+| Linux x86-64 GNU | Complete `.tar.gz` | Native archive extraction, relocation, CLI and SDK consumers on the qualified Linux runner. |
+| Linux ARM64 GNU | Complete `.tar.gz` | Native ARM64 archive extraction, relocation, CLI and SDK consumers on the qualified Linux runner. |
+| Windows x86-64 MSVC | Complete `.zip` | Native archive extraction, relocation, CLI and SDK consumers on Windows Server 2022. Earlier Windows versions were not established by this evidence. |
+| macOS x86-64 Intel | Complete `.tar.gz` | Native Intel archive extraction, relocation, CLI and SDK consumers on the qualified macOS runner. Apple Developer ID signing, notarization, and browser-download Gatekeeper behavior remain unqualified. |
+| macOS ARM64 Apple Silicon | Complete `.tar.gz` | Native ARM64 archive extraction, relocation, CLI and SDK consumers on the qualified macOS runner. The same Apple distribution limits apply. |
 
-The published 3.0.0 host distribution is Linux x86-64 GNU. Separate target SDKs cover Android arm64-v8a (API 21), Android x86-64 (API 21), and WASI Preview 2; they require an appropriate host compiler or cross toolchain. The current artifact list, sizes, signatures, and checksums are generated on [Downloads](/downloads/) from the published release. Source CI coverage on macOS and Windows is not a promise that a host distribution exists for either platform. Consult each Domain page for operation-specific limits.
+The current filenames and sizes come from the [published catalog](/downloads/), not this table. Linux x86-64 cross-compilation qualification exercised the included Android ARM64 API 21, Android x86-64 API 21, and WASI Preview 2 SDKs with appropriate external toolchains. Cross-compilation execution from the other four host archives has not yet been established. Android application execution on physical devices was not established by these release tests. WASI runtime behavior has its own narrower qualification; it should not be generalized to native process or network capabilities.
 
-| Platform | Current release artifact | Qualification boundary |
-|---|---|---|
-| Linux x86-64 GNU | Host distribution and optional installer | Published native Toolchain and SDK distribution; native Engine default qualified for the supported scope. |
-| Linux arm64 | No published host distribution | Source and installed-consumer CI coverage does not supply a downloadable host archive. |
-| macOS x86-64 and arm64 | No published host distribution | Source, SDK, and installer-contract CI coverage; building from source remains distinct from installing a published binary. |
-| Windows x86-64 MSVC | No published host distribution | Source and SDK CI coverage; no current host installer or archive is published. |
-| Android arm64-v8a and x86-64, API 21 | Target SDK archives | NDK cross-build qualification; no native host CLI or general Android runtime claim. |
-| WASI Preview 2 | Target SDK archive | Cross-build and selected runtime capability qualification; no native host CLI. |
+Vix Standard and the native Files, Process, Network, Concurrency, TLS, and HTTP Domains are included according to their documented component contracts. Individual operations may depend on the host operating system, compiler, permissions, external libraries, and runtime. Inclusion in the archive does not promote a component's experimental operations to stable status. The [Domain documentation](/docs/domains/) is authoritative for those boundaries.
 
-This table describes the 3.0.0 release. Its release workflow packages one Linux x86-64 host distribution, its installer, and the listed target SDKs. Qualification jobs on other operating systems do not publish host binaries. The [Downloads](/downloads/) catalog is the authority for what is currently published; future releases may add or remove artifacts without changing a platform's source-level capabilities.
+On Linux x86-64, native Vix projects use the [Engine build planner](/docs/toolchain/build-system/) by default. The other published hosts currently use the generated CMake compatibility backend for native manifests. External CMake projects and native dependency graphs that explicitly require a CMake-config export also use a compatibility route and its external prerequisites. Automatic managed upgrades remain [experimental](/docs/toolchain/commands/upgrade/); archive-based installation and manual replacement do not depend on them.

@@ -17,12 +17,25 @@ A declaration is absent, misspelled or outside scope.
 ## Example
 
 ```cpp
-int main() { return missing_value; }
+int main() { return missing; }
+```
+
+With the published Linux x86-64 3.0.0 CLI and GCC, `vix run error.cpp` returned status 1. The compiler diagnostic on stderr was:
+
+```text
+error[C1002]: ‘missing’ was not declared in this scope
+  --> error.cpp:1:21
+  |
+1 | int main() { return missing; }
+  |                     ^~~~~~~
+  = help: Check the identifier's spelling, declaration, and scope.
 ```
 
 ## What to check
 
-For this example: `int main() { int value = 0; return value; }`.
+Declare the intended value in scope or correct a misspelling. This evidence does not identify a particular missing header.
+
+With `CXX=clang++` on the same fixture, the released CLI also returned status 1. Clang reported `use of undeclared identifier 'missing'; did you mean 'using'?` as `C1002` and a separate `expected expression` as `C0000`. The latter is retained rather than merged with the first finding. A compiler's suggested spelling is evidence from that compiler, not a Vix assertion that the suggestion matches the developer's intent.
 
 ## Related diagnostics
 
@@ -33,3 +46,7 @@ For this example: `int main() { int value = 0; return value; }`.
 Compiler/linker text recognition is backend- and wording-dependent. The supported captured forms are principally GCC/Clang and recognized GNU/Clang linker forms; a successful MSVC runtime test is not proof of a complete MSVC diagnostic grammar. No source location, caret, explanation or corrective edit is invented when evidence is insufficient. See [presentation and evidence policy](/docs/diagnostics/presentation/).
 
 The catalog also records: does not prove which header is required. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L51). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L236).

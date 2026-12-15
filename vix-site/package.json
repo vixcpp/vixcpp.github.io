@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check-links.mjs && node scripts/check-downloads.mjs",
+    "check": "node scripts/check-links.mjs && node scripts/check-downloads.mjs && node scripts/check-toolchain-coverage.mjs",
     "sync:releases": "node scripts/sync-releases.mjs"
   },
   "dependencies": {

@@ -16,3 +16,7 @@ An absent file can leave built-in routing available, but no endpoint is entitled
 | `[[recovery-key]]` | `authority-id`, `algorithm`, `public-key` | Pins an independent Ed25519 recovery authority. |
 
 All table names and fields above are literal. The key values are public keys; private signing or recovery material must never be placed in this client file. A route is not a trust anchor by itself.
+
+## Source at the documented revision
+
+[src/project/native/PackageCommandRuntime.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp).

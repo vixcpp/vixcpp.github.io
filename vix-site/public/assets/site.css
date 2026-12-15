@@ -125,6 +125,7 @@ button, input { font: inherit; }
 .sidebar .search-results li { padding: .45rem 0; font-size: .8rem; }
 .sidebar .search-results a { padding: 0; color: var(--link); }
 .sidebar .search-results small { display: block; color: var(--muted); font-size: .74rem; line-height: 1.35; }
+.docs-nav-toggle { padding: .55rem .75rem; color: var(--ink); background: var(--code); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
 .page-toc h2 { margin: 0 0 .6rem; color: var(--muted); font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; }
 .page-toc a { display: block; padding: .25rem 0; color: var(--muted); font-size: .8rem; line-height: 1.4; text-decoration: none; }
 .page-toc a:hover { color: var(--ink); }
@@ -193,6 +194,7 @@ button, input { font: inherit; }
 @media (max-width: 800px) {
   .with-sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
   .sidebar-inner { position: static; max-height: none; overflow: visible; }
+  .sidebar.mobile-nav-collapsed .sidebar-inner { display: none; }
   .sidebar-group { display: inline-block; vertical-align: top; margin: .65rem .65rem .2rem 0; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 4px; }
   .sidebar-group nav { max-height: 18rem; overflow-y: auto; }
   .with-sidebar > .content { order: 2; }

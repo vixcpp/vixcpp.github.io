@@ -41,3 +41,7 @@ Buffer<int, 8> buffer;
 Compare the argument with the declared parameter kind. This code does not cover a wrong argument count, a value that is not a constant expression, or a compiler form that does not establish the mismatch. Those retain the appropriate existing or generic identity.
 
 The catalog also records: does not cover argument count or constant-expression failures. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L46). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L208).

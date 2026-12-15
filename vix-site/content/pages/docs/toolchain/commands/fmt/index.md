@@ -11,3 +11,11 @@ vix fmt src/ --check
 ```
 
 Formatting is a deliberate source mutation unless `--check` is used. Review the affected paths before invoking it on an unfamiliar project. The command requires a compatible clang-format executable in the installed environment; it does not install one silently.
+
+## Command help
+
+`vix fmt --help` and `vix help fmt` print the released usage, including option grouping and platform notes. Shared verbosity and forwarding rules are in the [CLI invocation reference](/docs/toolchain/commands/global/).
+
+## Source at the documented revision
+
+[src/commands/FmtCommand.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/FmtCommand.cpp).

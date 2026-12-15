@@ -21,7 +21,7 @@ target = "sample"
 
 ## Root and project fields
 
-The root accepts only `format`, `project`, `packages`, `targets`, and `tests`. `format` must be the integer `1`. `[project].name` is required and nonempty. `[project].cxx-standard` is optional and may be `c++20` or `c++23`; a target may override it. At least one target is required. `[[tests]]` is optional; each entry has a nonempty `name` and a `target` naming a declared executable. Test processes use the project root as their working directory.
+The root accepts only `format`, `project`, `packages`, `targets`, and `tests`. `format` must be the integer `1`. `[project].name` is required and nonempty. `[project].cxx-standard` is optional and may be `c++20` or `c++23`; a target may override it. The `targets` field is required, but `vix init` deliberately writes `targets = []` before sources are declared. A build requires at least one buildable target. `[[tests]]` is optional; each entry has a nonempty `name` and a `target` naming a declared executable. Test processes use the project root as their working directory.
 
 ## Targets and visibility
 
@@ -76,7 +76,7 @@ The root accepts only the fields shown here. An omitted optional array has no en
 | `[project].name` | Required nonempty string | Native project identity. |
 | `[project].cxx-standard` | Optional `c++20` or `c++23` | Default language mode for targets. |
 | `[[packages]]` | Optional array of tables | Root Git or Registry requirements. |
-| `[[targets]]` | Required nonempty array of tables | The project's build targets. |
+| `[[targets]]` or `targets = []` | Required array; an empty array can be parsed but cannot be built | The project's build targets. |
 | `[[tests]]` | Optional array of tables | Each entry requires `name` and `target`, referring to an executable. |
 
 Each target has the following fields. Visibility tables use string arrays named `private`, `public`, or `interface`, except `[targets.sdk]`, which accepts only `private` and `public`.
@@ -103,3 +103,7 @@ Executables accept `private` usage, interface targets accept `interface` usage f
 | `requirement` | Required table with exactly one `exact` or `compatible` version | Not accepted |
 | `repository` | Not accepted | Required Git locator |
 | `revision` | Not accepted | Required table with exactly one `commit`, `tag`, or `branch` |
+
+## Source at the documented revision
+
+[src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp).

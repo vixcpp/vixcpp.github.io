@@ -42,3 +42,7 @@ Reader<std::vector<int>>::type value;
 The actual invalid type and the instantiation location come from the compiler. Vix.cpp does not infer a missing header or suppress later independently reported errors; some later errors may be consequences of the first failure, but that relationship is not asserted without evidence.
 
 The catalog also records: a later undeclared-name error may be independent and remains visible. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L49). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L219).

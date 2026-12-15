@@ -11,3 +11,7 @@ target = "inspect"
 These are the only three recognized fields. `format` must be the integer `1`. `name` is validated as a plugin command and may not be a reserved built-in name. `target` must name an executable target in the same repository's `vix.toml`; a library or missing target is rejected. The repository also needs its package and native project contracts for verified acquisition and building.
 
 The plugin manager acquires a selected Git revision, validates the manifest and complete native dependency closure, builds the executable, and records the installation. A plugin runs with the invoking user's privileges. The manifest does not grant sandboxing, declare hidden network permissions, or change Vix.cpp's built-in command grammar. See [`vix plugin`](/docs/toolchain/commands/plugin/) for installation and lifecycle operations.
+
+## Source at the documented revision
+
+[src/plugins/Managed.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp).

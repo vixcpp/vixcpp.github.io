@@ -1,6 +1,6 @@
 # `vix build`
 
-`vix build [target|source.cpp] [options]` compiles a selected native project target or one standalone source file. In a native project, the selected root target determines which dependency targets are built; packages' unrelated examples and tests are not selected. On the published Linux host scope, ordinary native projects use the Engine without requiring CMake or Ninja. External CMake projects and native graphs explicitly requiring external CMake-config targets use the compatibility route.
+`vix build [target|source.cpp] [options]` compiles a selected native project target or one standalone source file. In a native project, the selected root target determines which dependency targets are built; packages' unrelated examples and tests are not selected. On Linux x86-64, ordinary native projects use the Engine without requiring CMake or Ninja. The other published hosts currently use the CMake compatibility backend for native manifests and need its external CMake and Ninja prerequisites. External CMake projects and native graphs explicitly requiring external CMake-config targets use the compatibility route.
 
 For one source file, `vix build main.cpp` publishes `./main` on Unix-like systems; `-o app` or `--out app` selects a different destination. The output path is interpreted relative to the invocation directory unless absolute. Vix.cpp protects the source and unrelated existing files from unsafe replacement. A failed or cancelled build preserves a previous valid executable. A project build uses its target artifact location rather than the standalone `./main` contract.
 
@@ -24,3 +24,11 @@ For a generated project containing only target `sample`, the released 3.0.0 Linu
 error[B0000]: Native build failed
   = note: native target dependency is missing: missing
 ```
+
+## Command help
+
+`vix build --help` and `vix help build` print the released usage, including option grouping and platform notes. Shared verbosity and forwarding rules are in the [CLI invocation reference](/docs/toolchain/commands/global/).
+
+## Source at the documented revision
+
+[src/commands/BuildCommand.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp).

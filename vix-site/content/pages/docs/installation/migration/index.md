@@ -13,4 +13,4 @@ The `--purge` option removes local Vix data under `~/.vix`; it is unnecessary fo
 
 The Vix.cpp 3.0.0 CLI does not provide `vix uninstall`, so run the older command before replacing the older executable. If the older command is no longer available, remove its executable and SDK using their original installation method. An isolated versioned directory that is absent from `PATH` may remain as an archive. Check `type -a vix` again after installing the new distribution so an older executable cannot take precedence.
 
-The [Downloads](/downloads/) page lists only published files. The [installation guide](/docs/installation/) explains the current host archive and optional managed installer.
+The [Downloads](/downloads/) page lists complete published host archives. The [installation guide](/docs/installation/) explains developer-controlled extraction. A separate installer bootstrap is neither required nor published as an active 3.0.0 distribution.

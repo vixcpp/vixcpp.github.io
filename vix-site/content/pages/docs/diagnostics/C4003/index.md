@@ -42,3 +42,7 @@ int main() { read(std::vector<int>{1}); }
 An ordinary overload failure remains C3001. A constraint failure or a generic `candidate template ignored` note does not independently establish substitution failure. GCC may also report a separate invalid dependent type at the substitution site; Vix.cpp retains that finding.
 
 The catalog also records: other candidates may also be nonviable; does not imply a constraint failure. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L48). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L225).

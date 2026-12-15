@@ -9,3 +9,16 @@ vix run
 ```
 
 The path may be relative or absolute; a relative path is resolved from the invocation directory. If the destination is not suitable, the command reports an error rather than merging with arbitrary existing files. Use [`vix init`](/docs/toolchain/commands/init/) when you already have a directory that should become a project. The generated manifest is ordinary TOML, so inspect and edit it as the project grows.
+
+With the published Linux x86-64 3.0.0 CLI, creating `/tmp/vix-doc-workflows/sample` in an isolated fixture returned status 0 and printed:
+
+```text
+Created native C++ project sample
+Next: open the project directory and run vix run
+```
+
+A subsequent `vix run --dir /tmp/vix-doc-workflows/sample --diagnostics=off` compiled the generated target and printed `Hello, world!`. Running `vix build --dir /tmp/vix-doc-workflows/sample` after that reported `Up to date`. Compilation durations are measured and differ by machine; they are not fixed reference output.
+
+## Source at the documented revision
+
+[src/commands/NewCommand.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/NewCommand.cpp).

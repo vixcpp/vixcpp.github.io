@@ -159,6 +159,7 @@ const docGroups = [
         "Commands",
         "/docs/toolchain/commands/",
         [
+          "global",
           "new",
           "init",
           "build",
@@ -188,9 +189,13 @@ const docGroups = [
         ],
       ],
       ["Dependencies", "/docs/toolchain/dependencies/"],
+      ["Distributions and SDK discovery", "/docs/toolchain/distributions/"],
       ["Registry", "/docs/toolchain/registry/"],
       ["Plugins", "/docs/toolchain/plugins/"],
-      ["Diagnostics", "/docs/diagnostics/"],
+      ["Diagnostics", "/docs/diagnostics/", [
+        ["Classification", "/docs/diagnostics/classification/"],
+        ["Presentation", "/docs/diagnostics/presentation/"],
+      ]],
       ["Platform support", "/docs/platforms/"],
     ],
   ],
@@ -307,12 +312,20 @@ function links(current) {
 // Previous/Next in the same order, regardless of the depth of the tree.
 function docItems(available) {
   const filter = ([label, href, children]) => {
-    const candidates = children ?? (href === "/docs/diagnostics/"
-      ? [...available]
-          .filter((path) => /^\/docs\/diagnostics\/[A-Z]\d{4}\/$/.test(path))
-          .sort()
-          .map((path) => [path.split("/")[3], path])
-      : []);
+    const diagnosticCategories = {
+      C: "Compilation", L: "Linking", R: "Runtime", B: "Build",
+      M: "Manifest", P: "Packages", G: "Acquisition and Registry",
+      T: "Toolchain", A: "Arguments",
+    };
+    const diagnosticGroups = href === "/docs/diagnostics/"
+      ? Object.entries(diagnosticCategories).map(([prefix, name]) => [
+          name, null, [...available]
+            .filter((path) => new RegExp(`^/docs/diagnostics/${prefix}\\d{4}/$`).test(path))
+            .sort()
+            .map((path) => [path.split("/")[3], path]),
+        ])
+      : [];
+    const candidates = [...(children ?? []), ...diagnosticGroups];
     const nested = candidates.map(filter).filter(Boolean);
     const visibleHref = href && available.has(href) ? href : null;
     return visibleHref || nested.length ? [label, visibleHref, nested] : null;
@@ -352,7 +365,7 @@ function sidebar(current, available) {
     const summary = href ? "Pages" : esc(label);
     return `<div class="sidebar-section">${own}<details${open}><summary aria-label="Browse ${esc(label)} pages">${summary}</summary><div class="sidebar-children">${children.map(item).join("")}</div></details></div>`;
   };
-  return `<aside class="sidebar" aria-label="Documentation sections"><div class="sidebar-inner"><label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group"${items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map(item).join("")}</nav></details>`).join("")}</div></aside>`;
+  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group"${items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map(item).join("")}</nav></details>`).join("")}</div></aside>`;
 }
 const externalIcon =
   '<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M6 3h7v7M13 3 5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -517,7 +530,15 @@ for (const { route, source, title } of pageFiles) {
       coverage.formats.map((entry) =>
         row(entry.file, entry.route, entry.depth),
       ),
-      `Configuration formats (${coverage.formats.length})`,
+      `Configuration formats (${coverage.formats.length}; ${coverage.formats.reduce((count, entry) => count + entry.fields.length, 0)} audited field paths)`,
+    );
+    body += table(
+      coverage.subcommands.map((entry) => row(`vix ${entry.command} ${entry.name}`, entry.route, "command-guide")),
+      `Plugin subcommands (${coverage.subcommands.length})`,
+    );
+    body += table(
+      coverage.environment.map((entry) => row(entry.name, entry.route, entry.scope)),
+      `CLI environment inputs (${coverage.environment.length})`,
     );
     body += table(
       coverage.diagnostics.map((entry) =>

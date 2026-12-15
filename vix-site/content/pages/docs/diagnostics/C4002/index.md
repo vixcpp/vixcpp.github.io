@@ -23,6 +23,19 @@ template<class T>
 void process(const T::value_type& value) { (void)value; }
 ```
 
+Adding `int main() { return 0; }` and running `vix run typename.cpp` with the published Linux x86-64 3.0.0 CLI and GCC returned status 1. The source diagnostic on stderr was:
+
+```text
+error[C4002]: need ‘typename’ before ‘T::value_type’ because ‘T’ is a dependent scope
+  --> typename.cpp:2:20
+  |
+2 | void process(const T::value_type& value) { (void)value; }
+  |                    ^
+  = help: add typename at the reported dependent type name
+```
+
+GCC and Clang both rejected this specific C++20 fixture, but their wording and caret widths differ. The classification follows each compiler's explicit dependent-type evidence.
+
 ## What to check
 
 Corrected:
@@ -41,3 +54,7 @@ void process(const typename T::value_type& value) { (void)value; }
 Language mode affects where `typename` is required. This code follows an explicit compiler diagnostic in the selected mode; Vix.cpp does not infer the correction from source spelling.
 
 The catalog also records: language-mode dependent; no suggestion from spelling alone. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L47). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L213).

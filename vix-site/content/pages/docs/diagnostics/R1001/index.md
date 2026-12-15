@@ -33,3 +33,7 @@ Establish a valid object before access: `int value = 1; int* pointer = &value; r
 Combined ASan+UBSan may emit genuine raw UBSan stderr without a private report. Vix.cpp retains that evidence without assigning R1001. A segmentation fault alone does not prove null access.
 
 The catalog also records: SIGSEGV alone is insufficient. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L64). [Classification or emission: `src/diagnostics/SanitizerDiagnostic.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L87).

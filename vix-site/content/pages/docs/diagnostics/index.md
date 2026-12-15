@@ -1,5 +1,7 @@
 # Diagnostics
 
+[Classification and evidence](/docs/diagnostics/classification/) explains how compiler, linker, runtime, manifest, package, and Registry observations select an identity.
+
 The CLI assigns a category prefix and number when it can identify a supported condition from real evidence. Compilation (`C`), linking (`L`), runtime (`R`), build (`B`), manifest (`M`), packages (`P`), acquisition and Registry (`G`), Toolchain (`T`), and arguments (`A`) are distinct categories. A generic identity is appropriate when the evidence does not justify a more specific claim.
 
 For example, `C5001` identifies an evidenced unused-definition warning, while `C0000` preserves an unclassified compiler finding. A segmentation signal alone does not establish a null-pointer dereference, and Registry transport failure does not establish that a package does not exist. Compiler notes, source locations, and authenticated package evidence remain attached when available. The [presentation guide](/docs/diagnostics/presentation/) explains normal and verbose output, source excerpts, colors, and evidence limits.

@@ -33,3 +33,7 @@ Check the denominator before division: `int divide(int n, int d) { if (d == 0) r
 SIGFPE can have other causes. Combined ASan+UBSan may leave only raw UBSan evidence; Vix.cpp does not assign this identity without a corroborated report.
 
 The catalog also records: SIGFPE alone is insufficient. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L68). [Classification or emission: `src/diagnostics/SanitizerDiagnostic.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L99).

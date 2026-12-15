@@ -2,7 +2,7 @@
 
 Current Vix.cpp distribution archives are listed in a release manifest signed by an Ed25519 release authority. The [Downloads](/downloads/) page provides the current key ID, public key, manifest, signature, checksums, and archive links. Obtain the public key through an independently trusted channel before relying on a freshly downloaded website or script. A checksum obtained from the same untrusted source as an archive detects accidental corruption but does not establish publisher authenticity.
 
-## Signed host and target SDK archives
+## Signed complete host archives
 
 Download the archive, `release-manifest.toml`, and `release-signature.toml` from the same published release. The [standalone verifier](/downloads/verify.mjs) requires Node.js 20 or newer. It verifies the Ed25519 signature over the manifest's exact bytes, matches the requested version and archive URL, then checks the archive's signed size and SHA-256 digest.
 
@@ -24,11 +24,11 @@ node verify.mjs KEY_ID PUBLIC_KEY_HEX VERSION \
 
 Replace the capitalized values with the key ID, independently checked public key, version without the leading `v`, and exact filename shown for that release. The verifier does not extract or install the archive. Keep the CLI and SDK from the same host distribution together; do not substitute a target SDK for a host archive.
 
-The published `SHA256SUMS` file is useful for checking downloaded bytes. The signed manifest is the authority for current host and target SDK distributions. Release build identity and provenance files, when published, provide additional evidence and do not replace manifest signature verification.
+The 3.0.0 manifest has sequence 193 and identifies exactly five complete host archives. Each includes a native SDK and the Android ARM64 API 21, Android x86-64 API 21, and WASI Preview 2 target SDKs. The target SDKs are covered by their containing archive's signed digest; they are not separate current-release downloads. The published `SHA256SUMS` file is useful for checking downloaded bytes. Release build identity and provenance provide additional evidence and do not replace manifest signature verification.
 
-## Installer bootstrap
+## Publication correction and historical metadata
 
-The managed installer bootstrap archive is a separate GitHub release asset. It is not an entry in the signed distribution manifest. The GitHub asset SHA-256 digest shown in the [Downloads JSON catalog](/downloads/index.json) identifies its bytes but is not an independent Vix release signature. Inspect the bootstrap and its provenance according to your trust requirements before executing it. The installer validates its provisioned trust and stable source, then authenticates the downloaded host distribution through the signed manifest before activating it. `--validate-provisioning` checks that configuration without installing.
+The initial 3.0.0 Linux-only publication was superseded. Its original manifest used sequence 192; the complete cross-platform publication uses sequence 193 and a replacement source tag. Use the current manifest and signature for current downloads, including the Linux x86-64 filename ending in `-r2`. Do not assume the initial and replacement archives have identical bytes. Historical verification evidence is retained in the [release engineering record](https://github.com/vixcpp/vix/tree/0495c068097356a360ceb19d80aab8733117845b/.github/release-history/v3.0.0-initial); it is not an active distribution catalog.
 
 ## GitHub source archives
 

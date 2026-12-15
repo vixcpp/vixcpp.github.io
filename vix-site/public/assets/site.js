@@ -13,6 +13,22 @@
     try { localStorage.setItem('vix-theme', next); } catch { /* browsing without storage */ }
     describeThemeAction();
   });
+  const docsSidebar = document.querySelector('.sidebar');
+  const docsToggle = document.querySelector('.docs-nav-toggle');
+  if (docsSidebar && docsToggle) {
+    const mobile = matchMedia('(max-width: 800px)');
+    const update = () => {
+      docsToggle.hidden = !mobile.matches;
+      docsSidebar.classList.toggle('mobile-nav-collapsed', mobile.matches);
+      docsToggle.setAttribute('aria-expanded', String(!mobile.matches));
+    };
+    update();
+    mobile.addEventListener('change', update);
+    docsToggle.addEventListener('click', () => {
+      const collapsed = docsSidebar.classList.toggle('mobile-nav-collapsed');
+      docsToggle.setAttribute('aria-expanded', String(!collapsed));
+    });
+  }
   for (const block of document.querySelectorAll('.prose pre')) {
     const code = block.querySelector('code');
     if (!code) continue;

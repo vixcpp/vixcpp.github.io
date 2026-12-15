@@ -27,3 +27,7 @@ Lock the mutex before waiting and keep the lock owned across the condition-varia
 This identity does not claim that a deadlock occurred. ThreadSanitizer availability depends on the host. Arbitrary application stderr, a matching phrase without report provenance, and a process signal are insufficient. Same-privilege child code can forge report artifacts. See [presentation and evidence policy](/docs/diagnostics/presentation/).
 
 The catalog also records: TSan wording does not distinguish the two alternatives. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L56). [Classification or emission: `src/diagnostics/SanitizerDiagnostic.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L110).

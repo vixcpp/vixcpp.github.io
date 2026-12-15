@@ -1,47 +1,32 @@
 # Installation and requirements
 
-Choose a published host archive from [Downloads](/downloads/) for the machine on which you will run Vix.cpp. The 3.0.0 release publishes a Linux x86-64 GNU host distribution. Its Android and WASI target SDK archives are cross-compilation inputs; they do not contain a native host CLI or the platform compiler.
+Vix.cpp 3.0.0 is published as one complete archive for each qualified host: Linux x86-64 GNU, Linux ARM64 GNU, Windows x86-64 MSVC, macOS Intel, and macOS Apple Silicon. Choose the matching file in [Downloads](/downloads/). Each archive contains the `vix` executable, its matching native SDK, and the Android ARM64 API 21, Android x86-64 API 21, and WASI Preview 2 target SDKs. Those target SDKs are cross-compilation inputs, not native host executables.
 
-## Verify and extract a host distribution
+You control where the archive is extracted. An installation receipt, administrator privilege, bootstrap installer, online activation, and additional Vix component downloads are not required for ordinary programming. Keep the directory structure together: the CLI discovers its matching SDK relative to the executable. You may move the extracted distribution or keep several versions in separate directories. If you add a `bin` directory to `PATH`, verify which executable your shell selects.
 
-The release manifest is signed with the public Ed25519 authority key shown on [Downloads](/downloads/). Verify that signature and the archive's signed size and SHA-256 digest before installing. `SHA256SUMS` checks accidental corruption, but a checksum downloaded from the same untrusted location does not by itself authenticate the publisher. The release also provides GitHub provenance attestations and an explicit build identity file.
+Before replacing an older installation, read the [migration guide](/docs/installation/migration/). The Vix 3.0.0 CLI does not offer `vix uninstall`; a previous installation may provide that command.
 
-On a compatible Linux x86-64 GNU machine, extract the verified host archive into its own versioned directory:
+## Verify the archive
 
-```sh
-version=3.0.0
-prefix="$HOME/.local/opt/vix/$version"
-mkdir -p "$prefix"
-tar -xzf "vix-x86_64-linux-gnu-$version.tar.gz" -C "$prefix"
-"$prefix/bin/vix" --version
-```
+Authenticate the canonical `release-manifest.toml` with `release-signature.toml` and the independently trusted Ed25519 public key. The signed manifest identifies each archive by host, direct URL, exact size, and SHA-256 digest. Check the archive bytes against that signed entry before extracting them. The [verification guide](/docs/installation/verification/) gives the procedure and explains the role of `SHA256SUMS` and GitHub provenance. A checksum file downloaded from the same untrusted source is not, by itself, a publisher signature.
 
-The final command reports `vix 3.0.0` for that archive. Put `"$prefix/bin"` on `PATH` if you want the `vix` command in new shells. Keep different releases in separate directories; the CLI and SDK must belong to the same distribution. The archive is relocatable after extraction. The current release artifact includes its managed TLS runtime libraries, while ordinary C++ and operating-system runtime dependencies still apply.
+On Linux and macOS, a verified `.tar.gz` may be extracted with the system `tar` utility; on Windows, a verified `.zip` may be extracted with the native archive facilities. Use the exact filename listed on Downloads, including the `-r2` suffix on the replacement Linux x86-64 archive. The outer filename does not change the Vix software version.
 
-## Optional managed installer
-
-An installer may be published separately from the host archive. Check the [Installers table](/downloads/) for your actual host; the presence of a host archive does not imply an installer is available. If you choose the managed installer, download its archive and compare its bytes with the GitHub asset SHA-256 digest in the [JSON catalog](/downloads/index.json). This digest is not an independent Vix signature for the bootstrap. The installer then verifies the signed release manifest and host archive before activation; see [release verification](/docs/installation/verification/#installer-bootstrap) for the trust boundary.
-
-For the published Linux installer, extract the downloaded archive into a temporary directory, check its provisioning, and then run it. Substitute the exact installer filename and digest listed for the release you selected:
+After extraction, run the executable **by its path** before changing `PATH`:
 
 ```sh
-installer_archive=DOWNLOADED_INSTALLER_FILENAME
-expected_sha256=GITHUB_ASSET_SHA256_HEX
-printf '%s  %s\n' "$expected_sha256" "$installer_archive" | sha256sum -c -
-mkdir -p installer-staging
-tar -xzf "$installer_archive" -C installer-staging
-./installer-staging/bin/vix-installer --validate-provisioning
-./installer-staging/bin/vix-installer
+/path/to/extracted/bin/vix --version
+/path/to/extracted/bin/vix help
 ```
 
-By default, the installer keeps versioned generations under `~/.local/share/vix` and exposes `~/.local/bin/vix`. Confirm that an older Vix executable does not precede it on `PATH`. If you are upgrading from an earlier generation, read the [migration guide](/docs/installation/migration/) before running the installer. Installation directories can differ when `VIX_HOME` or `XDG_DATA_HOME` is configured.
+On Windows, use `bin\\vix.exe` in the extracted directory. A correct 3.0.0 distribution reports `vix 3.0.0`. Keep the executable and SDK from that same archive together. A manually extracted copy does not become a managed installation merely because it is on `PATH`.
 
-## Compiler and platform requirements
+## External development tools
 
-Vix.cpp's native project format requires C++20 or C++23. The Toolchain needs a compatible compiler and linker for the selected host or target. Installing Vix.cpp supplies the CLI and SDK, not every operating-system or cross-compilation toolchain. Native builds for supported projects use the Vix.cpp Engine; explicit external CMake-config package integrations and external CMake projects use their compatibility route and require CMake and its normal prerequisites.
+The archive supplies Vix, not an external C++ compiler or an operating-system SDK. Native C++20 or C++23 builds need a compatible compiler, linker, and host development environment. Cross-compiling with a bundled Android or WASI target SDK still requires the corresponding external Android NDK or wasi-sdk toolchain. On Linux x86-64, an ordinary native `vix.toml` project uses the Vix Engine without CMake or Ninja. The other published hosts currently use a generated CMake compatibility backend for native manifests and therefore need CMake and Ninja. An external CMake project or an explicit CMake-config package also needs the compatibility route.
 
-The initial published host archive is Linux x86-64 GNU. Windows and macOS CI qualification of source and SDK components does not imply that a 3.0.0 host archive is published for those systems. Consult [Downloads](/downloads/) for the current distribution list and each [Domain](/docs/domains/) for its platform-specific contract.
+The five host archives passed independent extraction and relocation qualification on their corresponding CI runners. Cross-compilation with the bundled target SDKs was exercised from the Linux x86-64 complete archive; equivalent execution from the other four hosts remains unverified. Consult [platform support](/docs/platforms/) and the relevant [Domain](/docs/domains/) before relying on a platform-specific capability.
 
-## Check a standalone program
+## Try a program
 
-Save the [first program](/learn/first-program/) and run `vix main.cpp`. To publish an executable into the current directory, run `vix build main.cpp -r`; then execute `./main` without the Vix.cpp CLI. An application can still need the C++ runtime, SDK shared libraries, managed TLS libraries, or its own dependencies. Test a relocated application with the runtime libraries it actually uses.
+Save the [first program](/learn/first-program/) and run it with the extracted executable. `vix run main.cpp` builds and executes it, while `vix build main.cpp` publishes a named executable in the invocation directory. A built application can still depend on its host C++ runtime, Vix shared libraries, and other linked dependencies. Test the application in the environment in which you intend to run it.

@@ -13,3 +13,7 @@ vix add https://github.com/example/library.git --tag v1.2.0
 When one executable target and one package export make the association unambiguous, Vix.cpp can attach the export automatically. A project with several possible targets or exports needs an explicit `package-uses` relationship in `vix.toml`. Repeating an identical requirement is idempotent and preserves the existing graph. A genuine alias conflict is an error; the CLI does not silently replace a different package.
 
 Adding a requirement changes the manifest and lockfile transactionally after successful resolution. Review both in version control. It may contact a Registry or Git remote, but already verified content can be reused according to the selected operation's policy. See [dependency management](/docs/toolchain/dependencies/) for offline and lockfile behavior.
+
+## Source at the documented revision
+
+[src/commands/AddCommand.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/AddCommand.cpp).

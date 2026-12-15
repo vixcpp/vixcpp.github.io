@@ -1,13 +1,14 @@
 {
   "baseline": {
     "version": "3.0.0",
-    "rootCommit": "fa7bbb0153c202f32dbd1630473c537d0ac762c8"
+    "rootCommit": "53e3ca96b8f89355fa272e1c937568025de93f05",
+    "cliCommit": "076a8be52e91219d7ed5425770acf73f28750440"
   },
   "depths": {
     "concept-and-contract": "Concept and ownership guide; individual declarations remain to be reviewed",
-    "command-guide": "Individual command guide, checked against released help; not every platform variant exercised",
-    "format-guide": "Format guide; field-level completeness requires further parser audit",
-    "identity-page": "Catalog identity, evidence, and limitations; codes remain provisional"
+    "command-guide": "Released usage and behavior guide; Linux x86-64 operations exercised, other hosts rely on release qualification evidence",
+    "format-guide": "Parser-recognized field paths inventoried; semantic and platform validation depth varies by field",
+    "identity-page": "Catalog identity, required evidence, classification limits, and pinned source; selected examples reproduced on Linux x86-64"
   },
   "headers": [
     {
@@ -298,7 +299,8 @@
         "--tag",
         "--version"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/AddCommand.cpp"
     },
     {
       "command": "build",
@@ -321,7 +323,8 @@
         "--ubsan",
         "--verbose"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/BuildCommand.cpp"
     },
     {
       "command": "dev",
@@ -341,7 +344,8 @@
         "--ubsan",
         "--verbose"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/DevCommand.cpp"
     },
     {
       "command": "fmt",
@@ -353,13 +357,15 @@
         "--quiet",
         "--verbose"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/FmtCommand.cpp"
     },
     {
       "command": "init",
       "route": "/docs/toolchain/commands/init/",
       "options": [],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/InitCommand.cpp"
     },
     {
       "command": "install",
@@ -367,13 +373,15 @@
       "options": [
         "--offline"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/InstallCommand.cpp"
     },
     {
       "command": "new",
       "route": "/docs/toolchain/commands/new/",
       "options": [],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/NewCommand.cpp"
     },
     {
       "command": "plugin",
@@ -383,13 +391,15 @@
         "--commit",
         "--tag"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/plugins/Managed.cpp"
     },
     {
       "command": "publish",
       "route": "/docs/toolchain/commands/publish/",
       "options": [],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/PublishCommand.cpp"
     },
     {
       "command": "remove",
@@ -397,7 +407,8 @@
       "options": [
         "--registry"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/RemoveCommand.cpp"
     },
     {
       "command": "run",
@@ -419,7 +430,8 @@
         "--ubsan",
         "--verbose"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/RunCommand.cpp"
     },
     {
       "command": "test",
@@ -439,243 +451,798 @@
         "--verbose",
         "--watch"
       ],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/TestsCommand.cpp"
     },
     {
       "command": "update",
       "route": "/docs/toolchain/commands/update/",
       "options": [],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/UpdateCommand.cpp"
     },
     {
       "command": "upgrade",
       "route": "/docs/toolchain/commands/upgrade/",
       "options": [],
-      "depth": "command-guide"
+      "depth": "command-guide",
+      "source": "src/commands/UpgradeCommand.cpp"
     }
   ],
   "formats": [
     {
       "file": "vix.toml",
       "route": "/docs/toolchain/manifests/vix-toml/",
-      "depth": "format-guide"
+      "depth": "format-guide",
+      "fields": [
+        "format",
+        "packages",
+        "packages.alias",
+        "packages.name",
+        "packages.publisher",
+        "packages.registry",
+        "packages.repository",
+        "packages.requirement",
+        "packages.requirement.compatible",
+        "packages.requirement.exact",
+        "packages.revision",
+        "packages.revision.branch",
+        "packages.revision.commit",
+        "packages.revision.tag",
+        "packages.source",
+        "project",
+        "project.cxx-standard",
+        "project.name",
+        "targets",
+        "targets.cxx-standard",
+        "targets.definitions",
+        "targets.definitions.interface",
+        "targets.definitions.private",
+        "targets.definitions.public",
+        "targets.includes",
+        "targets.includes.interface",
+        "targets.includes.private",
+        "targets.includes.public",
+        "targets.kind",
+        "targets.name",
+        "targets.package-uses",
+        "targets.package-uses.package",
+        "targets.package-uses.target",
+        "targets.package-uses.visibility",
+        "targets.sdk",
+        "targets.sdk.private",
+        "targets.sdk.public",
+        "targets.sources",
+        "targets.uses",
+        "targets.uses.interface",
+        "targets.uses.private",
+        "targets.uses.public",
+        "tests",
+        "tests.name",
+        "tests.target"
+      ],
+      "source": "src/project/native/TomlParser.cpp"
     },
     {
       "file": "vix.lock",
       "route": "/docs/toolchain/manifests/vix-lock/",
-      "depth": "format-guide"
+      "depth": "format-guide",
+      "fields": [
+        "format",
+        "nodes",
+        "nodes.commit",
+        "nodes.dependencies",
+        "nodes.dependencies.alias",
+        "nodes.dependencies.node",
+        "nodes.digest",
+        "nodes.id",
+        "nodes.name",
+        "nodes.publisher",
+        "nodes.registry",
+        "nodes.repository",
+        "nodes.source",
+        "nodes.version",
+        "root-requirements-digest",
+        "roots",
+        "roots.alias",
+        "roots.declared",
+        "roots.declared.branch",
+        "roots.declared.commit",
+        "roots.declared.compatible",
+        "roots.declared.exact",
+        "roots.declared.name",
+        "roots.declared.publisher",
+        "roots.declared.registry",
+        "roots.declared.repository",
+        "roots.declared.source",
+        "roots.declared.tag",
+        "roots.node"
+      ],
+      "source": "src/project/native/TomlParser.cpp"
     },
     {
       "file": "vix.package.toml",
       "route": "/docs/toolchain/manifests/vix-package-toml/",
-      "depth": "format-guide"
+      "depth": "format-guide",
+      "fields": [
+        "exports",
+        "exports.cmake-target",
+        "exports.name",
+        "exports.project-target",
+        "format",
+        "integration",
+        "integration.config-name",
+        "integration.include-roots",
+        "integration.type",
+        "package",
+        "package.description",
+        "package.homepage",
+        "package.keywords",
+        "package.license",
+        "package.name",
+        "package.publisher",
+        "package.registry",
+        "package.repository",
+        "package.source",
+        "package.version",
+        "packages",
+        "packages.alias",
+        "packages.name",
+        "packages.publisher",
+        "packages.registry",
+        "packages.repository",
+        "packages.requirement",
+        "packages.requirement.compatible",
+        "packages.requirement.exact",
+        "packages.revision",
+        "packages.revision.branch",
+        "packages.revision.commit",
+        "packages.revision.tag",
+        "packages.source"
+      ],
+      "source": "src/project/native/TomlParser.cpp"
     },
     {
       "file": "vix.plugin.toml",
       "route": "/docs/toolchain/manifests/vix-plugin-toml/",
-      "depth": "format-guide"
+      "depth": "format-guide",
+      "fields": [
+        "format",
+        "name",
+        "target"
+      ],
+      "source": "src/plugins/Managed.cpp"
     },
     {
       "file": "registries.toml",
       "route": "/docs/toolchain/manifests/registries-toml/",
-      "depth": "format-guide"
+      "depth": "format-guide",
+      "fields": [
+        "format",
+        "recovery-key.algorithm",
+        "recovery-key.authority-id",
+        "recovery-key.public-key",
+        "registry.authority-id",
+        "registry.id",
+        "registry.locations",
+        "trusted-key.algorithm",
+        "trusted-key.authority-id",
+        "trusted-key.key-id",
+        "trusted-key.public-key"
+      ],
+      "source": "src/project/native/PackageCommandRuntime.cpp"
     },
     {
       "file": "publishing.toml",
       "route": "/docs/toolchain/manifests/publishing-toml/",
-      "depth": "format-guide"
+      "depth": "format-guide",
+      "fields": [
+        "format",
+        "registries.<id>.endpoint",
+        "registries.<id>.token_env"
+      ],
+      "source": "src/project/native/PackagePublication.cpp"
     }
   ],
   "diagnostics": [
     {
       "code": "A0000",
       "route": "/docs/diagnostics/A0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "arguments.unrecognized",
+      "classificationSources": [
+        "src/CLI.cpp#L190",
+        "src/project/native/NativePackageInstallCommand.cpp#L87",
+        "src/plugins/Managed.cpp#L64",
+        "src/diagnostics/IssueAdapters.cpp#L49"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L42"
     },
     {
       "code": "B0000",
       "route": "/docs/diagnostics/B0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "build.unrecognized",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L596",
+        "src/build/BuildStyle.cpp#L499",
+        "src/diagnostics/IssueAdapters.cpp#L19",
+        "src/errors/build/CMakeBuildErrors.cpp#L1650"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L36"
     },
     {
       "code": "B1001",
       "route": "/docs/diagnostics/B1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "build.missing_cmake_lists",
+      "classificationSources": [
+        "src/errors/build/CMakeBuildErrors.cpp#L1545"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L58"
     },
     {
       "code": "C0000",
       "route": "/docs/diagnostics/C0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.unrecognized",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L250",
+        "src/build/BuildStyle.cpp#L730",
+        "src/diagnostics/CompilerRulePresentation.cpp#L11",
+        "src/errors/build/CMakeBuildErrors.cpp#L1606"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L31"
     },
     {
       "code": "C1001",
       "route": "/docs/diagnostics/C1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.missing_header",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L195",
+        "src/errors/build/CMakeBuildErrors.cpp#L1604"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L32"
     },
     {
       "code": "C1002",
       "route": "/docs/diagnostics/C1002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.undeclared_name",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L236"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L51"
     },
     {
       "code": "C2001",
       "route": "/docs/diagnostics/C2001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.syntax",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L249"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L43"
     },
     {
       "code": "C2002",
       "route": "/docs/diagnostics/C2002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.type_mismatch",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L232"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L44"
     },
     {
       "code": "C3001",
       "route": "/docs/diagnostics/C3001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.no_matching_overload",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L228"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L45"
     },
     {
       "code": "C4001",
       "route": "/docs/diagnostics/C4001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.template_argument_kind",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L208"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L46"
     },
     {
       "code": "C4002",
       "route": "/docs/diagnostics/C4002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.dependent_typename_missing",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L213"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L47"
     },
     {
       "code": "C4003",
       "route": "/docs/diagnostics/C4003/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.template_substitution_rejected",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L225"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L48"
     },
     {
       "code": "C4004",
       "route": "/docs/diagnostics/C4004/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.dependent_member_type_invalid",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L219"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L49"
     },
     {
       "code": "C5001",
       "route": "/docs/diagnostics/C5001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "compiler.unused_warning",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L243"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L50"
     },
     {
       "code": "G0000",
       "route": "/docs/diagnostics/G0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "registry.unrecognized",
+      "classificationSources": [
+        "src/project/native/NativePackageInstallCommand.cpp#L169"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L40"
     },
     {
       "code": "G1001",
       "route": "/docs/diagnostics/G1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "registry.invalid_directory",
+      "classificationSources": [
+        "src/diagnostics/IssueAdapters.cpp#L145"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L63"
     },
     {
       "code": "L0000",
       "route": "/docs/diagnostics/L0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "linker.unrecognized",
+      "classificationSources": [
+        "src/errors/RawLogDetectors.cpp#L441"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L33"
     },
     {
       "code": "L1001",
       "route": "/docs/diagnostics/L1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "linker.unresolved_symbol",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L542",
+        "src/errors/RawLogDetectors.cpp#L441",
+        "src/errors/build/CMakeBuildErrors.cpp#L1348"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L34"
     },
     {
       "code": "L2001",
       "route": "/docs/diagnostics/L2001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "linker.duplicate_symbol",
+      "classificationSources": [
+        "src/ErrorHandler.cpp#L542",
+        "src/errors/build/CMakeBuildErrors.cpp#L1616"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L52"
     },
     {
       "code": "M0000",
       "route": "/docs/diagnostics/M0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "manifest.unrecognized",
+      "classificationSources": [
+        "src/project/native/NativePackageInstallCommand.cpp#L113",
+        "src/diagnostics/IssueAdapters.cpp#L93"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L37"
     },
     {
       "code": "M1001",
       "route": "/docs/diagnostics/M1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "manifest.toml_syntax_error",
+      "classificationSources": [
+        "src/diagnostics/IssueAdapters.cpp#L93"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L38"
     },
     {
       "code": "M1002",
       "route": "/docs/diagnostics/M1002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "manifest.missing",
+      "classificationSources": [
+        "src/project/native/NativePackageInstallCommand.cpp#L103"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L60"
     },
     {
       "code": "P0000",
       "route": "/docs/diagnostics/P0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "package.unrecognized",
+      "classificationSources": [
+        "src/project/native/PackagePublication.cpp#L590",
+        "src/project/native/NativePackageInstallCommand.cpp#L94",
+        "src/plugins/Managed.cpp#L65",
+        "src/diagnostics/IssueAdapters.cpp#L59"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L39"
     },
     {
       "code": "P1001",
       "route": "/docs/diagnostics/P1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "package.lock_missing",
+      "classificationSources": [
+        "src/diagnostics/IssueAdapters.cpp#L115"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L61"
     },
     {
       "code": "P1002",
       "route": "/docs/diagnostics/P1002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "package.offline_content_missing",
+      "classificationSources": [
+        "src/diagnostics/IssueAdapters.cpp#L117"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L62"
     },
     {
       "code": "R0000",
       "route": "/docs/diagnostics/R0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.unrecognized",
+      "classificationSources": [
+        "src/CLI.cpp#L493",
+        "src/commands/TestsCommand.cpp#L257",
+        "src/commands/run/RunProcess.cpp#L194",
+        "src/diagnostics/SanitizerDiagnostic.cpp#L63",
+        "src/errors/RawLogDetectors.cpp#L716",
+        "src/errors/runtime/RuntimeRuleUtils.cpp#L527"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L35"
     },
     {
       "code": "R1001",
       "route": "/docs/diagnostics/R1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.null_pointer_access",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L87"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L64"
     },
     {
       "code": "R1002",
       "route": "/docs/diagnostics/R1002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.heap_buffer_overflow",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L93"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L65"
     },
     {
       "code": "R1004",
       "route": "/docs/diagnostics/R1004/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.address_use_after_free",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L70"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L53"
     },
     {
       "code": "R2001",
       "route": "/docs/diagnostics/R2001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.undefined_signed_overflow",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L77"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L54"
     },
     {
       "code": "R2002",
       "route": "/docs/diagnostics/R2002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.division_by_zero",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L99"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L68"
     },
     {
       "code": "R3001",
       "route": "/docs/diagnostics/R3001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.thread_data_race",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L104"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L55"
     },
     {
       "code": "R3002",
       "route": "/docs/diagnostics/R3002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.mutex_unlock_without_ownership",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L110"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L56"
     },
     {
       "code": "R3003",
       "route": "/docs/diagnostics/R3003/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.lock_order_inversion",
+      "classificationSources": [
+        "src/diagnostics/SanitizerDiagnostic.cpp#L116"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L57"
     },
     {
       "code": "R4001",
       "route": "/docs/diagnostics/R4001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.program_aborted",
+      "classificationSources": [
+        "src/errors/RawLogDetectors.cpp#L773"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L66"
     },
     {
       "code": "R4002",
       "route": "/docs/diagnostics/R4002/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "runtime.segmentation_fault",
+      "classificationSources": [
+        "src/errors/RawLogDetectors.cpp#L774"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L67"
     },
     {
       "code": "T0000",
       "route": "/docs/diagnostics/T0000/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "toolchain.unrecognized",
+      "classificationSources": [],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L41"
     },
     {
       "code": "T1001",
       "route": "/docs/diagnostics/T1001/",
-      "depth": "identity-page"
+      "depth": "identity-page",
+      "identity": "toolchain.compiler_missing",
+      "classificationSources": [
+        "src/errors/build/CMakeBuildErrors.cpp#L1549"
+      ],
+      "catalogSource": "include/vix/cli/diagnostics/Catalog.hpp#L59"
     }
-  ]
+  ],
+  "subcommands": [
+    {
+      "command": "plugin",
+      "name": "install",
+      "route": "/docs/toolchain/commands/plugin/"
+    },
+    {
+      "command": "plugin",
+      "name": "update",
+      "route": "/docs/toolchain/commands/plugin/"
+    },
+    {
+      "command": "plugin",
+      "name": "remove",
+      "route": "/docs/toolchain/commands/plugin/"
+    },
+    {
+      "command": "plugin",
+      "name": "list",
+      "route": "/docs/toolchain/commands/plugin/"
+    }
+  ],
+  "globalOptions": [
+    {
+      "option": "--verbose",
+      "route": "/docs/toolchain/commands/global/"
+    },
+    {
+      "option": "--quiet",
+      "route": "/docs/toolchain/commands/global/"
+    },
+    {
+      "option": "-q",
+      "route": "/docs/toolchain/commands/global/"
+    },
+    {
+      "option": "--help",
+      "route": "/docs/toolchain/commands/global/"
+    },
+    {
+      "option": "-h",
+      "route": "/docs/toolchain/commands/global/"
+    },
+    {
+      "option": "--version",
+      "route": "/docs/toolchain/commands/global/"
+    },
+    {
+      "option": "-v",
+      "route": "/docs/toolchain/commands/global/"
+    }
+  ],
+  "environment": [
+    {
+      "name": "CXX",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "CC",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "VIX_REGISTRY_CONFIG",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "VIX_PUBLISH_CONFIG",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "VIX_REGISTRY_TOKEN",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "XDG_CONFIG_HOME",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "XDG_CACHE_HOME",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "XDG_STATE_HOME",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "HOME",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "NO_COLOR",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "VIX_LOG_LEVEL",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "public"
+    },
+    {
+      "name": "VIX_HOME",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "experimental-management"
+    }
+  ],
+  "validation": {
+    "environment": "Linux x86_64 GNU; published complete Vix 3.0.0 archive; GCC and Clang available",
+    "distribution": "vix-x86_64-linux-gnu-3.0.0-r2.tar.gz",
+    "cliVersion": "vix 3.0.0",
+    "verifiedWorkflows": [
+      {
+        "command": "vix new <temporary path>",
+        "exitStatus": 0,
+        "evidence": "Generated vix.toml and source in an isolated directory"
+      },
+      {
+        "command": "vix run --dir <temporary project> --diagnostics=off",
+        "exitStatus": 0,
+        "evidence": "Built and executed generated project; stdout: Hello, world!"
+      },
+      {
+        "command": "vix build --dir <temporary project>",
+        "exitStatus": 0,
+        "evidence": "Warm build reported Up to date"
+      },
+      {
+        "command": "vix init",
+        "exitStatus": 0,
+        "evidence": "Generated vix.toml with targets = [] in an isolated empty directory"
+      },
+      {
+        "command": "vix build in the initialized empty directory",
+        "exitStatus": 2,
+        "evidence": "B0000: native project has no buildable targets"
+      },
+      {
+        "command": "vix run first.cpp",
+        "exitStatus": 0,
+        "evidence": "Compiled and executed published SDK Print.hpp example; stdout: Hello, world!"
+      },
+      {
+        "command": "vix build first.cpp -o first-app",
+        "exitStatus": 0,
+        "evidence": "Produced an executable from a standalone source"
+      },
+      {
+        "command": "vix upgrade with isolated HOME and XDG_DATA_HOME",
+        "exitStatus": 1,
+        "evidence": "Experimental warning and T0000 unmanaged-install rejection; no managed installation created"
+      }
+    ],
+    "reproducedDiagnostics": [
+      {
+        "code": "C5001",
+        "compiler": "GCC and Clang",
+        "exitStatus": 0,
+        "evidence": "Unused variable with -Wall -Wextra"
+      },
+      {
+        "code": "C1002",
+        "compiler": "GCC and Clang",
+        "exitStatus": 1,
+        "evidence": "Undeclared variable in standalone source"
+      },
+      {
+        "code": "C4002",
+        "compiler": "GCC",
+        "exitStatus": 1,
+        "evidence": "Missing typename in dependent context"
+      },
+      {
+        "code": "A0000",
+        "exitStatus": 2,
+        "evidence": "Unknown build option"
+      },
+      {
+        "code": "B0000",
+        "exitStatus": 2,
+        "evidence": "Initialized project with no buildable targets"
+      },
+      {
+        "code": "T0000",
+        "exitStatus": 1,
+        "evidence": "Experimental upgrade from manually extracted distribution"
+      }
+    ],
+    "otherDiagnostics": "Catalog and emission paths audited against pinned CLI source; not all identities were dynamically reproduced",
+    "otherPlatforms": "No local native command execution on Linux ARM64, Windows or macOS; release archive qualification is recorded separately",
+    "website": "125 generated pages; build, link, download and source coverage checks passed; Chrome desktop/mobile navigation and exact-code search exercised"
+  }
 }

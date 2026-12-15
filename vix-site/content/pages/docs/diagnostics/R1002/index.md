@@ -33,3 +33,7 @@ Use an in-bounds index: `int* values = new int[1]; values[0] = 2; delete[] value
 The identity does not determine the intended allocation size or prove that every out-of-bounds access is detectable.
 
 The catalog also records: does not identify intended bounds. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L65). [Classification or emission: `src/diagnostics/SanitizerDiagnostic.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L93).

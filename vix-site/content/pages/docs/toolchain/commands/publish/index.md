@@ -7,3 +7,7 @@ For the official Registry, an interactive terminal can open the existing browser
 `VIX_REGISTRY_TOKEN` supplies a noninteractive token for CI. Private Registries can use `publishing.toml` and a configured token environment variable. A CI run must not wait indefinitely for a browser. Keep tokens outside manifests, logs, and source control. A denied, expired, or interrupted authorization does not publish a version.
 
 The default terminal line is concise, for example `Published publisher/package@1.0.0`; verbose mode includes the content digest. Publication is externally visible and requires publisher permission. See the [package contract](/docs/toolchain/manifests/vix-package-toml/) and [Registry guide](/docs/toolchain/registry/) before publishing.
+
+## Source at the documented revision
+
+[src/commands/PublishCommand.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/PublishCommand.cpp).

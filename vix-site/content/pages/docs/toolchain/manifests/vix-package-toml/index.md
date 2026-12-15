@@ -61,3 +61,13 @@ Publication validates package content and writes a signed immutable version thro
 | `[[exports]].cmake-target` | Required for `cmake-config`; forbidden for `native-vix` | External CMake target name. |
 
 The parser rejects unknown fields and source-specific fields placed in the wrong table. A package cannot quietly switch integration models by adding a second set of export fields. Repository and homepage URLs are declarations by the publisher, not a separate authentication authority for package acquisition.
+
+## Package-local dependency fields
+
+The optional `[[packages]]` tables describe dependencies of the package itself. A consumer resolving this package must include them in the same dependency graph as its own roots. Every entry has a project-local `alias` and `source`. For a Registry source, `registry`, `publisher`, `name`, and a `requirement` table with exactly one of `exact` or `compatible` are required. For a Git source, `repository` and a `revision` table with exactly one of `commit`, `tag`, or `branch` are required. The source-specific alternatives are exclusive; a Registry version is not a Git revision and a Git branch is not a Registry version.
+
+These are the same syntactic requirement fields as [`vix.toml`](/docs/toolchain/manifests/vix-toml/). Resolution records exact selected versions, commits, content digests, and graph edges in the consumer's lockfile. Package publication verifies the declared contract and content; it does not grant a mutable package URL authority over an already published version.
+
+## Source at the documented revision
+
+[src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp).

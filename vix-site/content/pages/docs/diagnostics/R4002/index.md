@@ -33,3 +33,7 @@ Inspect a core dump or corroborated sanitizer evidence and correct the demonstra
 SIGSEGV alone does not prove a null-pointer dereference. It provides no trustworthy source location by itself.
 
 The catalog also records: signal alone does not prove null access. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
+
+## Source at the documented revision
+
+[Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L67). [Classification or emission: `src/errors/RawLogDetectors.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L774).

@@ -21,3 +21,7 @@ The logical ID must match the package's declared Registry. Publication rejects a
 | `[registries.<id>].token_env` | Optional valid environment-variable name | Where the CLI reads the token value at invocation time. |
 
 The file selects an endpoint and names a credential source. It is not itself a credential store. An explicit `VIX_PUBLISH_CONFIG` path that cannot be read is an error, not permission to silently publish elsewhere.
+
+## Source at the documented revision
+
+[src/project/native/PackagePublication.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp).
