@@ -2,7 +2,7 @@
 
 This repository contains the source for [vixcpp.com](https://vixcpp.com). The maintained public documentation, engineering pages, and download information are built from `vix-site/content/pages` as a static website. Historical Vix repository documents are preserved under `vix-site/content/archive/vix-repository`; archive presence does not make a record current or normative.
 
-The site uses Node 20 or newer and one build dependency, `marked`. To build and check it locally:
+The site uses Node 20 or newer with `marked` and `highlight.js` for static content rendering. To build and check it locally:
 
 ```sh
 cd vix-site
@@ -11,7 +11,9 @@ npm run build
 npm run check
 ```
 
-Serve `vix-site/dist` with any static HTTP server to inspect the output. The build creates permanent `index.html` paths, a documentation search index, a sitemap, and a 404 page. Vercel configuration is in `vix-site/vercel.json`; this repository change does not deploy the site.
+Serve `vix-site/dist` with any static HTTP server to inspect the output. The build creates permanent `index.html` paths, a documentation search index, a sitemap, and a 404 page. Vercel configuration is in `vix-site/vercel.json`. Commits to `main` are deployed through the connected production integration; confirm its deployment status before claiming a page is public.
+
+Documentation routes normally use `vix-site/content/pages/<route>/index.md`. The Files Domain is the explicit exception: tracked pages under `vix-site/src/content/docs/domains/files/` replace the legacy Files pages during the build. Other drafts under `src/content/docs/` are not published by this mapping. `vix-site/content/coverage-inventory.json` records the pinned release source, command and format coverage, diagnostic identities, and validation evidence. The check script compares it with published pages and can also compare the pinned CLI source and extracted release executable when `VIX_SOURCE_ROOT` and `VIX_DOC_CLI` are set.
 
 `install.sh` and `install.ps1` at the repository root remain compatibility endpoints. The site build copies them into the static output. Release artifacts and verification data must be published separately; the website does not advertise development-stage builds as official distributions.
 

@@ -32,6 +32,10 @@ for (const row of audit.diagnostics) {
   assert.ok(body.includes('## Limits of this classification'), row.code + ' lacks limits');
   assert.ok(body.includes(audit.baseline.cliCommit), row.code + ' lacks pinned source');
   assert.ok(row.catalogSource && row.identity, row.code + ' lacks source inventory');
+  const meaning = body.match(/## Meaning\n\n([\s\S]*?)\n\n## Required evidence/)?.[1];
+  assert.ok(meaning && meaning.trim().length >= 80, row.code + ' lacks a substantive meaning');
+  assert.ok(!meaning.includes('The instance message and retained evidence provide the specific details.'),
+    row.code + ' retains generic placeholder prose');
 }
 for (const row of audit.formats) {
   const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
@@ -44,6 +48,12 @@ for (const row of audit.subcommands) {
   const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
   assert.ok(body.includes(`## \`${row.name}\``), row.command + ' subcommand missing: ' + row.name);
 }
+assert.ok(audit.validation?.verifiedWorkflows?.length, 'Missing execution evidence');
+assert.ok(audit.validation?.reproducedDiagnostics?.length, 'Missing diagnostic evidence');
+for (const row of audit.validation.reproducedDiagnostics)
+  assert.ok(codes.includes(row.code), 'Validation refers to unknown diagnostic ' + row.code);
+assert.equal(new Set(audit.environment.map(row => row.name)).size, audit.environment.length);
+assert.equal(new Set(audit.internalEnvironment.map(row => row.name)).size, audit.internalEnvironment.length);
 for (const row of [...audit.globalOptions, ...audit.environment]) {
   const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
   assert.ok(body.includes(row.option ?? row.name), 'Shared CLI reference missing ' + (row.option ?? row.name));
