@@ -72,7 +72,24 @@
     "domains/files/security.md",
     "domains/files/streaming-io.md",
     "domains/files/writing-files.md",
+    "domains/http/api-reference.md",
+    "domains/http/cancellation-and-deadlines.md",
+    "domains/http/errors-and-troubleshooting.md",
+    "domains/http/framing-and-limits.md",
+    "domains/http/getting-started.md",
+    "domains/http/https-and-security.md",
+    "domains/http/https-getting-started.md",
     "domains/http/index.md",
+    "domains/http/interoperability-and-platform.md",
+    "domains/http/messages-and-headers.md",
+    "domains/http/ownership-and-concurrency.md",
+    "domains/http/persistence-and-streaming.md",
+    "domains/http/production-considerations.md",
+    "domains/http/protocol-model.md",
+    "domains/http/protocol-security.md",
+    "domains/http/sessions-and-execution.md",
+    "domains/http/shutdown-and-closure.md",
+    "domains/http/streaming-example.md",
     "domains/index.md",
     "domains/network/addresses-and-endpoints.md",
     "domains/network/api-reference.md",
@@ -186,6 +203,10 @@
     {
       "sourceTree": "reference/tls",
       "inventory": "content/tls-api-inventory.json"
+    },
+    {
+      "sourceTree": "reference/http",
+      "inventory": "content/http-api-inventory.json"
     }
   ],
   "draftRoot": "_drafts"

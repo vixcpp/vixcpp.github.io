@@ -248,6 +248,28 @@ const processNavigation = [
   ["Troubleshooting", `${processRoute}troubleshooting/`],
   ["API reference", `${processRoute}api-reference/`],
 ];
+const httpRoute = "/docs/domains/http/";
+const httpNavigation = [
+  ["Overview", httpRoute],
+  ["Getting started", `${httpRoute}getting-started/`],
+  ["Authenticated HTTP", `${httpRoute}https-getting-started/`],
+  ["Protocol model", `${httpRoute}protocol-model/`],
+  ["Messages and headers", `${httpRoute}messages-and-headers/`],
+  ["Framing and limits", `${httpRoute}framing-and-limits/`],
+  ["Sessions and execution", `${httpRoute}sessions-and-execution/`],
+  ["Persistence and streaming", `${httpRoute}persistence-and-streaming/`],
+  ["Streaming example", `${httpRoute}streaming-example/`],
+  ["HTTPS and security", `${httpRoute}https-and-security/`],
+  ["Protocol security", `${httpRoute}protocol-security/`],
+  ["Cancellation and deadlines", `${httpRoute}cancellation-and-deadlines/`],
+  ["Shutdown and closure", `${httpRoute}shutdown-and-closure/`],
+  ["Ownership and concurrency", `${httpRoute}ownership-and-concurrency/`],
+  ["Interoperability and platform", `${httpRoute}interoperability-and-platform/`],
+  ["Errors and troubleshooting", `${httpRoute}errors-and-troubleshooting/`],
+  ["Production considerations", `${httpRoute}production-considerations/`],
+  ["API reference", `${httpRoute}api-reference/`],
+];
+
 const tlsRoute = "/docs/domains/tls/";
 const tlsNavigation = [
   ["Overview", tlsRoute],
@@ -352,7 +374,7 @@ const docGroups = [
       ["Network", null, networkNavigation],
       ["Concurrency", null, concurrencyNavigation],
       ["TLS", null, tlsNavigation],
-      ["HTTP", "/docs/domains/http/"],
+      ["HTTP", null, httpNavigation],
     ],
   ],
   [

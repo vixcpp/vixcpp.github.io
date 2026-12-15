@@ -1,29 +1,66 @@
 # HTTP
 
-HTTP is an official integrated Vix.cpp Domain. `<vix/http/Http.hpp>` owns HTTP/1.1 message parsing, serialization, framing, and bounded exchanges over Network. `<vix/http/Https.hpp>` composes the same protocol with TLS. These are protocol mechanisms; they do not route requests, create an application framework, or decide what a URL means to your service.
+HTTP is Vix's protocol Domain for bounded HTTP/1.1 communication. It represents requests and responses as owned C++ values, parses and serializes HTTP/1.1 messages, and coordinates one-shot or serial persistent exchanges over Network. The separate HTTPS composition uses an authenticated TLS channel. The application decides what a request means and how to produce a response; HTTP does not supply routing, middleware or application authorization.
 
-## Messages and limits
+A client [request](/docs/reference/http/types/request/) is a value until an [`exchange()`](/docs/reference/http/functions/exchange/) is started. A server [`ServerSession`](/docs/reference/http/types/serversession/) or [`PersistentServerSession`](/docs/reference/http/types/persistentserversession/) owns an accepted connection and enforces request-before-response ordering. The HTTP parser and serializer are private; their behavior is available through these exchange and session operations. Callers inspect Standard `Result` during preparation and `Completion` after an operation runs.
 
-`Request` owns its method, target, version, header fields, body bytes, and trailers. `Response` owns its version, status, reason, headers, body, and trailers. Operations snapshot these values before returning, so a caller may edit or destroy its originals. The buffered message API holds a complete body in memory; it is suitable only when that body fits the configured limits. A `HeaderField` is a name/value pair, not a trusted authorization decision.
+```text
+Request/Response values --validate and snapshot--> HTTP operation
+HTTP/1.1 framing   --send/receive-----------> Network TCP
+HTTPS composition  --handshake and records---> TLS --owns--> Network TCP
+```
 
-`Limits` separately bounds request and response body bytes, start-line bytes, header bytes and count, trailer bytes and count, total decoded message bytes, and serialized message bytes. Defaults allow 64 KiB bodies with a 128 KiB decoded and wire ceiling. A server can lower these values for its own resource policy. The limits control protocol-owned messages, not allocations inside application handlers, TLS, or kernel buffers.
+## Supported boundary
 
-Ambiguous `Content-Length`, conflicting transfer framing, invalid headers, oversized messages, and incomplete requests must fail rather than be reinterpreted as a subsequent request. The protocol distinguishes `invalid_message`, `message_too_large`, `invalid_session_state`, `unsupported_message`, and `invalid_transport_provider`. A response with status 204 or 304 has no body; it should be constructed with empty body data.
+| Capability | Current public behavior |
+| --- | --- |
+| Protocol | HTTP/1.1 outbound messages and sessions. The parser recognizes some HTTP/1.0 input, but that is not a complete public HTTP/1.0 communication mode. HTTP/2 and HTTP/3 are unsupported. |
+| Client | One complete request and response per `exchange()` or `https_exchange()`; no automatic redirects, retries, cookies or connection pool. |
+| Server | One-request `ServerSession`, or serial HTTP/1.1 exchanges through `PersistentServerSession`. An application must supply a Network listener. |
+| Bodies | Buffered request/response values with 64 KiB one-shot body ceiling; persistent server request-body reads and response-body writes support bounded chunks. |
+| Security | Plain HTTP has no confidentiality or peer authentication. HTTPS requires explicit TLS configuration and successful certificate/identity verification on the client. |
 
-## One-exchange operations
+## Read the contracts
 
-`exchange(provider, endpoint, request, ExchangeOptions)` performs a client request and returns an `Operation<Response>`. `accept(provider, listener, ServerOptions)` returns a one-request `ServerSession`, whose `receive_request()` may start once and whose `send_response()` follows one successful receive. An operation fails or is cancelled according to its `OperationOptions`, and a failed or cancelled session receive retires that session. The client request is validated and snapshotted before the operation is returned. A finite 30-second deadline bounds the supported exchange, capped by an earlier caller deadline.
+- [Getting started](/docs/domains/http/getting-started/) runs a complete loopback exchange.
+- [Authenticated HTTP example](/docs/domains/http/https-getting-started/) runs the same exchange over verified TLS.
+- [Protocol model](/docs/domains/http/protocol-model/) introduces messages, methods, statuses and supported versions.
+- [Messages and headers](/docs/domains/http/messages-and-headers/) covers owned data, validation and request targets.
+- [Framing and limits](/docs/domains/http/framing-and-limits/) explains message boundaries and resource budgets.
+- [Sessions and execution](/docs/domains/http/sessions-and-execution/) traces client and server operation lifecycles.
+- [Persistence and streaming](/docs/domains/http/persistence-and-streaming/) explains serial reuse and bounded body chunks.
+- [Streaming example](/docs/domains/http/streaming-example/) builds a chunked response with a persistent server session.
+- [HTTPS and security](/docs/domains/http/https-and-security/) separates protocol processing from TLS authentication.
+- [Protocol security](/docs/domains/http/protocol-security/) explains untrusted input and application responsibilities.
+- [Cancellation and deadlines](/docs/domains/http/cancellation-and-deadlines/) describes interrupted exchanges and retry uncertainty.
+- [Shutdown and closure](/docs/domains/http/shutdown-and-closure/) distinguishes complete HTTP messages from TLS alerts and TCP EOF.
+- [Ownership and concurrency](/docs/domains/http/ownership-and-concurrency/) defines value, operation and transport lifetimes.
+- [Interoperability and platform support](/docs/domains/http/interoperability-and-platform/) records verified scope and external integration.
+- [Errors and troubleshooting](/docs/domains/http/errors-and-troubleshooting/) maps failures to layers.
+- [Production considerations](/docs/domains/http/production-considerations/) covers admission, observability and limits.
+- [API reference](/docs/reference/http/) indexes the explicit public declarations.
 
-`https_exchange()` requires `TlsClientConfig` and authenticates the server before HTTP bytes are exchanged. `https_accept()` combines TCP admission and TLS handshaking for one convenience operation. For independent admission, accept a TCP connection through Network and pass it to `https_handshake(provider, std::move(connection), server_config, options)`. Ownership transfers only when that operation is successfully created; a preparation failure leaves it with the caller. Once transferred, the moved-from TCP object must not be reused. A failed, cancelled, or expired handshake retires the transport.
+## Source code
 
-## Persistent sessions and streaming
+- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — message, session, operation and error interfaces.
+- [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — HTTP and TLS composition interfaces.
+- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp) — wire syntax, framing and validation.
+- [HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — one-shot operations and message snapshots.
+- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — serial exchanges and streaming.
+- [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — authenticated transport composition.
 
-`accept_persistent()` returns a `PersistentServerSession` over TCP. For HTTPS, accept TCP independently and call `https_handshake_persistent()` to obtain the same persistent session type over an authenticated TLS channel. The session processes sequential exchanges: receive one request, send its response, then begin the next. It retains unread bytes belonging to later messages, including bytes that arrived in the same transport read. It does not authorize parallel or out-of-order HTTP/1.1 responses.
+## Related documentation
 
-`receive_request()` and `send_response()` keep the buffered interface. `receive_request_head()` instead exposes headers before the body, then `read_request_body(span<byte>)` incrementally fills a caller-owned buffer and reports byte count, end of body, and trailers. Do not interpret unread body bytes as a new request. `begin_response(response, optional_length)` sends status and headers; a known length uses `Content-Length`, while an unknown length selects supported chunked framing. Then call `write_response_body()` for bounded chunks and `finish_response()` for terminal framing. A response failure after headers were sent cannot be turned into a successful different status code; retire the connection safely.
+- [HTTP overview](/docs/domains/http/)
+- [HTTP API reference](/docs/reference/http/)
+- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [Network Domain](/docs/domains/network/)
+- [TLS security model](/docs/domains/tls/security-model/)
+- [Standard results and errors](/docs/standard/results-errors/)
 
-The request-body span must remain valid until its read operation terminalizes. A response-body write snapshots at most 16 KiB before returning its operation, so producers should await completion and reuse bounded chunks. `ready_for_request()` reports whether the session can begin another exchange. `send_response(..., close_after_response)` and the corresponding streaming option let the application cap reuse. The optional idle deadline applies only until the first byte of the next request; the operation deadline bounds the full request. Individual persistent receive and send operations have a finite 30-second default.
+## Specifications and external references
 
-## Security and deployment boundaries
-
-Malformed, incomplete, cancelled, or failed exchanges retire a persistent session rather than risking an ambiguous next message. HTTPS additionally requires authenticated TLS shutdown where its operation contract calls for it. An HTTP-only executable does not require OpenSSL merely because HTTPS is present in the installed SDK. A deployment using HTTPS must include its managed runtime libraries and test library discovery after relocation. Domain integration does not establish a universal throughput, memory, or production security guarantee for an application built on top of it.
+- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/) — methods, statuses and field semantics.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — wire framing and connection behavior.
+- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/info/rfc9111/) — caching semantics; Vix has no cache engine.
+- [URI Syntax, RFC 3986](https://www.rfc-editor.org/info/rfc3986/) — request-target background.

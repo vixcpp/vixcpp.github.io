@@ -69,14 +69,14 @@
     {
       "header": "<vix/http/Http.hpp>",
       "group": "Http",
-      "route": "/docs/domains/http/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/http/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/http/Https.hpp>",
       "group": "Http",
-      "route": "/docs/domains/http/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/http/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/network/Address.hpp>",

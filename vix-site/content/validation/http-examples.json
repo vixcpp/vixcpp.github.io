@@ -1,0 +1,43 @@
+{
+  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "installedCliVersion": "vix 3.0.0-dev.127227c",
+  "records": [
+    {
+      "page": "domains/http/getting-started.md",
+      "project": "http-peer",
+      "blocks": {
+        "vix.toml": "1b84a98a24c51010a59c87fd1ce1cf18f45f8b6d06f92466ddc9ef1672ba460d",
+        "src/main.cpp": "ddcf6983def83e13f6a53dee7766939051c5b12a1b23d23df20538169db79ab7",
+        ".gitignore": "05f0fa6225332e060169684859bed424f711cc8f0821f3ab81c21baa33c5fe87",
+        "receiver": "0563a6dc8155a222cb58720f1d3cff55312829203411d9ed7e644eb61b35b92d",
+        "sender": "c0eaa994fd0db1ac5838c1520638d01b2ce0ce6082b1636e600783a32626902c",
+        "invalid": "12688afa9682c79d550b745c3a9ce833aafbc04eed265005ffd4eba38efca819"
+      }
+    },
+    {
+      "page": "domains/http/https-getting-started.md",
+      "project": "https-peer",
+      "blocks": {
+        "vix.toml": "103e7f5b433109cc4bdcdb37ce14649bf7e95e3098a514e5aad37c5a80a9a2e7",
+        "src/main.cpp": "8a075f1e91993a6345544282921a8b663e4c4e8ae01c20465b275b83a0ec590a",
+        ".gitignore": "8aa221bf04a8e8a59a13b3ae74b45922f1723ea83bc704ec97c1727d317d17b8",
+        "certs/ca.cnf": "d8b826acfbc871aeee3a4ff9d4b6e2bf0389d2ed8ca3ef18d53004042da955dc",
+        "certs/server.cnf": "c8568bf84cb811e0c9fccd8d2f417f16a6cc216166be36b15d4e6c7464cffa03",
+        "certs/server.ext": "19e5b22274c5d3ad5bbb77a8dfb753313b3462d1fef37b68ce2963df00177c07",
+        "receiver": "f63ab979cdccb942c47062ba9c4383627ab01f94873c026a52dfb73f8b0c18b4",
+        "sender": "f3a12694304a2cbc8ff69730b6cfbeee8e1bb51e6737f284649f420899b4bced"
+      }
+    },
+    {
+      "page": "domains/http/streaming-example.md",
+      "project": "http-stream",
+      "blocks": {
+        ".gitignore": "05f0fa6225332e060169684859bed424f711cc8f0821f3ab81c21baa33c5fe87",
+        "vix.toml": "5260de73bbc29dcb3d59501b5f2e9114ebd795c2de648bfb78895381f6d0c84a",
+        "src/main.cpp": "daa9456d7f2be8e069f99f297845bc5bbc941746d468c64385de6a1ec2e16643",
+        "receiver": "f05c02ce6b5fb4262a525e3515ec649ee673045b086625819612395f47990b1a",
+        "sender": "f321cdfe6476617881427b67cac4372c9abb4cc00a89aa5031e03ac3c4458200"
+      }
+    }
+  ]
+}

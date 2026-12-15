@@ -1,0 +1,37 @@
+# Message completion, TLS shutdown and connection closure
+
+An HTTP response can be complete before its transport closes. A fixed `Content-Length`, a final chunk, or a status/method rule establishes the response's message boundary. TCP EOF is a transport event. TLS `close_notify` is an authenticated protocol closure event. These events answer different questions, and a successful HTTP status does not imply that every one occurred.
+
+The plain one-shot exchange sends `Connection: close`, reads a complete response and retires its TCP connection. It can parse a response whose body is delimited by TCP close, subject to its body budget. The public HTTPS client path instead requires explicit response framing; it rejects a close-delimited HTTPS body. This avoids treating an unauthenticated bare transport end as the body delimiter. After a complete framed HTTPS response, `https_exchange()` attempts the TLS shutdown operation. If the peer has already closed or reset the transport during that shutdown, the implementation can still return the complete validated HTTP response. **Do not infer authenticated reciprocal TLS closure from that successful HTTP result.** A failure before the framed response completes remains a failed exchange.
+
+A one-request `HttpsServerSession::send_response()` transmits the framed response, sends and drains its own TLS `close_notify`, then retires the session without waiting indefinitely for a reciprocal alert from the client. Its success means the local response and shutdown policy completed; it does not prove that the client read or processed the response. A persistent HTTPS session that is closing uses its transport's TLS finish operation, which has the TLS channel's stronger bidirectional shutdown contract. An abortive `close()` does not promise any TLS alert.
+
+| Observation | What can be concluded |
+| --- | --- |
+| Complete framed HTTP response | The parser accepted the entire message under its bounds. It does not establish application success or peer acknowledgment. |
+| One-shot HTTPS client success | The response was framed and validated after an authenticated handshake. The reciprocal TLS closure may still have been absent when the peer closed transport during shutdown. |
+| One-shot HTTPS server send success | Local response transmission and local alert-drain policy completed. It is not proof of peer receipt. |
+| TLS `close_notify` observed | An authenticated TLS closure alert was received. Application message completeness must still be checked independently. |
+| TCP EOF during an incomplete message | The HTTP exchange is incomplete and fails; it must not be interpreted as a new request or successful response. |
+
+This distinction matters for application protocols that require a definitive transaction outcome. Add an application-level acknowledgment where needed. A timeout or cancellation after sending a request leaves remote processing uncertain. Retire a failed session and follow the [TLS shutdown contract](/docs/domains/tls/shutdown-and-truncation/) when it is necessary to establish authenticated closure explicitly.
+
+## Source code
+
+- [HTTPS exchange engine](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PrivateTlsExchange.cpp) — response framing and shutdown outcome classification.
+- [HTTPS server API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — one-shot response and alert-drain policy.
+- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — transport finish on closing persistent responses.
+- [Public HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — exchange and session interfaces.
+
+## Related documentation
+
+- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTPS and security](/docs/domains/http/https-and-security/)
+- [Cancellation and deadlines](/docs/domains/http/cancellation-and-deadlines/)
+- [TLS shutdown and truncation](/docs/domains/tls/shutdown-and-truncation/)
+- [HTTP API reference](/docs/reference/http/)
+
+## Specifications and external references
+
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — message and connection framing.
+- [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/) — TLS record and alert model.
