@@ -7,7 +7,18 @@ Per-operation or per-session message budgets. Defaults are shown in the member t
 ## Public declaration and members
 
 ```cpp
-struct Limits;
+struct Limits
+{
+    std::size_t request_body_bytes{65536};
+    std::size_t response_body_bytes{65536};
+    std::size_t start_line_bytes{8192};
+    std::size_t header_bytes{32768};
+    std::size_t header_fields{100};
+    std::size_t trailer_bytes{8192};
+    std::size_t trailer_fields{32};
+    std::size_t total_decoded_message_bytes{131072};
+    std::size_t serialized_message_bytes{131072};
+};
 ```
 
 | Member | Contract |
@@ -100,12 +111,21 @@ Defaults bound one message or operation, not all sessions in a process. The one-
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+Set a smaller budget before preparing an exchange or accepting a session:
+
+```cpp
+vix::http::Limits limits;
+limits.request_body_bytes = 4096;
+limits.header_fields = 32;
+```
+
+These values constrain individual messages. They do not cap the number of concurrent sessions or all allocations in the process.
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L72): public definition.
+- [HttpApi.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): one-shot message limits.
+- [PersistentSession.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): persistent and streamed message limits.
 
 ## Related documentation
 

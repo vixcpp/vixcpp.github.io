@@ -1,4 +1,4 @@
-# G1001 — Invalid Registry routing configuration
+# G1001: Invalid Registry routing configuration
 
 `registry.invalid_directory` is a registry diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,7 @@ Registry routing configuration is invalid or ambiguous.
 
 ## Example
 
-```text
-Structured fixture: RegistryDefinition{id = "", locations = {}} passed to build_registry_directory.
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
+If a configured Registry has no usable identity or metadata location, Vix cannot construct its routing directory. Correct the public [`registries.toml`](/docs/toolchain/manifests/registries-toml/) configuration and retry the operation. No live Registry change is needed to diagnose this local configuration error.
 
 ## What to check
 
@@ -37,7 +33,7 @@ The catalog also records: does not imply Git failure. When the evidence is weake
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L63)
-- [`src/diagnostics/IssueAdapters.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L145)
+- [`src/diagnostics/IssueAdapters.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L145)
 
 <a id="related-diagnostics"></a>
 

@@ -157,6 +157,16 @@ See [Platform support](/docs/domains/files/platform-support/) for the configured
 
 ## Validation scope
 
-For source commit `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`, the POSIX library compiled on Linux x86-64 with GCC 13.3, and its registered Files test passed. All 30 complete chapter programs compiled and ran against that library in isolated directories. A temporary public-API probe reproduced self-copy and hard-link copy data loss, and an incorrect failure for removal of an empty directory. All 30 programs also ran through the installed native CLI, which reports a different development revision from this source commit. Native Windows, macOS, Android and WASI targets, crash durability and exhaustive concurrent behavior remain unverified.
+For source commit `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`, the POSIX library compiled and ordinary Files operations ran on Linux x86-64. The installed native CLI reports a different development revision. Native Windows, macOS, Android and WASI execution, crash durability and exhaustive concurrent behavior remain unverified. The known defects above remain relevant despite successful ordinary operations.
 
 The public headers are the source of the API contracts; the known-defect notes describe where the current implementation falls short. For signatures and type definitions, see the [API reference](/docs/domains/files/api-reference/).
+
+## Source code
+
+- [Public Files headers](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files) declare the interfaces and policies.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement the native providers whose limitations are described here.
+
+## Related documentation
+
+- [Security considerations](/docs/domains/files/security/) explains path trust boundaries.
+- [Platform support](/docs/domains/files/platform-support/) separates configured and validated targets.

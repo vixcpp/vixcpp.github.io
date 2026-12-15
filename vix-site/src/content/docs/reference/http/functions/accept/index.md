@@ -3,27 +3,32 @@
 **Header:** `<vix/http/Http.hpp>` · **Namespace:** `vix::http`
 
 ```cpp
-vix::Result<vix::network::Operation<ServerSession>> accept(vix::network::Provider &, vix::network::TcpListener &, ServerOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<ServerSession>> accept(
+    vix::network::Provider &, vix::network::TcpListener &, ServerOptions = {});
 ```
 
-Returns a lazy one-connection admission operation. Resulting session handles exactly one request and response.
+## Parameters and outcome
 
-## Parameters and outcomes
+`provider` must own `listener`. `options.operation` configures cancellation and deadline; `options.limits` is copied into the resulting session. Preparation creates an operation but accepts no connection. Awaiting the operation starts one TCP accept. Successful completion transfers the accepted transport into a [`ServerSession`](/docs/reference/http/types/serversession/) for one request and one response. The effective admission deadline is the earlier of the caller deadline and 30 seconds from preparation. Closing the listener later does not close an already accepted session.
 
-`provider` must own `listener`. `options` supplies admission cancellation/deadline and budgets inherited by the resulting one-request session. Preparation returns a lazy `Operation<ServerSession>` or an error. Starting it accepts one TCP connection; a successful completion transfers that accepted connection into the session. Admission is capped by an absolute 30-second deadline, shortened by an earlier caller deadline. The session then requires one successful `receive_request()` before one `send_response()`. Closing the listener does not finish a session already accepted.
+## Ownership and lifetime
 
-## Ownership and limitations
-
-Client request values are validated and copied before the operation is returned. Session operations retain their state until terminal completion. Providers and accepted connections follow the Network ownership rules. The caller must not destroy a started operation's awaiter before completion. A deadline or cancellation can leave a remote exchange partially transmitted; do not blindly retry side-effecting requests.
+The caller must keep `listener` and the provider available while admission is pending. An accepted session owns its transport; its receive and send operations have separate completion and cleanup rules. Cancellation or deadline expiry of admission does not create a session. Do not destroy an awaiter while its started operation is incomplete.
 
 ## Example
 
-See the [complete HTTP exchange](/docs/domains/http/getting-started/) and [sessions and execution](/docs/domains/http/sessions-and-execution/).
+Here `provider` owns `listener`. `admission` is still a lazy operation; it must be awaited to accept a connection.
+
+```cpp
+vix::http::ServerOptions options;
+options.limits.request_body_bytes = 4096;
+auto admission = vix::http::accept(provider, listener, options);
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L202): public declaration.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): operation preparation and completion.
 
 ## Related documentation
 

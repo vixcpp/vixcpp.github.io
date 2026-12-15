@@ -2,15 +2,46 @@
 
 Declared in `<vix/concurrency/ExecutionResource.hpp>`. Copyable observer and controller of one accepted work item.
 
+## Public declaration
+
+```cpp
+template <typename T>
+class WorkHandle
+{
+public:
+    WorkHandle() noexcept = default;
+    WorkHandle(const WorkHandle&) noexcept = default;
+    WorkHandle(WorkHandle&&) noexcept = default;
+    WorkHandle& operator=(const WorkHandle&) noexcept = default;
+    WorkHandle& operator=(WorkHandle&&) noexcept = default;
+    ~WorkHandle() = default;
+
+    [[nodiscard]] bool valid() const noexcept;
+    [[nodiscard]] bool ready() const noexcept;
+    [[nodiscard]] bool request_cancel() const noexcept;
+    [[nodiscard]] Result<void> wait() const;
+    [[nodiscard]] Result<std::optional<Completion<T>>> try_take_completion() const;
+    [[nodiscard]] Result<Completion<T>> take_completion() const;
+
+    template <typename F>
+    [[nodiscard]] Result<ReadySubscription> on_ready(F&& callback) const;
+
+private:
+    // Shared work state and implementation access omitted from this excerpt.
+};
+```
+
 ## Contract
 
 Default construction is invalid; copies share one state and one completion. Handle destruction does not cancel work. Its completion can be taken once across all copies. T may be `void` or a supported nothrow-movable payload.
+
+Copies can concurrently observe readiness, request cancellation, wait, and compete to take the one completion. The shared state synchronizes terminal publication. Moving, assigning, or destroying the same C++ handle object must not race with a member call on that object. `ready()` or successful `wait()` establishes terminal publication, not successful work.
 
 ## Public interface
 
 | Member | Declaration |
 | --- | --- |
-| [`construction`](#construction) | `WorkHandle() noexcept; WorkHandle(const WorkHandle&) noexcept = default; WorkHandle(WorkHandle&&) noexcept = default; WorkHandle& operator=(const WorkHandle&) noexcept = default; WorkHandle& operator=(WorkHandle&&) noexcept = default;` |
+| [`construction`](#construction) | Empty default state; copyable shared observation handle. |
 | [`valid`](#valid) | `bool valid() const noexcept;` |
 | [`ready`](#ready) | `bool ready() const noexcept;` |
 | [`request_cancel`](#request-cancel) | `bool request_cancel() const noexcept;` |
@@ -24,7 +55,7 @@ Default construction is invalid; copies share one state and one completion. Hand
 
 ### Construction
 
-`WorkHandle() noexcept; WorkHandle(const WorkHandle&) noexcept = default; WorkHandle(WorkHandle&&) noexcept = default; WorkHandle& operator=(const WorkHandle&) noexcept = default; WorkHandle& operator=(WorkHandle&&) noexcept = default;`
+The public declaration above lists each special member separately.
 
 Default construction is invalid. Copies share state, moves transfer a handle, and destruction only releases this observation handle.
 
@@ -78,12 +109,30 @@ Releases this handle copy without cancelling the accepted work.
 
 ## Example
 
-See [the complete program](/docs/domains/concurrency/getting-started/) and [execution model](/docs/domains/concurrency/execution-model/) for locally executed examples and lifecycle rules.
+An accepted work item has one completion even when its handle is copied:
+
+```cpp
+auto other = handle;
+auto observed = handle.wait();
+
+if (observed)
+{
+    auto taken = other.take_completion();
+
+    if (taken && taken.value().status() == vix::CompletionStatus::Success)
+    {
+        const auto value = taken.value().value();
+        // Only one handle copy can take this completion.
+    }
+}
+```
+
+`wait()` publishes no claim about success of the callable. See [results and notifications](/docs/domains/concurrency/results-and-notifications/) for outcome and callback handling.
 
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

@@ -6,8 +6,23 @@ Child standard-input policy. The selected mode is independent of stdout and stde
 
 ## Declaration
 
+Public interface excerpt; private policy state is omitted.
+
 ```cpp
-class StandardInput;
+class StandardInput
+{
+public:
+    StandardInput() = delete;
+    StandardInput(const StandardInput &) noexcept = default;
+    StandardInput(StandardInput &&) noexcept = default;
+    StandardInput &operator=(const StandardInput &) noexcept = default;
+    StandardInput &operator=(StandardInput &&) noexcept = default;
+
+    [[nodiscard]] static StandardInput inherit() noexcept;
+    [[nodiscard]] static StandardInput null() noexcept;
+    [[nodiscard]] static StandardInput pipe() noexcept;
+    [[nodiscard]] static StandardInput from_file(vix::files::File &) noexcept;
+};
 ```
 
 ## Public operations
@@ -21,7 +36,7 @@ class StandardInput;
 | [`StandardInput &operator=(StandardInput &&) noexcept = default`](#standardinput-operator-standardinput-noexcept-default) | Moves policy. |
 | [`static StandardInput inherit() noexcept`](#static-standardinput-inherit-noexcept) | Connects the corresponding parent stream. |
 | [`static StandardInput null() noexcept`](#static-standardinput-null-noexcept) | Connects a null source, so reads reach EOF. |
-| [`static StandardInput pipe() noexcept`](#static-standardinput-pipe-noexcept) | Creates a child read endpoint and a parent ChildInput writer. |
+| [`static StandardInput pipe() noexcept`](#static-standardinput-pipe-noexcept) | Selects a pipe created during `spawn()`; the parent can take a `ChildInput` writer. |
 | [`static StandardInput from_file(vix::files::File &) noexcept`](#static-standardinput-from-file-vix-files-file-noexcept) | Borrows an open readable File until spawn() duplicates its native handle. |
 
 
@@ -66,7 +81,7 @@ Connects a null source, so reads reach EOF.
 
 ### `static StandardInput pipe() noexcept`
 
-Creates a child read endpoint and a parent ChildInput writer.
+Selects a pipe. During successful `spawn()`, the child receives its read end and the returned `Process` initially owns the parent writer.
 
 <span id="from-file"></span>
 
@@ -76,18 +91,26 @@ Borrows an open readable File until spawn() duplicates its native handle.
 
 ## Ownership, failure and concurrency
 
-This is a configuration value. File policies borrow `vix::files::File` through `spawn()` and require appropriate access; Vix duplicates a native handle for the child during launch. No policy by itself owns or creates an operating-system process.
+This is a copyable configuration value. A file policy borrows [`vix::files::File`](/docs/reference/files/types/file/) through `spawn()` and requires read access; Vix duplicates a native handle for the child during launch. Neither the policy nor `pipe()` creates a process or pipe by itself. Distinct policy values can be used independently; coordinate modification or destruction of one C++ value with any concurrent access.
 
 ## File and pipe ownership
 
-`inherit()` connects the child's stdin to the corresponding parent standard stream. `null()` supplies EOF. `pipe()` creates a child reader and a transferable parent `ChildInput` writer at launch. `from_file()` borrows an open readable or read-write `files::File` until `spawn()` duplicates its native handle. The policy does not transfer ownership of the File. After a successful launch, the child owns its prepared stream independently of the policy value. A closed, moved-from or wrongly accessed File violates the launch precondition.
+`inherit()` selects the parent standard input as the child's source. The native setup can depend on whether that stream exists; the Windows provider substitutes the null device when an inherited standard handle is absent. `null()` supplies EOF. `pipe()` creates a child reader and a transferable parent [`ChildInput`](/docs/reference/process/types/childinput/) writer at launch. `from_file()` borrows an open readable or read-write `files::File` until `spawn()` duplicates its native handle. The policy does not transfer ownership of the File. After a successful launch, the child owns its prepared stream independently of the policy value. A closed, moved-from or wrongly accessed File violates the launch precondition.
+
+## Example
+
+```cpp
+spec.set_stdin(vix::process::StandardInput::pipe());
+```
+
+Here `spec` is a `vix::process::ProcessSpec`. After successful `spawn(spec)`, take the parent writer with `Process::take_stdin()`. Close it when no more bytes will be sent; see [standard streams](/docs/domains/process/streams-and-pipes/).
 
 ## Source code
 
-- [Stdio.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Stdio.hpp)
-- [POSIX provider — Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [Windows provider — process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
-- [WASI provider — unsupported launch boundary](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
+- [Stdio.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Stdio.hpp#L84)
+- [POSIX provider: Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [Windows provider: process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [WASI provider: unsupported launch boundary](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
 
 ## Related documentation
 

@@ -5,21 +5,24 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr WriteOptions replace_existing() noexcept { return WriteOptions{DestinationPolicy::replace_existing}; }
+[[nodiscard]] static constexpr WriteOptions replace_existing() noexcept
+{
+    return WriteOptions{DestinationPolicy::replace_existing};
+}
 ```
 
-Replaces the contents of an existing file.
+Returns an option value requiring an existing destination. The call performs no filesystem work. [`write_all()`](/docs/reference/files/functions/write_all/) and [`write_utf8()`](/docs/reference/files/functions/write_utf8/) apply the policy later and truncate the destination. Opening can have destructive effects before a later failure is reported.
 
-Options that require an existing destination.
+## Example
 
-Existing contents are truncated.
-
-
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`write_all()`](/docs/reference/files/functions/write_all/).
+```cpp
+auto options = vix::files::WriteOptions::replace_existing();
+auto policy = options.destination_policy();
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L349)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L349)
 
 ## Related documentation
 

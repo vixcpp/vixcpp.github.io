@@ -2,30 +2,63 @@
 
 **Header:** `<vix/http/Http.hpp>` · **Namespace:** `vix::http`
 
-Move-only serial HTTP/1.1 session over TCP or authenticated TLS. One complete request precedes one response; no parallel exchanges.
+Move-only serial HTTP/1.1 server session over TCP or a negotiated TLS channel. One complete request precedes one response; parallel exchanges are unsupported. Server-side TLS negotiation does not authenticate clients through this API.
 
 ## Public declaration and members
 
+Public interface excerpt; private session state is omitted.
+
 ```cpp
-class PersistentServerSession;
+class PersistentServerSession final
+{
+public:
+    PersistentServerSession(PersistentServerSession &&) noexcept;
+    PersistentServerSession &operator=(PersistentServerSession &&) noexcept;
+    PersistentServerSession(const PersistentServerSession &) = delete;
+    PersistentServerSession &operator=(const PersistentServerSession &) = delete;
+    ~PersistentServerSession();
+
+    [[nodiscard]] vix::Result<vix::network::Operation<Request>> receive_request(
+        vix::network::OperationOptions = {},
+        std::optional<vix::Deadline> idle_deadline = {});
+    [[nodiscard]] vix::Result<vix::network::Operation<void>> send_response(
+        const Response &, vix::network::OperationOptions = {},
+        bool close_after_response = false);
+    [[nodiscard]] vix::Result<vix::network::Operation<StreamRequestHead>>
+    receive_request_head(vix::network::OperationOptions = {},
+                         std::optional<vix::Deadline> idle_deadline = {});
+    [[nodiscard]] vix::Result<vix::network::Operation<StreamBodyChunk>>
+    read_request_body(std::span<std::byte>, vix::network::OperationOptions = {});
+    [[nodiscard]] vix::Result<vix::network::Operation<void>>
+    begin_response(const Response &, std::optional<std::uint64_t> body_length,
+                   vix::network::OperationOptions = {},
+                   bool close_after_response = false);
+    [[nodiscard]] vix::Result<vix::network::Operation<void>>
+    write_response_body(std::span<const std::byte>,
+                        vix::network::OperationOptions = {});
+    [[nodiscard]] vix::Result<vix::network::Operation<void>>
+    finish_response(vix::network::OperationOptions = {});
+    [[nodiscard]] bool ready_for_request() const noexcept;
+    void close() noexcept;
+};
 ```
 
 | Member | Contract |
 | --- | --- |
-| [`PersistentServerSession(PersistentServerSession &&) noexcept;`](#move-constructor) | Transfers the handle; coordinate with active callers. |
-| [`PersistentServerSession &operator=(PersistentServerSession &&) noexcept;`](#move-assignment) | Replaces the handle and retires its previous session. |
-| [`PersistentServerSession(const PersistentServerSession &) = delete;`](#copy-constructor) | Copy construction is unavailable. |
-| [`PersistentServerSession &operator=(const PersistentServerSession &) = delete;`](#copy-assignment) | Copy assignment is unavailable. |
-| [`~PersistentServerSession();`](#destructor) | Calls close; pending operations still require terminal observation. |
-| [`vix::Result<vix::network::Operation<Request>> receive_request(vix::network::OperationOptions = {}, std::optional<vix::Deadline> idle_deadline = {});`](#receive-request) | Buffers one complete request. Optional idle deadline only applies until its first byte; the operation has a finite 30-second cap. |
-| [`vix::Result<vix::network::Operation<void>> send_response(const Response &, vix::network::OperationOptions = {}, bool close_after_response = false);`](#send-response) | Requires completed request. Snapshots buffered response; may return to ready phase or close. |
-| [`vix::Result<vix::network::Operation<StreamRequestHead>> receive_request_head(vix::network::OperationOptions = {}, std::optional<vix::Deadline> idle_deadline = {});`](#receive-request-head) | Yields parsed head before body; use read_request_body until end before replying. |
-| [`vix::Result<vix::network::Operation<StreamBodyChunk>> read_request_body(std::span<std::byte>, vix::network::OperationOptions = {});`](#read-request-body) | Requires nonempty borrowed span; processes at most 16 KiB per call. Keep storage alive to terminal completion. |
-| [`vix::Result<vix::network::Operation<void>> begin_response(const Response &, std::optional<std::uint64_t> body_length, vix::network::OperationOptions = {}, bool close_after_response = false);`](#begin-response) | Response supplies status, reason and headers only. Known length selects Content-Length; absent length selects chunked framing. |
-| [`vix::Result<vix::network::Operation<void>> write_response_body(std::span<const std::byte>, vix::network::OperationOptions = {});`](#write-response-body) | Requires 1..16384 input bytes and a ready stream. Copies bytes into the operation before returning; lengths and budgets are checked. |
-| [`vix::Result<vix::network::Operation<void>> finish_response(vix::network::OperationOptions = {});`](#finish-response) | Completes declared length or final chunk. A short fixed body fails and retires the session. |
-| [`bool ready_for_request() const noexcept;`](#ready-for-request) | True only when another serial request can be started; does not promise a peer will send one. |
-| [`void close() noexcept;`](#close) | Retires the persistent session and transport. |
+| [`Move constructor`](#move-constructor) | Transfers the handle; coordinate with active callers. |
+| [`Move assignment`](#move-assignment) | Replaces the handle and releases its previous state; active operations may still retain that state. |
+| [`Copy constructor`](#copy-constructor) | Copy construction is unavailable. |
+| [`Copy assignment`](#copy-assignment) | Copy assignment is unavailable. |
+| [`Destructor`](#destructor) | Calls close; pending operations still require terminal observation. |
+| [`receive_request()`](#receive-request) | Buffers one complete request. Optional idle deadline only applies until its first byte; the operation has a finite 30-second cap. |
+| [`send_response()`](#send-response) | Requires completed request. Snapshots buffered response; may return to ready phase or close. |
+| [`receive_request_head()`](#receive-request-head) | Yields parsed head before body; use read_request_body until end before replying. |
+| [`read_request_body()`](#read-request-body) | Requires nonempty borrowed span; processes at most 16 KiB per call. Keep storage alive to terminal completion. |
+| [`begin_response()`](#begin-response) | Response supplies status, reason and headers only. Known length selects Content-Length; absent length selects chunked framing. |
+| [`write_response_body()`](#write-response-body) | Requires 1..16384 input bytes and a ready stream. Copies bytes into the operation before returning; lengths and budgets are checked. |
+| [`finish_response()`](#finish-response) | Completes declared length or final chunk. A short fixed body fails and retires the session. |
+| [`ready_for_request()`](#ready-for-request) | True only when another serial request can be started; does not promise a peer will send one. |
+| [`close()`](#close) | Retires the persistent session and transport. |
 
 ### Move Constructor
 
@@ -41,7 +74,7 @@ Transfers the handle; coordinate with active callers.
 PersistentServerSession &operator=(PersistentServerSession &&) noexcept;
 ```
 
-Replaces the handle and retires its previous session.
+Replaces the handle and releases its previous state; active operations may still retain that state.
 
 ### Copy Constructor
 
@@ -70,7 +103,9 @@ Calls close; pending operations still require terminal observation.
 ### Receive Request
 
 ```cpp
-vix::Result<vix::network::Operation<Request>> receive_request(vix::network::OperationOptions = {}, std::optional<vix::Deadline> idle_deadline = {});
+[[nodiscard]] vix::Result<vix::network::Operation<Request>> receive_request(
+    vix::network::OperationOptions = {},
+    std::optional<vix::Deadline> idle_deadline = {});
 ```
 
 Buffers one complete request. Optional idle deadline only applies until its first byte; the operation has a finite 30-second cap.
@@ -78,7 +113,9 @@ Buffers one complete request. Optional idle deadline only applies until its firs
 ### Send Response
 
 ```cpp
-vix::Result<vix::network::Operation<void>> send_response(const Response &, vix::network::OperationOptions = {}, bool close_after_response = false);
+[[nodiscard]] vix::Result<vix::network::Operation<void>> send_response(
+    const Response &, vix::network::OperationOptions = {},
+    bool close_after_response = false);
 ```
 
 Requires completed request. Snapshots buffered response; may return to ready phase or close.
@@ -86,7 +123,9 @@ Requires completed request. Snapshots buffered response; may return to ready pha
 ### Receive Request Head
 
 ```cpp
-vix::Result<vix::network::Operation<StreamRequestHead>> receive_request_head(vix::network::OperationOptions = {}, std::optional<vix::Deadline> idle_deadline = {});
+[[nodiscard]] vix::Result<vix::network::Operation<StreamRequestHead>>
+receive_request_head(vix::network::OperationOptions = {},
+                     std::optional<vix::Deadline> idle_deadline = {});
 ```
 
 Yields parsed head before body; use read_request_body until end before replying.
@@ -94,7 +133,9 @@ Yields parsed head before body; use read_request_body until end before replying.
 ### Read Request Body
 
 ```cpp
-vix::Result<vix::network::Operation<StreamBodyChunk>> read_request_body(std::span<std::byte>, vix::network::OperationOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<StreamBodyChunk>>
+read_request_body(std::span<std::byte>,
+                  vix::network::OperationOptions = {});
 ```
 
 Requires nonempty borrowed span; processes at most 16 KiB per call. Keep storage alive to terminal completion.
@@ -102,7 +143,10 @@ Requires nonempty borrowed span; processes at most 16 KiB per call. Keep storage
 ### Begin Response
 
 ```cpp
-vix::Result<vix::network::Operation<void>> begin_response(const Response &, std::optional<std::uint64_t> body_length, vix::network::OperationOptions = {}, bool close_after_response = false);
+[[nodiscard]] vix::Result<vix::network::Operation<void>>
+begin_response(const Response &, std::optional<std::uint64_t> body_length,
+               vix::network::OperationOptions = {},
+               bool close_after_response = false);
 ```
 
 Response supplies status, reason and headers only. Known length selects Content-Length; absent length selects chunked framing.
@@ -110,7 +154,9 @@ Response supplies status, reason and headers only. Known length selects Content-
 ### Write Response Body
 
 ```cpp
-vix::Result<vix::network::Operation<void>> write_response_body(std::span<const std::byte>, vix::network::OperationOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<void>>
+write_response_body(std::span<const std::byte>,
+                    vix::network::OperationOptions = {});
 ```
 
 Requires 1..16384 input bytes and a ready stream. Copies bytes into the operation before returning; lengths and budgets are checked.
@@ -118,7 +164,8 @@ Requires 1..16384 input bytes and a ready stream. Copies bytes into the operatio
 ### Finish Response
 
 ```cpp
-vix::Result<vix::network::Operation<void>> finish_response(vix::network::OperationOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<void>>
+finish_response(vix::network::OperationOptions = {});
 ```
 
 Completes declared length or final chunk. A short fixed body fails and retires the session.
@@ -141,16 +188,28 @@ Retires the persistent session and transport.
 
 ## Lifecycle and ownership
 
-The session owns its transport. Operations are lazy and report a `Result` during preparation and a `Completion` when run. The Network provider must outlive active operations. Close or destruction releases the handle; neither proves that the remote application processed a response. Do not move or destroy the same public handle concurrently with another call without synchronization.
+A successful [`accept_persistent()`](/docs/reference/http/functions/accept_persistent/) or [`https_handshake_persistent()`](/docs/reference/http/functions/https_handshake_persistent/) completion yields a session owning its transport. The phase sequence is: ready for request, receiving request, ready for response, sending response, then ready for another request or closed. Streaming reception separates the request head from its body; the body must be read to `StreamBodyChunk::end` before responding. Streaming response construction proceeds through `begin_response()`, zero or more `write_response_body()` calls, and `finish_response()`. Failure or cancellation retires the session rather than restoring the previous phase.
+
+Each receive or send operation has a finite 30-second default deadline, shortened by an earlier caller deadline. An optional idle deadline applies only until the first request byte; it does not replace the full operation deadline. `read_request_body()` borrows a nonempty span and may write to it until the operation completes. `write_response_body()` copies 1 to 16384 input bytes before returning its lazy operation. Keep the provider available for active operations and keep a started operation's awaiter alive through completion. Coordinate moving, closing, or destroying the same public handle with other access. `close()` releases the transport; it does not prove that a peer processed the response.
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+Given an accepted `PersistentServerSession session`, inspect readiness before starting the next serial request:
+
+```cpp
+if (session.ready_for_request())
+{
+    auto prepared = session.receive_request();
+    // Check prepared, then await its operation before starting a response.
+}
+```
+
+Do not begin a second exchange until the preceding response has completed. See [persistence and streaming](/docs/domains/http/persistence-and-streaming/).
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L142): public definition.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): validation and operation behavior.
 
 ## Related documentation
 

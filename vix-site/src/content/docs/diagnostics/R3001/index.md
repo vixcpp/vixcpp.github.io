@@ -1,4 +1,4 @@
-# R3001 — Data race
+# R3001: Data race
 
 `runtime.thread_data_race` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -33,6 +33,21 @@ int main()
 }
 ```
 
+With the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64, `vix run R3001.cpp --tsan` returned status 66 and printed:
+
+```console
+Compiling R3001...
+Compiling R3001 0.69s
+error[R3001]: data race
+  --> R3001.cpp:12
+  = related (conflicting access)
+  --> R3001.cpp:10
+  = related (thread creation)
+  --> ../sysdeps/nptl/libc_start_call_main.h:58
+```
+
+Compilation times and sanitizer report locations can vary across toolchains and runs. A sanitizer result is evidence for this execution, not a proof that every defect will be detected.
+
 ## What to check
 
 For this counter, include `<atomic>` and use `std::atomic<int> value{0};` with atomic increments, or guard all accesses with the same mutex. Atomic counters do not repair every shared-state protocol.
@@ -48,7 +63,7 @@ The catalog also records: TSan availability depends on host. When the evidence i
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L55)
-- [`src/diagnostics/SanitizerDiagnostic.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L104)
+- [`src/diagnostics/SanitizerDiagnostic.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L104)
 
 <a id="related-diagnostics"></a>
 

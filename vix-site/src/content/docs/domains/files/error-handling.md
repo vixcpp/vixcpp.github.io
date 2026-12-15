@@ -211,3 +211,13 @@ Heap exhaustion is also outside the ordinary Files error model. Allocations guar
 Choose an appropriate `ReadLimit` for whole-file reads and use caller-provided buffers for large or unpredictable inputs. See [Memory and performance](/docs/domains/files/memory-and-performance/) for the costs and limits of these approaches.
 
 The two complete programs on this page compiled and ran against the documented source on Linux x86-64 and through the installed native CLI. The application error helper was inspected but was not run independently. Native behavior on other platforms requires separate validation.
+
+## Source code
+
+- [Errors.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp) defines the Files error identities.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) translate native failures.
+
+## Related documentation
+
+- [Files error reference](/docs/reference/files/errors/) lists each identity.
+- [Results and errors](/docs/standard/results-errors/) explains the shared Standard model.

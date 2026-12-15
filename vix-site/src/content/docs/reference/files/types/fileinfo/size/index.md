@@ -7,7 +7,7 @@ Declared in `<vix/files/FileInfo.hpp>`
 ```cpp
 [[nodiscard]] const std::optional<std::uint64_t> &size() const noexcept
 {
-return size_;
+    return size_;
 }
 ```
 
@@ -21,9 +21,25 @@ An absent size does not mean the file is empty.
 
 The returned reference is valid while the FileInfo object remains alive and unchanged.
 
+It becomes unsuitable to retain across assignment or destruction of the same object. `info()` currently supplies size for regular files when available; the stored value is an observation and can become stale immediately. A manually constructed `FileInfo` can contain any optional size value.
+
+## Example
+
+Given a `FileInfo metadata`:
+
+```cpp
+if (const auto& size = metadata.size())
+{
+    std::uint64_t bytes = *size;
+    // Use the recorded byte count.
+}
+```
+
+Include `<cstdint>` for this fragment.
+
 ## Source code
 
-- [FileInfo.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L182)
+- [FileInfo.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L182)
 
 ## Related documentation
 

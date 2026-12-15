@@ -68,8 +68,8 @@ Concurrent request and observation are coordinated through shared state. Indepen
 
 ## Source code
 
-- [Completion.hpp — terminal outcomes and payload access](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp)
-- [Cancellation.hpp — shared request state and callback registration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp)
+- [Completion.hpp: terminal outcomes and payload access](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp)
+- [Cancellation.hpp: shared request state and callback registration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp)
 
 ## Related documentation
 

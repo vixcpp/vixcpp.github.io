@@ -37,10 +37,12 @@ The explicit observation makes this output deterministic. A call to `remaining()
 
 ## Source code
 
-- [Duration.hpp — interval construction and checked arithmetic](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Duration.hpp)
-- [MonotonicClock.hpp and MonotonicInstant.hpp — steady observations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/MonotonicClock.hpp)
-- [WallClock.hpp and WallInstant.hpp — system-clock observations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/WallClock.hpp)
-- [Deadline.hpp — monotonic boundaries](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Deadline.hpp)
+- [Duration.hpp: interval construction and checked arithmetic](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Duration.hpp)
+- [MonotonicClock.hpp: steady clock](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/MonotonicClock.hpp)
+- [MonotonicInstant.hpp: steady instant value](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/MonotonicInstant.hpp)
+- [WallClock.hpp: system clock](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/WallClock.hpp)
+- [WallInstant.hpp: calendar instant value](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/WallInstant.hpp)
+- [Deadline.hpp: monotonic boundaries](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Deadline.hpp)
 
 ## Related documentation
 

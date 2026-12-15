@@ -3,27 +3,32 @@
 **Header:** `<vix/http/Https.hpp>` · **Namespace:** `vix::http`
 
 ```cpp
-vix::Result<vix::network::Operation<HttpsServerSession>> https_handshake(vix::network::Provider &, vix::network::TcpConnection &&, const vix::tls::TlsServerConfig &, ServerOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<HttpsServerSession>>
+https_handshake(vix::network::Provider &, vix::network::TcpConnection &&,
+                const vix::tls::TlsServerConfig &, ServerOptions = {});
 ```
 
-Claims an already accepted matching-provider TCP connection when preparation succeeds, completes TLS negotiation and returns one-request HTTPS session.
+## Parameters and outcome
 
-## Parameters and outcomes
+`connection` must be an accepted TCP connection owned by `provider`. The preparation step checks provider identity and copies `tls` and `options`. If preparation fails, the caller retains the connection. On success, ownership transfers into a lazy operation and the moved-from connection must not be used. Awaiting the operation performs a server-side TLS handshake and returns a one-request [`HttpsServerSession`](/docs/reference/http/types/httpsserversession/) only after negotiation succeeds. The effective deadline is the earlier of the caller deadline and 30 seconds from preparation.
 
-`provider` must own the already accepted rvalue `connection`; `tls` supplies the server certificate/key context, while `options` supplies admission cancellation/deadline and budgets. Preparation rejects a mismatched provider and leaves the connection with the caller on failure. A successfully returned lazy operation takes the connection; do not use the moved-from handle. Its started handshake returns a one-request `HttpsServerSession` only after TLS negotiation succeeds. The effective absolute deadline is at most 30 seconds, shortened by an earlier caller deadline. Server-side handshake does not authenticate a client with this public TLS API.
+## Ownership and lifetime
 
-## Ownership and limitations
-
-Client request values are validated and copied before the operation is returned. Session operations retain their state until terminal completion. Providers and accepted connections follow the Network ownership rules. The caller must not destroy a started operation's awaiter before completion. A deadline or cancellation can leave a remote exchange partially transmitted; do not blindly retry side-effecting requests.
+The operation owns the transferred TCP connection; the completed session owns its TLS channel and underlying transport. Handshake failure, cancellation, or deadline expiry retires the transferred transport. This server-side interface does not authenticate clients. Do not destroy a started operation awaiter before completion.
 
 ## Example
 
-See the [complete HTTP exchange](/docs/domains/http/getting-started/) and [sessions and execution](/docs/domains/http/sessions-and-execution/).
+Here `connection` was already accepted from `provider`. After successful preparation it is moved from; on preparation failure it remains with the caller. The fragment requires `<utility>` for `std::move`.
+
+```cpp
+auto pending = vix::http::https_handshake(
+    provider, std::move(connection), server_config);
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp#L51): public declaration.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): operation preparation and completion.
 
 ## Related documentation
 

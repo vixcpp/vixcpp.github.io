@@ -1,4 +1,4 @@
-# G0000 — Acquisition diagnostic
+# G0000: Acquisition diagnostic
 
 `registry.unrecognized` is a registry diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,7 @@ Use the original message, retained domain issue code and backend evidence to det
 
 ## Example
 
-```text
-A Vix.cpp-owned Registry operation failure outside RegistryDirectoryIssue adaptation.
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
+If an acquisition operation cannot load its active Registry runtime configuration, the current CLI reports `G0000` with an explanatory message. The code by itself does not establish whether the cause is an unavailable endpoint, rejected metadata, or invalid local configuration. Read the retained message and notes before changing the package requirement.
 
 ## What to check
 
@@ -37,7 +33,7 @@ The catalog also records: does not imply a Git failure. When the evidence is wea
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L40)
-- [`src/project/native/NativePackageInstallCommand.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp#L169)
+- [`src/project/native/NativePackageInstallCommand.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp#L169)
 
 <a id="related-diagnostics"></a>
 

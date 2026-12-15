@@ -61,7 +61,7 @@ const found = [];
 for (const file of await walk(chapters)) {
   const markdown = await readFile(file, 'utf8');
   if (/\/home\/|\/tmp\/|localhost|std::cout|std::cin|<iostream>|TODO|FIXME/.test(markdown)) errors.push(`nonportable public content: ${file}`);
-  const match = markdown.match(/\*\*src\/main\.cpp\*\*\n\n```cpp\n([\s\S]*?)\n```\n\n```console\n([\s\S]*?)\n```/);
+  const match = markdown.match(/\*\*(?:src\/)?main\.cpp\*\*\n\n```cpp\n([\s\S]*?)\n```\n\n```console\n([\s\S]*?)\n```/);
   if (match) found.push({ page: file.slice(chapters.length + 1), sha256: sha(match[1]), transcriptSha256: sha(match[2]) });
 }
 const started = await readFile(join(chapters, 'getting-started.md'), 'utf8');

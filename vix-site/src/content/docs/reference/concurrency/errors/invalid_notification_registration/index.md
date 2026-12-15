@@ -18,10 +18,25 @@ For example, take_registration() fails when the work was already ready or the re
 
 Messages may add human context, but the identity is the programmatic condition. This is a C++ runtime error identity, not a Toolchain diagnostic code.
 
+## Example
+
+An empty registration has no callback to wait for:
+
+```cpp
+vix::concurrency::NotificationRegistration registration;
+auto waited = registration.wait();
+
+if (!waited && waited.error().identity() ==
+                   vix::concurrency::errors::invalid_notification_registration)
+{
+    // Retain a registration obtained from ReadySubscription instead.
+}
+```
+
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

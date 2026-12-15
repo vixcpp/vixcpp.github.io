@@ -51,3 +51,13 @@ The current implementation has known defects in `copy_file()` and `remove_tree()
 Start with [Getting started](/docs/domains/files/getting-started/) to write and read a file. The [Paths](/docs/domains/files/paths/), [Resource ownership](/docs/domains/files/resource-ownership/) and [Error handling](/docs/domains/files/error-handling/) pages describe the concepts shared by the rest of the domain.
 
 For resource-sensitive applications, see [Streaming I/O](/docs/domains/files/streaming-io/) and [Memory and performance](/docs/domains/files/memory-and-performance/). Consult [Platform support](/docs/domains/files/platform-support/) when selecting a deployment target, and the [API reference](/docs/domains/files/api-reference/) for public types and function signatures.
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) is the public umbrella header.
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) contains shared logic; [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native operations.
+
+## Related documentation
+
+- [Getting started](/docs/domains/files/getting-started/) introduces a complete program.
+- [Files API reference](/docs/reference/files/) documents each public identity.

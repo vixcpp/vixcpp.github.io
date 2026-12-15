@@ -1,4 +1,4 @@
-# B1001 — Missing CMakeLists.txt
+# B1001: Missing CMakeLists.txt
 
 `build.missing_cmake_lists` is a build diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -20,7 +20,7 @@ The requested external CMake project root is wrong or incomplete.
 CMake Error: The source directory "/example/project" does not appear to contain CMakeLists.txt.
 ```
 
-This is a representative input or fixture, not a transcript of a successful external operation.
+This illustrates the CMake evidence required for the classification. The path is illustrative, not output from a live project.
 
 ## What to check
 
@@ -36,8 +36,8 @@ The catalog also records: applies to external or compatibility CMake routes. Whe
 
 ## Source code
 
-- [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L58)
-- [`src/errors/build/CMakeBuildErrors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1545)
+- [Catalog.hpp, line 58](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L58) declares the CMake-specific identity.
+- [`src/errors/build/CMakeBuildErrors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1545)
 
 <a id="related-diagnostics"></a>
 

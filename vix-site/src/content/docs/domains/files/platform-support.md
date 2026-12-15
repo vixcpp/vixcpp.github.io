@@ -94,17 +94,17 @@ The domain operates on filesystem paths available to the process. It does not re
 
 Choose an application storage location using the facilities of the Android application environment. A path accessible to a native executable launched during development may not be accessible to an installed application with different permissions. A successful build for an Android ABI is not evidence that the application has the storage access it needs.
 
-The domain includes an Android public-consumer test as well as the common functional test. The consumer test constructs a UTF-8 path containing non-ASCII characters and verifies its round trip through `to_utf8()`. It does not validate Android storage permissions or exercise every filesystem operation.
+Android runtime behavior has not been validated for this source revision. In particular, construction support does not establish access to a deployed application's storage locations.
 
 ## WASI Preview 2
 
 WASI is a capability-based execution environment. The POSIX-looking filesystem calls used by Files are mapped by wasi-libc to the resources made available by the host. A guest path that begins with `/` does not imply access to the host's root filesystem.
 
-The Files build requires the `wasm32-wasip2` compiler target. The domain's WASI test fixture expects wasi-sdk 34.0 in its configuration instructions and requires a `WASMTIME_EXECUTABLE` when tests are enabled. It registers a capability test and the common functional test, each with an explicitly preopened directory mapped to `/workspace`.
+The Files build requires the `wasm32-wasip2` compiler target. The host must grant access to the paths an application needs; a preopened directory is one way a WASI host can provide such access.
 
 A path constructed successfully inside a guest program may still fail to open because the host has not granted the necessary capability. The POSIX error translation maps `ENOTCAPABLE` to `errors::permission_denied` when that native error constant is available, and also translates `EACCES` and `EPERM` to the same identity.
 
-The capability fixture exercises creation, reading, writing, synchronization, metadata, directory iteration, renaming and removal within its preopened directory. It also expects a permission error for access outside the granted directory. These are the assertions present in the source fixture; they are not results of a WASI execution performed during this documentation audit.
+The WASI provider has not been executed for this source revision. Its source-level capability mapping does not establish that every operation succeeds under every host configuration.
 
 Host grants and runtime behavior determine which filesystem operations can succeed. Files does not create those grants or provide a second isolation mechanism of its own.
 
@@ -116,7 +116,7 @@ The POSIX provider obtains the modification timestamp from `st_mtimespec` on mac
 
 `File::seek()` accepts a signed 64-bit offset and returns an unsigned 64-bit position on success. The POSIX provider converts the offset to native `off_t`; Windows passes it to `_lseeki64()`. Support for every possible public offset is not guaranteed. The native offset type, filesystem maximum size and operating-system restrictions can impose narrower bounds.
 
-Files larger than 4 GiB and sparse-file positioning were exercised on Linux x86-64 during the audit. This is not a validation of large-file behavior on every target. Files exposes logical file size, not physical disk allocation or a portable sparse-file management interface.
+Large-file and sparse-file positioning were exercised on Linux x86-64. Large-file behavior remains unverified on the other configured targets. Files exposes logical file size, not physical disk allocation or a portable sparse-file management interface.
 
 ## Errors and native behavior
 
@@ -138,19 +138,29 @@ Files is synchronous on every configured provider. None of these targets adds a 
 
 ## Validation scope
 
-The following records the evidence from the Files documentation audit of the supplied source snapshot. It is not a substitute for the release's platform qualification matrix.
+This table separates source availability from execution established for the audited revision. It is not a release qualification matrix.
 
-| Target | Evidence available in this audit |
+| Target | Validation status |
 | --- | --- |
-| Linux x86-64 | POSIX library compiled with GCC 13.3; registered Files test and 30 chapter programs passed; targeted copy and removal probe executed |
-| Other Linux architectures | Provider configured; no native execution established here |
-| macOS | Shared provider and Apple-specific timestamp branch inspected; no native execution established here |
-| Windows | Windows provider inspected; no native execution established here |
-| Android | Target checks and public-consumer fixture inspected; no Android device or emulator execution established here |
-| WASI Preview 2 | Target checks and capability fixture inspected; no WASI execution established here |
+| Linux x86-64 | Provider built and ordinary Files operations executed with the installed CLI; known copy and removal defects remain. |
+| Other Linux architectures | Provider configured; native execution unverified. |
+| macOS | Provider configured; native execution unverified. |
+| Windows | Provider configured; native execution unverified. |
+| Android | Target configured for the listed ABIs and API levels; device execution unverified. |
+| WASI Preview 2 | Target configured; host execution unverified. |
 
-The installed native CLI ran all 30 complete chapter programs on Linux, but it reports a different development revision from the source audited here. The common functional test passed against the audited source. The Android public-consumer fixture was inspected but not run on an Android target. Linux execution does not validate Android or Windows behavior.
+The installed native CLI has a different development revision from the source audited here. Linux execution does not validate Android, WASI, macOS or Windows behavior.
 
 The domain has outstanding integrity and recursive-removal defects, as well as provider-specific limitations involving native resource handling. Configured target support does not imply that those defects are absent on other systems. Consult [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) and the release's known issues before deploying destructive operations.
 
 When qualifying a new target, run the functional tests with the intended compiler and runtime, then exercise the application's actual storage locations, permissions, filename conventions, maximum file sizes and failure conditions. Cross-compilation checks the build; runtime tests establish behavior in the deployment environment.
+
+## Source code
+
+- [Files CMake configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/CMakeLists.txt) selects providers and target requirements.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native operations.
+
+## Related documentation
+
+- [Platform overview](/docs/platforms/) describes release distribution targets.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records known implementation defects.

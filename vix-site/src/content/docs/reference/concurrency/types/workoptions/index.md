@@ -2,6 +2,15 @@
 
 Declared in `<vix/concurrency/ExecutionResource.hpp>`. Optional constraint supplied with work.
 
+## Public declaration
+
+```cpp
+struct WorkOptions
+{
+    std::optional<Deadline> deadline{};
+};
+```
+
 ## Contract
 
 A null deadline imposes no time boundary. The deadline uses the process-local monotonic clock. It is checked at admission and monitored afterward; it does not forcibly interrupt running C++ code.
@@ -22,12 +31,17 @@ An absolute `vix::Deadline`; expired admission returns [`deadline_expired`](/doc
 
 ## Example
 
-See [the complete program](/docs/domains/concurrency/getting-started/) and [execution model](/docs/domains/concurrency/execution-model/) for locally executed examples and lifecycle rules.
+```cpp
+vix::concurrency::WorkOptions options;
+options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
+```
+
+Pass `options` to `ExecutionResource::submit()` before the callable. Expiration does not stop a running callable unless it cooperates with cancellation. See the [execution model](/docs/domains/concurrency/execution-model/).
 
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

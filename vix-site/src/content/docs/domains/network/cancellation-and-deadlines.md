@@ -6,31 +6,7 @@ The engine arbitrates a native outcome, cancellation and deadline into one termi
 
 This complete program starts an accept with a short deadline and no connecting peer, then a second accept with an already cancelled token. Each outcome is handled as a completion. It also verifies that provider shutdown is refused while the listener remains open.
 
-```text
-network-timeout/
-├── vix.toml
-└── src/
-    └── main.cpp
-```
-
-**vix.toml**
-
-```toml
-format = 1
-
-[project]
-name = "network-timeout"
-
-[[targets]]
-name = "network-timeout"
-kind = "executable"
-sources = ["src/main.cpp"]
-
-[targets.sdk]
-private = ["Network"]
-```
-
-**src/main.cpp**
+Save the program as `main.cpp` in an empty working directory:
 
 ```cpp
 #include <vix/Cancellation.hpp>
@@ -92,19 +68,18 @@ int main()
 ```
 
 ```console
-$ vix build --quiet
-$ vix run network-timeout --quiet --diagnostics=off
+$ vix main.cpp
 accept timed out: true cancelled: true provider held: true
 ```
 
-The transcript records the tested Linux result, not a universal 30 ms wake-up guarantee. A caller should choose a deadline based on its own requirements and still handle a successful accept if a peer arrives as expiry races. The pre-cancelled accept returned a `Cancelled` completion. The subsequent `provider.shutdown()` failure is [`provider_in_use`](/docs/reference/network/errors/provider_in_use/); after `listener.close()`, shutdown succeeds. A `CancellationSource` can instead request cancellation through a token, including from another thread, but a cooperative provider must still be driven by its owner to observe it.
+The transcript records the tested Linux result, not a universal 30 ms wake-up guarantee. An uncached direct run may also print compilation progress to stderr. A caller should choose a deadline based on its own requirements and still handle a successful accept if a peer arrives as expiry races. The pre-cancelled accept returned a `Cancelled` completion. The subsequent `provider.shutdown()` failure is [`provider_in_use`](/docs/reference/network/errors/provider_in_use/); after `listener.close()`, shutdown succeeds. A `CancellationSource` can instead request cancellation through a token, including from another thread, but a cooperative provider must still be driven by its owner to observe it.
 
 ## Source code
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp) — launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp) — stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp) — connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp) — readiness, deadlines, continuations and shutdown.
+- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
+- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
+- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
+- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
 
 ## Related documentation
 

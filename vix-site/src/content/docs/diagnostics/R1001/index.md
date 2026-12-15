@@ -1,4 +1,4 @@
-# R1001 — Null pointer access
+# R1001: Null pointer access
 
 `runtime.null_pointer_access` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -24,6 +24,16 @@ int main()
 }
 ```
 
+With the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64, `vix run R1001.cpp --ubsan` returned status 1 and printed:
+
+```console
+Compiling R1001 0.10s
+error[R1001]: null pointer access
+  --> R1001.cpp:4:13
+```
+
+Compilation times and sanitizer report locations can vary across toolchains and runs. A sanitizer result is evidence for this execution, not a proof that every defect will be detected.
+
 ## What to check
 
 Establish a valid object before access: `int value = 1; int* pointer = &value; return *pointer;`. If null is a valid input, check it explicitly and handle that case.
@@ -39,7 +49,7 @@ The catalog also records: SIGSEGV alone is insufficient. When the evidence is we
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L64)
-- [`src/diagnostics/SanitizerDiagnostic.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L87)
+- [`src/diagnostics/SanitizerDiagnostic.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L87)
 
 <a id="related-diagnostics"></a>
 

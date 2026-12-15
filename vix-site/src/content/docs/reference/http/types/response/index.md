@@ -7,7 +7,15 @@ Owned response data. Default HTTP/1.1, status 200 and reason OK; status is proto
 ## Public declaration and members
 
 ```cpp
-struct Response;
+struct Response
+{
+    std::string version{"HTTP/1.1"};
+    unsigned status_code{200};
+    std::string reason{"OK"};
+    std::vector<HeaderField> headers;
+    std::vector<std::byte> body;
+    std::vector<HeaderField> trailers;
+};
 ```
 
 | Member | Contract |
@@ -69,16 +77,24 @@ Parsed response trailers may be returned; public response serialization does not
 
 ## Ownership and validation
 
-The value owns its strings and vectors. Copying duplicates those values; moving transfers their storage. Fields remain writable until a public operation validates and snapshots them. A successful factory or C++ construction does not alone establish valid HTTP wire syntax. References, spans and iterators into a member vector follow ordinary C++ container invalidation rules.
+`Response` owns its strings, headers, body bytes, and trailers. Copying duplicates these values; moving transfers them. Construction and mutation do not validate wire syntax. An outgoing operation validates and snapshots the response before returning; the original may then be edited or destroyed. References and iterators into its vectors obey ordinary C++ invalidation rules.
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+For a successful response with no content:
+
+```cpp
+vix::http::Response response;
+response.status_code = 204;
+response.reason = "No Content";
+```
+
+The body remains empty. A 204 response cannot carry a message body; see [message framing](/docs/domains/http/framing-and-limits/).
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L45): public definition.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): validation and operation behavior.
 
 ## Related documentation
 

@@ -1,11 +1,42 @@
 # vix::Error
 
-Declared in `<vix/Error.hpp>`.
+**Header:** `<vix/Error.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
 ```cpp
-class Error;
+class Error
+{
+public:
+    struct Context
+    {
+        std::string key;
+        std::string value;
+    };
+
+    Error() = delete;
+    explicit Error(ErrorIdentity identity) noexcept;
+    Error(ErrorIdentity identity, std::string message);
+    Error(ErrorIdentity identity, Error cause);
+    Error(ErrorIdentity identity, std::string message, Error cause);
+    Error(const Error& other);
+    Error(Error&&) noexcept = default;
+    Error& operator=(const Error& other);
+    Error& operator=(Error&&) noexcept = default;
+    ~Error() = default;
+
+    [[nodiscard]] constexpr const ErrorIdentity& identity() const noexcept;
+    [[nodiscard]] std::string_view message() const noexcept;
+    [[nodiscard]] bool has_message() const noexcept;
+    [[nodiscard]] const Error* cause() const noexcept;
+    [[nodiscard]] bool has_cause() const noexcept;
+    [[nodiscard]] std::span<const Context> contexts() const noexcept;
+    [[nodiscard]] Error with_context(Context context) const&;
+    [[nodiscard]] Error with_context(Context context) &&;
+
+private:
+    // Representation and inline definitions omitted from this excerpt.
+};
 ```
 
 An owned diagnostic value for a recoverable operation failure.
@@ -27,27 +58,43 @@ An error always has an identity. Message and context strings are owned; returned
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `Error(ErrorIdentity); Error(ErrorIdentity, std::string); Error(ErrorIdentity, Error); Error(ErrorIdentity, std::string, Error)` — Construct with identity, optional message, and optional nested cause. |
-| [`copy_move`](#copy-move) | `Error(const Error&); Error(Error&&); Error& operator=(const Error&); Error& operator=(Error&&)` — Copy or move an error and its diagnostic data. |
-| [`identity`](#identity) | `const ErrorIdentity& identity() const noexcept` — Stable domain and code. |
-| [`message`](#message) | `std::string_view message() const noexcept` — Borrow the diagnostic message; it may be empty. |
-| [`has_message`](#has-message) | `bool has_message() const noexcept` — Whether a nonempty message exists. |
-| [`cause`](#cause) | `const Error* cause() const noexcept` — Pointer to immutable cause, or null. |
-| [`has_cause`](#has-cause) | `bool has_cause() const noexcept` — Whether a nested cause exists. |
-| [`contexts`](#contexts) | `std::span<const Context> contexts() const noexcept` — Borrow the ordered context records. |
-| [`with_context`](#with-context) | `Error with_context(Context) const&; Error with_context(Context) &&` — Return an enriched error without changing its identity. |
+| [`construction`](#construction) | Construct with identity, optional message, and optional nested cause. |
+| [`copy_move`](#copy-move) | Copy or move an error and its diagnostic data. |
+| [`identity`](#identity) | `const ErrorIdentity& identity() const noexcept`: Stable domain and code. |
+| [`message`](#message) | `std::string_view message() const noexcept`: Borrow the diagnostic message; it may be empty. |
+| [`has_message`](#has-message) | `bool has_message() const noexcept`: Whether a nonempty message exists. |
+| [`cause`](#cause) | `const Error* cause() const noexcept`: Pointer to immutable cause, or null. |
+| [`has_cause`](#has-cause) | `bool has_cause() const noexcept`: Whether a nested cause exists. |
+| [`contexts`](#contexts) | `std::span<const Context> contexts() const noexcept`: Borrow the ordered context records. |
+| [`with_context`](#with-context) | Return an enriched error without changing its identity; the lvalue overload copies this error, the rvalue overload consumes it. |
 
 ## Member contracts
 
 ### Construction
 
-`Error(ErrorIdentity); Error(ErrorIdentity, std::string); Error(ErrorIdentity, Error); Error(ErrorIdentity, std::string, Error)`
+```cpp
+explicit Error(ErrorIdentity identity) noexcept;
+
+Error(ErrorIdentity identity, std::string message);
+
+Error(ErrorIdentity identity, Error cause);
+
+Error(ErrorIdentity identity, std::string message, Error cause);
+```
 
 Construct with identity, optional message, and optional nested cause.
 
 ### Copy Move
 
-`Error(const Error&); Error(Error&&); Error& operator=(const Error&); Error& operator=(Error&&)`
+```cpp
+Error(const Error &other);
+
+Error(Error &&) noexcept = default;
+
+Error &operator=(const Error &other);
+
+Error &operator=(Error &&) noexcept = default;
+```
 
 Copy or move an error and its diagnostic data.
 
@@ -89,7 +136,11 @@ Borrow the ordered context records.
 
 ### With Context
 
-`Error with_context(Context) const&; Error with_context(Context) &&`
+```cpp
+[[nodiscard]] Error with_context(Context context) const &;
+
+[[nodiscard]] Error with_context(Context context) &&;
+```
 
 Return an enriched error without changing its identity.
 
@@ -104,11 +155,24 @@ Destroy owned message and contexts and release shared cause ownership.
 
 ## Example
 
-For a complete compiled example, see [the results and errors chapter](/docs/standard/results-errors/).
+```cpp
+constexpr auto unavailable =
+    vix::ErrorIdentity::define<"example.operation">(1);
+
+const vix::Error failure(unavailable, "operation unavailable");
+const auto detailed = failure.with_context({"operation", "read"});
+
+if (detailed.identity() == unavailable)
+{
+    // Handle the stable identity; display message and context as diagnostics.
+}
+```
+
+For a complete program, see [results and errors](/docs/standard/results-errors/).
 
 ## Source code
 
-- [Error.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp)
+- [Error.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp#L95)
 
 ## Related documentation
 

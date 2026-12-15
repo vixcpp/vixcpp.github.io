@@ -6,16 +6,29 @@
 inline constexpr auto unsupported_message = vix::ErrorIdentity::define<"vix.http">(13);
 ```
 
-A valid-looking message asks for a protocol capability this API does not implement. Compare a returned `vix::Error::identity()` with this value when the HTTP layer reports a failure. This runtime value is distinct from a Vix Toolchain diagnostic or an HTTP status code. A lower Network or TLS failure can propagate with its original identity; handle the actual error rather than assuming every failed exchange has a `vix.http` identity.
+A message requests a protocol capability outside this API, such as an unsupported HTTP version, CONNECT tunneling, or a connection upgrade. The exact unsupported condition depends on the operation and is described by the returned error message.
+
+Compare this identity with [`vix::Error::identity()`](/docs/reference/standard/types/error/) after checking that a result contains an error.
 
 ## Handling
 
-Preserve the error message and context while retiring any failed or cancelled session. For an incomplete exchange, the caller cannot infer that the peer received no bytes. See [errors and troubleshooting](/docs/domains/http/errors-and-troubleshooting/).
+Choose a supported message form or another implementation for the required capability. An unsupported response prepared locally can be revised before submission. A persistent session that has received an unsupported request must follow its documented terminal-failure handling.
+
+## Example
+
+In this fragment, `error` is a `const vix::Error&` obtained from an unsuccessful HTTP operation.
+
+```cpp
+if (error.identity() == vix::http::unsupported_message)
+{
+    // Use a supported protocol operation; do not reinterpret the message.
+}
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L23): supported interface.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): validation and operation behavior.
 
 ## Related documentation
 

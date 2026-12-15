@@ -18,10 +18,26 @@ Outstanding accepted notifications are bounded by the resource work capacity.
 
 Messages may add human context, but the identity is the programmatic condition. This is a C++ runtime error identity, not a Toolchain diagnostic code.
 
+## Example
+
+Treat a rejected notification as an admission failure:
+
+```cpp
+auto subscribed = handle.on_ready([] {});
+
+if (!subscribed && subscribed.error().identity() ==
+                       vix::concurrency::errors::notification_capacity_exhausted)
+{
+    // Limit outstanding notification obligations before trying again.
+}
+```
+
+The work item may still complete; this failure concerns only the callback registration.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

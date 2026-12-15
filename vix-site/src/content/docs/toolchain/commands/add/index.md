@@ -168,15 +168,15 @@ Resolution and validation errors normally leave `vix.toml` and `vix.lock` unchan
 
 ## Source code
 
-- [AddCommand.cpp — Command entry and dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/AddCommand.cpp)
-- [PackageCommandRuntime.cpp — Public parsing, Registry configuration, and requirement inference](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
-- [NativeDependencyMutation.cpp — Graph resolution and manifest/lock publication](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDependencyMutation.cpp)
-- [Resolver.cpp — Version and Git revision selection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Resolver.cpp)
-- [Lockfile.cpp — Resolved lockfile construction and validation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Lockfile.cpp)
-- [RegistryMetadataSource.cpp — Signed Registry metadata verification](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/RegistryMetadataSource.cpp)
-- [GitPackageMetadataSource.cpp — Git revision and package metadata](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/GitPackageMetadataSource.cpp)
-- [PackageContentAcquisition.cpp — Locked content acquisition and digest checks](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageContentAcquisition.cpp)
-- [ProjectMutation.cpp — Project-state journal, publication, and recovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/util/ProjectMutation.cpp)
+- [AddCommand.cpp: Command entry and dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/AddCommand.cpp)
+- [PackageCommandRuntime.cpp: Public parsing, Registry configuration, and requirement inference](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
+- [NativeDependencyMutation.cpp: Graph resolution and manifest/lock publication](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDependencyMutation.cpp)
+- [Resolver.cpp: Version and Git revision selection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Resolver.cpp)
+- [Lockfile.cpp: Resolved lockfile construction and validation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Lockfile.cpp)
+- [RegistryMetadataSource.cpp: Signed Registry metadata verification](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/RegistryMetadataSource.cpp)
+- [GitPackageMetadataSource.cpp: Git revision and package metadata](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/GitPackageMetadataSource.cpp)
+- [PackageContentAcquisition.cpp: Locked content acquisition and digest checks](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageContentAcquisition.cpp)
+- [ProjectMutation.cpp: Project-state journal, publication, and recovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/util/ProjectMutation.cpp)
 
 ## Related documentation
 

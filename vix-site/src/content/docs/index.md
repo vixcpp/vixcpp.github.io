@@ -2,7 +2,7 @@
 
 This is the entry point to the published Vix.cpp documentation. Use [Learn](/learn/) for a guided route through the programming model. Use the pages below for supported interfaces, command behavior, configuration formats, platform boundaries, and diagnostic identities.
 
-The published material has different levels of detail. [Files](/docs/domains/files/) has conceptual chapters and an [individual API reference](/docs/reference/files/). Other Domains and Standard have maintained guides, while their symbol-level references are still being developed. The [coverage inventory](/docs/reference/coverage/) records that distinction; unpublished drafts are not public contracts.
+The published material has different responsibilities. [Standard](/docs/standard/) and each [Domain](/docs/domains/) explain programming concepts and behavior. The [API reference](/docs/reference/) documents public symbols individually. [Specifications](/docs/specifications/) state broader contracts where they exist. The [coverage inventory](/docs/reference/coverage/) records what has been audited; unpublished drafts are not public contracts.
 
 ## Getting started and installation
 
@@ -15,7 +15,7 @@ The [Downloads](/downloads/) page lists current release artifacts. The [Toolchai
 
 ## Standard
 
-The [Standard overview](/docs/standard/) introduces the contracts shared across Domains. Read [results and errors](/docs/standard/results-errors/) for operations that can fail, [completion and cancellation](/docs/standard/completion-cancellation/) for operation lifetimes, and [time and deadlines](/docs/standard/time/) for clocks and timing constraints. [Input and output](/docs/standard/input-output/) and [arguments](/docs/standard/arguments/) cover ordinary program interaction. These are published guides; a full individual Standard API reference is not yet published.
+The [Standard overview](/docs/standard/) introduces the contracts shared across Domains. Read [results and errors](/docs/standard/results-errors/) for operations that can fail, [completion and cancellation](/docs/standard/completion-cancellation/) for operation lifetimes, and [time and deadlines](/docs/standard/time/) for clocks and timing constraints. [Input and output](/docs/standard/input-output/) and [arguments](/docs/standard/arguments/) cover ordinary program interaction. The [Standard API reference](/docs/reference/standard/) documents the audited public identities.
 
 ## Domains
 
@@ -23,14 +23,14 @@ The [Domains overview](/docs/domains/) explains how each capability uses Standar
 
 | Domain | Start here |
 | --- | --- |
-| Files | [Overview](/docs/domains/files/), [getting started](/docs/domains/files/getting-started/), and [individual API reference](/docs/reference/files/). |
-| Process | [Process overview](/docs/domains/process/). |
-| Network | [Network overview](/docs/domains/network/). |
-| Concurrency | [Concurrency overview](/docs/domains/concurrency/). |
-| TLS | [TLS overview](/docs/domains/tls/). |
-| HTTP | [HTTP overview](/docs/domains/http/). |
+| Files | [Concepts](/docs/domains/files/) and [API reference](/docs/reference/files/). |
+| Process | [Concepts](/docs/domains/process/) and [API reference](/docs/reference/process/). |
+| Network | [Concepts](/docs/domains/network/) and [API reference](/docs/reference/network/). |
+| Concurrency | [Concepts](/docs/domains/concurrency/) and [API reference](/docs/reference/concurrency/). |
+| TLS | [Concepts](/docs/domains/tls/) and [API reference](/docs/reference/tls/). |
+| HTTP | [Concepts](/docs/domains/http/) and [API reference](/docs/reference/http/). |
 
-The Files chapters cover paths, resource ownership, file and directory operations, failure effects, security considerations, and platform support. The other Domain routes currently publish overviews rather than equivalent individual references. Consult each page's stated platform and validation limits.
+Each Domain has its own execution, ownership and platform limits. Consult the relevant conceptual chapter before relying on an API reference in a concurrent, long-running or security-sensitive program.
 
 ## Toolchain and command reference
 
@@ -38,7 +38,7 @@ The [Toolchain](/docs/toolchain/) creates and operates native C++ projects. [Bui
 
 For the main development workflow, read [`vix new`](/docs/toolchain/commands/new/), [`vix init`](/docs/toolchain/commands/init/), [`vix build`](/docs/toolchain/commands/build/), [`vix run`](/docs/toolchain/commands/run/), [`vix dev`](/docs/toolchain/commands/dev/), [`vix test`](/docs/toolchain/commands/test/), and [`vix fmt`](/docs/toolchain/commands/fmt/). The [`vix add`](/docs/toolchain/commands/add/) page follows a dependency from declaration to a native build.
 
-The currently published [`vix remove`](/docs/toolchain/commands/remove/), [`vix install`](/docs/toolchain/commands/install/), and [`vix update`](/docs/toolchain/commands/update/) pages are concise guides; their expanded command references are still being prepared. Use [`vix publish`](/docs/toolchain/commands/publish/) for package publication and [`vix upgrade`](/docs/toolchain/commands/upgrade/) for the qualified upgrade path.
+Use [`vix remove`](/docs/toolchain/commands/remove/), [`vix install`](/docs/toolchain/commands/install/), and [`vix update`](/docs/toolchain/commands/update/) to manage declared dependencies. Use [`vix publish`](/docs/toolchain/commands/publish/) for package publication and [`vix upgrade`](/docs/toolchain/commands/upgrade/) for the qualified upgrade path.
 
 ## Project files and dependencies
 
@@ -53,7 +53,7 @@ The [manifest index](/docs/toolchain/manifests/) distinguishes project, package,
 
 ## API reference and diagnostics
 
-The [reference entry](/docs/reference/) describes the published API coverage. The [Files API reference](/docs/reference/files/) provides individual function, method, type, enumeration, and error pages with source links. The [coverage inventory](/docs/reference/coverage/) maps released headers and CLI surfaces to their current documentation depth; a guide is not counted as a complete symbol reference.
+The [reference entry](/docs/reference/) leads to individual function, method, type, enumeration and error pages for Standard and every published Domain. The [coverage inventory](/docs/reference/coverage/) maps audited headers and CLI surfaces to their current documentation depth.
 
 The [diagnostic index](/docs/diagnostics/) links individual identities. [Classification](/docs/diagnostics/classification/) explains how evidence maps to those identities, and [presentation](/docs/diagnostics/presentation/) describes messages, notes, and source locations.
 

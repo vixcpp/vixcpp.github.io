@@ -1,11 +1,26 @@
 # vix::CancellationSource
 
-Declared in `<vix/Cancellation.hpp>`.
+**Header:** `<vix/Cancellation.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
+Public interface excerpt; private shared state and inline method bodies are omitted.
+
 ```cpp
-class CancellationSource;
+class CancellationSource
+{
+public:
+    CancellationSource();
+    CancellationSource(const CancellationSource &) = default;
+    CancellationSource(CancellationSource &&) noexcept = default;
+    CancellationSource &operator=(const CancellationSource &) = default;
+    CancellationSource &operator=(CancellationSource &&) noexcept = default;
+    ~CancellationSource() = default;
+
+    [[nodiscard]] CancellationToken token() const noexcept;
+    [[nodiscard]] bool request_cancel() const noexcept;
+    [[nodiscard]] bool is_cancel_requested() const noexcept;
+};
 ```
 
 Authority to request cooperative cancellation.
@@ -27,16 +42,26 @@ Copies share cancellation state. Destruction alone does not request cancellation
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `CancellationSource(); copy/move constructors and assignments` — Create or share cancellation state. |
-| [`token`](#token) | `CancellationToken token() const noexcept` — Give an observer a token sharing the state. |
-| [`request_cancel`](#request-cancel) | `bool request_cancel() const noexcept` — Record the first request and invoke callbacks. Returns true only for the first request. |
-| [`is_cancel_requested`](#is-cancel-requested) | `bool is_cancel_requested() const noexcept` — Observe whether a request was recorded. |
+| [`construction`](#construction) | Default construction creates a new state; copying shares it and moving transfers this object's ownership. |
+| [`token`](#token) | `CancellationToken token() const noexcept`: Give an observer a token sharing the state. |
+| [`request_cancel`](#request-cancel) | `bool request_cancel() const noexcept`: Record the first request and invoke callbacks. Returns true only for the first request. |
+| [`is_cancel_requested`](#is-cancel-requested) | `bool is_cancel_requested() const noexcept`: Observe whether a request was recorded. |
 
 ## Member contracts
 
 ### Construction
 
-`CancellationSource(); copy/move constructors and assignments`
+```cpp
+CancellationSource();
+
+CancellationSource(const CancellationSource &) = default;
+
+CancellationSource(CancellationSource &&) noexcept = default;
+
+CancellationSource &operator=(const CancellationSource &) = default;
+
+CancellationSource &operator=(CancellationSource &&) noexcept = default;
+```
 
 Create or share cancellation state.
 
@@ -50,7 +75,7 @@ Give an observer a token sharing the state.
 
 `bool request_cancel() const noexcept`
 
-Record the first request and invoke callbacks. Returns true only for the first request.
+Record the first request and invoke callbacks synchronously on the requesting thread. Returns true only for the first request. A concurrent observer can see the request while callbacks are still running, so observing `true` does not prove callback completion or cancellation of any operation.
 
 ### Is Cancel Requested
 
@@ -69,11 +94,19 @@ Release one shared-state owner without requesting cancellation.
 
 ## Example
 
-For a complete compiled example, see [the completion and cancellation chapter](/docs/standard/completion-cancellation/).
+```cpp
+vix::CancellationSource source;
+auto token = source.token();
+
+bool first_request = source.request_cancel();
+bool observed = token.is_cancel_requested();
+```
+
+The first request returns `true`; `observed` is then `true` for this token. The request does not stop a thread or operation by itself. See [completion and cancellation](/docs/standard/completion-cancellation/).
 
 ## Source code
 
-- [Cancellation.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp)
+- [Cancellation.hpp: source declaration and shared request behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L659)
 
 ## Related documentation
 

@@ -12,9 +12,16 @@ async function walk(dir) {
       const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
       for (const id of ids.filter((id, index) => ids.indexOf(id) !== index))
         broken.push(`${relative(out, path)} -> duplicate anchor #${id}`);
+      const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+      if (!title?.trim() || /(?:`|\*\*)/.test(title))
+        broken.push(`${relative(out, path)} -> missing title or Markdown formatting in HTML title`);
+      if (!/<h1(?:\s|>)/.test(html))
+        broken.push(`${relative(out, path)} -> missing primary heading`);
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
       if (!canonical || !canonical[1].startsWith('https://vixcpp.com/'))
         broken.push(`${relative(out, path)} -> invalid canonical URL`);
+      for (const match of html.matchAll(/(?:href|src)="(https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/[^\"]*)?)"/gi))
+        broken.push(`${relative(out, path)} -> local-only navigation URL ${match[1]}`);
       for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
         const url = match[1].split(/[?#]/, 1)[0];
         const target = join(out, decodeURIComponent(url));

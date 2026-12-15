@@ -12,15 +12,33 @@ On the current POSIX provider, a **relative** child working directory combined w
 
 A [`ProcessSpec`](/docs/reference/process/types/processspec/) starts with no added arguments. Every `add_argument()` stores one UTF-8 value, including an empty string or one containing spaces, quotes or backslashes. Embedded NUL and invalid UTF-8 are rejected. The caller's string view can expire after the call. The configured executable is placed in the child's program-name position; added arguments follow it. Operating-system command-line size limits still apply; the Windows provider explicitly rejects a command line of 32767 UTF-16 code units or more.
 
+When an executable name should be resolved through the effective child `PATH`, configure it as a name and add each argument separately. This fragment prepares a specification; `spawn()` performs the lookup and launch later:
+
+```cpp
+auto executable = vix::process::Executable::search_path("worker");
+if (!executable)
+{
+    return;
+}
+
+vix::process::ProcessSpec spec(executable.take());
+if (!spec.add_argument("--mode") || !spec.add_argument("two words"))
+{
+    return;
+}
+```
+
+The second argument remains one value despite its space. `worker` is only an illustrative program name; the application must select a trusted executable and define the appropriate environment and working directory before launch.
+
 Direct launch does not parse `|`, `>`, `&&`, `*`, `$NAME` or a shell built-in. Passing any of those strings as an argument gives the child that string. Shell interpretation requires explicitly selecting a trusted shell executable and supplying its own documented arguments. Structured arguments avoid accidental shell expansion, but they do not make an untrusted program or unsafe child-specific option harmless.
 
 The [environment and directory example](/docs/domains/process/environment-and-directory/) passes `"two words"` and an empty argument to a child that prints both boundaries. Its result is produced by the child program, not by a shell parser. A Windows child with a custom command-line parser can interpret `CreateProcessW`'s command-line string differently from the Microsoft CRT convention used by Vix's quoting routine; argument boundaries are verified for a CRT-style receiver, not every possible Windows parser.
 
 ## Source code
 
-- [Process.hpp — process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp — Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp — Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

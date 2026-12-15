@@ -93,3 +93,13 @@ These costs are not hard resource budgets. For example, reading a changing file 
 For a memory-constrained deployment, choose the operation according to the data that must remain available after each call. If the input can be processed incrementally, keep a reusable buffer and impose a total work limit separately. Bound the number of simultaneous operations and open resources as well as the size of individual buffers. A whole-file read can still be the simpler choice when its maximum input size and allocation cost are acceptable.
 
 See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the distinction between supported behavior and resource guarantees.
+
+## Source code
+
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) implements whole-file reads, writes and text validation.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native transfers and copying.
+
+## Related documentation
+
+- [Reading files](/docs/domains/files/reading-files/) defines whole-file read limits.
+- [Streaming I/O](/docs/domains/files/streaming-io/) demonstrates reusable buffers.

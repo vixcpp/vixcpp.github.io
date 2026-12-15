@@ -1,31 +1,48 @@
 # vix::tls::authentication_failed
 
-**Header:** `<vix/tls/Errors.hpp>` · **Domain:** `vix.tls` · **Code:** `1`
+**Header:** `<vix/tls/Errors.hpp>`
+
+**Namespace:** `vix::tls`
+
+**Error domain:** `vix.tls`
+
+**Code:** `1`
 
 ```cpp
 inline constexpr auto authentication_failed = vix::ErrorIdentity::define<"vix.tls">(1);
 ```
 
-Certificate chain or other provider authentication check failed.
+The TLS provider rejected peer certificate verification during a client handshake. The public classification covers verification failures other than a specifically classified DNS or IP reference identity mismatch.
 
-## Handling
+## When it is reported
 
-Review the configured trust roots and presented chain; do not bypass verification.
+This can arise when the certificate chain cannot be verified against the configured trust roots or the provider rejects another certificate property. The handshake has not established an authenticated channel. Inspect the configured trust source and peer certificate chain; retain the error context. Do not continue with unauthenticated or plaintext communication as a fallback.
 
-This is a runtime `ErrorIdentity`, not a Toolchain diagnostic. A `Completion` may instead report cancellation, and operation deadlines use Network's `timed_out` identity. Preserve the error context rather than matching message text. Do not treat an authentication failure as permission to continue with plaintext.
+This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
+
+## Example
+
+After awaiting a TLS operation, `outcome` denotes its `vix::Completion<T>` result:
+
+```cpp
+if (outcome.status() == vix::CompletionStatus::Failure &&
+    outcome.error().identity() == vix::tls::authentication_failed)
+{
+    // Handle this TLS failure; see the guidance below.
+}
+```
+
+Do not use the channel for application data; correct trust or certificate configuration before a new attempt.
 
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp)
-- [OpenSSL classification](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp)
-- [Channel operation handling](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp)
+- [Errors.hpp, line 7](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L7) declares the identity.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L294-L305) contains a relevant reporting path.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L376-L389) contains another relevant reporting or classification path.
 
 ## Related documentation
 
+- [TLS error identities](/docs/reference/tls/errors/)
 - [TLS troubleshooting](/docs/domains/tls/troubleshooting/)
-- [TLS API reference](/docs/reference/tls/)
-- [Standard errors](/docs/standard/results-errors/)
-
-## Specifications and external references
-
-- [OpenSSL 3.5 documentation](https://docs.openssl.org/3.5/) — provider behavior behind this classification.
+- [Standard results and errors](/docs/standard/results-errors/)
+- [TLS channel](/docs/reference/tls/types/tlschannel/)

@@ -1,11 +1,27 @@
 # vix::Arguments::iterator
 
-Declared in `<vix/Args.hpp>`.
+**Header:** `<vix/Args.hpp>` · **Namespace:** `vix` · **Owning type:** [`Arguments`](/docs/reference/standard/types/arguments/)
 
 ## Declaration
 
+Public interface excerpt; inline bodies and private pointers are omitted.
+
 ```cpp
-class iterator;
+class iterator
+{
+public:
+    using value_type = std::string_view;
+    using difference_type = std::ptrdiff_t;
+    using iterator_concept = std::forward_iterator_tag;
+    using iterator_category = std::forward_iterator_tag;
+
+    iterator() noexcept = default;
+    iterator(char *const *position, char *const *end) noexcept;
+    [[nodiscard]] value_type operator*() const noexcept;
+    iterator &operator++() noexcept;
+    iterator operator++(int) noexcept;
+    friend bool operator==(const iterator &, const iterator &) noexcept = default;
+};
 ```
 
 Forward iterator over borrowed argument strings.
@@ -26,16 +42,20 @@ The default iterator is empty. Dereferencing or advancing an end or empty iterat
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`iterator`](#iterator) | `iterator() noexcept; iterator(char* const* position, char* const* end) noexcept` — Construct an empty iterator or an iterator over the underlying pointer range. |
-| [`operator_star`](#operator-star) | `std::string_view operator*() const noexcept` — View the current argument. |
-| [`operator_increment`](#operator-increment) | `iterator& operator++() noexcept; iterator operator++(int) noexcept` — Advance to the next argument; advancing past end terminates. |
-| [`operator_equal`](#operator-equal) | `bool operator==(const iterator&, const iterator&) noexcept` — Compare iterator positions. |
+| [`iterator`](#iterator) | Default construction makes an empty iterator. The two-pointer constructor borrows a range. |
+| [`operator_star`](#operator-star) | `std::string_view operator*() const noexcept`: View the current argument. |
+| [`operator_increment`](#operator-increment) | Preincrement and postincrement advance to the next argument; advancing past end terminates. |
+| [`operator_equal`](#operator-equal) | `bool operator==(const iterator&, const iterator&) noexcept`: Compare iterator positions. |
 
 ## Member contracts
 
 ### Iterator
 
-`iterator() noexcept; iterator(char* const* position, char* const* end) noexcept`
+```cpp
+iterator() noexcept = default;
+
+iterator(char *const *position, char *const *end) noexcept;
+```
 
 Construct an empty iterator or an iterator over the underlying pointer range.
 
@@ -47,7 +67,11 @@ View the current argument.
 
 ### Operator Increment
 
-`iterator& operator++() noexcept; iterator operator++(int) noexcept`
+```cpp
+iterator &operator++() noexcept;
+
+iterator operator++(int) noexcept;
+```
 
 Advance to the next argument; advancing past end terminates.
 
@@ -63,11 +87,22 @@ Compare iterator positions.
 
 ## Example
 
-For a complete compiled example, see [the arguments chapter](/docs/standard/arguments/).
+Given a live `vix::Arguments arguments` view:
+
+```cpp
+auto current = arguments.begin();
+
+if (current != arguments.end())
+{
+    std::string_view first_argument = *current;
+}
+```
+
+The view returned by dereference borrows the original `argv` storage. Comparing iterators does not validate or extend that storage's lifetime. See [command-line arguments](/docs/standard/arguments/).
 
 ## Source code
 
-- [Args.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp)
+- [Args.hpp: nested public iterator and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp#L51)
 
 ## Related documentation
 

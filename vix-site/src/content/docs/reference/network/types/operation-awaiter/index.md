@@ -7,7 +7,23 @@ Public nested Operation<T>::Awaiter type used by the coroutine protocol. Applica
 ## Public declaration and members
 
 ```cpp
-struct Awaiter; // nested in Operation<T>
+template <class T>
+class Operation
+{
+public:
+    struct Awaiter
+    {
+        std::shared_ptr<detail::OperationState<T>> state;
+        std::function<void(std::shared_ptr<detail::OperationState<T>>)> starter;
+
+        bool await_ready() const noexcept;
+        bool await_suspend(std::coroutine_handle<> h);
+        vix::Completion<T> await_resume();
+        ~Awaiter();
+    };
+
+    // Other Operation<T> members omitted from this nested-type excerpt.
+};
 ```
 
 `T` is the successful result type of the operation; `void` is supported. The nested awaiter’s `detail`-typed fields are public for the coroutine machinery, not stable transport extension points.
@@ -76,13 +92,24 @@ Abandons retained state. Destroying a started, incomplete operation is a contrac
 
 ## Example
 
-[Providers and progress](/docs/domains/network/providers-and-progress/) explains when an awaiter starts an operation and why its coroutine frame must remain alive.
+Inside a coroutine that keeps `buffer` alive until the await completes:
+
+```cpp
+auto completion = co_await connection.receive(buffer);
+
+if (completion.status() == vix::CompletionStatus::Success)
+{
+    const auto bytes_read = completion.value();
+    // Process only bytes_read bytes from buffer.
+}
+```
+
+The `co_await` expression constructs the nested awaiter. [Providers and progress](/docs/domains/network/providers-and-progress/) explains when it starts the operation and how progress is driven.
 
 ## Source code
 
-- [Operation.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Operation.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp#L497)
+- [Engine.cpp: operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

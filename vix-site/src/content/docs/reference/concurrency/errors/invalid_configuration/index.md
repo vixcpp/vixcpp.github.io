@@ -18,10 +18,27 @@ Reported when max_concurrency is zero, the total requested capacity overflows, o
 
 Messages may add human context, but the identity is the programmatic condition. This is a C++ runtime error identity, not a Toolchain diagnostic code.
 
+## Example
+
+Validate resource creation before submitting work:
+
+```cpp
+vix::concurrency::ExecutionResource::Options options{};
+options.max_concurrency = 0;
+
+auto created = vix::concurrency::ExecutionResource::create(options);
+
+if (!created && created.error().identity() ==
+                    vix::concurrency::errors::invalid_configuration)
+{
+    // Choose a positive worker count before trying again.
+}
+```
+
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

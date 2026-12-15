@@ -242,3 +242,13 @@ Check the `Result` before using its byte count. On POSIX, the current provider m
 A failure does not roll back earlier successful transfers. If recovery depends on knowing how much was written, the application must retain its own progress information; `write_some()` does not provide a cumulative transfer report. A successful sequence of writes also does not imply durability. Call `flush()` explicitly when native synchronization is required, check its result, and then check `close()`. Even that sequence is not a complete crash-recovery protocol.
 
 See [Reading files](/docs/domains/files/reading-files/) and [Writing files](/docs/domains/files/writing-files/) for whole-file operations, [File positioning](/docs/domains/files/file-positioning/) for changes to the current offset, and [Memory and performance](/docs/domains/files/memory-and-performance/) for the resource costs of different I/O strategies.
+
+## Source code
+
+- [File.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp) declares `read_some()` and `write_some()`.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native transfers.
+
+## Related documentation
+
+- [Reading files](/docs/domains/files/reading-files/) explains EOF and read limits.
+- [Writing files](/docs/domains/files/writing-files/) explains partial writes and durability.

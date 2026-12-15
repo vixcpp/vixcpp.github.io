@@ -58,7 +58,7 @@ int main(int argc, char** argv)
 
     auto arguments = vix::args(argc, argv);
     if (arguments.size() != 1 ||
-        (arguments[0] != "receiver" && arguments[0] != "sender" && arguments[0] != "invalid"))
+        (arguments[0] != "receiver" && arguments[0] != "sender"))
     {
         return 1;
     }
@@ -128,20 +128,6 @@ int main(int argc, char** argv)
         }
         return 14;
     };
-    if (arguments[0] == "invalid")
-    {
-        Request request;
-        auto prepared = exchange(provider, endpoint.value(), request);
-        if (prepared || prepared.error().identity() != invalid_message)
-        {
-            return retire(15);
-        }
-        if (!vix::print("invalid request: missing Host"))
-        {
-            return retire(16);
-        }
-        return retire(0);
-    }
     if (receiver)
     {
         auto prepared = accept(provider, *listener);
@@ -237,20 +223,15 @@ $ vix run http-peer --quiet --diagnostics=off -- sender
 sender status: 200 body: OK
 ```
 
-The example can also verify preparation failure without opening a connection. With no HTTP/1.1 `Host` field, `exchange()` returns a failed `Result` carrying [`invalid_message`](/docs/reference/http/errors/invalid_message/). The program checks that identity before reporting the condition:
+The sender sets the HTTP/1.1 `Host` field explicitly. If it omits that field, `exchange()` rejects the request during preparation with [`invalid_message`](/docs/reference/http/errors/invalid_message/) before sending any bytes. This validation is separate from connecting to the selected endpoint.
 
-```console
-$ vix run http-peer --quiet --diagnostics=off -- invalid
-invalid request: missing Host
-```
-
-A separate local interoperability check used `curl --http1.1` against the receiver and obtained `OK`; another used the Vix sender against a small independent HTTP/1.1 socket peer. These checks cover the shown fixed-length exchange, not every HTTP implementation. Remove the generated `ready` file after use. The port and relative scheduling of the two processes may vary; the protocol message and printed values are fixed for this example.
+Remove the generated `ready` file after use. The port and relative scheduling of the two processes may vary; the protocol message and printed values are fixed for this example. [Interoperability and platform support](/docs/domains/http/interoperability-and-platform/) describes independent peer validation separately.
 
 ## Source code
 
-- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — message values and exchange/session operations.
-- [HTTP API implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation, snapshots and one-shot progression.
-- [HTTP/1 parser](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp) — syntax and framing.
+- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message values and exchange/session operations.
+- [HTTP API implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): validation, snapshots and one-shot progression.
+- [HTTP/1 parser](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): syntax and framing.
 
 ## Related documentation
 
@@ -262,5 +243,5 @@ A separate local interoperability check used `curl --http1.1` against the receiv
 
 ## Specifications and external references
 
-- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/) — request and response semantics.
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — wire messages and framing.
+- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): request and response semantics.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire messages and framing.

@@ -668,7 +668,7 @@ function shell({
 }) {
   const fullTitle =
     title === "Vix.cpp"
-      ? "Vix.cpp — C++ programming platform"
+      ? "Vix.cpp: C++ programming platform"
       : `${title} | Vix.cpp`;
   const canonical = `${origin}${route}`;
   const tocHtml = isDocs && toc.length
@@ -714,7 +714,7 @@ for (const { route: path, title } of diagnosticFiles) {
   if (!diagnosticGroups.has(category)) diagnosticGroups.set(category, []);
   diagnosticGroups
     .get(category)
-    .push({ code, path, title: title.replace(/^\w{5}\s+[—-]\s+/, "") });
+    .push({ code, path, title: title.replace(/^\w{5}(?::|\s+[—-])\s+/, "") });
 }
 const pages = [];
 for (const { route, source, title } of pageFiles) {
@@ -778,7 +778,8 @@ for (const { route, source, title } of pageFiles) {
         const html = terminal ? terminal.html : language
           ? highlight.highlight(text, { language, ignoreIllegals: true }).value
           : esc(text);
-        const linked = language === "cpp" && referenceDeclaration && text.trim() === referenceDeclaration
+        const linked = language === "cpp" && referenceDeclaration &&
+          text.replace(/\s+/g, " ").trim() === referenceDeclaration.replace(/\s+/g, " ").trim()
           ? linkSignatureTypes(html, signatureLinks.get(reference.routePrefix)) : html;
         const title = (lang || "").match(/(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|([^\s]+))/)?.slice(1).find(Boolean);
         const label = title || codeLabels[requestedLanguage] || requestedLanguage || "Text";
@@ -810,7 +811,7 @@ for (const { route, source, title } of pageFiles) {
             .sort((a, b) => a.code.localeCompare(b.code))
             .map(
               (entry) =>
-                `<li><a href="${entry.path}">${entry.code}</a> — ${esc(entry.title)}</li>`,
+                `<li><a href="${entry.path}">${entry.code}</a>: ${esc(entry.title)}</li>`,
             )
             .join("")}</ul></section>`,
       )

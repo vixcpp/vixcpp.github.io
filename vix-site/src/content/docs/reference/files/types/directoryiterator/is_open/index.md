@@ -16,11 +16,22 @@ Returns false after close() or after ownership has been transferred to another i
 
 Reaching the end of iteration does not necessarily make is_open() return false.
 
+This reports local resource ownership, not whether another entry remains or whether the next `next()` will succeed. Do not race this read with a concurrent close, move, or destruction of the same iterator.
+
+## Example
+
+```cpp
+if (iterator.is_open())
+{
+    // The iterator still owns an open traversal resource.
+}
+```
+
 ## Source code
 
-- [DirectoryIterator.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L205)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L375)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L433)
+- [DirectoryIterator.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L205)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L375)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L433)
 
 ## Related documentation
 

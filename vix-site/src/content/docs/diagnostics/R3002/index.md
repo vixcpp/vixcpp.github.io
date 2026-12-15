@@ -1,4 +1,4 @@
-# R3002 — Mutex unlock without ownership
+# R3002: Mutex unlock without ownership
 
 `runtime.mutex_unlock_without_ownership` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -14,9 +14,20 @@ Corroborated TSan report of unlock of an unlocked mutex or unlock by a wrong thr
 
 Examples include calling `pthread_cond_wait` without first owning its mutex, unlocking a mutex twice, or unlocking a mutex from another thread.
 
+## Example
+
+This fragment violates `std::mutex` ownership; the current thread never locked `mutex`:
+
+```cpp
+std::mutex mutex;
+mutex.unlock(); // Invalid: this thread does not own the mutex.
+```
+
+It is an illustration of the reported condition, not a program to run. The supported TSan classification depends on a corroborated report; this source shape alone does not guarantee a particular diagnostic on every host.
+
 ## What to check
 
-Lock the mutex before waiting and keep the lock owned across the condition-variable wait call. Check the synchronization protocol and each API's ownership rules; a lock alone does not make an incorrect condition predicate safe.
+Lock the mutex before waiting and keep the lock owned across the condition-variable wait call. In ordinary C++, `std::unique_lock<std::mutex>` can express this ownership while calling `std::condition_variable::wait`. Check the synchronization protocol and its predicate; a lock alone does not make an incorrect condition predicate safe.
 
 ## Limits of this classification
 
@@ -29,7 +40,7 @@ The catalog also records: TSan wording does not distinguish the two alternatives
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L56)
-- [`src/diagnostics/SanitizerDiagnostic.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L110)
+- [`src/diagnostics/SanitizerDiagnostic.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L110)
 
 <a id="related-diagnostics"></a>
 

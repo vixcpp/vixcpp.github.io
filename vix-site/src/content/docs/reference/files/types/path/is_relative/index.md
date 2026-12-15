@@ -14,11 +14,24 @@ true if the path is not absolute.
 
 An empty path is considered relative.
 
+The method is the logical complement of [`is_absolute()`](/docs/reference/files/types/path/is_absolute/) in the current providers. It is a lexical test; it does not resolve the process working directory or establish containment. A relative path containing `..` can escape a base directory after joining.
+
+## Example
+
+Given a `Path path`:
+
+```cpp
+if (path.is_relative())
+{
+    // Check any additional path policy before using this value.
+}
+```
+
 ## Source code
 
-- [Path.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L268)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L174)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L235)
+- [Path.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L268)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L174)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L235)
 
 ## Related documentation
 

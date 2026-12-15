@@ -192,3 +192,13 @@ Files does not expose positioned read or write operations that take an absolute 
 The current POSIX and Windows providers translate a failed native seek with `EINVAL` to `errors::invalid_offset`. Other native failures are translated through the respective provider's error mapping, with `errors::io_failure` as the fallback for positioning operations. `tell()` uses the native error mapping without the special `invalid_offset` branch. A failed seek is not a contract violation simply because its offset is invalid; inspect the returned `Result` and do not continue a dependent transfer as if the requested position had been established.
 
 The API provides no guarantee of maximum seek latency and no cancellation or deadline parameter. All positioning operations are synchronous. See [Error handling](/docs/domains/files/error-handling/) for the distinction between operational failures and invalid object use, and [Streaming I/O](/docs/domains/files/streaming-io/) for correct transfer loops.
+
+## Source code
+
+- [File.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp) declares `seek()` and `tell()`; [Options.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp) declares `SeekOrigin`.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native positioning.
+
+## Related documentation
+
+- [File](/docs/reference/files/types/file/) defines the complete handle contract.
+- [Streaming I/O](/docs/domains/files/streaming-io/) covers partial transfers after positioning.

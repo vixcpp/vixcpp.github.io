@@ -41,7 +41,7 @@ All table names and fields above are literal. The key values are public keys; pr
 
 ## Source code
 
-- [src/project/native/PackageCommandRuntime.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
+- [PackageCommandRuntime.cpp, which loads Registry configuration for package commands](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
 
 ## Related documentation
 

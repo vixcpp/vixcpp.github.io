@@ -2,7 +2,7 @@
 
 `vix plugin` manages commands supplied by installed executable plugins. The current installer acquires a Git repository, checks its [plugin manifest](/docs/toolchain/manifests/vix-plugin-toml/) and native project, builds one executable in Release mode, and records that executable as a command for the current user. Invoking the command launches a separate process. The plugin is not loaded into the Vix CLI or given private CLI APIs.
 
-This page was checked against Vix checkout `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6` and CLI source `076a8be52e91219d7ed5425770acf73f28750440`. The installed test executable reported `vix 3.0.0-dev.127227c`, a different development revision. Terminal sessions ran on Linux x86-64 with that executable and isolated user data directories.
+This page was checked against Vix checkout `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6` and CLI source `076a8be52e91219d7ed5425770acf73f28750440`. The installed executable reported `vix 3.0.0-dev.127227c`, a different development revision. Terminal sessions ran on Linux x86-64 with that executable.
 
 ## Command help
 
@@ -33,7 +33,7 @@ The executable runs with the invoking user's operating-system permissions. Vix d
 
 ## Create and install a plugin
 
-This complete local Git fixture defines one native executable. The public command name, `hello`, differs from the native target name, `hello_exe`.
+This minimal Git source repository defines one native executable. The public command name, `hello`, differs from the native target name, `hello_exe`.
 
 ```text
 hello-source/
@@ -76,23 +76,14 @@ name = "hello"
 target = "hello_exe"
 ```
 
-The source was committed on the fixture's `main` branch. The local Git URL is redacted in the transcript; the commit identifies only this example. Dependency messages went to stdout; compilation progress went to stderr. The transcript presents both streams in command order.
+Commit these files to a trusted Git repository, then install that repository by its Git URL. `vix plugin list` shows the selected commit, and the registered command runs the installed executable. This observed invocation used the program above:
 
 ```console
-$ vix plugin install [local Git URL]
-Up to date 0 changed, 0 unchanged
-nothing to install
-Compiling hello_exe...
-Compiling hello_exe 0.73s
-Linking hello_exe 0.08s
-Installed hello at ce244fced6f53bb66faa717bb51794e005a9ac2d
-$ vix plugin list
-hello ce244fced6f53bb66faa717bb51794e005a9ac2d
 $ vix hello
 Hello from a Vix plugin!
 ```
 
-The recorded Git commit selects source. The separate executable digest protects the installed artifact at dispatch. A plugin using Vix Standard still needs any compatible runtime facilities implied by its build; the installer checks its resulting dynamic library closure on the installation host.
+The recorded Git commit selects source. A separate executable digest protects the installed artifact at dispatch. A plugin using Vix Standard still needs compatible runtime facilities implied by its build; the installer checks its resulting dynamic library closure on the installation host.
 
 ### Plugin manifest
 
@@ -112,7 +103,7 @@ An existing name can be reinstalled from the same repository. A different reposi
 
 ## Execute a plugin
 
-The CLI passes tokens after the plugin name to the child without interpreting plugin-defined options. The plugin determines their meaning. A simple argument-printing revision of the fixture uses [`vix::args()`](/docs/standard/arguments/) and [`vix::print()`](/docs/standard/input-output/):
+The CLI passes tokens after the plugin name to the child without interpreting plugin-defined options. The plugin determines their meaning. An argument-printing plugin can use [`vix::args()`](/docs/standard/arguments/) and [`vix::print()`](/docs/standard/input-output/):
 
 **src/main.cpp**
 
@@ -154,25 +145,13 @@ Global options before the plugin name are handled by Vix. The `--verbose` after 
 
 ### Help
 
-`vix help <installed-name>` reads managed metadata and reports the installed revision. It does not execute the plugin. In the original fixture:
-
-```console
-$ vix help hello
-Installed plugin: hello
-Revision: ce244fced6f53bb66faa717bb51794e005a9ac2d
-Usage: vix hello <arguments...>
-All following arguments belong to the plugin.
-$ vix hello --help
-Hello from a Vix plugin!
-```
-
-The second command launched the simple executable, which ignored `--help`. Plugin authors must implement their own plugin-specific help if they want it.
+`vix help <installed-name>` reads managed metadata and reports the installed revision without executing the plugin. `vix <installed-name> --help` instead launches the plugin and passes it `--help`. Plugin authors must implement their own help if they want that option.
 
 ### Streams, environment, working directory, and status
 
 The manager launches a child with inherited standard input, output, and error streams and forwards interrupts. It does not provide a plugin-specific environment or working-directory override. The child uses the caller's working directory and environment under ordinary operating-system process rules. The shell, not Vix, interprets `>`, `<`, `2>`, and `|`.
 
-This second isolated plugin read one line using [`vix::input()`](/docs/standard/input-output/), printed it using `vix::print()`, and used C stdio for stderr:
+A plugin can read one line using [`vix::input()`](/docs/standard/input-output/), print it using `vix::print()`, and use C stdio for stderr:
 
 **src/main.cpp**
 
@@ -222,25 +201,11 @@ The installer resolves and installs dependencies for the plugin's native project
 
 ## `update`
 
-`vix plugin update <name>` requires an installed name. It reacquires the recorded repository using its branch, tag, or commit selector, rebuilds, and validates a candidate generation. The new source cannot rename the plugin or change its repository. A pinned full commit does not advance. The fixture's branch update produced:
-
-```console
-$ vix plugin update hello
-Up to date 0 changed, 0 unchanged
-nothing to install
-Compiling hello_exe...
-Compiling hello_exe 0.83s
-Linking hello_exe 0.07s
-Installed hello at 81f92f234b4a46504331e7af8bb3fd81bccafade
-$ vix plugin list
-hello 81f92f234b4a46504331e7af8bb3fd81bccafade
-```
-
-An unsuccessful rebuild does not activate the failing generation. The [failure example](#failed-update) verifies this behavior.
+`vix plugin update <name>` requires an installed name. It reacquires the recorded repository using its branch, tag, or commit selector, rebuilds, and validates a candidate generation. The new source cannot rename the plugin or change its repository. A successful branch update selects a new commit and activates its validated executable. An unsuccessful rebuild leaves the previous generation active. A pinned full commit does not advance.
 
 ## `remove`
 
-`vix plugin remove <name>` removes the activation and retires the manager-owned generation. A running invocation holds a lease, so its generation remains available until it ends. Removal does not edit a project's `vix.toml` or `vix.lock` and cannot undo actions already performed by the plugin. The local fixture produced:
+`vix plugin remove <name>` removes the activation and retires the manager-owned generation. A running invocation holds a lease, so its generation remains available until it ends. Removal does not edit a project's `vix.toml` or `vix.lock` and cannot undo actions already performed by the plugin. This observed removal left the name unavailable:
 
 ```console
 $ vix plugin remove hello
@@ -263,60 +228,13 @@ The public managed source is Git. The [official Vix Registry](https://registry.v
 
 Management argument errors use [`error[A0000]`](/docs/diagnostics/A0000/); manager, acquisition, catalog, and validation errors commonly use [`error[P0000]`](/docs/diagnostics/P0000/). Compiler errors can retain their own code, such as [`error[C1002]`](/docs/diagnostics/C1002/) for an undeclared identifier. These categories do not imply that every plugin failure has a specialized code.
 
-The installed CLI rejected conflicting selectors and a missing managed name in isolated tests:
-
-```console
-$ vix plugin install [local Git URL] --tag v1 --branch main
-error[A0000]: Expected a credential-free Git URL and one optional branch, tag or full commit selector
-$ vix plugin update missing
-error[P0000]: Plugin is not installed
-```
-
-Both commands returned status `2`. Supply one selector or an installed name respectively. A plain local path was also rejected: the public operand must be a Git URL.
-
-### Failed update
-
-The second fixture changed its source to an undeclared identifier on line 5:
-
-**src/main.cpp — intentionally invalid**
-
-```cpp
-#include <vix/Print.hpp>
-
-int main()
-{
-    return missing_symbol;
-}
-```
-
-After committing that source, the update failed. The managed generation root is redacted in this selected diagnostic output; it is an implementation detail:
-
-```console
-$ vix plugin update echo-value
-Up to date 0 changed, 0 unchanged
-nothing to install
-Compiling echo_value...
-Compiling echo_value 0.69s
-error[C1002]: ‘missing_symbol’ was not declared in this scope
-  --> [managed source path]/src/main.cpp:5:12
-  |
-5 |     return missing_symbol;
-  |            ^~~~~~~~~~~~~~
-  = help: Check the identifier's spelling, declaration, and scope.
-$ vix plugin list
-echo-value 1b8dec01547dd92b64208c58b0bbe88d6c7c26c5
-$ printf 'still works\n' | vix echo-value
-still works
-```
-
-The update returned status `2`. The old commit stayed active and still ran. Correct the source, commit it, and retry. Other failure points include inaccessible Git sources, invalid or reserved names, missing targets, invalid dependencies, unsupported runtime closure, damaged catalog metadata, host mismatch, and executable digest mismatch. A candidate generation may be cleaned up during failure handling or by a later management operation; do not infer that all caches and temporary files are rolled back. Builds and plugins execute with the user's privileges.
+Conflicting Git selectors produce [`error[A0000]`](/docs/diagnostics/A0000/); updating a name absent from the managed catalog produces [`error[P0000]`](/docs/diagnostics/P0000/). An unsuccessful candidate build does not activate that candidate, so the previously active command remains available. Other failure points include inaccessible Git sources, invalid manifests, reserved names, missing targets, invalid dependencies, unsupported runtime closure, damaged catalog metadata, host mismatch and executable digest mismatch. Failure handling does not promise rollback of all caches and temporary files. Builds and plugins execute with the user's privileges.
 
 ## Source code
 
-- [CLI.cpp — Built-in and direct-source precedence, dispatch, and help routing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/CLI.cpp)
-- [Managed.hpp — Public plugin manager entry points](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/plugins/Managed.hpp)
-- [Managed.cpp — Git acquisition, validation, native build, storage, and child execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp)
-- [ManagedPluginsTest.py — Managed plugin lifecycle regression cases](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/tests/ManagedPluginsTest.py)
+- [CLI.cpp: Built-in and direct-source precedence, dispatch, and help routing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/CLI.cpp)
+- [Managed.hpp: Public plugin manager entry points](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/plugins/Managed.hpp)
+- [Managed.cpp: Git acquisition, validation, native build, storage, and child execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp)
 
 ## Related documentation
 

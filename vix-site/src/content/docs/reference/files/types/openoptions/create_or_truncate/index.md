@@ -5,17 +5,29 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr OpenOptions create_or_truncate() noexcept { return {FileAccess::write, OpenDisposition::create_or_truncate}; }
+[[nodiscard]] static constexpr OpenOptions create_or_truncate() noexcept
+{
+    return {FileAccess::write, OpenDisposition::create_or_truncate};
+}
 ```
 
 Returns a write-only policy for creating a file or truncating an existing one. Applying the policy through `open()` discards the previous contents of an existing file.
 
 
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`open()`](/docs/reference/files/functions/open/).
+This function constructs a policy value without accessing the filesystem. [`open()`](/docs/reference/files/functions/open/) later requests write access and creates an absent file or truncates an existing one. A later opening failure can still occur after the destination was created or truncated.
+
+## Example
+
+```cpp
+auto options = vix::files::OpenOptions::create_or_truncate();
+auto opened = vix::files::open(path, options);
+```
+
+Check `opened` and account for possible prior content loss.
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L186)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L186)
 
 ## Related documentation
 

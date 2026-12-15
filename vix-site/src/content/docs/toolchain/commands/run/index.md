@@ -199,7 +199,7 @@ $ vix run app
 Native run
 ```
 
-The first invocation built the sole executable; the others reused it. Native Run uses the project root as its default runtime directory. The observed artifact was under `.vix/build/5c58e1026b07f7ce0e9aea38c1927b1e/backend/app`. The context name is internal and must not be hard-coded. Run builds the selected target's dependency closure. [`vix build`](/docs/toolchain/commands/build/) covers its build state in detail.
+The first invocation built the sole executable; the others reused it. Native Run uses the project root as its default runtime directory. The artifact was under a configuration-specific `.vix/build/<context>/backend/` directory. The context name is internal and must not be hard-coded. Run builds the selected target's dependency closure. [`vix build`](/docs/toolchain/commands/build/) covers its build state in detail.
 
 Native project execution builds through the Vix engine before launching the selected target. Ordinary native projects on the qualified Linux path do not require CMake or Ninja. External CMake projects use a separate compatibility path with their own tool requirements.
 
@@ -337,7 +337,7 @@ $ vix run
 42
 ```
 
-The observed state included `backend/libvalues.a` and `backend/app`. Editing `include/value.hpp` caused both targets to compile and link again before printing `42`. Changing only the project name in this manifest reused the artifact in this experiment; arbitrary manifest edits need not behave identically.
+The observed state included `backend/libvalues.a` and `backend/app`. Editing `include/value.hpp` caused both targets to compile and link again before printing `42`. Changes that do not affect compile or link inputs need not cause a rebuild.
 
 The manifest supports Git and Registry package requirements and `package-uses`, but parsing a requirement does not establish that the native engine can build every package use. The inspected native planner has limits on representing package uses. Local project-target uses above are verified; no network-backed package run was validated. See [the manifest](/docs/toolchain/manifests/vix-toml/) and [dependency guide](/docs/toolchain/dependencies/).
 
@@ -525,53 +525,7 @@ All three returned 0; the last produced an empty output line. Assigning the same
 
 Standalone Run fingerprints source and relevant headers, compiler and SDK inputs, selected mode, and explicit build arguments. A cache hit skips compilation but still executes the program. Native builds validate their own source, header, command, toolchain, and artifact state. External CMake uses its own build state. These mechanisms differ; an older artifact is not evidence of a successful new construction.
 
-**value.hpp**
-
-```cpp
-#pragma once
-
-inline constexpr int value = 1;
-```
-
-**main.cpp**
-
-```cpp
-#include <vix/Print.hpp>
-#include "value.hpp"
-
-int main()
-{
-    return vix::print(value) ? 0 : 1;
-}
-```
-
-**Terminal**
-
-```console
-$ vix main.cpp
-Compiling main...
-Compiling main 1.02s
-1
-$ vix main.cpp
-1
-$ sed -i 's/value = 1/value = 2/' value.hpp
-$ vix main.cpp
-Compiling main...
-Compiling main 0.90s
-2
-$ vix main.cpp -c=-DPROBE=1
-Compiling main...
-Compiling main 0.95s
-2
-$ vix main.cpp -c=-DPROBE=1
-2
-$ vix main.cpp --diagnostics=off
-Compiling main...
-Compiling main 0.79s
-2
-```
-
-The tested header, compiler argument, and diagnostic-mode changes invalidated the standalone cache. The warm runs executed without another compilation. The native library example also rebuilt after a header edit. A project-name-only manifest edit reused its artifact in this experiment; effective compile or link changes require new validation.
+A warm invocation still runs the program without another compilation. Editing a source file or an included header, or changing a forwarded compiler argument, invalidates the tested standalone cache. Native project builds validate their own dependency graph; external CMake projects use CMake's build state. Cache reuse never proves that an old artifact represents a failed new construction.
 
 `-r` and `--release` select release construction. The greeting source compiled again under `--release` (`Compiling main 0.79s`) and printed the same greeting. The native project compiled and linked again (`Compiling app 0.69s`, `Linking app 0.07s`). The inspected Linux planner uses debug information for development and optimization for release. Release has a distinct build context and no automatic development sanitizer unless explicitly requested. These settings do not guarantee a particular speed, binary size, or absence of defects.
 
@@ -651,120 +605,7 @@ The first run built and executed the sole target; the next reused it. The observ
 
 Development Run selects combined AddressSanitizer and UndefinedBehaviorSanitizer by default for standalone and native projects when Vix controls compilation on the inspected non-Windows path. Release and external CMake default to no Vix-selected instrumentation. `--san`, `--asan`, `--ubsan`, and `--tsan` request one explicit mode; `--diagnostics=off` requests none. Only one request is accepted. Windows defaults to no automatic sanitizer; explicit modes require a compatible GCC or Clang toolchain and runtime.
 
-Instrumentation changes the compiled program. Classification happens after execution and requires evidence. A successful instrumented build does not establish a runtime defect. This deliberately invalid program reads through a null pointer:
-
-**null.cpp — intentionally invalid**
-
-```cpp
-int main()
-{
-    volatile int *pointer = nullptr;
-    return *pointer;
-}
-```
-
-**Terminal**
-
-```console
-$ vix null.cpp --ubsan
-Compiling null 0.11s
-error[R1001]: null pointer access
-  --> null.cpp:4:13
-```
-
-The explicit UBSan run returned 1; its corroborated report selected [error[R1001]](/docs/diagnostics/R1001/). The default combined mode returned 1 but retained a raw UBSan stack report and `program exited with status 1` on this installed CLI. It did not produce the same narrow Vix identity. With `--diagnostics=off`, the child terminated by signal 11; Run returned 139 with [error[R4002]](/docs/diagnostics/R4002/). The tested release invocation also returned 139 with that broad signal identity. A signal alone does not prove a null access.
-
-On this host, explicit `--asan` returned 134 with an AddressSanitizer `DEADLYSIGNAL` report. Explicit `--tsan` returned 66 with a ThreadSanitizer signal report; this null-access program is not a data-race test. `--san` returned 1 with raw UBSan evidence. These modes were accepted and executed locally. No result implies that every runtime failure is detected or precisely classified. See [diagnostic classification](/docs/diagnostics/classification/) and the [diagnostic index](/docs/diagnostics/).
-
-The following independent examples were run in isolated directories. Each contains intentionally incorrect behavior; they are diagnostic demonstrations, not patterns to reuse.
-
-**main.cpp — intentionally uses freed memory**
-
-```cpp
-int main()
-{
-    int *value = new int(42);
-    delete value;
-    return *value;
-}
-```
-
-**Terminal**
-
-```console
-$ vix main.cpp --asan
-Compiling main 0.12s
-error[R1004]: use of freed heap memory
-  --> main.cpp:5
-  = related (deallocation)
-  --> main.cpp:4
-  = related (allocation)
-  --> main.cpp:3
-  = help: check dangling pointers and ownership
-  = help: prefer smart pointers and avoid storing raw pointers/views into freed storage
-```
-
-The run returned 134. The [error[R1004]](/docs/diagnostics/R1004/) identity came from AddressSanitizer evidence with related allocation and deallocation locations. Stop using a pointer after the owned allocation is freed.
-
-**main.cpp — intentionally overflows a signed integer**
-
-```cpp
-#include <climits>
-
-int main()
-{
-    volatile int n = INT_MAX;
-    return n + 1;
-}
-```
-
-**Terminal**
-
-```console
-$ vix main.cpp --ubsan
-Compiling main 0.11s
-error[R2001]: signed integer overflow
-  --> main.cpp:6:16
-  = note: signed overflow is undefined behavior
-  = help: use wider integer types or check bounds before arithmetic
-```
-
-This returned 1 with [error[R2001]](/docs/diagnostics/R2001/). The reported source position matches the formatted example. Check bounds or use a representation with a sufficient range before arithmetic.
-
-**main.cpp — intentionally races on a shared integer**
-
-```cpp
-#include <thread>
-
-int value = 0;
-
-int main()
-{
-    std::thread a(
-        []
-        {
-            ++value;
-        });
-    ++value;
-    a.join();
-}
-```
-
-**Terminal**
-
-```console
-$ vix main.cpp --tsan
-Compiling main...
-Compiling main 0.74s
-error[R3001]: data race
-  --> main.cpp:12
-  = related (conflicting access)
-  --> main.cpp:10
-  = related (thread creation)
-  --> ../sysdeps/nptl/libc_start_call_main.h:58
-```
-
-This returned 66. The [error[R3001]](/docs/diagnostics/R3001/) identity reports conflicting unsynchronized accesses in this execution; synchronize shared state or avoid sharing it. A separate one-element heap-array example returned 134 under `--asan` with [error[R1002]](/docs/diagnostics/R1002/) at its out-of-bounds write. Sanitizer results depend on the compiler, runtime, platform, and executed path; absence of a report is not proof of safety.
+Instrumentation changes the compiled program. Classification happens after execution and requires evidence. A successful instrumented build does not establish a runtime defect. `vix run` can classify some sanitizer findings when the selected runtime supplies sufficient evidence. The [diagnostic classification guide](/docs/diagnostics/classification/) explains the evidence required for identities such as [null pointer access](/docs/diagnostics/R1001/), [use after free](/docs/diagnostics/R1004/), [signed overflow](/docs/diagnostics/R2001/), and [data race](/docs/diagnostics/R3001/). Other findings can remain raw tool output or a broad process-exit report. A successful instrumented run does not prove that every execution path is free of defects.
 
 ## Failures and exit status
 
@@ -776,7 +617,7 @@ Online acquisition can learn new Registry lifecycle state. An offline operation 
 
 Arguments, discovery, target selection, compilation, linking, launch, and the program itself can fail at different stages. A shell can inspect `$?` immediately after Run. Nonzero application termination is not inherently a Vix implementation error; external build tools and signals do not share one universal status table.
 
-**broken.cpp — intentionally invalid**
+**broken.cpp: intentionally invalid**
 
 ```cpp
 int main()
@@ -905,15 +746,15 @@ The public normalizer rejects historical or internal parser flags absent from he
 
 ## Source code
 
-- [RunCommand.cpp — Public normalization, dispatch, and help](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/RunCommand.cpp)
-- [RunFlow.cpp — Option parsing and exit presentation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunFlow.cpp)
-- [RunScript.cpp — Standalone construction and cache](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunScript.cpp)
-- [RunProcess.cpp — Child execution and stream observation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunProcess.cpp)
-- [RunDetail.hpp — Run plans and execution state](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/commands/run/RunDetail.hpp)
-- [DiagnosticMode.hpp — Diagnostic request precedence](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/commands/DiagnosticMode.hpp)
-- [NativeDevelopmentRuntime.cpp — Native target construction and execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
-- [ProjectDiscovery.cpp — Project authority discovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
-- [TargetSelection.cpp — Runnable target selection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/TargetSelection.cpp)
+- [RunCommand.cpp: Public normalization, dispatch, and help](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/RunCommand.cpp)
+- [RunFlow.cpp: Option parsing and exit presentation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunFlow.cpp)
+- [RunScript.cpp: Standalone construction and cache](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunScript.cpp)
+- [RunProcess.cpp: Child execution and stream observation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunProcess.cpp)
+- [RunDetail.hpp: Run plans and execution state](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/commands/run/RunDetail.hpp)
+- [DiagnosticMode.hpp: Diagnostic request precedence](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/commands/DiagnosticMode.hpp)
+- [NativeDevelopmentRuntime.cpp: Native target construction and execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
+- [ProjectDiscovery.cpp: Project authority discovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
+- [TargetSelection.cpp: Runnable target selection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/TargetSelection.cpp)
 
 ## Related documentation
 

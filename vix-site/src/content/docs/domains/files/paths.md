@@ -244,4 +244,14 @@ A `Path` is not an authorization token or an open resource. Neither normalizatio
 
 Path conversion errors describe the representation of a name. Errors from subsequent operations describe what happened when the system attempted to use that name. These checks are independent: a valid path can be absent, inaccessible or refer to a different object at a later time. See [Opening files](/docs/domains/files/opening-files/) for the transition from a path to an owning `File`, and [Security considerations](/docs/domains/files/security/) for the limits of path-based checks.
 
-Run complete examples on this page with `vix main.cpp` as described in [Getting started](/docs/domains/files/getting-started/). The three complete programs compiled and ran against the documented source on Linux x86-64 and through the installed native CLI. The Windows distinctions are based on inspection of the Windows provider, not a native Windows test run.
+Run complete examples on this page with `vix main.cpp` as described in [Getting started](/docs/domains/files/getting-started/). The Windows distinctions are based on provider source inspection and remain unverified by a native Windows run.
+
+## Source code
+
+- [Path.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp) declares the owning path value and lexical operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement provider-specific path behavior.
+
+## Related documentation
+
+- [Path reference](/docs/reference/files/types/path/) defines each operation.
+- [Security considerations](/docs/domains/files/security/) explains why lexical paths do not establish containment.

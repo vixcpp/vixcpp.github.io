@@ -241,7 +241,7 @@ name = "check"
 target = "check"
 ```
 
-**main.cpp — initial**
+**main.cpp: initial**
 
 ```cpp
 int main()
@@ -296,21 +296,7 @@ int main()
 
 It does not declare a Vix SDK dependency, so this external source uses the C++ library for output.
 
-The first execution returned 0. This selected terminal output omits the machine-specific build-directory lines printed by CTest:
-
-```console
-$ vix test --quiet
-Compiling app
-Linking app
-    Start 1: simple
-1/1 Test #1: simple ...........................   Passed    0.00 sec
-
-100% tests passed, 0 tests failed out of 1
-
-Total Test time (real) =   0.00 sec
-```
-
-After configuration, `vix test --ctest -N` returned 0 and listed `Test #1: simple` and `Total Tests: 1` without running it. The CMake route reports CTest output and status, not the native Vix test summary. Internal build-directory names are not public artifact paths.
+The external CMake execution returned zero and reported one passing CTest test. `vix test --ctest -N` listed that test without running it. The CMake route reports CTest output and status, while native `[[tests]]` produces the Vix summary shown earlier. Generated build-directory names are not public artifact paths.
 
 ## Testing libraries and the executable contract
 
@@ -622,9 +608,9 @@ Native test execution returns 0 when selected tests succeed, 1 when at least one
 
 ## Source code
 
-- [TestsCommand.cpp — dispatch, reporting, watch mode, and CTest bridge](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/TestsCommand.cpp)
-- [TestsFlow.cpp — public option and filter parsing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/tests/TestsFlow.cpp)
-- [NativeDevelopmentRuntime.cpp — native test construction and execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
+- [TestsCommand.cpp: dispatch, reporting, watch mode, and CTest bridge](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/TestsCommand.cpp)
+- [TestsFlow.cpp: public option and filter parsing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/tests/TestsFlow.cpp)
+- [NativeDevelopmentRuntime.cpp: native test construction and execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
 
 ## Related documentation
 

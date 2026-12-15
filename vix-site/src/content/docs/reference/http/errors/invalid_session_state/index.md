@@ -6,16 +6,29 @@
 inline constexpr auto invalid_session_state = vix::ErrorIdentity::define<"vix.http">(12);
 ```
 
-A session operation was requested in the wrong phase or on an empty session. Compare a returned `vix::Error::identity()` with this value when the HTTP layer reports a failure. This runtime value is distinct from a Vix Toolchain diagnostic or an HTTP status code. A lower Network or TLS failure can propagate with its original identity; handle the actual error rather than assuming every failed exchange has a `vix.http` identity.
+The requested operation is not valid for the session phase, or the session is empty. For example, a one-request session cannot send a response before receiving its request, and a persistent session cannot begin another request while its current exchange is unfinished. This is a local operation-state error, not a peer status code.
+
+Compare this identity with [`vix::Error::identity()`](/docs/reference/standard/types/error/) after checking that a result contains an error.
 
 ## Handling
 
-Preserve the error message and context while retiring any failed or cancelled session. For an incomplete exchange, the caller cannot infer that the peer received no bytes. See [errors and troubleshooting](/docs/domains/http/errors-and-troubleshooting/).
+Inspect the session sequence and call the operation only in its documented phase. An invalid call does not by itself establish that an earlier request or response was transmitted. Do not use a session after it has been closed or moved from.
+
+## Example
+
+In this fragment, `error` is a `const vix::Error&` obtained from an unsuccessful HTTP operation.
+
+```cpp
+if (error.identity() == vix::http::invalid_session_state)
+{
+    // Correct the operation order or discard the empty session.
+}
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L22): supported interface.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): validation and operation behavior.
 
 ## Related documentation
 

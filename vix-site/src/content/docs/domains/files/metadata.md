@@ -242,3 +242,13 @@ Neither provider offers an immutable snapshot of a file. In particular, if a pat
 Metadata queries do not establish authorization, verify content integrity or ensure subsequent operations will succeed. Handle the result of each subsequent operation separately. See [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) and [Security considerations](/docs/domains/files/security/) for the associated constraints.
 
 Files does not expose ownership identifiers, permission bits, ACLs, creation or access times, extended attributes, native filesystem object identities or physical allocation sizes through `FileInfo`. Applications requiring these fields need additional platform-specific facilities. Availability and failure behavior also depend on filesystem and host capabilities; see [Platform support](/docs/domains/files/platform-support/) and [Error handling](/docs/domains/files/error-handling/).
+
+## Source code
+
+- [FileInfo.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp) defines metadata values and entry hints.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement metadata queries.
+
+## Related documentation
+
+- [FileInfo](/docs/reference/files/types/fileinfo/) defines the metadata accessors.
+- [Directories](/docs/domains/files/directories/) explains entry type hints.

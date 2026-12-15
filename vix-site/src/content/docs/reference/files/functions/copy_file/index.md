@@ -6,9 +6,9 @@ Declared in `<vix/files/Files.hpp>`
 
 ```cpp
 [[nodiscard]] vix::Result<void> copy_file(
-      const Path &source,
-      const Path &destination,
-      CopyOptions options);
+    const Path &source,
+    const Path &destination,
+    CopyOptions options);
 ```
 
 Copies the content of a regular file, not its complete metadata. It attempts to clean up a newly created destination after failure; `cleanup_failed` can retain the original failure as its cause. **Known defects:** copying onto the same filesystem object can destroy its content, and cleanup may incorrectly delete a preexisting destination. Do not rely on this implementation for data-critical copies.
@@ -17,19 +17,39 @@ The current providers do not compare underlying file identities before opening t
 
 ## Parameters
 
-- `source` — Source file path.
-- `destination` — Destination file path.
-- `options` — Destination creation or replacement policy.
+- `source`: Source file path.
+- `destination`: Destination file path.
+- `options`: Destination creation or replacement policy.
 
 ## Return
 
 Success when copying completes, or an Error if copying fails.
 
+The operation is synchronous. It opens separate source and destination file handles, transfers content in chunks, and closes both handles before returning success. It does not flush for crash durability or copy complete metadata. The caller owns both `Path` values and must keep them alive through the call. `CopyOptions` is passed by value.
+
+`create_new()` requires an absent destination; replacement policies can change existing content before a failure is reported. `copy_file()` does not provide an atomic replacement protocol. External synchronization is required if other threads or processes can mutate either path during the operation.
+
+## Example
+
+Use distinct, application-controlled paths and check the returned result:
+
+```cpp
+auto copied = vix::files::copy_file(
+    source,
+    destination,
+    vix::files::CopyOptions::create_new());
+
+if (!copied)
+{
+    // Keep the full Error, including any cleanup failure cause.
+}
+```
+
 ## Source code
 
-- [Files.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L663)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L471)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L522)
+- [Files.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L663)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L471)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L522)
 
 ## Related documentation
 

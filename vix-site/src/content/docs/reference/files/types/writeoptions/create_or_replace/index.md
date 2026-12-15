@@ -5,21 +5,24 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr WriteOptions create_or_replace() noexcept { return WriteOptions{DestinationPolicy::create_or_replace}; }
+[[nodiscard]] static constexpr WriteOptions create_or_replace() noexcept
+{
+    return WriteOptions{DestinationPolicy::create_or_replace};
+}
 ```
 
-Creates or replaces the destination file.
+Returns an option value allowing a missing destination to be created or an existing one to be truncated. The call performs no filesystem work. [`write_all()`](/docs/reference/files/functions/write_all/) and [`write_utf8()`](/docs/reference/files/functions/write_utf8/) apply the policy later. A failure after opening can leave partial data; the policy provides no rollback.
 
-Options allowing creation or replacement.
+## Example
 
-Existing contents are truncated.
-
-
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`write_all()`](/docs/reference/files/functions/write_all/).
+```cpp
+auto options = vix::files::WriteOptions::create_or_replace();
+auto policy = options.destination_policy();
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L358)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L358)
 
 ## Related documentation
 

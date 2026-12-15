@@ -4,33 +4,7 @@ An IP address names a network-layer location; an endpoint combines that address 
 
 [`Endpoint::create()`](/docs/reference/network/types/endpoint/#create) accepts ports from 0 through 65535. Port zero is useful for a local listener, which asks the OS to assign an available port; `listener.local_endpoint()` retrieves the result. An outgoing `connect()` to port zero fails with [`invalid_port`](/docs/reference/network/errors/invalid_port/). A wildcard local address selects an interface set for binding, whereas a loopback address limits the example to local communication. A bound wildcard address does not identify a single remote-reachable interface.
 
-The following complete program checks successful numeric parsing and two invalid values. It prints the stored endpoint port zero before any listener is created.
-
-```text
-network-address/
-├── vix.toml
-└── src/
-    └── main.cpp
-```
-
-**vix.toml**
-
-```toml
-format = 1
-
-[project]
-name = "network-address"
-
-[[targets]]
-name = "network-address"
-kind = "executable"
-sources = ["src/main.cpp"]
-
-[targets.sdk]
-private = ["Network"]
-```
-
-**src/main.cpp**
+The following standalone program checks successful numeric parsing and two invalid values. Save it as `main.cpp`. It prints the stored endpoint port zero before any listener is created.
 
 ```cpp
 #include <vix/Print.hpp>
@@ -61,21 +35,22 @@ int main()
 ```
 
 ```console
-$ vix build --quiet
-$ vix run network-address --quiet --diagnostics=off
+$ vix main.cpp
 127.0.0.1 0 true true
 ```
 
 `invalid_address` and `invalid_port` are runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) values. The two `true` values verify their identities without matching platform-specific message text. Address construction allocated no native socket. A successful parse cannot establish route availability or peer identity.
 
+The transcript shows program stdout. On an uncached run, the Toolchain may also print compilation progress to stderr.
+
 ## Source code
 
-- [Address and endpoint declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp) — numeric parsing, values, ports and error identities.
-- [Address implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp) — parsing and formatting.
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp) — launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp) — stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp) — connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp) — readiness, deadlines, continuations and shutdown.
+- [Address and endpoint declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp): numeric parsing, values, ports and error identities.
+- [Address implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp): parsing and formatting.
+- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
+- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
+- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
+- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
 
 ## Related documentation
 

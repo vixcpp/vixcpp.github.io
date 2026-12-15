@@ -5,16 +5,30 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] constexpr FileAccess access() const noexcept { return access_; }
+[[nodiscard]] constexpr FileAccess access() const noexcept
+{
+    return access_;
+}
 ```
 
 Returns the configured access mode.
 
-The requested FileAccess.
+Returns the requested [`FileAccess`](/docs/reference/files/enums/fileaccess/) value. The call reads only this option object and performs no filesystem operation. Synchronize with assignment to the same object when accessed from another thread.
+
+## Example
+
+```cpp
+auto options = vix::files::OpenOptions::existing(vix::files::FileAccess::read);
+
+if (options.access() == vix::files::FileAccess::read)
+{
+    // The option requests read access when open() is called.
+}
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L215)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L215)
 
 ## Related documentation
 

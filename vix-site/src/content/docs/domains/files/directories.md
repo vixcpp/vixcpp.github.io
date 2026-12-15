@@ -234,3 +234,14 @@ Native enumeration may buffer entries internally. Opening a directory consumes n
 Applications with a bounded resource budget should limit retained entries, close iterators promptly and define their own limits for traversal depth and work. These limits are especially important when implementing a recursive walk that holds several directory iterators open at once.
 
 For native failure handling and error identities, see [Error handling](/docs/domains/files/error-handling/). For the separate operations that remove directories, see [Removing files and directories](/docs/domains/files/removing/).
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares directory creation and iteration.
+- [DirectoryIterator.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp) declares traversal ownership and operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement the platform providers.
+
+## Related documentation
+
+- [DirectoryIterator](/docs/reference/files/types/directoryiterator/) gives the member contracts.
+- [Metadata](/docs/domains/files/metadata/) explains type hints and later status queries.

@@ -7,7 +7,10 @@ Aggregate listener configuration with one public requested backlog field.
 ## Public declaration and members
 
 ```cpp
-struct ListenOptions;
+struct ListenOptions
+{
+    std::uint32_t backlog{128};
+};
 ```
 
 | Member | Observable contract |
@@ -29,13 +32,19 @@ Backlog configures the request passed when a listener is created. It is not an a
 
 ## Example
 
-[The loopback exchange](/docs/domains/network/getting-started/) uses the default `ListenOptions` backlog when binding a listener.
+To request a smaller pending-connection queue:
+
+```cpp
+vix::network::ListenOptions options;
+options.backlog = 32;
+```
+
+Pass `options` to [`Provider::listen()`](/docs/reference/network/types/provider/#listen). The operating system determines the effective queue behavior; see [connections and listeners](/docs/domains/network/connections-and-listeners/).
 
 ## Source code
 
-- [TcpListener.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpListener.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [TcpListener.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpListener.hpp#L82)
+- [Network.cpp: public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
 
 ## Related documentation
 

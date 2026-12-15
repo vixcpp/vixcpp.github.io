@@ -1,6 +1,6 @@
 # Process error identities
 
-These identities classify failures in the `vix.process` domain. An external program can also exit nonzero without producing any of these errors.
+These 20 public identities classify failures in the `vix.process` domain. A `vix::Result` failure means a Process operation failed. A successfully launched external program can still exit nonzero without producing one of these errors. A child may also write diagnostic text to its own stderr; that text is separate from a Vix error identity.
 
 | Identity | Meaning |
 | --- | --- |
@@ -25,16 +25,32 @@ These identities classify failures in the `vix.process` domain. An external prog
 | [`close_failed`](/docs/reference/process/errors/close_failed/) | Explicit endpoint closure failed. |
 | [`unsupported_capability`](/docs/reference/process/errors/unsupported_capability/) | The host provider does not implement native child creation, as on WASI Preview 2. |
 
+## Example
+
+In this fragment, `spec` is a configured `ProcessSpec`. An absent executable is a launch failure, so no owning `Process` is returned:
+
+```cpp
+auto started = vix::process::spawn(spec);
+
+if (!started &&
+    started.error().identity() == vix::process::errors::executable_not_found)
+{
+    // Check the selected path or the effective child PATH.
+}
+```
+
+Check the `Result` before accessing its error. Inspect a successfully launched child's [`ExitStatus`](/docs/reference/process/types/exitstatus/) separately.
+
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Errors.hpp)
-- [POSIX provider — Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [Windows provider — process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
-- [WASI provider — unsupported launch boundary](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
+- [Errors.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Errors.hpp)
+- [POSIX provider: Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [Windows provider: process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [WASI provider: unsupported launch boundary](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
 
 ## Related documentation
 
 - [Process model](/docs/domains/process/)
-- [troubleshooting](/docs/domains/process/troubleshooting/)
+- [Troubleshooting](/docs/domains/process/troubleshooting/)
 - [Process API reference](/docs/reference/process/)
 - [Results and errors](/docs/standard/results-errors/)

@@ -18,6 +18,7 @@ assert.equal(new Set(commands).size, commands.length);
 assert.equal(audit.baseline.version, '3.0.0');
 assert.match(audit.baseline.rootCommit, /^[a-f0-9]{40}$/);
 assert.match(audit.baseline.cliCommit, /^[a-f0-9]{40}$/);
+assert.match(audit.currentSourceRevision, /^[a-f0-9]{40}$/);
 for (const row of audit.commands) {
   const page = pageFor(row.route);
   const body = await readFile(page, 'utf8');
@@ -29,10 +30,10 @@ for (const row of audit.commands) {
 for (const row of audit.diagnostics) {
   const page = pageFor(row.route);
   const body = await readFile(page, 'utf8');
-  assert.match(body, /^# [A-Z]\d{4} — /);
+  assert.match(body, /^# [A-Z]\d{4}: /);
   assert.ok(body.includes('## Required evidence'), row.code + ' lacks evidence');
   assert.ok(body.includes('## Limits of this classification'), row.code + ' lacks limits');
-  assert.ok(body.includes(audit.baseline.cliCommit), row.code + ' lacks pinned source');
+  assert.ok(body.includes(audit.baseline.cliCommit), row.code + ' lacks pinned CLI source');
   assert.ok(row.catalogSource && row.identity, row.code + ' lacks source inventory');
   const meaning = body.match(/## Meaning\n\n([\s\S]*?)\n\n## Required evidence/)?.[1];
   assert.ok(meaning && meaning.trim().length >= 80, row.code + ' lacks a substantive meaning');
@@ -74,6 +75,17 @@ if (process.env.VIX_SOURCE_ROOT) {
     'Diagnostic inventory drifted from pinned source');
   for (const row of audit.diagnostics)
     assert.equal(found.find(item => item.code === row.code)?.identity, row.identity);
+  const currentCliCommit = execFileSync('git', ['-C', root, 'rev-parse',
+    audit.currentSourceRevision + ':modules/cli'], { encoding: 'utf8' }).trim();
+  const currentCatalog = execFileSync('git', ['-C', cli, 'show',
+    currentCliCommit + ':include/vix/cli/diagnostics/Catalog.hpp'],
+    { encoding: 'utf8' });
+  const currentFound = [...currentCatalog.matchAll(/^\s*\{"([\w.]+)", "([A-Z]\d{4})"/gm)]
+    .map(match => ({ identity: match[1], code: match[2] }));
+  assert.deepEqual([...currentFound.map(row => row.code)].sort(), [...codes].sort(),
+    'Diagnostic inventory drifted from current audited source');
+  for (const row of audit.diagnostics)
+    assert.equal(currentFound.find(item => item.code === row.code)?.identity, row.identity);
   const dispatch = source('src/commands/Dispatch.cpp');
   const registered = [...dispatch.matchAll(/add\(\{"([a-z]+)"/g)].map(match => match[1]);
   assert.deepEqual(registered.sort(), [...commands].sort(),

@@ -1,11 +1,40 @@
 # vix::Result<T>
 
-Declared in `<vix/Result.hpp>`.
+**Header:** `<vix/Result.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
 ```cpp
-template <typename T> class Result;
+template <typename T>
+class Result
+{
+public:
+    Result() = delete;
+
+    Result(const T &value);
+    Result(T &&value);
+    Result(const Error &error);
+    Result(Error &&error);
+
+    Result(const Result &) = default;
+    Result(Result &&) noexcept(
+        std::is_nothrow_move_constructible_v<std::variant<T, Error>>) = default;
+
+    Result &operator=(const Result &) = delete;
+    Result &operator=(Result &&) = delete;
+    ~Result() = default;
+
+    [[nodiscard]] explicit operator bool() const noexcept;
+
+    [[nodiscard]] T &value() &;
+    [[nodiscard]] const T &value() const &;
+    [[nodiscard]] T &&value() &&;
+    [[nodiscard]] T take() noexcept(std::is_nothrow_move_constructible_v<T>);
+
+    [[nodiscard]] Error &error() &;
+    [[nodiscard]] const Error &error() const &;
+    [[nodiscard]] Error &&error() &&;
+};
 ```
 
 A success value or an operational `Error`.
@@ -18,7 +47,7 @@ A success value or an operational `Error`.
 | --- | --- |
 | Template parameter | `T` is an ordinary unqualified, non-reference, non-array, non-void type other than `Error`; it may be move-only. |
 | State | Exactly one active `T` or `Error`. Boolean conversion checks success; it does not check whether `take()` already consumed the payload. |
-| Return and lifetime | Lvalue accessors borrow the contained object. Rvalue accessors expose an rvalue reference. `take()` returns a moved `T` once. |
+| Return and lifetime | Lvalue accessors borrow the contained object. Rvalue `value()` exposes a reference and marks the payload consumed. `take()` returns a moved `T` once. |
 | Preconditions | Use `value()` or `take()` only for an unconsumed success; use `error()` only for failure. |
 | Failure and exceptions | Wrong-state or consumed access terminates. Construction and moving `T` follow its exception behavior; a throwing `take()` cannot be retried. |
 | Thread safety | Concurrent const observation requires `T` and `Error` to be safely observable; moving or destroying the same result needs synchronization. |
@@ -27,24 +56,34 @@ A success value or an operational `Error`.
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `Result(const T&); Result(T&&); Result(const Error&); Result(Error&&)` — Construct exactly one success value or failure error. |
-| [`copy_move`](#copy-move) | `Result(const Result&); Result(Result&&)` — Copy when the payload permits; move transfers stored state. Assignment is deleted. |
-| [`operator_bool`](#operator-bool) | `explicit operator bool() const noexcept` — True for success, including after a value has been taken. |
-| [`value`](#value) | `T& value() &; const T& value() const&; T&& value() &&` — Borrow or move the successful value; wrong-state or consumed access terminates. |
-| [`take`](#take) | `T take()` — Move a successful value out once. |
-| [`error`](#error) | `Error& error() &; const Error& error() const&; Error&& error() &&` — Access the failure error; success-state access terminates. |
+| [`construction`](#construction) | Construct exactly one success value or failure error. |
+| [`copy_move`](#copy-move) | Copy when the payload permits; move transfers stored state. Assignment is deleted. |
+| [`operator_bool`](#operator-bool) | `explicit operator bool() const noexcept`: True for success, including after a value has been taken. |
+| [`value`](#value) | The three reference-qualified overloads borrow or consume the successful value; wrong-state or consumed access terminates. |
+| [`take`](#take) | `T take()`: Move a successful value out once. |
+| [`error`](#error) | The three reference-qualified overloads access the failure error; success-state access terminates. |
 
 ## Member contracts
 
 ### Construction
 
-`Result(const T&); Result(T&&); Result(const Error&); Result(Error&&)`
+```cpp
+Result(const T &value);
+Result(T &&value);
+Result(const Error &error);
+Result(Error &&error);
+```
 
 Construct exactly one success value or failure error.
 
 ### Copy Move
 
-`Result(const Result&); Result(Result&&)`
+```cpp
+Result(const Result &) = default;
+
+Result(Result &&) noexcept(
+    std::is_nothrow_move_constructible_v<std::variant<T, Error>>) = default;
+```
 
 Copy when the payload permits; move transfers stored state. Assignment is deleted.
 
@@ -56,24 +95,42 @@ True for success, including after a value has been taken.
 
 ### Value
 
-`T& value() &; const T& value() const&; T&& value() &&`
+```cpp
+[[nodiscard]] T &value() &;
+[[nodiscard]] const T &value() const &;
+[[nodiscard]] T &&value() &&;
+```
 
 Borrow or move the successful value; wrong-state or consumed access terminates.
 
 ### Take
 
-`T take()`
+`T take() noexcept(std::is_nothrow_move_constructible_v<T>)`
 
 Move a successful value out once.
 
 ### Error
 
-`Error& error() &; const Error& error() const&; Error&& error() &&`
+```cpp
+[[nodiscard]] Error &error() &;
+[[nodiscard]] const Error &error() const &;
+[[nodiscard]] Error &&error() &&;
+```
 
 Access the failure error; success-state access terminates.
 
 
 ## Special members
+
+### Assignment
+
+```cpp
+Result &operator=(const Result &) = delete;
+
+Result &operator=(Result &&) = delete;
+```
+
+Copy and move assignment are unavailable.
 
 ### Destructor
 
@@ -87,11 +144,20 @@ A move transfers the active stored value or error into the destination. Do not d
 
 ## Example
 
-For a complete compiled example, see [the results and errors chapter](/docs/standard/results-errors/).
+```cpp
+vix::Result<int> result = 42;
+if (result)
+{
+    int value = result.take();
+    // result remains successful, but its payload is consumed.
+}
+```
+
+This fragment creates an outcome value. It does not start an operation. See [results and errors](/docs/standard/results-errors/) for propagation patterns.
 
 ## Source code
 
-- [Result.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp)
+- [Result.hpp: public template and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp#L108)
 
 ## Related documentation
 

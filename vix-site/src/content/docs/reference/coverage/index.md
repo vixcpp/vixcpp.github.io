@@ -1,9 +1,40 @@
 # Documentation coverage inventory
 
-This inventory maps the released public SDK headers, registered CLI commands and their help options, supported configuration files, and current diagnostic identities to maintained pages. It records the **depth** of each page. A linked guide does not claim to explain every overload, enum value, resource error, or host variant in its header.
+The API reference is organized by public identity, with [Domain guides](/docs/domains/) for the behavior behind those identities. The maintained inventory also tracks public headers, Toolchain commands, manifest formats, and Toolchain diagnostic codes. A route in that inventory establishes where documentation belongs; it does not prove that every claim on the destination page has been technically reviewed.
 
-The header list was taken from the public include trees of the released source. Command options were captured from the released CLI help. Diagnostic identities were checked against the released CLI catalog; their numeric assignments remain provisional pending owner review. The inventory baseline is the released source recorded below. The Standard and Files symbol references pin their own audited source revisions and list the tested installed CLI separately; use the headers shipped with a particular SDK when these revisions differ. The inventory must be updated with each implementation release.
+## Baselines
 
-## Remaining coverage work
+The inventory of released Toolchain commands, formats, and diagnostics is tied to Vix 3.0.0 source revision [`53e3ca9`](https://github.com/vixcpp/vix/tree/53e3ca96b8f89355fa272e1c937568025de93f05) and its separate CLI revision [`076a8be`](https://github.com/vixcpp/cli/tree/076a8be52e91219d7ed5425770acf73f28750440). Domain and Standard reference pages cite the separately audited source revision [`1f9d541`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6). The executable installed for local examples reports `vix 3.0.0-dev.127227c`. Use a version-matched SDK when checking the precise declarations available in your installation.
 
-The highest priority gap is a symbol-level reference for Process, Network, Concurrency, TLS, and HTTP: individual declarations, overloads, input ownership, concurrency and failure contracts, and platform-specific availability. Format guides need a field-by-field parser reconciliation. More CLI examples should be executed with their actual dependencies and compatible host toolchains. This page makes those limits visible rather than treating a concept guide as a completed API reference.
+## Public header groups
+
+| Group | Headers in the inventory | Reference |
+| --- | ---: | --- |
+| Standard | 15 | [Standard API](/docs/reference/standard/) |
+| Files | 7 | [Files API](/docs/reference/files/) |
+| Concurrency | 2 | [Concurrency API](/docs/reference/concurrency/) |
+| Process | 10 | [Process API](/docs/reference/process/) |
+| Network | 7 | [Network API](/docs/reference/network/) |
+| TLS | 3 | [TLS API](/docs/reference/tls/) |
+| HTTP | 2 | [HTTP API](/docs/reference/http/) |
+
+The counts include convenience headers where present. Each Domain reference has an identity inventory and individual entries. Publication checks cover routes, search, and the sitemap; source-level contract review remains an editorial and engineering task for each release.
+
+## Toolchain and configuration
+
+The inventory tracks 14 [public commands](/docs/toolchain/commands/), six [manifest formats](/docs/toolchain/manifests/), and 38 [Toolchain diagnostic identities](/docs/diagnostics/). Command guides explain arguments and options. Manifest pages explain recognized fields and their validation. Diagnostic pages distinguish a Toolchain code from the underlying compiler, operating system, or library error.
+
+Automated checks compare the inventory with published routes and page content. Optional source and released CLI checks require the matching checkout or executable. These checks catch missing entries and some drift; they do not prove the accuracy of every behavioral contract, example, or platform claim.
+
+## Source code
+
+- [Vix 3.0.0 source revision: released inventory baseline](https://github.com/vixcpp/vix/tree/53e3ca96b8f89355fa272e1c937568025de93f05)
+- [Vix CLI revision: command and diagnostic baseline](https://github.com/vixcpp/cli/tree/076a8be52e91219d7ed5425770acf73f28750440)
+- [Current audited public headers: declarations for the Domain reference](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6)
+
+## Related documentation
+
+- [API reference](/docs/reference/)
+- [Toolchain commands](/docs/toolchain/commands/)
+- [Toolchain manifests](/docs/toolchain/manifests/)
+- [Diagnostics](/docs/diagnostics/)

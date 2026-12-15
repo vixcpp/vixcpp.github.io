@@ -1,4 +1,4 @@
-# C4001 — Template argument kind mismatch
+# C4001: Template argument kind mismatch
 
 `compiler.template_argument_kind` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -19,7 +19,8 @@ A type was supplied for a non-type parameter in the example below. Other explici
 Incorrect C++20:
 
 ```cpp
-template <class T, int N> struct Buffer
+template <class T, int N>
+struct Buffer
 {
     T data[N];
 };
@@ -31,7 +32,8 @@ Buffer<int, double> buffer;
 Corrected:
 
 ```cpp
-template <class T, int N> struct Buffer
+template <class T, int N>
+struct Buffer
 {
     T data[N];
 };
@@ -49,7 +51,7 @@ The catalog also records: does not cover argument count or constant-expression f
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L46)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L208)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L208)
 
 <a id="related-diagnostics"></a>
 

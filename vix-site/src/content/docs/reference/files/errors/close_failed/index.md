@@ -14,9 +14,26 @@ Domain: `vix.files`. Code: `14`. Compare the full `ErrorIdentity`; native provid
 
 Explicit closure can report a native error after the wrapper has released ownership. The same `File` cannot retry closing the descriptor.
 
+## Example
+
+Explicit close makes a native close error observable:
+
+```cpp
+auto closed = file.close();
+
+if (!closed && closed.error().identity() == vix::files::errors::close_failed)
+{
+    // Record the failure; this File no longer owns the descriptor.
+}
+```
+
+Destruction cannot report close errors. See [resource ownership](/docs/domains/files/resource-ownership/).
+
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L181)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L181)
+- [FilesPosix.cpp: explicit file close failure](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L144)
+- [FilesWindows.cpp: explicit file close failure](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L172)
 
 ## Related documentation
 

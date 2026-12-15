@@ -113,7 +113,7 @@ The Registry metadata entries are declarations bound to one immutable package ve
 
 ## Source code
 
-- [src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
+- [TomlParser.cpp, which parses package manifest fields](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
 
 ## Related documentation
 

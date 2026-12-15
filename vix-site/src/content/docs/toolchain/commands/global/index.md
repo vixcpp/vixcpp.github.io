@@ -44,3 +44,14 @@ These variables are read or written by released Toolchain paths. An internal var
 `VIX_HOME` and installation receipts belong to experimental managed distribution paths. They are not required to run a manually extracted release. The CLI sets some variables for child processes and SDK selection; those implementation details should not be treated as a second project manifest. For SDK layout and version matching, see [installation](/docs/installation/).
 
 The implementation also reads internal development switches such as `VIX_NATIVE_ENGINE_PLANNER`, `VIX_GRAPH_EXECUTOR`, and `VIX_SELECTED_SDK_PREFIX`. They are not public configuration contracts for a project. In particular, the last value is set by the CLI after selecting its matching SDK; manually substituting a prefix can defeat version matching.
+
+## Source code
+
+- [Dispatch.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/Dispatch.cpp) parses shared options and dispatches commands.
+- [CLI.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/CLI.cpp) implements CLI presentation and shared configuration.
+
+## Related documentation
+
+- [Command index](/docs/toolchain/commands/)
+- [Toolchain diagnostics](/docs/diagnostics/)
+- [Installation](/docs/installation/)

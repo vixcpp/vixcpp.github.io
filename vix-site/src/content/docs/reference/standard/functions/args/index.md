@@ -1,9 +1,9 @@
 # vix::args()
 
-Declared in `<vix/Args.hpp>`.
+**Header:** `<vix/Args.hpp>` · **Namespace:** `vix`
 
 ```cpp
-Arguments args(int argc, char** argv) noexcept;
+[[nodiscard]] inline Arguments args(int argc, char **argv) noexcept;
 ```
 
 Returns a borrowed argument view. It does not copy strings or parse options. Invalid metadata terminates.
@@ -12,7 +12,7 @@ Returns a borrowed argument view. It does not copy strings or parse options. Inv
 
 | Aspect | Behavior |
 | --- | --- |
-| Parameters | Valid `argc` and `argv` from the program entry point. |
+| Parameters | `argc` must be nonnegative; `argv` and its entries must satisfy the public `Arguments` construction contract. Ordinary `main()` parameters satisfy it. |
 | Return | Borrowed `Arguments` view; `argv[0]` is the program name and is excluded from `size()`. |
 | Ownership | No strings or pointer array are copied. The original storage must outlive the view and its returned string views. |
 | Failure | Invalid metadata terminates; this function does not return a `Result` or parse options. |
@@ -20,13 +20,21 @@ Returns a borrowed argument view. It does not copy strings or parse options. Inv
 
 ## Example
 
-See the [complete verified example](/docs/standard/arguments/).
+```cpp
+auto arguments = vix::args(argc, argv);
+for (std::string_view value : arguments)
+{
+    // Use this borrowed argument while argv storage remains valid.
+}
+```
+
+Here `argc` and `argv` are the parameters of `main()`. The range excludes `argv[0]`. See [arguments](/docs/standard/arguments/) for indexing and lifetime rules.
 
 ## Source code
 
-- [Args.hpp — public declaration and implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp)
+- [Args.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp#L136)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
-- [Input error identities](/docs/reference/standard/errors/)
+- [`Arguments` reference](/docs/reference/standard/types/arguments/)

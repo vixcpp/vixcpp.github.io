@@ -1,11 +1,24 @@
 # vix::CancellationRegistration
 
-Declared in `<vix/Cancellation.hpp>`.
+**Header:** `<vix/Cancellation.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
+Public interface excerpt; inline bodies and private callback state are omitted.
+
 ```cpp
-class CancellationRegistration;
+class CancellationRegistration
+{
+public:
+    CancellationRegistration() noexcept = default;
+    CancellationRegistration(const CancellationRegistration &) = delete;
+    CancellationRegistration &operator=(const CancellationRegistration &) = delete;
+    CancellationRegistration(CancellationRegistration &&other) noexcept;
+    CancellationRegistration &operator=(CancellationRegistration &&other) noexcept;
+    ~CancellationRegistration();
+
+    void reset() noexcept;
+};
 ```
 
 Move-only lifetime handle for a cancellation callback.
@@ -26,22 +39,32 @@ Destruction calls `reset()`. Outside callbacks, reset normally waits for a runni
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `CancellationRegistration() noexcept; CancellationRegistration(CancellationRegistration&&) noexcept` — Create an empty handle or take ownership. |
-| [`operator_assign`](#operator-assign) | `CancellationRegistration& operator=(CancellationRegistration&&) noexcept` — Unregister the old callback and adopt the new one. Copying is deleted. |
-| [`destruction`](#destruction) | `~CancellationRegistration()` — Unregister on destruction. |
-| [`reset`](#reset) | `void reset() noexcept` — Prevent new invocation; wait for a running invocation outside callback context. |
+| [`construction`](#construction) | Default construction creates an empty handle; move construction transfers registration ownership. Copy construction is deleted. |
+| [`operator_assign`](#operator-assign) | `CancellationRegistration& operator=(CancellationRegistration&&) noexcept`: Unregister the old callback and adopt the new one. Copying is deleted. |
+| [`destruction`](#destruction) | `~CancellationRegistration()`: Unregister on destruction. |
+| [`reset`](#reset) | `void reset() noexcept`: Prevent new invocation; wait for a running invocation outside callback context. |
 
 ## Member contracts
 
 ### Construction
 
-`CancellationRegistration() noexcept; CancellationRegistration(CancellationRegistration&&) noexcept`
+```cpp
+CancellationRegistration() noexcept = default;
+
+CancellationRegistration(const CancellationRegistration &) = delete;
+
+CancellationRegistration(CancellationRegistration &&other) noexcept;
+```
 
 Create an empty handle or take ownership.
 
 ### Operator Assign
 
-`CancellationRegistration& operator=(CancellationRegistration&&) noexcept`
+```cpp
+CancellationRegistration &operator=(const CancellationRegistration &) = delete;
+
+CancellationRegistration &operator=(CancellationRegistration &&other) noexcept;
+```
 
 Unregister the old callback and adopt the new one. Copying is deleted.
 
@@ -59,11 +82,24 @@ Prevent new invocation; wait for a running invocation outside callback context.
 
 ## Example
 
-For a complete compiled example, see [the completion and cancellation chapter](/docs/standard/completion-cancellation/).
+```cpp
+vix::CancellationSource source;
+int calls = 0;
+
+auto registration = source.token().on_cancel([&calls]()
+{
+    ++calls;
+});
+
+registration.reset();
+bool first_request = source.request_cancel();
+```
+
+In this single-threaded sequence, the callback has been unregistered before the request, so `calls` remains zero. `reset()` can wait when an invocation is already running on another thread; see [completion and cancellation](/docs/standard/completion-cancellation/).
 
 ## Source code
 
-- [Cancellation.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp)
+- [Cancellation.hpp: registration declaration and inline teardown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L228)
 
 ## Related documentation
 

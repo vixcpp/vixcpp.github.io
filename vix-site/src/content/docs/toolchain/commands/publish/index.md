@@ -95,7 +95,7 @@ project-target = "sample_core"
 
 The package identity is logical Registry `vix` plus `example/sample`; `1.0.0` identifies the release. The export name `core` is what a consumer attaches to a target. `project-target` points to `sample_core` in `vix.toml`. `include-roots` identifies the directory containing public headers. The publisher must control the namespace and be authorized by the Registry; writing `publisher = "example"` does not grant that permission.
 
-The CLI's publication preflight validates the package contract and include roots. The native build verifies that the C++ target actually compiles. Publication preflight itself does not establish that each export names a buildable target in the project. A successful quiet build returned status 0 with no output in the local validation:
+The CLI's publication preflight validates the package contract and include roots. The native build verifies that the C++ target actually compiles. Publication preflight itself does not establish that each export names a buildable target in the project. This package can be built locally before publication:
 
 ```console
 $ vix build --quiet
@@ -150,7 +150,7 @@ The parser accepts description, SPDX license syntax, repository and homepage URL
 
 ### Supported integration forms
 
-A `native-vix` export can refer to an interface, static, or shared native target. The native package validation checks that the named target exists and is one of those library kinds. The local end-to-end publication and consumption test on this page used a static target. A shared target compiled in a separate local check and passed publication preflight. An interface-only project passed publication preflight, but `vix build --quiet` reported [`error[B0000]`](/docs/diagnostics/B0000/): `Native build failed` with the note `native project has no buildable targets`. Add a concrete buildable target or test the interface through a consumer when validating such a package. The parser also accepts a `cmake-config` contract with `config-name` and `cmake-target` exports, but that is an external CMake integration path; it requires a usable CMake package configuration for consumers. This page does not present it as an ordinary native build requirement. Neither integration type implies that the CLI preflight compiles every exported target before upload. A complete CMake integration contract accepted by the local publication preflight is:
+A `native-vix` export can refer to an interface, static, or shared native target. The native package validation checks that the named target exists and is one of those library kinds. The example above uses a static target. An interface-only project can pass publication preflight even when `vix build` reports [`error[B0000]`](/docs/diagnostics/B0000/) because it has no buildable target. Test the interface through a consumer when validating such a package. The parser also accepts a `cmake-config` contract with `config-name` and `cmake-target` exports, but that is an external CMake integration path; it requires a usable CMake package configuration for consumers. Neither integration type implies that the CLI preflight compiles every exported target before upload. A CMake integration contract has this shape:
 
 ```toml
 format = 1
@@ -171,7 +171,7 @@ name = "core"
 cmake-target = "Sample::core"
 ```
 
-That check did not verify that a matching CMake configuration exists or that a consumer can build it. It is a manifest-shape example, not a published release.
+This is a manifest-shape example, not a published release. A matching CMake configuration and consumer build must be verified separately.
 
 A header-only native library uses an `interface` target in `vix.toml`, publishes its public include root, and maps an export to that target. A compiled library uses `static` or `shared` and declares its source files in `vix.toml`. Build and test all target types you publish. Platform-specific conditions belong in the native project and package source, subject to the actual manifest grammar; `vix.package.toml` has no general platform-compatibility claim that the Registry independently proves.
 
@@ -187,7 +187,7 @@ A new version is a new publication. An existing version with identical content a
 
 Before network submission, the CLI recursively walks the package root, canonicalizes the resulting tree, and computes a content ID. It excludes every path component named `.git` or `.vix`. It includes other regular files, their executable bit, and permitted relative symbolic links. It rejects unsupported filesystem entries and symlink targets that escape the package root. For native include roots, symlink traversal and symlinks within those roots are rejected.
 
-There is no general `.gitignore` rule or automatic secret-file filter in the audited publication collector. In particular, `vix.toml`, `vix.lock`, other hidden files, local configuration, test data, and unrelated regular files can enter the package object if they remain in the package root. This is why the package author must inspect the tree before publishing. Place credentials, private configuration, and unrelated material outside the publication root. The command exposes no public dry-run or archive-list option. The publication tests verified exclusion of `.git` and `.vix`, while preserving `vix.toml` and `vix.lock` in the prepared object.
+There is no general `.gitignore` rule or automatic secret-file filter in the audited publication collector. In particular, `vix.toml`, `vix.lock`, other hidden files, local configuration, test data, and unrelated regular files can enter the package object if they remain in the package root. This is why the package author must inspect the tree before publishing. Place credentials, private configuration, and unrelated material outside the publication root. The command exposes no public dry-run or archive-list option. The collector excludes `.git` and `.vix`, while `vix.toml` and `vix.lock` remain eligible for the prepared object.
 
 The submitted request contains the Registry ID, publisher, package name, version, serialized contract, SHA-256 content ID, and Base64-encoded canonical package object. It uses HTTPS with redirect following disabled and TLS verification enabled. The Registry checks the bearer credential, identity and version, canonical object framing, its recomputed digest, and agreement between submitted and embedded package contracts. The server enforces configured publication size and publisher quotas. The target Registry enforces its own configured limits; check its current requirements rather than assuming a fixed upload maximum.
 
@@ -289,12 +289,12 @@ The global option suppresses routine progress and success messages. It does not 
 
 ## Source code
 
-- [PublishCommand.cpp — Public usage and dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/PublishCommand.cpp)
-- [PackagePublication.cpp — Package preparation, authorization, and HTTPS submission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp)
-- [TomlParser.cpp — Package contract parsing and serialization](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
-- [Validation.cpp — Package identity, metadata, include roots, and exports](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Validation.cpp)
-- [Registry.cpp — Server publication and signed metadata update](https://github.com/vixcpp/registry-server/blob/f7709754aece49e0014bcde7d5dd914cf8b550a0/src/Registry.cpp)
-- [PlatformAuthorizations.cpp — Browser publication grants](https://github.com/vixcpp/registry-server/blob/f7709754aece49e0014bcde7d5dd914cf8b550a0/src/PlatformAuthorizations.cpp)
+- [PublishCommand.cpp: Public usage and dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/PublishCommand.cpp)
+- [PackagePublication.cpp: Package preparation, authorization, and HTTPS submission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp)
+- [TomlParser.cpp: Package contract parsing and serialization](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
+- [Validation.cpp: Package identity, metadata, include roots, and exports](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Validation.cpp)
+- [Registry.cpp: Server publication and signed metadata update](https://github.com/vixcpp/registry-server/blob/f7709754aece49e0014bcde7d5dd914cf8b550a0/src/Registry.cpp)
+- [PlatformAuthorizations.cpp: Browser publication grants](https://github.com/vixcpp/registry-server/blob/f7709754aece49e0014bcde7d5dd914cf8b550a0/src/PlatformAuthorizations.cpp)
 
 ## Related documentation
 

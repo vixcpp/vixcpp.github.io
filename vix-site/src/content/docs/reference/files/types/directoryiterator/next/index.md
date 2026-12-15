@@ -32,11 +32,33 @@ A successful end-of-directory result is not an error and does not automatically 
 
 Entry ordering is platform-dependent.
 
+`next()` is synchronous and may block on native directory work. Each successful entry is returned as an owning `DirectoryEntry` value. A failed `Result` is not the same as a successful `std::nullopt`; keep the iterator's error path separate from normal exhaustion. Do not call `next()` concurrently on the same iterator or race it with close, move, or destruction.
+
+## Example
+
+```cpp
+auto result = iterator.next();
+
+if (!result)
+{
+    // Handle an iteration error.
+}
+else if (!result.value())
+{
+    // End of directory; close() is still needed to observe a close error.
+}
+else
+{
+    auto entry = result.take();
+    // The DirectoryEntry owns its path value.
+}
+```
+
 ## Source code
 
-- [DirectoryIterator.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L265)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L390)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L442)
+- [DirectoryIterator.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L265)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L390)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L442)
 
 ## Related documentation
 

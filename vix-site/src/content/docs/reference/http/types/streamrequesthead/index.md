@@ -7,7 +7,15 @@ Owned parsed request head returned before a streamed body is consumed.
 ## Public declaration and members
 
 ```cpp
-struct StreamRequestHead;
+struct StreamRequestHead
+{
+    std::string method;
+    std::string target;
+    std::string version;
+    std::vector<HeaderField> headers;
+    std::optional<std::uint64_t> content_length;
+    bool chunked{};
+};
 ```
 
 | Member | Contract |
@@ -69,16 +77,29 @@ True when Transfer-Encoding selected chunked request framing.
 
 ## Ownership and validation
 
-The value owns its strings and vectors. Copying duplicates those values; moving transfers their storage. Fields remain writable until a public operation validates and snapshots them. A successful factory or C++ construction does not alone establish valid HTTP wire syntax. References, spans and iterators into a member vector follow ordinary C++ container invalidation rules.
+`StreamRequestHead` owns its strings and header vector. It is returned after the request head has been parsed, before the body has necessarily been read. Copying duplicates its values; moving transfers them. References and iterators into `headers` obey ordinary C++ invalidation rules.
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+A parsed head identifies the framing selected for the body:
+
+```cpp
+if (head.chunked)
+{
+    // Continue reading the body until StreamBodyChunk::end is true.
+}
+else if (head.content_length)
+{
+    auto declared_bytes = *head.content_length;
+}
+```
+
+Here `head` is the owned `StreamRequestHead` from `receive_request_head()`. A declared length does not mean the body has already arrived.
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L55): public definition.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): streamed request processing.
 
 ## Related documentation
 

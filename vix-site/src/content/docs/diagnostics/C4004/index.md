@@ -1,4 +1,4 @@
-# C4004 — Invalid instantiated dependent member type
+# C4004: Invalid instantiated dependent member type
 
 `compiler.dependent_member_type_invalid` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -19,7 +19,8 @@ The instantiated argument lacks the required nested type in this example.
 Incorrect C++20:
 
 ```cpp
-template <class T> struct Reader
+template <class T>
+struct Reader
 {
     using type = typename T::value_type;
 };
@@ -33,7 +34,8 @@ Corrected example:
 ```cpp
 #include <vector>
 
-template <class T> struct Reader
+template <class T>
+struct Reader
 {
     using type = typename T::value_type;
 };
@@ -51,7 +53,7 @@ The catalog also records: a later undeclared-name error may be independent and r
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L49)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L219)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L219)
 
 <a id="related-diagnostics"></a>
 

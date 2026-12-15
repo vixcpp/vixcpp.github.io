@@ -18,10 +18,26 @@ In exception-enabled builds, catchable exceptions escaping a worker callable bec
 
 Messages may add human context, but the identity is the programmatic condition. This is a C++ runtime error identity, not a Toolchain diagnostic code.
 
+## Example
+
+Check the accepted work's terminal outcome after taking its completion:
+
+```cpp
+auto taken = handle.take_completion();
+
+if (taken && taken.value().status() == vix::CompletionStatus::Failure &&
+    taken.value().error().identity() == vix::concurrency::errors::worker_exception)
+{
+    // The callable threw in an exception-enabled build.
+}
+```
+
+A failed `submit()` would instead be observed through its admission `Result`.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

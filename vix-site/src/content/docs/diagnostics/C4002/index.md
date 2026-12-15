@@ -1,4 +1,4 @@
-# C4002 — Missing dependent typename
+# C4002: Missing dependent typename
 
 `compiler.dependent_typename_missing` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -64,7 +64,7 @@ The catalog also records: language-mode dependent; no suggestion from spelling a
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L47)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L213)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L213)
 
 <a id="related-diagnostics"></a>
 

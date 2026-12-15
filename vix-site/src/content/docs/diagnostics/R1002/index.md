@@ -1,4 +1,4 @@
-# R1002 — Heap buffer overflow
+# R1002: Heap buffer overflow
 
 `runtime.heap_buffer_overflow` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -25,6 +25,16 @@ int main()
 }
 ```
 
+With the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64, `vix run R1002.cpp --asan` returned status 134 and printed:
+
+```console
+Compiling R1002 0.11s
+error[R1002]: heap buffer overflow
+  --> R1002.cpp:4
+```
+
+Compilation times and sanitizer report locations can vary across toolchains and runs. A sanitizer result is evidence for this execution, not a proof that every defect will be detected.
+
 ## What to check
 
 Use an in-bounds index: `int* values = new int[1]; values[0] = 2; delete[] values;`. Prefer a container whose size can be checked at the call site.
@@ -40,7 +50,7 @@ The catalog also records: does not identify intended bounds. When the evidence i
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L65)
-- [`src/diagnostics/SanitizerDiagnostic.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L93)
+- [`src/diagnostics/SanitizerDiagnostic.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L93)
 
 <a id="related-diagnostics"></a>
 

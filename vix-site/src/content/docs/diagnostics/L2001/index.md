@@ -1,4 +1,4 @@
-# L2001 — Duplicate symbol
+# L2001: Duplicate symbol
 
 `linker.duplicate_symbol` is a linker diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -33,6 +33,8 @@ int main()
 int duplicate = 2;
 ```
 
+When both translation units are linked into one executable target, the installed Linux x86-64 CLI classified the multiple-definition error as `L2001`. The exact linker message includes object paths and varies with the build directory and linker. These source fragments must be built as separate translation units; including one file into the other would demonstrate a different mistake.
+
 ## What to check
 
 Keep one definition; other translation units can use `extern int duplicate;`. Inline variables can be appropriate for intentional header definitions in C++17 and later.
@@ -48,8 +50,8 @@ The catalog also records: may involve generated objects. When the evidence is we
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L52)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L542)
-- [`src/errors/build/CMakeBuildErrors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1616)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L542)
+- [`src/errors/build/CMakeBuildErrors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1616)
 
 <a id="related-diagnostics"></a>
 

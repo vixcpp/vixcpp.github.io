@@ -6,7 +6,7 @@
 inline constexpr auto already_exited = ErrorIdentity::define<"vix.process">(17);
 ```
 
-Termination was requested after exit was already observed.
+A termination request found that the managed child had already exited. This is not a successful termination request and does not erase an observed status.
 
 This is a runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), not a Toolchain diagnostic code. The associated `Error` may carry an operating-system code or more context. Match the identity to classify the failure; do not match incidental message text.
 
@@ -16,16 +16,28 @@ The process status was already observed before `terminate()` was requested. Use 
 
 The identity classifies a Process Domain error value. A child may also print its own error text or exit nonzero without producing this identity. Native error details and exact message wording can vary by platform.
 
+## Example
+
+Here `child` is a managed `Process`. `terminate()` does not collect or replace its exit status.
+
+```cpp
+auto stopped = child.terminate();
+if (!stopped &&
+    stopped.error().identity() == vix::process::errors::already_exited)
+{
+    // Inspect the child outcome through wait().
+}
+```
+
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Errors.hpp)
-- [POSIX provider — Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [Windows provider — process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
-- [WASI provider — unsupported launch boundary](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
+- [Errors.hpp: public identity](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Errors.hpp#L416)
+- [ProcessPosix.cpp: POSIX behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 
 - [Process model](/docs/domains/process/)
-- [troubleshooting](/docs/domains/process/troubleshooting/)
+- [Troubleshooting](/docs/domains/process/troubleshooting/)
 - [Process API reference](/docs/reference/process/)
 - [Results and errors](/docs/standard/results-errors/)

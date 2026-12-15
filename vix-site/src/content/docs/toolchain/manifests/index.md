@@ -184,9 +184,9 @@ Vix discovers a native project by walking from the invocation directory toward i
 
 ## Source code
 
-- [ProjectDiscovery.cpp — project-root discovery and authority](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
-- [TomlParser.cpp — native manifest grammar](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
-- [NativeBuildPlanner.cpp — native target planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
+- [ProjectDiscovery.cpp: project-root discovery and authority](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
+- [TomlParser.cpp: native manifest grammar](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
+- [NativeBuildPlanner.cpp: native target planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
 
 ## Related documentation
 

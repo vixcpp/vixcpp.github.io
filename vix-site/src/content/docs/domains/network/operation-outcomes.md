@@ -13,6 +13,23 @@ A Network operation has two levels of outcome when used with `run()`: the outer 
 
 Native socket errors are classified where supported as `connection_refused`, `connection_reset`, `network_unreachable`, `address_in_use` and other identities in the [error reference](/docs/reference/network/errors/). Preserve the `Error` and its context. OS error wording and classification can vary; a failed network operation does not automatically emit a CLI diagnostic.
 
+For a connection already established on `provider`, a receive must keep its buffer alive until the completion is observed. The returned count identifies the bytes the application may inspect:
+
+```cpp
+std::array<std::byte, 1024> buffer{};
+auto observed = vix::network::run(provider, connection.receive(buffer));
+if (!observed || observed.value().status() != vix::CompletionStatus::Success)
+{
+    return;
+}
+
+const std::size_t count = observed.value().value();
+// Inspect buffer[0] through buffer[count - 1] when count is nonzero.
+// A zero count with this nonempty buffer indicates receive-side EOF.
+```
+
+The error and cancelled branches require their own policy. `count` is a byte count, not an application message count; a short successful receive does not establish EOF.
+
 If send terminates unsuccessfully, some bytes may already have crossed the local socket boundary. The completion carries no byte count for that partial progress. A failed receive may also have interacted with the socket; do not treat a generic retry as a transaction. Application protocol design determines whether and how a request can be repeated.
 
 ## Operation lifecycle
@@ -37,10 +54,10 @@ Creating an operation does not start its socket action. The start can complete i
 
 ## Source code
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp) — launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp) — stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp) — connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp) — readiness, deadlines, continuations and shutdown.
+- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
+- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
+- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
+- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
 
 ## Related documentation
 

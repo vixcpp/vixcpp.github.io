@@ -1,11 +1,40 @@
 # vix::Deadline
 
-Declared in `<vix/Deadline.hpp>`.
+**Header:** `<vix/Deadline.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
 ```cpp
-class Deadline;
+class Deadline
+{
+public:
+    Deadline() = delete;
+
+    [[nodiscard]] static constexpr Deadline at(MonotonicInstant boundary) noexcept;
+    [[nodiscard]] static constexpr std::optional<Deadline>
+    try_after(MonotonicInstant start, Duration duration) noexcept;
+    [[nodiscard]] static constexpr Deadline after(MonotonicInstant start,
+                                                  Duration duration) noexcept;
+    [[nodiscard]] static Deadline after(Duration duration) noexcept;
+
+    [[nodiscard]] constexpr MonotonicInstant boundary() const noexcept;
+    [[nodiscard]] constexpr bool reached(MonotonicInstant now) const noexcept;
+    [[nodiscard]] bool reached() const noexcept;
+    [[nodiscard]] constexpr Duration remaining(MonotonicInstant now) const noexcept;
+    [[nodiscard]] Duration remaining() const noexcept;
+
+    [[nodiscard]] static constexpr Deadline earlier(Deadline left,
+                                                    Deadline right) noexcept;
+    [[nodiscard]] static constexpr std::optional<Deadline>
+    earliest(std::optional<Deadline> left,
+             std::optional<Deadline> right) noexcept;
+
+    [[nodiscard]] friend constexpr auto operator<=>(Deadline,
+                                                    Deadline) noexcept = default;
+
+private:
+    // Representation and inline definitions omitted from this excerpt.
+};
 ```
 
 A monotonic time boundary, without an active timer.
@@ -27,15 +56,15 @@ No default constructor; use `std::optional<Deadline>` for no constraint. Negativ
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`at`](#at) | `static Deadline at(MonotonicInstant) noexcept` — Create an absolute boundary. |
-| [`try_after`](#try-after) | `static std::optional<Deadline> try_after(MonotonicInstant, Duration) noexcept` — Create a relative boundary, returning nullopt on overflow. |
-| [`after`](#after) | `static Deadline after(MonotonicInstant, Duration) noexcept; static Deadline after(Duration) noexcept` — Create relative boundary; second overload reads the clock. Overflow terminates. |
-| [`boundary`](#boundary) | `MonotonicInstant boundary() const noexcept` — Return boundary without reading the clock. |
-| [`reached`](#reached) | `bool reached(MonotonicInstant) const noexcept; bool reached() const noexcept` — Whether an explicit or current observation is at or beyond boundary. |
-| [`remaining`](#remaining) | `Duration remaining(MonotonicInstant) const noexcept; Duration remaining() const noexcept` — Nonnegative remaining interval, zero after boundary; unrepresentable difference terminates. |
-| [`earlier`](#earlier) | `static Deadline earlier(Deadline, Deadline) noexcept` — Return the earlier boundary. |
-| [`earliest`](#earliest) | `static std::optional<Deadline> earliest(std::optional<Deadline>, std::optional<Deadline>) noexcept` — Choose the earliest available constraint, or nullopt. |
-| [`operator_compare`](#operator-compare) | `operator<=>(Deadline, Deadline)` — Order boundaries. |
+| [`at`](#at) | `static Deadline at(MonotonicInstant) noexcept`: Create an absolute boundary. |
+| [`try_after`](#try-after) | `static std::optional<Deadline> try_after(MonotonicInstant, Duration) noexcept`: Create a relative boundary, returning nullopt on overflow. |
+| [`after`](#after) | Create a relative boundary; the one-argument overload reads the clock. Overflow terminates. |
+| [`boundary`](#boundary) | `MonotonicInstant boundary() const noexcept`: Return boundary without reading the clock. |
+| [`reached`](#reached) | Whether an explicit or current observation is at or beyond the boundary. |
+| [`remaining`](#remaining) | Nonnegative remaining interval, zero after the boundary; an unrepresentable difference terminates. |
+| [`earlier`](#earlier) | `static Deadline earlier(Deadline, Deadline) noexcept`: Return the earlier boundary. |
+| [`earliest`](#earliest) | `static std::optional<Deadline> earliest(std::optional<Deadline>, std::optional<Deadline>) noexcept`: Choose the earliest available constraint, or nullopt. |
+| [`operator_compare`](#operator-compare) | `operator<=>(Deadline, Deadline)`: Order boundaries. |
 
 ## Member contracts
 
@@ -53,7 +82,12 @@ Create a relative boundary, returning nullopt on overflow.
 
 ### After
 
-`static Deadline after(MonotonicInstant, Duration) noexcept; static Deadline after(Duration) noexcept`
+```cpp
+[[nodiscard]] static constexpr Deadline after(
+    MonotonicInstant start, Duration duration) noexcept;
+
+[[nodiscard]] static Deadline after(Duration duration) noexcept;
+```
 
 Create relative boundary; second overload reads the clock. Overflow terminates.
 
@@ -65,13 +99,21 @@ Return boundary without reading the clock.
 
 ### Reached
 
-`bool reached(MonotonicInstant) const noexcept; bool reached() const noexcept`
+```cpp
+[[nodiscard]] constexpr bool reached(MonotonicInstant now) const noexcept;
+
+[[nodiscard]] bool reached() const noexcept;
+```
 
 Whether an explicit or current observation is at or beyond boundary.
 
 ### Remaining
 
-`Duration remaining(MonotonicInstant) const noexcept; Duration remaining() const noexcept`
+```cpp
+[[nodiscard]] constexpr Duration remaining(MonotonicInstant now) const noexcept;
+
+[[nodiscard]] Duration remaining() const noexcept;
+```
 
 Nonnegative remaining interval, zero after boundary; unrepresentable difference terminates.
 
@@ -95,11 +137,25 @@ Order boundaries.
 
 ## Example
 
-For a complete compiled example, see [the time chapter](/docs/standard/time/).
+The explicit observation keeps both checks tied to the same clock reading:
+
+```cpp
+const auto now = vix::MonotonicClock::now();
+const auto limit = vix::Deadline::try_after(
+    now, vix::Duration::seconds(5));
+
+if (limit && !limit->reached(now))
+{
+    const auto budget = limit->remaining(now);
+    // Pass budget or limit to an operation that enforces it.
+}
+```
+
+`Deadline` itself does not schedule a timer. See [time and deadlines](/docs/standard/time/) for a complete program.
 
 ## Source code
 
-- [Deadline.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Deadline.hpp)
+- [Deadline.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Deadline.hpp#L91)
 
 ## Related documentation
 

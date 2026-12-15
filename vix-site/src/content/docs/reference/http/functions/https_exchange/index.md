@@ -3,27 +3,34 @@
 **Header:** `<vix/http/Https.hpp>` · **Namespace:** `vix::http`
 
 ```cpp
-vix::Result<vix::network::Operation<Response>> https_exchange(vix::network::Provider &, const vix::network::Endpoint &, const Request &, const vix::tls::TlsClientConfig &, ExchangeOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<Response>>
+https_exchange(vix::network::Provider &, const vix::network::Endpoint &,
+               const Request &, const vix::tls::TlsClientConfig &,
+               ExchangeOptions = {});
 ```
 
-One-shot HTTP exchange over authenticated TLS. Requires explicit client trust and expected identity in its TLS config; never falls back to plaintext.
+## Parameters and outcome
 
-## Parameters and outcomes
+`provider` drives the operation; `endpoint` selects the TCP destination. `request` must be a supported HTTP/1.1 message with its own `Host` field. `tls` supplies trust and expected peer identity. Preparation validates and snapshots the request and copies TLS configuration. Awaiting the returned operation connects, performs TLS negotiation and server authentication, transmits the request, parses one complete final response, and retires the transport. The effective deadline is the earlier of the caller deadline and 30 seconds from preparation. TLS failure does not fall back to plaintext. A valid 4xx or 5xx response remains a successful HTTP operation.
 
-`provider` drives TCP and TLS work, `endpoint` selects the numeric destination, `request` is a supported HTTP/1.1 message, and `tls` is a client configuration with trust and expected identity. `options` supplies cancellation, the deadline and budgets. Preparation validates and snapshots the request. After starting, the operation connects TCP, performs a verified TLS handshake, sends HTTP and parses one complete explicitly framed final response. The effective absolute deadline is at most 30 seconds from preparation. It never falls back to plaintext. A valid 4xx/5xx response remains a successful operation; TLS authentication failure is not an HTTP status.
+## Ownership and lifetime
 
-## Ownership and limitations
-
-Client request values are validated and copied before the operation is returned. Session operations retain their state until terminal completion. Providers and accepted connections follow the Network ownership rules. The caller must not destroy a started operation's awaiter before completion. A deadline or cancellation can leave a remote exchange partially transmitted; do not blindly retry side-effecting requests.
+The operation owns its request snapshot and copied TLS configuration. Keep the provider available until completion. Authentication must succeed before HTTP bytes are sent. An interruption after transmission leaves the remote outcome uncertain; retry decisions belong to the application. A started operation awaiter must live until completion.
 
 ## Example
 
-See the [complete HTTP exchange](/docs/domains/http/getting-started/) and [sessions and execution](/docs/domains/http/sessions-and-execution/).
+Here `client_config` has an explicitly trusted authority and expected peer identity. `request` is a mutable `vix::http::Request`. The HTTP `Host` field does not substitute for TLS identity verification.
+
+```cpp
+request.headers.push_back({"Host", "peer.example"});
+auto prepared = vix::http::https_exchange(
+    provider, endpoint, request, client_config);
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp#L39): public declaration.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): operation preparation and completion.
 
 ## Related documentation
 

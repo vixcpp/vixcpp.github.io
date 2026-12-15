@@ -1,4 +1,4 @@
-# L1001 — Unresolved symbol
+# L1001: Unresolved symbol
 
 `linker.unresolved_symbol` is a linker diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -25,6 +25,15 @@ int main()
 }
 ```
 
+With this file named `unresolved.cpp`, the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64 returned status 1 for `vix build unresolved.cpp` and printed:
+
+```console
+Compiling unresolved 0.06s
+error[L1001]: unresolved.cpp:(.text+0x9): undefined reference to `missing()'
+```
+
+Compilation time and object offsets can vary. The failure occurs during linking, after the declaration has compiled.
+
 ## What to check
 
 Provide a matching definition of `missing()` and link the object or library containing it.
@@ -35,24 +44,14 @@ Compiler/linker text recognition is backend- and wording-dependent. The supporte
 
 The catalog also records: does not prove which library is missing. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
-## Verified Toolchain execution
-
-The formatted example above was tested with the installed Linux x86-64 `vix 3.0.0-dev.127227c` CLI. The command exited with status 1 and produced:
-
-```console
-$ vix build case.cpp
-Compiling case 0.06s
-error[L1001]: case.cpp:(.text+0x9): undefined reference to `missing()'
-```
-
 <a id="source-at-the-documented-revision"></a>
 
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L34)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L542)
-- [`src/errors/RawLogDetectors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L441)
-- [`src/errors/build/CMakeBuildErrors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1348)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L542)
+- [`src/errors/RawLogDetectors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L441)
+- [`src/errors/build/CMakeBuildErrors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1348)
 
 <a id="related-diagnostics"></a>
 

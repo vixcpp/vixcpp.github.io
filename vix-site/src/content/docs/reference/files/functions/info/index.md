@@ -6,24 +6,40 @@ Declared in `<vix/files/Files.hpp>`
 
 ```cpp
 [[nodiscard]] vix::Result<FileInfo> info(
-      const Path &path);
+    const Path &path);
 ```
 
 Observes the object type and available size and modification time. Follows symbolic links. The metadata does not reserve the object or provide a stable snapshot.
 
 ## Parameters
 
-- `path` — Path to inspect.
+- `path`: Path to inspect.
 
 ## Return
 
-FileInfo on success, or an Error if metadata retrieval fails.
+[`FileInfo`](/docs/reference/files/types/fileinfo/) on success, or an `Error` if metadata retrieval fails. The type reports the resolved target, an optional size for a regular file, and an optional modification time. On Windows, failure to obtain modification time can leave that field empty while `info()` succeeds; failure to obtain a regular file's size returns an error.
+
+The call is synchronous and borrows `path` until it returns. The returned `FileInfo` owns its metadata values, not a live handle or a reservation on the path. Another actor can change the filesystem immediately after the observation.
+
+## Example
+
+Check metadata retrieval before reading the recorded type:
+
+```cpp
+auto metadata = vix::files::info(path);
+
+if (metadata)
+{
+    auto type = metadata.value().type();
+    // Use the observed type according to the application's policy.
+}
+```
 
 ## Source code
 
-- [Files.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L365)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L318)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L379)
+- [Files.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L365)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L318)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L379)
 
 ## Related documentation
 

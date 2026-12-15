@@ -6,14 +6,22 @@ Declared in `<vix/files/Options.hpp>`
 
 ```cpp
 RenameOptions &operator=(const RenameOptions &) = default;
+
 RenameOptions &operator=(RenameOptions &&) noexcept = default;
 ```
 
-Copy and move assignment are defaulted. Assigning a `RenameOptions` copies or transfers the selected policy without accessing the filesystem.
+Copy and move assignment are defaulted. Both return a reference to the destination. `RenameOptions` currently has one public policy, `replace()`; assignment performs no filesystem work. Coordinate assignment with other access to the same object.
+
+## Example
+
+```cpp
+auto options = vix::files::RenameOptions::replace();
+options = vix::files::RenameOptions::replace();
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L476)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L476)
 
 ## Related documentation
 

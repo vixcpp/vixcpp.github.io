@@ -48,7 +48,7 @@ The [Standard](/docs/standard/) defines results and errors, operation completion
 | [TLS](/docs/domains/tls/) | Authenticated channels over Network. |
 | [HTTP](/docs/domains/http/) | HTTP/1.1 messages and exchanges. |
 
-Each Domain has its own platform and resource limits. The [Files guide](/docs/domains/files/getting-started/) and [Files API reference](/docs/reference/files/) show the available depth of the published symbol-level documentation.
+Each Domain has its own platform and resource limits. Start with a Domain guide, then use its [API reference](/docs/reference/) for individual public interfaces.
 
 ## Projects, builds, and packages
 

@@ -6,19 +6,30 @@
 inline constexpr auto close_failed = vix::ErrorIdentity::define<"vix.network">(19);
 ```
 
-Native socket closure failed.
+The operating system reported a failure while closing an owned TCP connection or listener socket. Explicit `close()` returns this identity; ordinary destructor cleanup cannot report its result to the caller.
 
 ## Handling
 
-Preserve the returned error; repeated close returns the recorded failure.
+The implementation records the close failure, so a repeated `close()` on the same state returns that recorded error. The socket handle has already been removed from the wrapper before the native close result is reported. Preserve the error for diagnostics; do not assume a retry of `close()` repeats the native close.
 
-This is a runtime `ErrorIdentity`, not a Toolchain diagnostic. The same identity can arise from several native conditions; preserve the associated `Error` context rather than matching message text. An application protocol can also fail without this identity.
+This is a runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), not a Toolchain diagnostic. Preserve the accompanying [`Error`](/docs/reference/standard/types/error/) context rather than matching message text.
+
+## Example
+
+Here `connection` is an owned `TcpConnection` with no active read or write. `close()` can instead report `operation_in_progress` while an operation is active.
+
+```cpp
+auto closed = connection.close();
+if (!closed && closed.error().identity() == vix::network::close_failed)
+{
+    // Record the native close failure.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Errors.hpp: public identity](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp#L140)
+- [Network.cpp: native or operation behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp#L115)
 
 ## Related documentation
 

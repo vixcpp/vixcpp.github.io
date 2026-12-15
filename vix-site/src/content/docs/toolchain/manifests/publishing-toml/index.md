@@ -34,7 +34,7 @@ The file selects an endpoint and names a credential source. It is not itself a c
 
 ## Source code
 
-- [src/project/native/PackagePublication.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp)
+- [PackagePublication.cpp, which reads publication settings](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp)
 
 ## Related documentation
 

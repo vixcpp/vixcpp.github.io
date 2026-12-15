@@ -7,13 +7,14 @@ The Domain requires C++20, Vix Standard, native thread support on the selected p
 For long-running services, select a finite admission policy, maintain an external resource owner, design callables to return under cancellation, retain borrowed inputs until terminal publication, and retain notification captures until callback quiescence. Plan for errors from resource creation, submission, work completion, notifications and shutdown separately. Verify on each deployment platform, including the chosen compiler, Standard Library, sanitizer configuration and runtime workload.
 
 Concurrency is independent of the Files Domain's synchronous filesystem operations. Network, Process, TLS and HTTP expose their own operation or resource contracts; sharing Standard `Completion`, cancellation or deadline types does not place those operations on this resource's worker pool.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
-- [ExecutionResourceWasi.cpp — WASI unsupported provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResourceWasi.cpp)
-- [CMakeLists.txt — native provider selection](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/CMakeLists.txt)
+- [ExecutionResourceWasi.cpp: WASI unsupported provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResourceWasi.cpp)
+- [CMakeLists.txt: native provider selection](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/CMakeLists.txt)
 
 ## Related documentation
 
@@ -21,4 +22,4 @@ Concurrency is independent of the Files Domain's synchronous filesystem operatio
 - [Concurrency API reference](/docs/reference/concurrency/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Standard time and deadlines](/docs/standard/time/)
-- [Platform support](/docs/domains/concurrency/platform-support/)
+- [Execution model](/docs/domains/concurrency/execution-model/)

@@ -18,9 +18,27 @@ A leading dot alone does not necessarily indicate a filename extension.
 
 Extension extraction is lexical and does not inspect file contents.
 
+The returned `Path` owns the extracted suffix. A filename beginning with a single dot, such as `.profile`, has no extension in the current providers; a trailing dot may itself be returned as an extension. Neither a suffix nor its absence proves a file format or content type. The method does not access the filesystem.
+
+## Example
+
+Given a `Path path`:
+
+```cpp
+auto suffix = path.extension();
+
+if (suffix)
+{
+    auto text = suffix->to_utf8();
+    // Check text before using the suffix.
+}
+```
+
 ## Source code
 
-- [Path.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L433)
+- [Path.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L433)
+- [FilesPosix.cpp: POSIX extraction](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L227)
+- [FilesWindows.cpp: Windows extraction](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L259)
 
 ## Related documentation
 

@@ -32,11 +32,26 @@ Seeking on a closed File terminates the process.
 
 Invalid offsets and platform I/O failures are reported through Result.
 
+The call is synchronous and changes this handle's position only when the native seek succeeds. The returned position is an absolute byte offset. A failed `Result` does not establish the requested position; do not perform a dependent transfer as though the seek succeeded. The current providers map native `EINVAL` to [`invalid_offset`](/docs/reference/files/errors/invalid_offset/). Coordinate seeking with any reads or writes using the same `File`, including operations from another thread.
+
+## Example
+
+Only read after the requested position is established:
+
+```cpp
+auto positioned = file.seek(0, vix::files::SeekOrigin::begin);
+
+if (positioned)
+{
+    // A following read begins from the resulting position.
+}
+```
+
 ## Source code
 
-- [File.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L377)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L269)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L302)
+- [File.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L377)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L269)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L302)
 
 ## Related documentation
 

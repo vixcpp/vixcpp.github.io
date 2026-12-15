@@ -7,7 +7,11 @@ Aggregate options applied to one asynchronous operation when it starts.
 ## Public declaration and members
 
 ```cpp
-struct OperationOptions;
+struct OperationOptions
+{
+    vix::CancellationToken cancellation{};
+    std::optional<vix::Deadline> deadline{};
+};
 ```
 
 | Member | Observable contract |
@@ -38,13 +42,23 @@ These options apply to an individual started connect, accept, receive or send. T
 
 ## Example
 
-[Deadline and cancellation](/docs/domains/network/cancellation-and-deadlines/) uses both option fields on listener accepts.
+The source must remain alive if the application intends to request cancellation later:
+
+```cpp
+vix::CancellationSource source;
+
+vix::network::OperationOptions options;
+options.cancellation = source.token();
+options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
+```
+
+Pass `options` to a connect, accept, send, or receive operation. The deadline constrains that operation, not the connection's lifetime. See [deadline and cancellation](/docs/domains/network/cancellation-and-deadlines/).
 
 ## Source code
 
-- [Operation.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Operation.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp#L172)
+- [Network.cpp: public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
+- [Engine.cpp: operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

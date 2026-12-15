@@ -6,8 +6,23 @@ An owning, reusable executable selection. It does not launch or inspect a progra
 
 ## Declaration
 
+Public interface excerpt; private configuration state is omitted.
+
 ```cpp
-class Executable;
+class Executable
+{
+public:
+    Executable() = delete;
+    Executable(const Executable &);
+    Executable(Executable &&) noexcept;
+    Executable &operator=(const Executable &);
+    Executable &operator=(Executable &&) noexcept;
+    ~Executable();
+
+    [[nodiscard]] static vix::Result<Executable> path(vix::files::Path);
+    [[nodiscard]] static vix::Result<Executable> search_path(
+        std::string_view);
+};
 ```
 
 ## Public operations
@@ -69,22 +84,34 @@ Accepts a UTF-8 basename without separators or NUL; spawn() searches the effecti
 
 ## Ownership, failure and concurrency
 
-This value may be copied or moved as declared above. A valid value does not by itself guarantee that the external executable can run or that the child succeeds. Follow the linked conceptual chapter for the platform and lifetime boundary.
+The selection owns its path or search name and may be copied or moved. The string view passed to `search_path()` is copied during the call. Distinct values can be used independently. Concurrent const access to one stable value does not change its selection; assignment or destruction of that C++ object while it is in use requires coordination. A valid selection does not establish that the external program can run or that a child will succeed.
 
 ## Resolution boundary
 
-`path()` accepts a nonempty `files::Path`, absolute or relative, without filesystem access. `search_path()` checks that a basename is nonempty, valid UTF-8, contains no NUL and contains no directory separator. Both create immutable selections that can be copied; neither launches a process. Resolution happens in `spawn()` with the effective child environment and working directory. A successful factory call therefore cannot prove that a file exists, is executable, has a usable format or can load its runtime libraries.
+`path()` accepts a nonempty [`files::Path`](/docs/reference/files/types/path/), absolute or relative, without filesystem access. `search_path()` checks that a basename is nonempty, valid UTF-8, contains no NUL and contains no directory separator. Both create selections that can be copied; neither launches a process. Resolution happens in `spawn()` with the effective child environment and working directory. A successful factory call therefore cannot prove that a file exists, is executable, has a usable format or can load its runtime libraries. Invalid selection input returns [`invalid_argument`](/docs/reference/process/errors/invalid_argument/).
 
 On POSIX, `search_path()` consults the child `PATH` and eventually calls `execve` with the selected path. On Windows, lookup consults child `PATH` and `PATHEXT` before `CreateProcessW`; Windows executable extension and argument parsing semantics apply. A name found in a mutable search directory can change before execution, so choose a trusted absolute path when executable identity matters. Errors from native resolution appear in the `spawn()` result.
 
 The current POSIX provider has a limitation when both the configured working directory and a `PATH` entry are relative: launch can report `executable_not_found` for a candidate that exists. An absolute working directory or absolute executable path avoids that combination.
 
+## Example
+
+```cpp
+auto selected = vix::process::Executable::search_path("example-tool");
+if (!selected)
+{
+    // The name failed validation; no search was performed yet.
+}
+```
+
+Check `selected` before constructing `ProcessSpec`. This validates the selection syntax; the effective child `PATH` is searched when the process is spawned. See [executables and arguments](/docs/domains/process/executables-and-arguments/).
+
 ## Source code
 
-- [Executable.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Executable.hpp)
-- [POSIX provider — Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [Windows provider — process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
-- [WASI provider — unsupported launch boundary](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
+- [Executable.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Executable.hpp#L105)
+- [POSIX provider: Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [Windows provider: process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [WASI provider: selector validation; native launch unavailable](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
 
 ## Related documentation
 

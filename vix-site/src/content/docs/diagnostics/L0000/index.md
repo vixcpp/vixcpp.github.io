@@ -1,4 +1,4 @@
-# L0000 — Linker diagnostic
+# L0000: Linker diagnostic
 
 `linker.unrecognized` is a linker diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,25 @@ Use the original message, retained domain issue code and backend evidence to det
 
 ## Example
 
-```text
-linker: backend-specific failure
+The following source compiles, but the command requests a library that is not available in the local linker search paths:
+
+```cpp
+int main()
+{
+    return 0;
+}
 ```
 
-This is a representative input or fixture, not a transcript of a successful external operation.
+With that file as `main.cpp`, the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64 returned status 1 for `vix build main.cpp -l -lmissing_vix_example` and printed:
+
+```console
+Compiling main 0.03s
+error[L0000]: linking failed
+  = note: Compilation succeeded, but the final executable could not be created.
+  = help: check that every required .cpp file and library is included in the build
+```
+
+The timing can vary. The generic identity does not encode the unavailable library name; inspect the original linker output when available.
 
 ## What to check
 
@@ -37,7 +51,7 @@ The catalog also records: does not identify the missing input. When the evidence
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L33)
-- [`src/errors/RawLogDetectors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L441)
+- [`src/errors/RawLogDetectors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L441)
 
 <a id="related-diagnostics"></a>
 

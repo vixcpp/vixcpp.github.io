@@ -249,3 +249,14 @@ The current copy and recursive removal implementations have known correctness de
 Do not rely on these operations for critical data or security-sensitive directory trees until the relevant defects have been corrected and validated. Application-level serialization may reduce some races among cooperating participants, but it does not correct the underlying implementation defects or protect against independent actors.
 
 See [Copying and renaming](/docs/domains/files/copying-and-renaming/), [Removing files and directories](/docs/domains/files/removing/), and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the corresponding restrictions. [Security considerations](/docs/domains/files/security/) describes the trust boundary of path-based operations.
+
+## Source code
+
+- [File.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp) declares the owning file handle and its mutable operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) implements native operations on POSIX.
+- [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implements native operations on Windows.
+
+## Related documentation
+
+- [Resource ownership](/docs/domains/files/resource-ownership/) covers descriptor and iterator lifetimes.
+- [Security considerations](/docs/domains/files/security/) covers path resolution and untrusted changes.

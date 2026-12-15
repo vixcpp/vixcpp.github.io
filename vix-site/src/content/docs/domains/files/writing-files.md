@@ -200,3 +200,14 @@ Writing uses the permissions and path-resolution rules of the native environment
 The public writing contract rejects a final symbolic link as a destination. The POSIX provider requests `O_NOFOLLOW` for writable opens. The Windows provider opens with reparse-point handling and checks the returned handle after the native open. These mechanisms do not establish confinement within a directory or guarantee that intermediate path components cannot change. The ordering of checks and native destructive opens on Windows still requires native validation.
 
 Replacing contents through `write_all()` is not the same operation as replacing a directory entry with `rename_replace()`. The distinction matters when other paths or open resources refer to the destination. See [Copying and renaming](/docs/domains/files/copying-and-renaming/) for the latter operation, and [Security considerations](/docs/domains/files/security/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the boundaries of the writing contract.
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares the whole-file write operations.
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) implements binary writing and UTF-8 validation.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native writes and synchronization.
+
+## Related documentation
+
+- [WriteOptions](/docs/reference/files/types/writeoptions/) defines destination policies.
+- [Streaming I/O](/docs/domains/files/streaming-io/) explains caller-managed partial writes.

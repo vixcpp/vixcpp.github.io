@@ -5,7 +5,10 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr ReadLimit maximum() noexcept { return ReadLimit{std::numeric_limits<std::uint64_t>::max()}; }
+[[nodiscard]] static constexpr ReadLimit maximum() noexcept
+{
+    return ReadLimit{std::numeric_limits<std::uint64_t>::max()};
+}
 ```
 
 Returns the largest representable read limit.
@@ -14,9 +17,19 @@ ReadLimit containing UINT64_MAX.
 
 This removes a practical application-level size bound. Prefer an explicit limit for untrusted file content.
 
+The returned value does not establish that `read_all()` or `read_utf8()` can allocate enough memory to hold a large file. It is a policy value, not a resource reservation.
+
+## Example
+
+```cpp
+auto limit = vix::files::ReadLimit::maximum();
+```
+
+Use an explicit smaller limit when the application must bound accepted content.
+
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L300)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L300)
 
 ## Related documentation
 

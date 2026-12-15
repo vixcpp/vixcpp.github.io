@@ -5,7 +5,10 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr RenameOptions replace() noexcept { return RenameOptions{tag{}}; }
+[[nodiscard]] static constexpr RenameOptions replace() noexcept
+{
+    return RenameOptions{tag{}};
+}
 ```
 
 Selects destination replacement semantics.
@@ -15,11 +18,20 @@ Options permitting replacement during renaming.
 Renaming across different filesystems is not supported by the domain's rename operation.
 
 
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`rename_replace()`](/docs/reference/files/functions/rename_replace/).
+This function constructs the only public `RenameOptions` policy. It does not inspect either path or perform a filesystem operation. [`rename_replace()`](/docs/reference/files/functions/rename_replace/) applies the policy later; replacement remains subject to platform and filesystem restrictions, and cross-filesystem renaming is unsupported.
+
+## Example
+
+```cpp
+auto options = vix::files::RenameOptions::replace();
+auto result = vix::files::rename_replace(source, destination, options);
+```
+
+Check `result` before assuming either path has its intended post-rename state.
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L472)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L472)
 
 ## Related documentation
 

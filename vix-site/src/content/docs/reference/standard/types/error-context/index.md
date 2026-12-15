@@ -1,16 +1,22 @@
 # vix::Error::Context
 
-Declared in `<vix/Error.hpp>`.
+**Header:** `<vix/Error.hpp>` · **Namespace:** `vix` · **Owning type:** [`Error`](/docs/reference/standard/types/error/)
 
 ## Declaration
 
 ```cpp
-struct Context { std::string key; std::string value; };
+struct Context
+{
+    std::string key;
+    std::string value;
+};
 ```
 
 Owned key/value diagnostic context.
 
 Both public fields are `std::string`. Context text explains a failure but is not included in error identity. It is copied or moved into `Error::with_context`.
+
+The record owns its strings. A copy has independent string storage; a moved-from record remains destructible, but its text should not be relied on. No universal context key vocabulary is defined by Standard.
 
 ## Contract
 
@@ -25,23 +31,31 @@ Both public fields are `std::string`. Context text explains a failure but is not
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`fields`](#fields) | `std::string key; std::string value;` — Descriptive key and value; Standard defines no universal key vocabulary. |
+| [`fields`](#fields) | Owned `key` and `value` strings; Standard defines no universal key vocabulary. |
 
 ## Member contracts
 
 ### Fields
 
-`std::string key; std::string value;`
+```cpp
+std::string key;
+
+std::string value;
+```
 
 Descriptive key and value; Standard defines no universal key vocabulary.
 
 ## Example
 
-For a complete compiled example, see [the results and errors chapter](/docs/standard/results-errors/).
+```cpp
+vix::Error::Context context{"path", "config.toml"};
+```
+
+The key describes the associated value; it does not change an error's identity. See [results and errors](/docs/standard/results-errors/) for an error that stores context.
 
 ## Source code
 
-- [Error.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp)
+- [Error.hpp: nested public Context definition and Error implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp#L119)
 
 ## Related documentation
 

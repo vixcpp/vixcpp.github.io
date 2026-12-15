@@ -7,22 +7,41 @@ Owning Network engine handle. Background and cooperative modes have different pr
 ## Public declaration and members
 
 ```cpp
-class Provider;
+class Provider
+{
+public:
+    static vix::Result<Provider> create();
+    static vix::Result<Provider> create_cooperative();
+
+    Provider(Provider&&) noexcept = default;
+    Provider(const Provider&) = delete;
+    Provider& operator=(Provider&&) = delete;
+    Provider& operator=(const Provider&) = delete;
+    ~Provider();
+
+    vix::Result<void> shutdown();
+    vix::Result<std::size_t> poll();
+    Operation<TcpConnection> connect(const Endpoint&, OperationOptions = {});
+    vix::Result<TcpListener> listen(const Endpoint&, ListenOptions = {});
+
+private:
+    // Engine ownership and implementation access omitted from this excerpt.
+};
 ```
 
 | Member | Observable contract |
 | --- | --- |
-| [`static vix::Result<Provider> create()`](#create) | Creates background progression with a reactor and continuation workers; unavailable on WASI. |
-| [`static vix::Result<Provider> create_cooperative()`](#create-cooperative) | Creates a thread-affine provider progressed by owner poll() or supported run(). |
-| [`Provider(Provider &&) noexcept = default`](#move-constructor) | Transfers engine handle, not cooperative thread ownership. |
-| [`Provider(const Provider &) = delete`](#copy-constructor) | Provider is noncopyable. |
-| [`Provider &operator=(Provider &&) = delete`](#move-assignment) | Move assignment is unavailable. |
-| [`Provider &operator=(const Provider &) = delete`](#copy-assignment) | Copy assignment is unavailable. |
-| [`~Provider()`](#destructor) | Releases handle. Live dependent resources or wrong-thread cooperative destruction invoke a contract-fault path. |
-| [`vix::Result<void> shutdown()`](#shutdown) | Stops engine only without live resources or operations; returns provider_in_use if dependencies remain. Repeated successful shutdown succeeds. |
-| [`vix::Result<std::size_t> poll()`](#poll) | One nonblocking cooperative progress turn on owner thread; count is actions, not bytes or completions. |
-| [`Operation<TcpConnection> connect(const Endpoint &, OperationOptions = {})`](#connect) | Creates lazy outgoing TCP connect; remote port zero fails when started. |
-| [`vix::Result<TcpListener> listen(const Endpoint &, ListenOptions = {})`](#listen) | Synchronously binds and listens; port zero requests OS assignment. |
+| [`create()`](#create) | Creates background progression with a reactor and continuation workers; unavailable on WASI. |
+| [`create_cooperative()`](#create-cooperative) | Creates a thread-affine provider progressed by owner poll() or supported run(). |
+| [`Move constructor`](#move-constructor) | Transfers engine handle, not cooperative thread ownership. |
+| [`Copy constructor`](#copy-constructor) | Provider is noncopyable. |
+| [`Move assignment`](#move-assignment) | Move assignment is unavailable. |
+| [`Copy assignment`](#copy-assignment) | Copy assignment is unavailable. |
+| [`Destructor`](#destructor) | Releases handle. Live dependent resources or wrong-thread cooperative destruction invoke a contract-fault path. |
+| [`shutdown()`](#shutdown) | Stops engine only without live resources or operations; returns provider_in_use if dependencies remain. Repeated successful shutdown succeeds. |
+| [`poll()`](#poll) | One nonblocking cooperative progress turn on owner thread; count is actions, not bytes or completions. |
+| [`connect()`](#connect) | Creates lazy outgoing TCP connect; remote port zero fails when started. |
+| [`listen()`](#listen) | Synchronously binds and listens; port zero requests OS assignment. |
 
 ### Create
 
@@ -114,18 +133,36 @@ Synchronously binds and listens; port zero requests OS assignment.
 
 ## Execution and lifecycle contract
 
-Background progression can resume a coroutine on a Network continuation worker. Cooperative progression is confined to its creating thread; `poll()` is nonblocking and cannot be recursive. `run()` is a blocking bridge and may drive cooperative turns. The provider must outlive active resources and operations. `shutdown()` returns `provider_in_use` while leases or operations remain; its destructor does not silently cancel those dependencies. On WASI, background creation and blocking `run()` are unsupported.
+Background progression can resume a coroutine on a Network continuation worker. Cooperative progression is confined to its creating thread; `poll()` is nonblocking and cannot be recursive. `run()` is a blocking bridge and may drive cooperative turns. The provider must outlive active resources and operations. `shutdown()` returns `provider_in_use` while leases or operations remain; its destructor does not silently cancel those dependencies. Destroying a provider with live dependencies, or destroying a cooperative provider from a different thread, currently terminates. A moved-from provider reports `provider_stopped` from `shutdown()` and `poll()`. On WASI, background creation and blocking `run()` are unsupported.
 
 
 ## Example
 
-[The loopback exchange](/docs/domains/network/getting-started/) creates a background provider and retires its connections before shutdown.
+```cpp
+auto created = vix::network::Provider::create_cooperative();
+
+if (created)
+{
+    auto provider = created.take();
+    auto progressed = provider.poll();
+
+    if (!progressed)
+    {
+        // Handle a progression failure.
+    }
+
+    auto stopped = provider.shutdown();
+    // Handle stopped.error() if dependent resources still exist.
+}
+```
+
+This fragment has no pending resources; a real application must retire them before shutdown. The [loopback exchange](/docs/domains/network/getting-started/) shows a background provider with connections.
 
 ## Source code
 
-- [Provider.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Provider.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp#L250)
+- [Network.cpp: public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
+- [Engine.cpp: operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

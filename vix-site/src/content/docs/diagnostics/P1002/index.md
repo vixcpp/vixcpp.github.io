@@ -1,4 +1,4 @@
-# P1002 — Offline package content unavailable
+# P1002: Offline package content unavailable
 
 `package.offline_content_missing` is a package diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,7 @@ Required immutable package content is absent from the local content store during
 
 ## Example
 
-```text
-Structured fixture: NativePackageInstallIssue{code = offline_content_missing, subject = "example/package", message = "offline content unavailable"}.
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
+For a project with a valid current `vix.lock`, an offline installation can report `P1002` when the exact locked package content is absent from the local verified content store. The lock still identifies the intended content. Acquire it through an authorized connected workflow, then repeat the offline installation. The code does not say that a different version should be selected.
 
 ## What to check
 
@@ -37,7 +33,7 @@ The catalog also records: does not prove lock invalid. When the evidence is weak
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L62)
-- [`src/diagnostics/IssueAdapters.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L117)
+- [`src/diagnostics/IssueAdapters.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L117)
 
 <a id="related-diagnostics"></a>
 

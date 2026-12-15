@@ -83,11 +83,11 @@ The table describes the native dependency workflow. Source availability, trust s
 
 ## Source code
 
-- [RemoveCommand.cpp — Public command entry and help](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/RemoveCommand.cpp)
-- [PackageCommandRuntime.cpp — Identity parsing and dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
-- [NativeDependencyMutation.cpp — Root removal and reachable-node pruning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDependencyMutation.cpp)
-- [ProjectLockState.cpp — Current-lock validation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/ProjectLockState.cpp)
-- [ProjectMutation.cpp — Journaled project-state publication and recovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/util/ProjectMutation.cpp)
+- [RemoveCommand.cpp: Public command entry and help](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/RemoveCommand.cpp)
+- [PackageCommandRuntime.cpp: Identity parsing and dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
+- [NativeDependencyMutation.cpp: Root removal and reachable-node pruning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDependencyMutation.cpp)
+- [ProjectLockState.cpp: Current-lock validation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/ProjectLockState.cpp)
+- [ProjectMutation.cpp: Journaled project-state publication and recovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/util/ProjectMutation.cpp)
 
 ## Related documentation
 

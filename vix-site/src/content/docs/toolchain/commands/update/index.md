@@ -78,11 +78,11 @@ The table describes successful paths. Network and cache behavior depend on the p
 
 ## Source code
 
-- [UpdateCommand.cpp — Public update dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/UpdateCommand.cpp)
-- [PackageCommandRuntime.cpp — Public argument validation and reporting](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
-- [NativeDependencyMutation.cpp — Resolution and lock publication](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDependencyMutation.cpp)
-- [Resolver.cpp — Registry constraints, Git selectors, and graph resolution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Resolver.cpp)
-- [ProjectMutation.cpp — Journaled project state changes](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/util/ProjectMutation.cpp)
+- [UpdateCommand.cpp: Public update dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/UpdateCommand.cpp)
+- [PackageCommandRuntime.cpp: Public argument validation and reporting](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
+- [NativeDependencyMutation.cpp: Resolution and lock publication](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDependencyMutation.cpp)
+- [Resolver.cpp: Registry constraints, Git selectors, and graph resolution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Resolver.cpp)
+- [ProjectMutation.cpp: Journaled project state changes](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/util/ProjectMutation.cpp)
 
 ## Related documentation
 

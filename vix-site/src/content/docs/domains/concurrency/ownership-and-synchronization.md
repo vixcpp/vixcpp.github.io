@@ -34,10 +34,32 @@ No operation protects application-owned data captured by a callable. A non-atomi
 ## Ordinary C++ interoperability
 
 Use `std::atomic`, `std::mutex`, `std::latch`, `std::shared_ptr` and RAII with their normal C++ rules. Vix does not replace these facilities or create an implicit critical section around a callable. `std::future` and `std::promise` are separate mechanisms; this Domain's handle and completion do not implement their interfaces. A Standard [`CancellationToken`](/docs/reference/standard/types/cancellationtoken/) can be passed to other operations that accept it, but cancellation remains cooperative for each operation.
+
+For example, a callable can safely capture a `std::shared_ptr` by value when the object must survive its submitting scope. If several workers also mutate the pointed-to object, the shared pointer only manages lifetime; protect that object's state separately with a mutex or atomics. A reference capture is appropriate when an external owner waits for terminal completion before the referent leaves scope.
+
+With an existing `ExecutionResource resource`, the following fragment keeps the counter alive in the accepted callable and serializes access to its value:
+
+```cpp
+struct Counter
+{
+    std::mutex mutex;
+    int value{};
+};
+
+auto counter = std::make_shared<Counter>();
+auto submitted = resource.submit([counter]
+{
+    std::lock_guard lock(counter->mutex);
+    ++counter->value;
+});
+```
+
+Check `submitted` before taking its handle. Wait for terminal completion before treating this operation as finished. Another reader must take the same mutex when reading `value` while any worker might still write it.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

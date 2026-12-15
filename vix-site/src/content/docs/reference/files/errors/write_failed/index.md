@@ -16,9 +16,26 @@ Domain: `vix.files`. Code: `13`. Compare the full `ErrorIdentity`; native provid
 
 A write may fail after earlier bytes changed the destination. Inspect or discard the partial destination according to application policy.
 
+`File::write_some()` uses this as the fallback identity for a failed native write. A recognized native error can be translated to a more specific identity. A failed call has no returned byte count; earlier successful calls may already have changed the file. Higher-level `write_all()` can likewise leave a partial destination after an unsuccessful result.
+
+## Example
+
+Check each low-level write before advancing the input span:
+
+```cpp
+auto written = file.write_some(bytes);
+
+if (!written && written.error().identity() == vix::files::errors::write_failed)
+{
+    // Apply the application's partial-destination policy.
+}
+```
+
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L174)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L174)
+- [FilesPosix.cpp: POSIX write](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L260)
+- [FilesWindows.cpp: Windows write](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L295)
 
 ## Related documentation
 

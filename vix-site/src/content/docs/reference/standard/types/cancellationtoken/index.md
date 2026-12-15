@@ -1,11 +1,26 @@
 # vix::CancellationToken
 
-Declared in `<vix/Cancellation.hpp>`.
+**Header:** `<vix/Cancellation.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
+Public interface excerpt; private shared state and inline method bodies are omitted.
+
 ```cpp
-class CancellationToken;
+class CancellationToken
+{
+public:
+    CancellationToken() noexcept = default;
+    CancellationToken(const CancellationToken &) = default;
+    CancellationToken(CancellationToken &&) noexcept = default;
+    CancellationToken &operator=(const CancellationToken &) = default;
+    CancellationToken &operator=(CancellationToken &&) noexcept = default;
+    ~CancellationToken() = default;
+
+    [[nodiscard]] bool is_cancel_requested() const noexcept;
+    [[nodiscard]] CancellationRegistration on_cancel(
+        std::function<void()> callback) const;
+};
 ```
 
 Read-only observation and callbacks for a cancellation request.
@@ -27,15 +42,25 @@ Default token is empty, never reports a request, and returns an empty registrati
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `CancellationToken() noexcept; copy/move constructors and assignments` — Empty or shared-state token. |
-| [`is_cancel_requested`](#is-cancel-requested) | `bool is_cancel_requested() const noexcept` — Observe the shared request flag. |
-| [`on_cancel`](#on-cancel) | `CancellationRegistration on_cancel(std::function<void()> callback) const` — Register a nonempty callback; returned registration owns its lifetime. |
+| [`construction`](#construction) | Default construction creates an empty token; copying shares state and moving transfers this object's ownership. |
+| [`is_cancel_requested`](#is-cancel-requested) | `bool is_cancel_requested() const noexcept`: Observe the shared request flag. |
+| [`on_cancel`](#on-cancel) | `CancellationRegistration on_cancel(std::function<void()> callback) const`: Register a nonempty callback; returned registration owns its lifetime. |
 
 ## Member contracts
 
 ### Construction
 
-`CancellationToken() noexcept; copy/move constructors and assignments`
+```cpp
+CancellationToken() noexcept = default;
+
+CancellationToken(const CancellationToken &) = default;
+
+CancellationToken(CancellationToken &&) noexcept = default;
+
+CancellationToken &operator=(const CancellationToken &) = default;
+
+CancellationToken &operator=(CancellationToken &&) noexcept = default;
+```
 
 Empty or shared-state token.
 
@@ -43,13 +68,13 @@ Empty or shared-state token.
 
 `bool is_cancel_requested() const noexcept`
 
-Observe the shared request flag.
+Observe the shared request flag. This does not wait for callbacks to finish or establish that a participating operation has stopped.
 
 ### On Cancel
 
 `CancellationRegistration on_cancel(std::function<void()> callback) const`
 
-Register a nonempty callback; returned registration owns its lifetime.
+Register a nonempty callback; the returned registration controls its lifetime. If cancellation already happened, the callback runs inline and the returned registration is empty. The call can therefore block on user callback code.
 
 
 ## Special members
@@ -62,11 +87,21 @@ Release one shared-state observer.
 
 ## Example
 
-For a complete compiled example, see [the completion and cancellation chapter](/docs/standard/completion-cancellation/).
+```cpp
+vix::CancellationSource source;
+vix::CancellationToken token = source.token();
+
+auto registration = token.on_cancel([]()
+{
+    // Record a request or notify application-owned state.
+});
+```
+
+Keep `registration` alive while its callback may be needed. Requesting cancellation can invoke the callback synchronously; see [completion and cancellation](/docs/standard/completion-cancellation/).
 
 ## Source code
 
-- [Cancellation.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp)
+- [Cancellation.hpp: token declaration and callback registration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L419)
 
 ## Related documentation
 

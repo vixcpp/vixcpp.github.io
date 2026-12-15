@@ -42,10 +42,10 @@ The generated compatibility backend has different configuration and cache mechan
 
 ## Source code
 
-- [ProjectDiscovery.cpp — Project discovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
-- [NativeDevelopmentRuntime.cpp — Backend decision](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
-- [NativeBuildPlanner.cpp — Native build planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
-- [NativeBuildState.cpp — Build state](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildState.cpp)
+- [ProjectDiscovery.cpp: Project discovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
+- [NativeDevelopmentRuntime.cpp: Backend decision](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
+- [NativeBuildPlanner.cpp: Native build planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
+- [NativeBuildState.cpp: Build state](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildState.cpp)
 
 ## Related documentation
 

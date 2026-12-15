@@ -7,12 +7,22 @@ Install a [published Vix.cpp host distribution](/docs/installation/) and a compa
 
 int main()
 {
-    vix::print("Hello, world!");
-    return 0;
+    return vix::print("Hello, world!") ? 0 : 1;
 }
 ```
 
-Run it directly with `vix main.cpp`. The Toolchain builds the source if needed and then runs the resulting program, forwarding its standard input, output, and error streams. A subsequent unchanged run can reuse the cached artifact without printing build progress. The example was also built and run with the extracted 3.0.0 Linux release archive.
+Run it directly with `vix main.cpp`. The Toolchain builds the source if needed and then runs the resulting program, forwarding its standard input, output, and error streams. These are actual cold and warm runs with the installed development CLI on Linux x86-64; the compile duration varies by machine:
+
+```console
+$ vix main.cpp
+Compiling main...
+Compiling main 0.83s
+Hello, world!
+$ vix main.cpp
+Hello, world!
+```
+
+The program returns a nonzero status if `vix::print()` fails. An unchanged second run can reuse the cached artifact without printing build progress.
 
 `vix build main.cpp` produces an executable named `main` in the invocation directory on Unix-like systems. `vix build main.cpp -r` selects Release compilation. Run the resulting `./main` independently of the CLI. An explicit `-o app` chooses another output name; the output destination is protected against unsafe replacement.
 

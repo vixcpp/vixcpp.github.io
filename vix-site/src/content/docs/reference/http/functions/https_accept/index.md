@@ -3,27 +3,31 @@
 **Header:** `<vix/http/Https.hpp>` · **Namespace:** `vix::http`
 
 ```cpp
-vix::Result<vix::network::Operation<HttpsServerSession>> https_accept(vix::network::Provider &, vix::network::TcpListener &, const vix::tls::TlsServerConfig &, ServerOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<HttpsServerSession>>
+https_accept(vix::network::Provider &, vix::network::TcpListener &,
+             const vix::tls::TlsServerConfig &, ServerOptions = {});
 ```
 
-Accepts TCP and handshakes TLS, then returns one-request HTTPS session.
+## Parameters and outcome
 
-## Parameters and outcomes
+`provider` must own `listener`. `tls` supplies the server certificate and key configuration; `options` supplies operation policy and message limits. Preparation copies configuration into a lazy operation. Awaiting it accepts TCP and completes a server-side TLS handshake before returning a one-request [`HttpsServerSession`](/docs/reference/http/types/httpsserversession/). The effective deadline is the earlier of the caller deadline and 30 seconds from preparation. Failure or cancellation during handshake retires the accepted transport.
 
-`provider` must own `listener`. `tls` supplies server certificate/key configuration and `options` supplies cancellation/deadline and budgets. The lazy operation accepts TCP, handshakes TLS, then returns a one-request `HttpsServerSession`. The effective absolute deadline is at most 30 seconds from preparation. A failed or cancelled handshake retires its accepted transport. This convenience operation does not expose the accepted TCP handle separately; use `https_handshake()` if admission must be managed first.
+## Ownership and lifetime
 
-## Ownership and limitations
-
-Client request values are validated and copied before the operation is returned. Session operations retain their state until terminal completion. Providers and accepted connections follow the Network ownership rules. The caller must not destroy a started operation's awaiter before completion. A deadline or cancellation can leave a remote exchange partially transmitted; do not blindly retry side-effecting requests.
+Keep the listener and provider available while the accept is pending. The completed session owns the TLS channel and accepted TCP transport. The server handshake presents its credential; this public interface does not authenticate client certificates. The caller must manage admission and resource limits. Do not destroy a started operation awaiter before completion.
 
 ## Example
 
-See the [complete HTTP exchange](/docs/domains/http/getting-started/) and [sessions and execution](/docs/domains/http/sessions-and-execution/).
+Here `server_config` is a valid TLS server configuration and `provider` owns `listener`. The returned operation must be awaited before a session exists.
+
+```cpp
+auto admission = vix::http::https_accept(provider, listener, server_config);
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp#L57): public declaration.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): operation preparation and completion.
 
 ## Related documentation
 

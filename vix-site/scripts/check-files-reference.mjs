@@ -40,7 +40,13 @@ for (const item of inventory.symbols) {
     if (!markdown.includes(`id="${route.split('#')[1]}"`)) errors.push(`missing enum value anchor ${route}`);
   } else {
     if (!markdown.includes(`# ${qualifiedName}`)) errors.push(`wrong page title ${qualifiedName}`);
-    if (!markdown.includes(declaration)) errors.push(`stale declaration ${qualifiedName}`);
+    const typeName = kind === 'type' && declaration.match(/^class (\w+);$/)?.[1];
+    const expandedType = typeName && markdown.includes(`class ${typeName}\n{`);
+    const normalized = text => text.replace(/\s+/g, ' ').replace(/\{\s+\}/g, '{}').trim();
+    const formattedDeclaration = [...markdown.matchAll(/```cpp\n([\s\S]*?)\n```/g)]
+      .some(([, code]) => normalized(code).includes(normalized(declaration)));
+    if (!markdown.includes(declaration) && !expandedType && !formattedDeclaration)
+      errors.push(`stale declaration ${qualifiedName}`);
   }
   if (!markdown.includes(`/${inventory.sourceRevision}/domains/files/include/`))
     errors.push(`missing pinned source link ${qualifiedName}`);

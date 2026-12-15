@@ -1,4 +1,4 @@
-# C5001 — Unused definition warning
+# C5001: Unused definition warning
 
 `compiler.unused_warning` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -24,18 +24,21 @@ int main()
 }
 ```
 
-With the published Linux x86-64 3.0.0 CLI, GCC, and `vix run warning.cpp -c -Wall -Wextra`, compilation succeeded with exit status 0. The warning was written to stderr:
+With the installed `vix 3.0.0-dev.127227c` CLI and GCC on Linux x86-64, `vix build warning.cpp -c -Wall -Wextra` returned status 0 and printed:
 
-```text
+```console
+Compiling warning 0.06s
 warning[C5001]: unused variable ‘unused’ [-Wunused-variable]
-  --> warning.cpp:1:18
+  --> warning.cpp:3:9
   |
-1 | int main() { int unused = 1; return 0; }
-  |                  ^~~~~~
+3 |     int unused = 1;
+  |         ^~~~~~
   = help: Use or remove the reported definition if appropriate.
+Finished debug build in 0.11s
+Output ./warning
 ```
 
-The compiler reported the variable as unused. The line is not a Vix-inferred data-flow proof; different compiler options can suppress or promote the warning.
+The compiler reported the variable as unused. The line is not a Vix-inferred data-flow proof; different compiler options can suppress or promote the warning. The timing is one observed run and may vary.
 
 ## What to check
 
@@ -52,7 +55,7 @@ The catalog also records: warning policy is compiler-dependent. When the evidenc
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L50)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L243)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L243)
 
 <a id="related-diagnostics"></a>
 

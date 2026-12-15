@@ -24,7 +24,7 @@ For ordinary interaction, use [Input and output](/docs/standard/input-output/) f
 
 The [Domains](/docs/domains/) apply Standard contracts to system capabilities. [Files getting started](/docs/domains/files/getting-started/) introduces a path and an open file; [resource ownership](/docs/domains/files/resource-ownership/) explains closing, moves, and failure handling. Continue with [reading](/docs/domains/files/reading-files/) and [writing](/docs/domains/files/writing-files/) when those operations are relevant.
 
-The published [Process](/docs/domains/process/), [Network](/docs/domains/network/), [Concurrency](/docs/domains/concurrency/), [TLS](/docs/domains/tls/), and [HTTP](/docs/domains/http/) overviews introduce the other system capabilities. They do not all have the individual reference depth of [Files](/docs/reference/files/). Read each Domain's platform and resource limits before composing them.
+The published [Process](/docs/domains/process/), [Network](/docs/domains/network/), [Concurrency](/docs/domains/concurrency/), [TLS](/docs/domains/tls/), and [HTTP](/docs/domains/http/) chapters introduce the other system capabilities. Each also has an [individual API reference](/docs/reference/). Read each Domain's platform and resource limits before composing them.
 
 ## 5. Develop and test a project
 
@@ -40,4 +40,4 @@ When a command fails, keep its diagnostic identity and notes. The [diagnostic in
 
 Use a C++ editor with the compiler and SDK selected for the project. This site does not yet publish a verified editor-specific integration guide or official editor extension. Keep `vix.toml` as the project's build declaration and use the CLI's [build](/docs/toolchain/commands/build/), [test](/docs/toolchain/commands/test/), and [format](/docs/toolchain/commands/fmt/) results when checking a change.
 
-For exact Files declarations, follow the [Files API reference](/docs/reference/files/). For other published interfaces, use the [reference entry](/docs/reference/) and [coverage inventory](/docs/reference/coverage/) to see the current documentation depth.
+For exact declarations, follow the [API reference](/docs/reference/) for Standard or the relevant Domain. The [coverage inventory](/docs/reference/coverage/) records the audited source revision and remaining limits.

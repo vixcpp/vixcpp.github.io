@@ -257,3 +257,14 @@ The public Files API does not expose the owned native descriptor for arbitrary m
 Resource ownership is also separate from descriptor inheritance. The current POSIX implementation opens files without `O_CLOEXEC`, so descriptors may be inherited across process execution. Applications requiring strict descriptor isolation should not assume that Files establishes it. The Windows provider uses `_O_NOINHERIT` when constructing its CRT descriptor. See [Security considerations](/docs/domains/files/security/) and [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) for these boundaries.
 
 Both complete programs on this page compiled and ran on Linux x86-64 against the documented source revision. Windows-specific behavior is based on source inspection, not a native Windows test run.
+
+## Source code
+
+- [File.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp) declares descriptor ownership, moves and closure.
+- [DirectoryIterator.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp) declares traversal ownership and closure.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native cleanup.
+
+## Related documentation
+
+- [File](/docs/reference/files/types/file/) and [DirectoryIterator](/docs/reference/files/types/directoryiterator/) define valid object states.
+- [Security considerations](/docs/domains/files/security/) covers descriptor inheritance.

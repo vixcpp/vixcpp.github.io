@@ -1,16 +1,50 @@
 # vix::Completion<T>
 
-Declared in `<vix/Completion.hpp>`.
+**Header:** `<vix/Completion.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
 ```cpp
-template <typename T> class Completion;
+template <typename T>
+class Completion
+{
+public:
+    Completion() = delete;
+
+    Completion(const T &value);
+    Completion(T &&value);
+    Completion(const Error &error);
+    Completion(Error &&error);
+    Completion(const Result<T> &result);
+    Completion(Result<T> &&result);
+
+    [[nodiscard]] static Completion cancelled() noexcept;
+
+    Completion(const Completion &) = default;
+    Completion(Completion &&) noexcept(
+        std::is_nothrow_move_constructible_v<
+            std::variant<T, Error, detail::cancelled_completion_tag>>) = default;
+
+    Completion &operator=(const Completion &) = delete;
+    Completion &operator=(Completion &&) = delete;
+    ~Completion() = default;
+
+    [[nodiscard]] CompletionStatus status() const noexcept;
+
+    [[nodiscard]] T &value() &;
+    [[nodiscard]] const T &value() const &;
+    [[nodiscard]] T &&value() &&;
+    [[nodiscard]] T take() noexcept(std::is_nothrow_move_constructible_v<T>);
+
+    [[nodiscard]] Error &error() &;
+    [[nodiscard]] const Error &error() const &;
+    [[nodiscard]] Error &&error() &&;
+};
 ```
 
 A terminal success, failure, or cancellation outcome.
 
-`T` follows the same payload restrictions as `Result<T>`. Completion is not a future. Wrong-state access and repeated `take()` terminate. After take, status remains `Success`; payload is consumed. Assignment is deleted.
+`T` follows the same payload restrictions as `Result<T>`. The public declaration rejects void, reference, cv-qualified, array and `Error` payloads. `detail::cancelled_completion_tag` appears in the move constructor's exception specification but is not a public extension point. Completion is not a future. Wrong-state access and repeated `take()` terminate. After take, status remains `Success`; payload is consumed. Assignment is deleted.
 
 ## Contract
 
@@ -27,19 +61,26 @@ A terminal success, failure, or cancellation outcome.
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `Completion(const T&); Completion(T&&); Completion(const Error&); Completion(Error&&); Completion(const Result<T>&); Completion(Result<T>&&)` — Construct success or failure; conversion from `Result<T>` cannot produce cancellation. |
-| [`cancelled`](#cancelled) | `static Completion<T> cancelled() noexcept` — Construct cancelled state without value or error. |
-| [`copy_move`](#copy-move) | `Completion(const Completion&); Completion(Completion&&)` — Copy when payload permits, or move; assignment is deleted. |
-| [`status`](#status) | `CompletionStatus status() const noexcept` — Inspect terminal state. |
-| [`value`](#value) | `T& value() &; const T& value() const&; T&& value() &&` — Access success payload only. |
-| [`take`](#take) | `T take()` — Move success payload out once. |
-| [`error`](#error) | `Error& error() &; const Error& error() const&; Error&& error() &&` — Access failure error only. |
+| [`construction`](#construction) | Construct success from `T`, failure from `Error`, or either from `Result<T>`; conversion cannot produce cancellation. |
+| [`cancelled`](#cancelled) | `static Completion<T> cancelled() noexcept`: Construct cancelled state without value or error. |
+| [`copy_move`](#copy-move) | Copy when payload permits, or move; assignment is deleted. |
+| [`status`](#status) | `CompletionStatus status() const noexcept`: Inspect terminal state. |
+| [`value`](#value) | The three reference-qualified overloads access the success payload only; rvalue access consumes it. |
+| [`take`](#take) | `T take()`: Move success payload out once. |
+| [`error`](#error) | The three reference-qualified overloads access the failure error only. |
 
 ## Member contracts
 
 ### Construction
 
-`Completion(const T&); Completion(T&&); Completion(const Error&); Completion(Error&&); Completion(const Result<T>&); Completion(Result<T>&&)`
+```cpp
+Completion(const T &value);
+Completion(T &&value);
+Completion(const Error &error);
+Completion(Error &&error);
+Completion(const Result<T> &result);
+Completion(Result<T> &&result);
+```
 
 Construct success or failure; conversion from `Result<T>` cannot produce cancellation.
 
@@ -51,7 +92,13 @@ Construct cancelled state without value or error.
 
 ### Copy Move
 
-`Completion(const Completion&); Completion(Completion&&)`
+```cpp
+Completion(const Completion &) = default;
+
+Completion(Completion &&) noexcept(
+    std::is_nothrow_move_constructible_v<
+        std::variant<T, Error, detail::cancelled_completion_tag>>) = default;
+```
 
 Copy when payload permits, or move; assignment is deleted.
 
@@ -63,19 +110,27 @@ Inspect terminal state.
 
 ### Value
 
-`T& value() &; const T& value() const&; T&& value() &&`
+```cpp
+[[nodiscard]] T &value() &;
+[[nodiscard]] const T &value() const &;
+[[nodiscard]] T &&value() &&;
+```
 
 Access success payload only.
 
 ### Take
 
-`T take()`
+`T take() noexcept(std::is_nothrow_move_constructible_v<T>)`
 
 Move success payload out once.
 
 ### Error
 
-`Error& error() &; const Error& error() const&; Error&& error() &&`
+```cpp
+[[nodiscard]] Error &error() &;
+[[nodiscard]] const Error &error() const &;
+[[nodiscard]] Error &&error() &&;
+```
 
 Access failure error only.
 
@@ -84,7 +139,11 @@ Access failure error only.
 
 ### Assignment
 
-`operator=(const Completion<T>&) = delete; operator=(Completion<T>&&) = delete;`
+```cpp
+Completion &operator=(const Completion &) = delete;
+
+Completion &operator=(Completion &&) = delete;
+```
 
 Copy and move assignment are deleted.
 
@@ -100,11 +159,20 @@ A move transfers the active stored value or error into the destination. Do not d
 
 ## Example
 
-For a complete compiled example, see [the completion and cancellation chapter](/docs/standard/completion-cancellation/).
+```cpp
+vix::Completion<int> completion = 42;
+if (completion.status() == vix::CompletionStatus::Success)
+{
+    int value = completion.take();
+    // completion still reports Success, but its payload is consumed.
+}
+```
+
+This fragment has no asynchronous execution. The operation provider decides which terminal outcome to construct when completion and cancellation race.
 
 ## Source code
 
-- [Completion.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp)
+- [Completion.hpp: public template and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp#L147)
 
 ## Related documentation
 

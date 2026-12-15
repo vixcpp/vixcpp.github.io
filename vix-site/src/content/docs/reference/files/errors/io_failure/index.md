@@ -16,9 +16,31 @@ Domain: `vix.files`. Code: `29`. Compare the full `ErrorIdentity`; native provid
 
 A native failure without a more specific mapping may use this identity. Keep a general failure path rather than assuming a single native cause.
 
+The POSIX and Windows providers use it as a fallback for several native operations, including positioning and metadata queries. A provider can translate a recognized native condition to a more specific Files identity. This identity alone does not identify the failed native call or its cause; retain the complete `Error` when reporting a failure.
+
+## Example
+
+Handle an unsuccessful position query without assuming every failure has the fallback identity:
+
+```cpp
+auto position = file.tell();
+
+if (!position)
+{
+    if (position.error().identity() == vix::files::errors::io_failure)
+    {
+        // The provider reported a general positioning failure.
+    }
+
+    // Preserve position.error() for reporting or further classification.
+}
+```
+
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L302)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L302)
+- [FilesPosix.cpp: positioning fallback](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L277)
+- [FilesWindows.cpp: positioning fallback](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L311)
 
 ## Related documentation
 

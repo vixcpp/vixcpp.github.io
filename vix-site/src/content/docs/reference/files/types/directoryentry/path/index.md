@@ -7,7 +7,7 @@ Declared in `<vix/files/FileInfo.hpp>`
 ```cpp
 [[nodiscard]] const Path &path() const noexcept
 {
-return path_;
+    return path_;
 }
 ```
 
@@ -21,9 +21,21 @@ Use Path::filename() to obtain the final path component.
 
 The returned reference must not outlive this DirectoryEntry object.
 
+It also becomes unsuitable to retain across assignment or destruction of the same entry. Copy the `Path` if it must outlive the entry; coordinate concurrent access to the entry with ordinary C++ synchronization.
+
+## Example
+
+Given a `DirectoryEntry entry`:
+
+```cpp
+vix::files::Path saved = entry.path();
+```
+
+`saved` owns a path value after `entry` is destroyed.
+
 ## Source code
 
-- [FileInfo.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L333)
+- [FileInfo.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L333)
 
 ## Related documentation
 

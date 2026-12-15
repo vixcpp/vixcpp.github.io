@@ -1,6 +1,6 @@
 # Network error identities
 
-These identities classify Network runtime errors. An asynchronous operation can instead complete as Cancelled or succeed with EOF; those are distinct from an error identity.
+These 21 identities are the public Network runtime errors: two address-validation identities in `Address.hpp` and 19 operation identities in `Errors.hpp`. They may be reported by a preparation `Result` or by an asynchronous `Completion` with failure status. A `Completion` can instead be cancelled, and a TCP read into a nonempty buffer can succeed with zero bytes at ordinary end-of-stream.
 
 | Identity | Scope |
 | --- | --- |
@@ -10,7 +10,7 @@ These identities classify Network runtime errors. An asynchronous operation can 
 | [`io_failure`](/docs/reference/network/errors/io_failure/) | A native network or reactor operation failed without a narrower transport classification. |
 | [`close_failed`](/docs/reference/network/errors/close_failed/) | Native socket closure failed. |
 | [`provider_in_use`](/docs/reference/network/errors/provider_in_use/) | Provider shutdown found live operations or resource leases. |
-| [`timed_out`](/docs/reference/network/errors/timed_out/) | An operation deadline expired before an accepted terminal native outcome. |
+| [`timed_out`](/docs/reference/network/errors/timed_out/) | An operation deadline expired or the native socket layer reported a timeout. |
 | [`provider_stopped`](/docs/reference/network/errors/provider_stopped/) | An operation or runner was used after its provider stopped or had no lifecycle authority. |
 | [`permission_denied`](/docs/reference/network/errors/permission_denied/) | The OS denied a network action. |
 | [`address_unavailable`](/docs/reference/network/errors/address_unavailable/) | A selected local address cannot be used on the host. |
@@ -26,11 +26,30 @@ These identities classify Network runtime errors. An asynchronous operation can 
 | [`address_in_use`](/docs/reference/network/errors/address_in_use/) | A bind conflicts with an existing local address and port. |
 | [`transport_owned`](/docs/reference/network/errors/transport_owned/) | A higher-level private transport lease owns the TCP resource. |
 
+An error identity classifies the failure; its message supplies operation-specific context. A failed send or timed-out operation can have made partial progress. Consult the affected operation's contract before deciding whether to retry or release its resources.
+
+## Example
+
+In this fragment, `completion` is the result of an awaited TCP operation:
+
+```cpp
+if (completion.status() == vix::CompletionStatus::Failure)
+{
+    const vix::Error &error = completion.error();
+
+    if (error.identity() == vix::network::timed_out)
+    {
+        // Account for possible partial progress before retrying.
+    }
+}
+```
+
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Errors.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp)
+- [Address.hpp: address-validation identities](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp#L50)
+- [Network.cpp: public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
+- [Engine.cpp: operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

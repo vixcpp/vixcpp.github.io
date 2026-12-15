@@ -66,14 +66,13 @@ const checked = new Set();
 for (const file of await walk(chapters)) {
   const markdown = await readFile(file, 'utf8');
   if (/\/home\/|\/tmp\/|localhost|std::cout|std::cin|<iostream>|TODO|FIXME/.test(markdown)) errors.push(`nonportable public content: ${file}`);
-  const manifest = markdown.match(/\*\*vix\.toml\*\*\n\n```toml\n([\s\S]*?)\n```/);
-  const program = markdown.match(/\*\*src\/main\.cpp\*\*\n\n```cpp\n([\s\S]*?)\n```/);
-  const session = markdown.match(/```console\n(\$ vix build --quiet\n\$ vix run [\s\S]*?)\n```/);
-  if (!manifest && !program && !session) continue;
+  const program = markdown.match(/```cpp\n([\s\S]*?)\n```/);
+  const session = markdown.match(/```console\n(\$ vix main\.cpp\n[\s\S]*?)\n```/);
+  if (!session) continue;
   const name = file.slice(chapters.length + 1);
-  if (!manifest || !program || !session) { errors.push(`incomplete example: ${name}`); continue; }
+  if (!program) { errors.push(`incomplete example: ${name}`); continue; }
   const record = evidence.records.find((item) => item.page === name);
-  if (!record || record.manifestSha256 !== sha(manifest[1]) || record.sourceSha256 !== sha(program[1]) || record.transcriptSha256 !== sha(session[1]))
+  if (!record || record.sourceSha256 !== sha(program[1]) || record.transcriptSha256 !== sha(session[1]))
     errors.push(`example changed after execution: ${name}`);
   checked.add(name);
 }

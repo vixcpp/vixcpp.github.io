@@ -1,4 +1,4 @@
-# R2002 — Division by zero
+# R2002: Division by zero
 
 `runtime.division_by_zero` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -24,6 +24,16 @@ int main()
 }
 ```
 
+With the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64, `vix run R2002.cpp --ubsan` returned status 1 and printed:
+
+```console
+Compiling R2002 0.09s
+error[R2002]: division by zero
+  --> R2002.cpp:4:14
+```
+
+Compilation times and sanitizer report locations can vary across toolchains and runs. A sanitizer result is evidence for this execution, not a proof that every defect will be detected.
+
 ## What to check
 
 Check the denominator before division. Choose error handling appropriate for the application rather than silently returning zero.
@@ -39,7 +49,7 @@ The catalog also records: SIGFPE alone is insufficient. When the evidence is wea
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L68)
-- [`src/diagnostics/SanitizerDiagnostic.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L99)
+- [`src/diagnostics/SanitizerDiagnostic.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L99)
 
 <a id="related-diagnostics"></a>
 

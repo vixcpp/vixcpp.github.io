@@ -23,3 +23,15 @@ The distribution includes `lib/cmake/Vix/` exports for external CMake projects. 
 ## Installation ownership and upgrade
 
 A manually extracted tree is owned by the developer or external package manager that placed it there. It requires no Vix receipt and can coexist with another version in another directory. `vix upgrade` is experimental managed-installation functionality, not the update mechanism for every archive. It rejects an unmanaged tree and rejects unsupported managed paths before activation. To update a manual installation, verify a newer complete archive, extract it separately, test the CLI and SDK together, then change your own shell or package-manager selection.
+
+## Source code
+
+- [NativeDevelopmentRuntime.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp) selects the installed SDK and build backend.
+- [VixCanonicalConfig.cmake.in](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/cmake/VixCanonicalConfig.cmake.in) declares SDK component discovery for CMake consumers.
+
+## Related documentation
+
+- [Downloads](/downloads/)
+- [Installation](/docs/installation/)
+- [Platform support](/docs/platforms/)
+- [Native build system](/docs/toolchain/build-system/)

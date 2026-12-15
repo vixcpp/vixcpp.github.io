@@ -7,7 +7,7 @@ Declared in `<vix/files/FileInfo.hpp>`
 ```cpp
 [[nodiscard]] const std::optional<vix::WallInstant> &last_modified() const noexcept
 {
-return last_modified_;
+    return last_modified_;
 }
 ```
 
@@ -23,9 +23,23 @@ The timestamp uses wall-clock time. It is not suitable for measuring elapsed exe
 
 The returned reference must not outlive the FileInfo object.
 
+It must also not be retained across assignment or destruction of that object. The value is an observation, not a current-state guarantee. Windows can return a successful `info()` result with an absent modification time when that native query fails.
+
+## Example
+
+Given a `FileInfo metadata`:
+
+```cpp
+if (const auto& modified = metadata.last_modified())
+{
+    auto timestamp = *modified;
+    // Use the recorded wall-clock time.
+}
+```
+
 ## Source code
 
-- [FileInfo.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L217)
+- [FileInfo.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L217)
 
 ## Related documentation
 

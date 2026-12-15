@@ -1,4 +1,4 @@
-# T0000 — Toolchain diagnostic
+# T0000: Toolchain diagnostic
 
 `toolchain.unrecognized` is a toolchain diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,7 @@ Use the original message, retained domain issue code and backend evidence to det
 
 ## Example
 
-```text
-A Vix.cpp-owned toolchain discovery/launch failure outside the CMake compiler-not-found classifier.
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
+If SDK discovery fails during a Toolchain operation and no narrower identity is established, the CLI can report `T0000` with the specific discovery message. Check that message and the selected distribution before assuming the C++ compiler is missing. A generic Toolchain failure cannot identify one universal repair.
 
 ## What to check
 

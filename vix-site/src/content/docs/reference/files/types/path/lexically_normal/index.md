@@ -20,11 +20,21 @@ Normalization does not access the filesystem or resolve symbolic links.
 
 A normalized path is not necessarily safe for use within a restricted directory.
 
+The returned `Path` owns its representation; the original remains unchanged. POSIX and Windows providers use different lexical rules, and neither checks symbolic links or filesystem object identity. In particular, treating a normalized string as a containment proof is unsafe when the namespace can change.
+
+## Example
+
+Given a `Path path`:
+
+```cpp
+vix::files::Path normalized = path.lexically_normal();
+```
+
 ## Source code
 
-- [Path.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L304)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L175)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L236)
+- [Path.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L304)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L175)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L236)
 
 ## Related documentation
 

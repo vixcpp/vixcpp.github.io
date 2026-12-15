@@ -5,17 +5,29 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr OpenOptions open_or_create(FileAccess access) noexcept { return {access, OpenDisposition::open_or_create}; }
+[[nodiscard]] static constexpr OpenOptions open_or_create(FileAccess access) noexcept
+{
+    return {access, OpenDisposition::open_or_create};
+}
 ```
 
 Returns a policy for opening a file with the requested `FileAccess`, creating it if missing. Applying the policy through `open()` preserves the contents of an existing file.
 
 
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`open()`](/docs/reference/files/functions/open/).
+This function constructs a policy value with the requested [`FileAccess`](/docs/reference/files/enums/fileaccess/) and `OpenDisposition::open_or_create`. It does not access the filesystem. [`open()`](/docs/reference/files/functions/open/) later creates an absent file or opens an existing one without truncating it. Creation or opening can still fail.
+
+## Example
+
+```cpp
+auto options = vix::files::OpenOptions::open_or_create(vix::files::FileAccess::read_write);
+auto opened = vix::files::open(path, options);
+```
+
+Check `opened` before using the returned `File`.
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L153)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L153)
 
 ## Related documentation
 

@@ -4,21 +4,18 @@
   "records": [
     {
       "page": "addresses-and-endpoints.md",
-      "manifestSha256": "776ba885be5397d27ae0237613b95608443e3cf215bded4017a7bd7e519ed45f",
       "sourceSha256": "ad932486f8c54287e8e0a375bf456b69b9f4a6e377f572846ebef5e82e218707",
-      "transcriptSha256": "0d6ffb464a7d9985262a7b640193d7cfc6392a6e70c7957fbda3a6e4b9ec26dc"
+      "transcriptSha256": "85da73ccbd0d84a6b134c02f5e621b2d0184bc5239bad91262a2d0d2b5c3128e"
     },
     {
       "page": "getting-started.md",
-      "manifestSha256": "69d54a93a6bfeadcd79b7013b7e3e8c1432daed5fd3094fe6964971f311e57c9",
       "sourceSha256": "0da6b3ef325fbddcb5df246a400e3622c83e8f8c1c3a082fa9f9541942d92dce",
-      "transcriptSha256": "6b3642ba9003f455010292c88d4aca86657096c90a1f46c86f361ceb6ca6c995"
+      "transcriptSha256": "715c53216bac4c2c0d32699cbc4058f91b76de93896c2d934af847b56abaf1fe"
     },
     {
       "page": "cancellation-and-deadlines.md",
-      "manifestSha256": "ac790a1481adc6f237b0d855403ff9db92f106417bb728b0bb861a52d066b234",
       "sourceSha256": "3de81cac233b1bceb3665c48cb5cac7ce0a1b417531b33a002bd210d71c9d281",
-      "transcriptSha256": "3d6f2f847570c36ef3bec620b8c7c3175d6cc37aa8f535637b01bbdc6d71b18b"
+      "transcriptSha256": "8a6646488fa6862316b9f36a66ba9abb583c2cedb04ba29dc85f75ee7620c089"
     }
   ]
 }

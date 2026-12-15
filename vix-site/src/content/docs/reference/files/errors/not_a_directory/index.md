@@ -14,13 +14,29 @@ Domain: `vix.files`. Code: `8`. Compare the full `ErrorIdentity`; native provide
 
 Directory traversal, directory creation or native path resolution may report this identity. Inspect the required path components before retrying.
 
+`create_directories()` reports it when an existing component is not a directory. A native path operation may also report it when traversal encounters such a component. `exists()` can instead return `false` for `ENOTDIR` on POSIX, so absence checks do not establish that every parent component is a directory.
+
 Native translations for this revision are linked below. Other native failures can use an operation-specific fallback identity.
+
+## Example
+
+Check directory creation before using the path as a directory:
+
+```cpp
+auto created = vix::files::create_directories(path);
+
+if (!created && created.error().identity() == vix::files::errors::not_a_directory)
+{
+    // Inspect the existing path components.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L128)
-- [FilesPosix.cpp — Posix translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L50)
-- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L65)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L128)
+- [FilesPosix.cpp: Posix translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L50)
+- [FilesWindows.cpp: Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L65)
+- [FilesPosix.cpp: directory creation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L340)
 
 ## Related documentation
 

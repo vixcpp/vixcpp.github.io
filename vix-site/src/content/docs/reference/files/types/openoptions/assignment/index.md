@@ -6,14 +6,22 @@ Declared in `<vix/files/Options.hpp>`
 
 ```cpp
 OpenOptions &operator=(const OpenOptions &) = default;
+
 OpenOptions &operator=(OpenOptions &&) noexcept = default;
 ```
 
-Copy and move assignment are defaulted. Assigning a `OpenOptions` copies or transfers the selected policy without accessing the filesystem.
+Copy and move assignment are defaulted. Each returns a reference to the assigned object and replaces its access and disposition values without accessing the filesystem. Concurrent reading and assignment of the same `OpenOptions` requires synchronization.
+
+## Example
+
+```cpp
+auto options = vix::files::OpenOptions::existing(vix::files::FileAccess::read);
+options = vix::files::OpenOptions::append_or_create();
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L132)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L132)
 
 ## Related documentation
 

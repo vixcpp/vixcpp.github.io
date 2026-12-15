@@ -1,32 +1,6 @@
 # Getting started
 
-This single native program creates a listener on the IPv4 loopback address, asks the operating system for a free port, connects to that port, and accepts the connection. Both endpoints remain in one process for a deterministic local example. The same API can communicate with a separate executable that speaks the expected byte protocol.
-
-```text
-network-loopback/
-├── vix.toml
-└── src/
-    └── main.cpp
-```
-
-**vix.toml**
-
-```toml
-format = 1
-
-[project]
-name = "network-loopback"
-
-[[targets]]
-name = "network-loopback"
-kind = "executable"
-sources = ["src/main.cpp"]
-
-[targets.sdk]
-private = ["Network"]
-```
-
-**src/main.cpp**
+This single program creates a listener on the IPv4 loopback address, asks the operating system for a free port, connects to that port, and accepts the connection. Both endpoints remain in one process for a local example. The same API can communicate with a separate executable that speaks the expected byte protocol. Save the following as `main.cpp`:
 
 ```cpp
 #include <array>
@@ -112,23 +86,22 @@ int main()
 ```
 
 ```console
-$ vix build --quiet
-$ vix run network-loopback --quiet --diagnostics=off
+$ vix main.cpp
 sample true
 ```
 
-The manifest links the `Network` SDK component; no TLS, HTTP, CMake or Ninja declaration is needed for an ordinary native project. `Address::parse()` and `Endpoint::create()` perform no network I/O. `listen()` binds synchronously; `local_endpoint()` returns the actual selected port. `connect()` and `accept()` start only when their operations are consumed by `run()`. The outer `Result` checks runner admission; the inner `Completion` checks the network operation.
+The installed CLI supplies the Network SDK component during direct source execution; no TLS or HTTP configuration is needed. `Address::parse()` and `Endpoint::create()` perform no network I/O. `listen()` binds synchronously; `local_endpoint()` returns the actual selected port. `connect()` and `accept()` start only when their operations are consumed by `run()`. The outer `Result` checks runner admission; the inner `Completion` checks the network operation.
 
 The sender supplies six bytes. The successful `send()` reports that all six were accepted locally. The receiver uses the actual returned byte count to construct its text. After `shutdown_write()`, the next nonempty receive observes zero bytes and prints `true` for EOF. This local result does not prove that every network read returns a complete application message. Both connections and the listener are explicitly closed before provider shutdown. The port number is intentionally not printed because the operating system chooses it.
 
-The tested commands exited zero on Linux x86-64. `vix::print()` output is the only program output in the transcript; `--quiet` suppresses normal build and run progress.
+The tested command exited zero on Linux x86-64. The transcript shows program stdout; on an uncached run, the Toolchain may also print compilation progress to stderr.
 
 ## Source code
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp) — launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp) — stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp) — connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp) — readiness, deadlines, continuations and shutdown.
+- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
+- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
+- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
+- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
 
 ## Related documentation
 

@@ -1,34 +1,64 @@
 # Input error identities
 
-All six identities have domain `vix.input` and are defined in `<vix/Input.hpp>`. Compare the full identity, including domain and code. They are returned in a failed `Result`; they are not Toolchain diagnostic identifiers.
+**Header:** `<vix/Input.hpp>` · **Namespace:** `vix::input_error` · **Domain:** `vix.input`
 
-## End Of Input
+The six public identities classify failed calls to [`vix::input()`](/docs/reference/standard/functions/input/). Compare the complete [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), including its domain. These are runtime error values, not Toolchain diagnostic codes. Input failure does not produce a partial value through `Result`.
 
-`vix::input_error::end_of_input` (code `1`). No byte was available before a line or token began.
+| Identity | Code | Meaning |
+| --- | ---: | --- |
+| [`end_of_input`](/docs/reference/standard/errors/end_of_input/) | 1 | Input ended before a line or token began. |
+| [`invalid_syntax`](/docs/reference/standard/errors/invalid_syntax/) | 2 | A numeric token did not match the requested type. |
+| [`numeric_range`](/docs/reference/standard/errors/numeric_range/) | 3 | A numeric token was outside the requested type's range. |
+| [`read_failure`](/docs/reference/standard/errors/read_failure/) | 4 | The underlying input stream or pushback operation failed. |
+| [`prompt_failure`](/docs/reference/standard/errors/prompt_failure/) | 5 | Writing or flushing an explicit prompt failed. |
+| [`resource_limit`](/docs/reference/standard/errors/resource_limit/) | 6 | A line or string token exceeded 1 MiB, or a floating token exceeded 256 bytes. |
 
-## Invalid Syntax
+### End of input
 
-`vix::input_error::invalid_syntax` (code `2`). The entire token did not match the requested numeric type.
+See the [`end_of_input` reference](/docs/reference/standard/errors/end_of_input/) for EOF handling.
 
-## Numeric Range
+### Invalid syntax
 
-`vix::input_error::numeric_range` (code `3`). A numeric token exceeded the representable range.
+See the [`invalid_syntax` reference](/docs/reference/standard/errors/invalid_syntax/) for numeric parsing behavior.
 
-## Read Failure
+### Numeric range
 
-`vix::input_error::read_failure` (code `4`). The underlying input stream reported an error, including a failed pushback.
+See the [`numeric_range` reference](/docs/reference/standard/errors/numeric_range/) for out-of-range input.
 
-## Prompt Failure
+### Read failure
 
-`vix::input_error::prompt_failure` (code `5`). Writing or flushing an explicit prompt failed.
+See the [`read_failure` reference](/docs/reference/standard/errors/read_failure/) for stream failures.
 
-## Resource Limit
+### Prompt failure
 
-`vix::input_error::resource_limit` (code `6`). A line or string token exceeded 1 MiB, or a floating token exceeded 256 bytes.
+See the [`prompt_failure` reference](/docs/reference/standard/errors/prompt_failure/) for explicit prompt failures.
+
+### Resource limit
+
+See the [`resource_limit` reference](/docs/reference/standard/errors/resource_limit/) for per-input limits.
+
+## Example
+
+```cpp
+auto value = vix::input<int>();
+if (!value)
+{
+    if (value.error().identity() == vix::input_error::end_of_input)
+    {
+        // No numeric token began before input ended.
+    }
+    else
+    {
+        // Handle another input failure without reading a value.
+    }
+}
+```
+
+The fragment reads the current process's standard input. The exact response to each error belongs to the application.
 
 ## Source code
 
-- [Input.hpp — public identities and emission paths](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp)
+- [Input.hpp: public identities, input overloads and emission paths](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp#L25)
 
 ## Related documentation
 

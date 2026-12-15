@@ -7,11 +7,10 @@
       "project": "http-peer",
       "blocks": {
         "vix.toml": "1b84a98a24c51010a59c87fd1ce1cf18f45f8b6d06f92466ddc9ef1672ba460d",
-        "src/main.cpp": "ddcf6983def83e13f6a53dee7766939051c5b12a1b23d23df20538169db79ab7",
+        "src/main.cpp": "d68b99792e8ab42ef5196c5df27b6b74fce0164ec5509963d6f8d1eaba2d0353",
         ".gitignore": "05f0fa6225332e060169684859bed424f711cc8f0821f3ab81c21baa33c5fe87",
         "receiver": "0563a6dc8155a222cb58720f1d3cff55312829203411d9ed7e644eb61b35b92d",
-        "sender": "c0eaa994fd0db1ac5838c1520638d01b2ce0ce6082b1636e600783a32626902c",
-        "invalid": "12688afa9682c79d550b745c3a9ce833aafbc04eed265005ffd4eba38efca819"
+        "sender": "c0eaa994fd0db1ac5838c1520638d01b2ce0ce6082b1636e600783a32626902c"
       }
     },
     {

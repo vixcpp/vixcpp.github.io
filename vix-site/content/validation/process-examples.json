@@ -6,7 +6,7 @@
     {
       "page": "getting-started.md",
       "sha256": "7b28ef3c71eec9dbac187c8dc049ea2995fd9fc045ba7328f1771fb78b4e52d0",
-      "transcriptSha256": "086fe4432177839c9f756e58555a0b7433eb54da63632de1c417f251cd88091a"
+      "transcriptSha256": "c4bada1b55a08582f3762ad37ac05a1db8abd566164823d2c245120efbeb1942"
     },
     {
       "page": "environment-and-directory.md",
@@ -16,7 +16,7 @@
     {
       "page": "streams-and-pipes.md",
       "sha256": "11a45d728b7f5f1d8b11def60f5777db5278d558d2ba3f02f69bb32f83c4b064",
-      "transcriptSha256": "18f36fe152ac768afd7b7c34ff6fc793be4eac2653e0ed2d38e94ed202afbedd"
+      "transcriptSha256": "2f7cedd36351552defb46159c1a6c4c2ed588daecc9be19fbc8d4fb7d43f7a58"
     },
     {
       "page": "cancellation-and-deadlines.md",
@@ -26,7 +26,7 @@
     {
       "page": "troubleshooting.md",
       "sha256": "a764e1468cebf7c08431dc0e5183e869de7ff90904a94fe195b30e38e2a1635b",
-      "transcriptSha256": "d7808fd36de0bb8a2a070b9f795c2dc6e89c93f0d4c0dda2f6618aba8ef4f48c"
+      "transcriptSha256": "fcc66707a10cef2039cfd28076e6841bb0fd3fbf0ab6e97a79739719f024e76c"
     },
     {
       "page": "getting-started.md",

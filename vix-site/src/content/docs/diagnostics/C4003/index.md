@@ -1,4 +1,4 @@
-# C4003 — Template candidate rejected by substitution
+# C4003: Template candidate rejected by substitution
 
 `compiler.template_substitution_rejected` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -19,7 +19,8 @@ The supplied type does not meet the candidate's substitution requirements in thi
 Incorrect C++20:
 
 ```cpp
-template <class T> auto read(const T &) -> typename T::value_type;
+template <class T>
+auto read(const T &) -> typename T::value_type;
 
 int main()
 {
@@ -57,7 +58,7 @@ The catalog also records: other candidates may also be nonviable; does not imply
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L48)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L225)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L225)
 
 <a id="related-diagnostics"></a>
 

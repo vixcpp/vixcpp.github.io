@@ -5,17 +5,29 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr OpenOptions append_or_create() noexcept { return {FileAccess::write, OpenDisposition::append_or_create}; }
+[[nodiscard]] static constexpr OpenOptions append_or_create() noexcept
+{
+    return {FileAccess::write, OpenDisposition::append_or_create};
+}
 ```
 
 Returns a write-only policy for opening a file for appending, creating it if missing. Applying the policy through `open()` preserves existing contents and directs writes to the end.
 
 
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`open()`](/docs/reference/files/functions/open/).
+This function constructs a policy value. It does not access the filesystem. [`open()`](/docs/reference/files/functions/open/) later requests `FileAccess::write` and `OpenDisposition::append_or_create`. Existing contents are not truncated by opening, and writes use append behavior; creating a new file can still fail.
+
+## Example
+
+```cpp
+auto options = vix::files::OpenOptions::append_or_create();
+auto opened = vix::files::open(path, options);
+```
+
+Check `opened` before using the returned `File`.
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L208)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L208)
 
 ## Related documentation
 

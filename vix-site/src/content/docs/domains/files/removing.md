@@ -168,3 +168,13 @@ A path is a name, not an authorization to remove a resource. Neither lexical nor
 Files provides no secure erasure, recycle-bin integration, rollback, mount-boundary policy or crash-recovery mechanism. A successful removal indicates completion of the requested native operation under its contract; it does not guarantee physical erasure of the data, removal of every other reference or persistence of the metadata change after power loss.
 
 For applications that manage important data, prefer the narrowest applicable removal operation, restrict authority at the operating-system level and maintain an independent recovery policy. See [Security considerations](/docs/domains/files/security/), [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/).
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares the three removal operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement their native behavior.
+
+## Related documentation
+
+- [RemoveTreeOptions](/docs/reference/files/types/removetreeoptions/) defines the missing-root policy.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records the recursive-removal defects.

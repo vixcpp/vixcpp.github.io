@@ -68,7 +68,7 @@ These paths follow the TOML table nesting. For generated lock entries, they desc
 
 ## Source code
 
-- [src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
+- [TomlParser.cpp, which parses the lockfile graph](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
 
 ## Related documentation
 

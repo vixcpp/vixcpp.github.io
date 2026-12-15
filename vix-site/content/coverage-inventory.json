@@ -4,6 +4,7 @@
     "rootCommit": "53e3ca96b8f89355fa272e1c937568025de93f05",
     "cliCommit": "076a8be52e91219d7ed5425770acf73f28750440"
   },
+  "currentSourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
   "depths": {
     "concept-and-contract": "Concept and ownership guide; individual declarations remain to be reviewed",
     "command-guide": "Released usage and behavior guide; Linux x86-64 operations exercised, other hosts rely on release qualification evidence",
@@ -27,44 +28,44 @@
     {
       "header": "<vix/files/DirectoryIterator.hpp>",
       "group": "Files",
-      "route": "/docs/domains/files/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/files/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/files/Errors.hpp>",
       "group": "Files",
-      "route": "/docs/domains/files/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/files/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/files/File.hpp>",
       "group": "Files",
-      "route": "/docs/domains/files/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/files/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/files/FileInfo.hpp>",
       "group": "Files",
-      "route": "/docs/domains/files/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/files/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/files/Files.hpp>",
       "group": "Files",
-      "route": "/docs/domains/files/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/files/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/files/Options.hpp>",
       "group": "Files",
-      "route": "/docs/domains/files/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/files/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/files/Path.hpp>",
       "group": "Files",
-      "route": "/docs/domains/files/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/files/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/http/Http.hpp>",

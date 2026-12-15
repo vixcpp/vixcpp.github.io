@@ -52,7 +52,7 @@ existing/
 └── vix.toml
 ```
 
-**vix.toml — complete generated file**
+**vix.toml: complete generated file**
 
 ```toml
 format = 1
@@ -73,7 +73,7 @@ error[B0000]: Native build failed
 
 [`error[B0000]`](/docs/diagnostics/B0000/) reports the build failure, not an initialization failure. To construct the existing file, replace `targets = []` with a target declaration. Keeping both forms would redefine the TOML key and fail parsing.
 
-**vix.toml — edited complete file**
+**vix.toml: edited complete file**
 
 ```toml
 format = 1
@@ -133,9 +133,9 @@ The observed successful initialization returned 0. A manifest/authority or files
 
 ## Source code
 
-- [InitCommand.cpp — public invocation and diagnostics](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/InitCommand.cpp)
-- [NewGenerator.cpp — generated empty-target manifest](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/NewGenerator.cpp)
-- [Creation.cpp — guarded directory access, exclusive writes, and cleanup](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/Creation.cpp)
+- [InitCommand.cpp: public invocation and diagnostics](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/InitCommand.cpp)
+- [NewGenerator.cpp: generated empty-target manifest](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/NewGenerator.cpp)
+- [Creation.cpp: guarded directory access, exclusive writes, and cleanup](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/Creation.cpp)
 
 ## Related documentation
 

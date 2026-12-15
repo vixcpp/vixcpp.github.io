@@ -1,4 +1,4 @@
-# A0000 — CLI argument diagnostic
+# A0000: CLI argument diagnostic
 
 `arguments.unrecognized` is an argument diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,7 +16,7 @@ Examples include an unknown command, unsupported option, missing required argume
 
 ## Example
 
-`vix build --definitely-unknown` returned status 2 with the published Linux x86-64 3.0.0 CLI. It wrote the following to stderr:
+`vix build --definitely-unknown` returned status 2 with the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64. It wrote the following to stderr:
 
 ```text
 error[A0000]: Unknown build option: --definitely-unknown
@@ -43,11 +43,11 @@ The catalog also records: does not imply a build failure. When the evidence is w
 
 ## Source code
 
-- [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L42)
-- [`src/CLI.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/CLI.cpp#L190)
-- [`src/project/native/NativePackageInstallCommand.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp#L87)
-- [`src/plugins/Managed.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp#L64)
-- [`src/diagnostics/IssueAdapters.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L49)
+- [Catalog.hpp, line 42](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L42) declares the identity and required evidence.
+- [`src/CLI.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/CLI.cpp#L190)
+- [`src/project/native/NativePackageInstallCommand.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp#L87)
+- [`src/plugins/Managed.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp#L64)
+- [`src/diagnostics/IssueAdapters.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L49)
 
 ## Related documentation
 

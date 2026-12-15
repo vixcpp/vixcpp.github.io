@@ -16,31 +16,7 @@ A Process failure is generally a failed [`Result`](/docs/reference/standard/type
 
 The following complete example reproduces input validation, missing executable, a non-piped stream and a termination request after observed exit. It checks identities rather than matching error messages. The relative missing name is a deliberately absent local example path.
 
-```text
-process-fail/
-├── vix.toml
-└── src/
-    └── main.cpp
-```
-
-**vix.toml**
-
-```toml
-format = 1
-
-[project]
-name = "process-fail"
-
-[[targets]]
-name = "process-fail"
-kind = "executable"
-sources = ["src/main.cpp"]
-
-[targets.sdk]
-private = ["Process"]
-```
-
-**src/main.cpp**
+**main.cpp**
 
 ```cpp
 #include <vix/Args.hpp>
@@ -109,8 +85,7 @@ int main(int argc, char** argv)
 ```
 
 ```console
-$ vix build --quiet
-$ vix run process-fail --quiet --diagnostics=off
+$ vix main.cpp
 true true true true
 ```
 
@@ -120,9 +95,9 @@ An OS can fail process creation because of permissions or resource limits even w
 
 ## Source code
 
-- [Process.hpp — process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp — Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp — Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

@@ -18,9 +18,23 @@ Equality is lexical and does not establish whether two paths refer to the same f
 
 Equivalent spellings, symbolic links, or filesystem case rules are not resolved by this comparison.
 
+The current providers compare their stored path representations byte for byte. The call performs no filesystem query. Two paths can compare unequal yet name the same object, or compare equal while the object at that name changes over time.
+
+## Example
+
+Given two `Path` values:
+
+```cpp
+bool same_spelling = (left == right);
+```
+
+Use a filesystem-aware operation when object identity matters; lexical equality is insufficient.
+
 ## Source code
 
-- [Path.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L451)
+- [Path.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L451)
+- [FilesPosix.cpp: POSIX comparison](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L157)
+- [FilesWindows.cpp: Windows comparison](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L209)
 
 ## Related documentation
 

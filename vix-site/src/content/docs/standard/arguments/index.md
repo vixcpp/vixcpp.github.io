@@ -49,7 +49,7 @@ A negative `argc`, a null `argv` with positive `argc`, indexing past `size()`, o
 
 ## Source code
 
-- [Args.hpp — borrowed argument view and iterator](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp)
+- [Args.hpp: borrowed argument view and iterator](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp)
 
 ## Related documentation
 

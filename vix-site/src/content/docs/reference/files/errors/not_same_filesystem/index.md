@@ -16,13 +16,32 @@ Domain: `vix.files`. Code: `21`. Compare the full `ErrorIdentity`; native provid
 
 `rename_replace()` requires one filesystem. A copy followed by removal is a different, non-atomic workflow with distinct failure effects.
 
+The POSIX implementation maps `EXDEV` explicitly for `rename_replace()`. Windows maps the corresponding native and standard filesystem errors. This identity reports a failed rename requirement, not a successful move between filesystems.
+
 Native translations for this revision are linked below. Other native failures can use an operation-specific fallback identity.
+
+## Example
+
+Handle a rename that cannot cross a filesystem boundary:
+
+```cpp
+auto renamed = vix::files::rename_replace(
+    source,
+    destination,
+    vix::files::RenameOptions::replace());
+
+if (!renamed && renamed.error().identity() == vix::files::errors::not_same_filesystem)
+{
+    // Choose a different workflow if cross-filesystem transfer is required.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L238)
-- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L69)
-- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L86)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L238)
+- [FilesPosix.cpp: cross-filesystem rename](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L530)
+- [FilesWindows.cpp: Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L69)
+- [FilesWindows.cpp: Windows rename](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L576)
 
 ## Related documentation
 

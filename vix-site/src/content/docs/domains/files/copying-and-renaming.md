@@ -193,3 +193,14 @@ An atomic namespace update, atomic data transfer and persistence after a system 
 Writing a staging file and renaming it can be one part of an application-specific update protocol. The application must also establish appropriate staging-file ownership, synchronization, failure recovery and platform assumptions. Files does not expose a complete transaction or directory synchronization interface. Neither the successful completion of a copy nor the successful completion of a rename establishes that an update will survive an immediate power failure.
 
 For the behavior of file synchronization, see [Writing files](/docs/domains/files/writing-files/). For changes made by other processes during these operations, see [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/).
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares `copy_file()` and `rename_replace()`.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) implements these operations on POSIX.
+- [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implements them on Windows.
+
+## Related documentation
+
+- [Copy options](/docs/reference/files/types/copyoptions/) and [rename options](/docs/reference/files/types/renameoptions/) define the policies.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records the current integrity defects.

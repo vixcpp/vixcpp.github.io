@@ -7,7 +7,15 @@ Client trust, reference identity, SNI and version policy.
 ## Public declaration and members
 
 ```cpp
-struct TlsClientOptions;
+struct TlsClientOptions
+{
+    PeerIdentity expected_peer;
+    std::optional<std::string> ca_file;
+    bool use_system_trust{true};
+    std::optional<std::string> server_name;
+    TlsVersion minimum_version{TlsVersion::tls_1_2};
+    TlsVersion maximum_version{TlsVersion::tls_1_3};
+};
 ```
 
 | Member | Observable contract |
@@ -19,7 +27,7 @@ struct TlsClientOptions;
 | [`TlsVersion minimum_version{TlsVersion::tls_1_2};`](#minimum-version) | Minimum negotiated version; default TLS 1.2. |
 | [`TlsVersion maximum_version{TlsVersion::tls_1_3};`](#maximum-version) | Maximum negotiated version; default TLS 1.3. |
 
-### Expected_Peer
+### Expected peer
 
 ```cpp
 PeerIdentity expected_peer;
@@ -27,7 +35,7 @@ PeerIdentity expected_peer;
 
 Required; DNS or numeric IP reference identity verified during handshake.
 
-### Ca_File
+### CA file
 
 ```cpp
 std::optional<std::string> ca_file;
@@ -35,7 +43,7 @@ std::optional<std::string> ca_file;
 
 Optional PEM CA file; supplements default roots when enabled or supplies private roots alone.
 
-### Use_System_Trust
+### Use system trust
 
 ```cpp
 bool use_system_trust{true};
@@ -43,7 +51,7 @@ bool use_system_trust{true};
 
 Loads OpenSSL default verify paths by default; false requires ca_file.
 
-### Server_Name
+### Server name
 
 ```cpp
 std::optional<std::string> server_name;
@@ -51,7 +59,7 @@ std::optional<std::string> server_name;
 
 Optional DNS SNI; defaults to expected DNS identity and never replaces verification.
 
-### Minimum_Version
+### Minimum version
 
 ```cpp
 TlsVersion minimum_version{TlsVersion::tls_1_2};
@@ -59,7 +67,7 @@ TlsVersion minimum_version{TlsVersion::tls_1_2};
 
 Minimum negotiated version; default TLS 1.2.
 
-### Maximum_Version
+### Maximum version
 
 ```cpp
 TlsVersion maximum_version{TlsVersion::tls_1_3};
@@ -69,25 +77,37 @@ Maximum negotiated version; default TLS 1.3.
 
 ## Contract
 
-An empty default expected identity is invalid at config creation. The factory copies/consumes the values and returns invalid_configuration for malformed identity, missing trust source or invalid version bounds.
+This structure owns its strings and may be copied or moved. `TlsClientConfig::create()` takes it by value, validates the expected identity and version range, then loads the configured trust sources. An empty default expected identity, malformed DNS or IP value, absent trust source, reversed version range, or unusable CA file produces [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). The optional CA file is loaded at creation; it is not reloaded for existing configurations.
+
+The expected identity controls certificate verification. `server_name` controls SNI and must be a valid DNS name when supplied. The default SNI is the expected DNS identity; an IP identity does not automatically become SNI. Disabling system trust requires an explicit CA file. Configuration creation can fail before any transport connection or handshake occurs.
 
 ## Example
 
-See the complete [authenticated loopback example](/docs/domains/tls/getting-started/) and the [configuration and trust chapter](/docs/domains/tls/configuration-and-trust/).
+To trust a particular CA file and verify a DNS identity:
+
+```cpp
+vix::tls::TlsClientOptions options;
+options.expected_peer = {
+    vix::tls::PeerIdentityKind::dns_name,
+    "peer.example"
+};
+options.ca_file = "certs/ca.pem";
+options.use_system_trust = false;
+
+auto config = vix::tls::TlsClientConfig::create(std::move(options));
+```
+
+Check `config` before accessing its value. The CA path must refer to trusted material that exists when `create()` runs. See [configuration and trust](/docs/domains/tls/configuration-and-trust/).
 
 ## Source code
 
-- [TlsConfig.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp)
-- [TLS implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp)
-- [Channel lifecycle implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp)
+- [TlsConfig.hpp, lines 35–49](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L35-L49) declares the fields and defaults.
+- [TlsConfig.cpp, lines 117–168](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L168) validates options and creates the provider context.
 
 ## Related documentation
 
 - [TLS concepts](/docs/domains/tls/configuration-and-trust/)
 - [TLS API reference](/docs/reference/tls/)
-- [Network operations](/docs/reference/network/types/operation/)
-- [Standard completion](/docs/reference/standard/types/completion/)
-
-## Specifications and external references
-
-- [OpenSSL 3.5 documentation](https://docs.openssl.org/3.5/) — underlying provider behavior.
+- [TlsClientConfig](/docs/reference/tls/types/tlsclientconfig/)
+- [PeerIdentity](/docs/reference/tls/types/peeridentity/)
+- [TlsVersion](/docs/reference/tls/enums/tlsversion/)

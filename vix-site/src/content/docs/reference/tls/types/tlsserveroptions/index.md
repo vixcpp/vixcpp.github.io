@@ -7,7 +7,13 @@ Server PEM certificate/key files and version policy.
 ## Public declaration and members
 
 ```cpp
-struct TlsServerOptions;
+struct TlsServerOptions
+{
+    std::string certificate_chain_file;
+    std::string private_key_file;
+    TlsVersion minimum_version{TlsVersion::tls_1_2};
+    TlsVersion maximum_version{TlsVersion::tls_1_3};
+};
 ```
 
 | Member | Observable contract |
@@ -17,7 +23,7 @@ struct TlsServerOptions;
 | [`TlsVersion minimum_version{TlsVersion::tls_1_2};`](#minimum-version) | Minimum negotiated version; default TLS 1.2. |
 | [`TlsVersion maximum_version{TlsVersion::tls_1_3};`](#maximum-version) | Maximum negotiated version; default TLS 1.3. |
 
-### Certificate_Chain_File
+### Certificate chain file
 
 ```cpp
 std::string certificate_chain_file;
@@ -25,7 +31,7 @@ std::string certificate_chain_file;
 
 Required PEM certificate chain path; contents loaded during config creation.
 
-### Private_Key_File
+### Private key file
 
 ```cpp
 std::string private_key_file;
@@ -33,7 +39,7 @@ std::string private_key_file;
 
 Required PEM private-key path; key must match leaf certificate.
 
-### Minimum_Version
+### Minimum version
 
 ```cpp
 TlsVersion minimum_version{TlsVersion::tls_1_2};
@@ -41,7 +47,7 @@ TlsVersion minimum_version{TlsVersion::tls_1_2};
 
 Minimum negotiated version; default TLS 1.2.
 
-### Maximum_Version
+### Maximum version
 
 ```cpp
 TlsVersion maximum_version{TlsVersion::tls_1_3};
@@ -51,25 +57,32 @@ Maximum negotiated version; default TLS 1.3.
 
 ## Contract
 
-Certificate and key are loaded from PEM files at config creation. The public API does not request client certificates or expose an encrypted-key password callback.
+This value owns its path strings and may be copied or moved. `TlsServerConfig::create()` takes it by value, validates nonempty paths and the protocol version range, loads the PEM certificate chain and private key, and checks that the key matches the certificate. A failed load or mismatch returns [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). File replacement after configuration creation does not update an existing context.
+
+The public server options do not expose client-certificate requirements, client trust configuration, or an encrypted-key password callback. Protect the key file independently; the API does not establish secure erasure of key material.
 
 ## Example
 
-See the complete [authenticated loopback example](/docs/domains/tls/getting-started/) and the [configuration and trust chapter](/docs/domains/tls/configuration-and-trust/).
+The server supplies a certificate chain and its matching private key:
+
+```cpp
+vix::tls::TlsServerOptions options;
+options.certificate_chain_file = "certs/server-chain.pem";
+options.private_key_file = "certs/server-key.pem";
+
+auto config = vix::tls::TlsServerConfig::create(std::move(options));
+```
+
+Check `config` before use. The files are loaded when `create()` runs; keep the private key outside version control. See [configuration and trust](/docs/domains/tls/configuration-and-trust/).
 
 ## Source code
 
-- [TlsConfig.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp)
-- [TLS implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp)
-- [Channel lifecycle implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp)
+- [TlsConfig.hpp, lines 51–57](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) declares the fields and defaults.
+- [TlsConfig.cpp, lines 171–207](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L171-L207) validates paths, loads credentials, and creates the context.
 
 ## Related documentation
 
 - [TLS concepts](/docs/domains/tls/configuration-and-trust/)
 - [TLS API reference](/docs/reference/tls/)
-- [Network operations](/docs/reference/network/types/operation/)
-- [Standard completion](/docs/reference/standard/types/completion/)
-
-## Specifications and external references
-
-- [OpenSSL 3.5 documentation](https://docs.openssl.org/3.5/) — underlying provider behavior.
+- [TlsServerConfig](/docs/reference/tls/types/tlsserverconfig/)
+- [TlsVersion](/docs/reference/tls/enums/tlsversion/)

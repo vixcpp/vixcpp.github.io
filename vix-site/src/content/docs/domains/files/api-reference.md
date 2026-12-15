@@ -23,3 +23,13 @@ The two headers under `vix/files/detail/` serve internal integration and are exc
 Functions that return [`vix::Result`](/docs/standard/results-errors/) can report operational failures. A failed result does not generally imply rollback. A violated object precondition can terminate the process. Policy factories construct values; filesystem changes occur when an operation such as [`open()`](/docs/reference/files/functions/open/) or [`write_all()`](/docs/reference/files/functions/write_all/) applies them.
 
 The reference is pinned to source commit `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. Check the revision of an installed SDK before assuming that it has the same declarations. [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records user visible defects and validation boundaries. [Files overview](/docs/domains/files/) returns to the conceptual chapters.
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares the namespace operations and includes the other public Files headers.
+- [Files CMake configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/CMakeLists.txt) defines the library and its exported target.
+
+## Related documentation
+
+- [Getting started](/docs/domains/files/getting-started/) introduces the public operations.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) explains the contracts and known defects.

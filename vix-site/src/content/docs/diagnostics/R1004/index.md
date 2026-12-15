@@ -1,4 +1,4 @@
-# R1004 — Use of freed heap memory
+# R1004: Use of freed heap memory
 
 `runtime.address_use_after_free` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -25,6 +25,22 @@ int main()
 }
 ```
 
+With the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64, `vix run R1004.cpp --asan` returned status 134 and printed:
+
+```console
+Compiling R1004 0.12s
+error[R1004]: use of freed heap memory
+  --> R1004.cpp:5
+  = related (deallocation)
+  --> R1004.cpp:4
+  = related (allocation)
+  --> R1004.cpp:3
+  = help: check dangling pointers and ownership
+  = help: prefer smart pointers and avoid storing raw pointers/views into freed storage
+```
+
+Compilation times and sanitizer report locations can vary across toolchains and runs. A sanitizer result is evidence for this execution, not a proof that every defect will be detected.
+
 ## What to check
 
 Read the value while the object is alive, retain the result, and only then delete the object. Review ownership beyond this minimal example.
@@ -40,7 +56,7 @@ The catalog also records: same-privilege child may forge report artifacts. When 
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L53)
-- [`src/diagnostics/SanitizerDiagnostic.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L70)
+- [`src/diagnostics/SanitizerDiagnostic.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L70)
 
 <a id="related-diagnostics"></a>
 

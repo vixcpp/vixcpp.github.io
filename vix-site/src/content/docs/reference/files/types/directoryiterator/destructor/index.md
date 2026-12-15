@@ -16,11 +16,26 @@ Destructor-based cleanup does not report operational closing errors.
 
 Use close() explicitly when such errors matter.
 
+Destruction requires exclusive access to the object. Do not destroy an iterator while another thread is calling `next()`, `close()`, or `is_open()` on it. Reaching the end does not release the traversal resource before destruction or explicit close.
+
+## Example
+
+Given an iterator returned by `iterate()`:
+
+```cpp
+auto closed = iterator.close();
+
+if (!closed)
+{
+    // Report the close error before the destructor runs.
+}
+```
+
 ## Source code
 
-- [DirectoryIterator.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L187)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L374)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L432)
+- [DirectoryIterator.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L187)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L374)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L432)
 
 ## Related documentation
 

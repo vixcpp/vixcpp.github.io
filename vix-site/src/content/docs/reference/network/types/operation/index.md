@@ -6,8 +6,32 @@ Move-only, single-consumer lazy asynchronous operation template. T is the succes
 
 ## Public declaration and members
 
+Public interface excerpt; inline bodies and private state are omitted. The nested [`Awaiter`](/docs/reference/network/types/operation-awaiter/) has its own reference page.
+
 ```cpp
-template <class T> class Operation;
+template <class T>
+class Operation
+{
+public:
+    Operation(Operation &&) noexcept = default;
+    Operation(const Operation &) = delete;
+    Operation &operator=(Operation &&) = delete;
+    Operation &operator=(const Operation &) = delete;
+
+    struct Awaiter
+    {
+        std::shared_ptr<detail::OperationState<T>> state;
+        std::function<void(std::shared_ptr<detail::OperationState<T>>)> starter;
+
+        bool await_ready() const noexcept;
+        bool await_suspend(std::coroutine_handle<>);
+        vix::Completion<T> await_resume();
+        ~Awaiter();
+    };
+
+    Awaiter operator co_await() &&;
+    Awaiter operator co_await() & = delete;
+};
 ```
 
 `T` is the successful result type of the operation; `void` is supported. The nested awaiter’s `detail`-typed fields are public for the coroutine machinery, not stable transport extension points.
@@ -76,13 +100,19 @@ Creation is lazy. A temporary may be passed to `run()` or awaited by a coroutine
 
 ## Example
 
-[The loopback exchange](/docs/domains/network/getting-started/) consumes connect, accept, send and receive operations through `run()`.
+An explicitly stored operation is consumed once as an rvalue:
+
+```cpp
+auto operation = provider.connect(endpoint);
+auto observed = vix::network::run(provider, std::move(operation));
+```
+
+Here `provider` and `endpoint` are existing Network objects; the fragment requires `<utility>`. Check both the outer `Result` and inner `Completion` before using a connection. [The loopback exchange](/docs/domains/network/getting-started/) shows the complete program.
 
 ## Source code
 
-- [Operation.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Operation.hpp: public template definition](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp#L437)
+- [Engine.cpp: operation progress and completion](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

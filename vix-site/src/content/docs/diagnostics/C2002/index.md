@@ -1,4 +1,4 @@
-# C2002 — Type mismatch
+# C2002: Type mismatch
 
 `compiler.type_mismatch` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -54,7 +54,7 @@ error[C2002]: invalid conversion from ‘const char*’ to ‘int’ [-fpermissi
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L44)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L232)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L232)
 
 <a id="related-diagnostics"></a>
 

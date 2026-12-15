@@ -18,10 +18,10 @@ This distinction matters for application protocols that require a definitive tra
 
 ## Source code
 
-- [HTTPS exchange engine](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PrivateTlsExchange.cpp) — response framing and shutdown outcome classification.
-- [HTTPS server API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — one-shot response and alert-drain policy.
-- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — transport finish on closing persistent responses.
-- [Public HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — exchange and session interfaces.
+- [HTTPS exchange engine](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PrivateTlsExchange.cpp): response framing and shutdown outcome classification.
+- [HTTPS server API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): one-shot response and alert-drain policy.
+- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): transport finish on closing persistent responses.
+- [Public HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): exchange and session interfaces.
 
 ## Related documentation
 
@@ -33,5 +33,5 @@ This distinction matters for application protocols that require a definitive tra
 
 ## Specifications and external references
 
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — message and connection framing.
-- [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/) — TLS record and alert model.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): message and connection framing.
+- [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/): TLS record and alert model.

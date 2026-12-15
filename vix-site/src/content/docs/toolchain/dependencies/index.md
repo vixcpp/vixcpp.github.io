@@ -19,3 +19,16 @@ An explicit online install refreshes relevant authenticated Registry lifecycle m
 Git content is tied to an exact resolved commit and canonical content digest. Registry content is tied to authenticated signed metadata and a verified object digest. Transport errors, a missing package, no eligible version, a genuine constraint conflict, a yanked version, a revoked version, and a digest mismatch are different conditions. The CLI should report the evidence it has and retain the original cause rather than inventing a missing package after a failed network request.
 
 CI that intends reproducibility should commit `vix.toml` and `vix.lock`, run `vix install`, and build the selected targets. Offline CI can use `vix install --offline` only after populating the verified content store and trust state. Do not assume a lockfile makes a different compiler, SDK, target ABI, or runtime environment identical.
+
+## Source code
+
+- [Resolver.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Resolver.cpp) selects Registry versions and Git revisions for the graph.
+- [Lockfile.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Lockfile.cpp) represents and validates locked selections.
+
+## Related documentation
+
+- [`vix add`](/docs/toolchain/commands/add/)
+- [`vix install`](/docs/toolchain/commands/install/)
+- [`vix update`](/docs/toolchain/commands/update/)
+- [`vix.lock`](/docs/toolchain/manifests/vix-lock/)
+- [Registry trust](/docs/toolchain/registry/)

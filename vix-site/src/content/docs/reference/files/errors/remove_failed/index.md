@@ -14,9 +14,28 @@ Domain: `vix.files`. Code: `17`. Compare the full `ErrorIdentity`; native provid
 
 A removal can fail after other entries were removed. Inspect remaining entries; no rollback or secure erasure is provided.
 
+`remove_file()`, `remove_directory()`, and `remove_tree()` can use this identity as an operation-specific fallback. A recognized native condition can receive a more specific identity. A recursive removal is especially important to inspect after failure because earlier descendants may already be gone.
+
+## Example
+
+Check the result of a recursive removal before assuming the tree is absent:
+
+```cpp
+auto removed = vix::files::remove_tree(
+    path,
+    vix::files::RemoveTreeOptions::require_existing());
+
+if (!removed && removed.error().identity() == vix::files::errors::remove_failed)
+{
+    // Inspect any remaining entries before deciding how to recover.
+}
+```
+
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L202)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L202)
+- [FilesPosix.cpp: recursive removal](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L429)
+- [FilesWindows.cpp: removal operations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L480)
 
 ## Related documentation
 

@@ -2,17 +2,31 @@
 
 **Header:** `<vix/tls/TlsConfig.hpp>` · **Namespace:** `vix::tls`
 
-Copyable immutable shared client context after validated construction.
+Validated, copyable client TLS configuration. It owns shared provider context state and is passed to `TlsChannel::create_client()` before the handshake. The configuration is not itself a connection or an authenticated session.
 
-## Public declaration and members
+## Public interface and members
+
+The public declarations are shown below. Internal provider state is omitted.
 
 ```cpp
-class TlsClientConfig;
+class TlsClientConfig final
+{
+public:
+    static vix::Result<TlsClientConfig> create(TlsClientOptions);
+
+    TlsClientConfig(const TlsClientConfig &) noexcept = default;
+    TlsClientConfig(TlsClientConfig &&) noexcept = default;
+    TlsClientConfig &operator=(const TlsClientConfig &) noexcept = default;
+    TlsClientConfig &operator=(TlsClientConfig &&) noexcept = default;
+
+private:
+    // Provider state is private.
+};
 ```
 
 | Member | Observable contract |
 | --- | --- |
-| [`static vix::Result<TlsClientConfig> create(TlsClientOptions);`](#create) | Validates identity, trust and versions; loads OpenSSL context or returns an Error. |
+| [`static vix::Result<TlsClientConfig> create(TlsClientOptions);`](#create) | Consumes or copies options passed by value, validates identity, trust sources and version bounds, then creates a provider context. It does not connect to a peer or verify a certificate. |
 | [`TlsClientConfig(const TlsClientConfig &) noexcept = default;`](#copy-constructor) | Shares immutable context state. |
 | [`TlsClientConfig(TlsClientConfig &&) noexcept = default;`](#move-constructor) | Transfers a shared context handle. |
 | [`TlsClientConfig &operator=(const TlsClientConfig &) noexcept = default;`](#copy-assignment) | Replaces this handle with another shared context. |
@@ -24,7 +38,7 @@ class TlsClientConfig;
 static vix::Result<TlsClientConfig> create(TlsClientOptions);
 ```
 
-Validates identity, trust and versions; loads OpenSSL context or returns an Error.
+Consumes or copies options passed by value, validates identity, trust sources and version bounds, then creates a provider context. It does not connect to a peer or verify a certificate.
 
 ### Copy Constructor
 
@@ -60,25 +74,35 @@ Moves another shared context handle here.
 
 ## Contract
 
-The context state is immutable through the public API and shared by copies. Existing channels keep the state they need. Destruction follows the compiler-generated public destructor and releases one shared reference.
+`create()` requires a valid expected DNS or numeric IP identity and a usable trust source. It returns `invalid_configuration` for rejected options or trust loading, `backend_failure` for provider setup failure, and `resource_limit` for a handled allocation failure. A successful result owns an initialized provider context; it does not establish peer authentication.
+
+Copies share the same context state. The public API has no mutator for that state. A moved-from handle remains assignable and destructible but cannot be used to create a channel until assigned a valid configuration. Assignment to one handle while another thread accesses that same handle requires application synchronization. A channel created from a configuration retains the provider context it needs; releasing the configuration handle does not itself terminate that channel. Replacing trust files does not update existing contexts.
 
 ## Example
 
-See the complete [authenticated loopback example](/docs/domains/tls/getting-started/) and the [configuration and trust chapter](/docs/domains/tls/configuration-and-trust/).
+Given configured `TlsClientOptions options`, create a context and copy its handle for another connection:
+
+```cpp
+auto created = vix::tls::TlsClientConfig::create(options);
+
+if (created)
+{
+    vix::tls::TlsClientConfig config = created.take();
+    vix::tls::TlsClientConfig shared = config;
+}
+```
+
+Both handles refer to the same immutable context state. Handle creation does not perform a handshake; see [configuration and trust](/docs/domains/tls/configuration-and-trust/).
 
 ## Source code
 
-- [TlsConfig.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp)
-- [TLS implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp)
-- [Channel lifecycle implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp)
+- [TlsConfig.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
+- [TlsConfig.cpp: configuration creation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L168)
 
 ## Related documentation
 
 - [TLS concepts](/docs/domains/tls/configuration-and-trust/)
 - [TLS API reference](/docs/reference/tls/)
-- [Network operations](/docs/reference/network/types/operation/)
-- [Standard completion](/docs/reference/standard/types/completion/)
-
-## Specifications and external references
-
-- [OpenSSL 3.5 documentation](https://docs.openssl.org/3.5/) — underlying provider behavior.
+- [TlsClientOptions](/docs/reference/tls/types/tlsclientoptions/)
+- [TlsChannel](/docs/reference/tls/types/tlschannel/)
+- [TLS error identities](/docs/reference/tls/errors/)

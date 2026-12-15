@@ -1,4 +1,4 @@
-# T1001 — Compiler unavailable
+# T1001: Compiler unavailable
 
 `toolchain.compiler_missing` is a toolchain diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,7 @@ The compiler path or environment is incorrect, or the compiler is not installed.
 
 ## Example
 
-```text
-CMake Error: No CMAKE_CXX_COMPILER could be found.
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
+An external CMake configuration can report that no C++ compiler was found. When the CLI receives that specific evidence through its CMake compatibility route, it may classify the finding as `T1001`. A failed direct-source compile with an invalid `CXX` setting does not necessarily use this identity; inspect its actual reported code and message. The code does not describe a C++ source error.
 
 ## What to check
 
@@ -37,7 +33,7 @@ The catalog also records: does not establish C++ source failure. When the eviden
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L59)
-- [`src/errors/build/CMakeBuildErrors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1549)
+- [`src/errors/build/CMakeBuildErrors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1549)
 
 <a id="related-diagnostics"></a>
 

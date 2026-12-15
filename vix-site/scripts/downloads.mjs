@@ -15,7 +15,7 @@ const major = release => Number(release.tag.match(/^v(\d+)/)?.[1]);
 const osName = value => ({ linux: 'Linux', windows: 'Windows', macos: 'macOS' })[value] || value;
 const hostParts = value => {
   const match = value.match(/^(.+?)-(linux|windows|macos)(?:-|$)/);
-  return match ? { os: match[2], arch: match[1] } : { os: value, arch: '—' };
+  return match ? { os: match[2], arch: match[1] } : { os: value, arch: 'Not specified' };
 };
 
 function validateRelease(release) {

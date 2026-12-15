@@ -1,11 +1,35 @@
 # vix::WallInstant
 
-Declared in `<vix/WallInstant.hpp>`.
+**Header:** `<vix/WallInstant.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
+Public interface excerpt; inline bodies and private representation are omitted.
+
 ```cpp
-class WallInstant;
+class WallInstant
+{
+public:
+    constexpr WallInstant() noexcept = default;
+    [[nodiscard]] static constexpr WallInstant from_unix_nanoseconds(
+        std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr WallInstant from_chrono(
+        std::chrono::sys_time<std::chrono::nanoseconds> value) noexcept;
+    [[nodiscard]] constexpr std::int64_t unix_nanosecond_count() const noexcept;
+    [[nodiscard]] constexpr std::chrono::sys_time<std::chrono::nanoseconds>
+    to_chrono() const noexcept;
+    [[nodiscard]] constexpr std::optional<WallInstant>
+    try_add(Duration duration) const noexcept;
+    [[nodiscard]] constexpr std::optional<WallInstant>
+    try_subtract(Duration duration) const noexcept;
+    [[nodiscard]] friend constexpr WallInstant operator+(
+        WallInstant instant, Duration duration) noexcept;
+    [[nodiscard]] friend constexpr WallInstant operator-(
+        WallInstant instant, Duration duration) noexcept;
+    [[nodiscard]] friend constexpr Duration operator-(
+        WallInstant left, WallInstant right) noexcept;
+    [[nodiscard]] friend constexpr auto operator<=>(WallInstant, WallInstant) noexcept = default;
+};
 ```
 
 Signed nanoseconds since the Unix epoch.
@@ -27,13 +51,13 @@ Default construction represents the epoch. Negative counts precede it. No timezo
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `WallInstant() noexcept` — Construct epoch timestamp. |
-| [`from_unix_nanoseconds`](#from-unix-nanoseconds) | `static WallInstant from_unix_nanoseconds(std::int64_t) noexcept` — Construct from signed epoch nanoseconds. |
-| [`from_chrono`](#from-chrono) | `static WallInstant from_chrono(std::chrono::sys_time<std::chrono::nanoseconds>) noexcept` — Construct from a chrono system timestamp. |
-| [`unix_nanosecond_count`](#unix-nanosecond-count) | `std::int64_t unix_nanosecond_count() const noexcept` — Read epoch nanoseconds. |
-| [`to_chrono`](#to-chrono) | `std::chrono::sys_time<std::chrono::nanoseconds> to_chrono() const noexcept` — Convert to chrono system timestamp. |
-| [`checked_arithmetic`](#checked-arithmetic) | `std::optional<WallInstant> try_add(Duration) const noexcept; std::optional<WallInstant> try_subtract(Duration) const noexcept` — Return nullopt on overflow. |
-| [`operators`](#operators) | `operator+(WallInstant, Duration), operator-(WallInstant, Duration), operator-(WallInstant, WallInstant), operator<=>` — Shift or compare wall instants; difference is `Duration`; overflow terminates. |
+| [`construction`](#construction) | `WallInstant() noexcept`: Construct epoch timestamp. |
+| [`from_unix_nanoseconds`](#from-unix-nanoseconds) | `static WallInstant from_unix_nanoseconds(std::int64_t) noexcept`: Construct from signed epoch nanoseconds. |
+| [`from_chrono`](#from-chrono) | `static WallInstant from_chrono(std::chrono::sys_time<std::chrono::nanoseconds>) noexcept`: Construct from a chrono system timestamp. |
+| [`unix_nanosecond_count`](#unix-nanosecond-count) | `std::int64_t unix_nanosecond_count() const noexcept`: Read epoch nanoseconds. |
+| [`to_chrono`](#to-chrono) | `std::chrono::sys_time<std::chrono::nanoseconds> to_chrono() const noexcept`: Convert to chrono system timestamp. |
+| [`checked_arithmetic`](#checked-arithmetic) | Return `nullopt` on overflow. |
+| [`operators`](#operators) | `operator+(WallInstant, Duration), operator-(WallInstant, Duration), operator-(WallInstant, WallInstant), operator<=>`: Shift or compare wall instants; difference is `Duration`; overflow terminates. |
 
 ## Member contracts
 
@@ -69,7 +93,13 @@ Convert to chrono system timestamp.
 
 ### Checked Arithmetic
 
-`std::optional<WallInstant> try_add(Duration) const noexcept; std::optional<WallInstant> try_subtract(Duration) const noexcept`
+```cpp
+[[nodiscard]] constexpr std::optional<WallInstant>
+try_add(Duration duration) const noexcept;
+
+[[nodiscard]] constexpr std::optional<WallInstant>
+try_subtract(Duration duration) const noexcept;
+```
 
 Return nullopt on overflow.
 
@@ -81,11 +111,17 @@ Shift or compare wall instants; difference is `Duration`; overflow terminates.
 
 ## Example
 
-For a complete compiled example, see [the time chapter](/docs/standard/time/).
+```cpp
+auto observed = vix::WallClock::now();
+auto standard_time = observed.to_chrono();
+auto restored = vix::WallInstant::from_chrono(standard_time);
+```
+
+The conversion preserves the represented nanosecond count. The underlying system clock can still be adjusted; see [time and deadlines](/docs/standard/time/).
 
 ## Source code
 
-- [WallInstant.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/WallInstant.hpp)
+- [WallInstant.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/WallInstant.hpp#L93)
 
 ## Related documentation
 

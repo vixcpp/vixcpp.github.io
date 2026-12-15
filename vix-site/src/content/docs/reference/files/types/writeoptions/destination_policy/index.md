@@ -5,16 +5,30 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] constexpr DestinationPolicy destination_policy() const noexcept { return policy_; }
+[[nodiscard]] constexpr DestinationPolicy destination_policy() const noexcept
+{
+    return policy_;
+}
 ```
 
 Returns the selected destination policy.
 
-The configured DestinationPolicy.
+Returns the stored [`DestinationPolicy`](/docs/reference/files/enums/destinationpolicy/) by value. The call does not inspect a destination or change the object. Synchronize it with assignment to the same object from another thread.
+
+## Example
+
+```cpp
+auto options = vix::files::WriteOptions::create_new();
+
+if (options.destination_policy() == vix::files::DestinationPolicy::create_new)
+{
+    // The later write requires an absent destination.
+}
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L370)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L370)
 
 ## Related documentation
 

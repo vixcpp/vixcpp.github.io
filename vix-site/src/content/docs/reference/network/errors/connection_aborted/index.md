@@ -6,19 +6,31 @@
 inline constexpr auto connection_aborted = vix::ErrorIdentity::define<"vix.network">(28);
 ```
 
-The native transport aborted a pending or active connection.
+The operating system reported that a TCP connection was aborted. This can be observed during connection handling or communication, depending on the backend and native error. It differs from ordinary stream end, which a nonempty receive buffer reports as successful reception of zero bytes.
 
 ## Handling
 
-Retire the affected operation and decide whether a new connection is appropriate.
+Retire the affected exchange or connection according to its operation contract. A send may have transferred data before the abort was observed, so repeating an application message requires application-level reasoning.
 
-This is a runtime `ErrorIdentity`, not a Toolchain diagnostic. The same identity can arise from several native conditions; preserve the associated `Error` context rather than matching message text. An application protocol can also fail without this identity.
+This is a runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), not a Toolchain diagnostic. Preserve the accompanying [`Error`](/docs/reference/standard/types/error/) context rather than matching message text.
+
+## Example
+
+Here `completion` is the result of an awaited TCP connection or I/O operation. Inspect its status before accessing `error()`.
+
+```cpp
+if (completion.status() == vix::CompletionStatus::Failure &&
+    completion.error().identity() == vix::network::connection_aborted)
+{
+    // Retire the interrupted connection.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Errors.hpp: public identity](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp#L341)
+- [PosixSocket.cpp: native or operation behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/PosixSocket.cpp)
+- [WindowsSocket.cpp: native or operation behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/WindowsSocket.cpp)
 
 ## Related documentation
 

@@ -16,31 +16,7 @@ A new [`ProcessSpec`](/docs/reference/process/types/processspec/) inherits stdin
 
 This complete example writes a line to a child, closes the input writer, drains its stdout to EOF, and waits for a successful exit. The child uses [`vix::input()`](/docs/reference/standard/functions/input/) and [`vix::print()`](/docs/reference/standard/functions/print/).
 
-```text
-process-pipe/
-├── vix.toml
-└── src/
-    └── main.cpp
-```
-
-**vix.toml**
-
-```toml
-format = 1
-
-[project]
-name = "process-pipe"
-
-[[targets]]
-name = "process-pipe"
-kind = "executable"
-sources = ["src/main.cpp"]
-
-[targets.sdk]
-private = ["Process"]
-```
-
-**src/main.cpp**
+**main.cpp**
 
 ```cpp
 #include <array>
@@ -151,8 +127,7 @@ int main(int argc, char** argv)
 ```
 
 ```console
-$ vix build --quiet
-$ vix run process-pipe --quiet --diagnostics=off
+$ vix main.cpp
 sample
 ```
 
@@ -170,9 +145,9 @@ Pipe capacity is finite. `wait()` does not drain a pipe. If a child can produce 
 
 ## Source code
 
-- [Process.hpp — process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp — Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp — Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

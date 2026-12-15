@@ -6,7 +6,7 @@
 inline constexpr auto broken_pipe = ErrorIdentity::define<"vix.process">(10);
 ```
 
-The child closed the receiving end or the OS rejected a pipe write.
+A write to piped child input failed because the receiving endpoint was closed or the operating system rejected the write. Earlier writes may have been accepted without being consumed by the child.
 
 This is a runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), not a Toolchain diagnostic code. The associated `Error` may carry an operating-system code or more context. Match the identity to classify the failure; do not match incidental message text.
 
@@ -16,16 +16,28 @@ Treat the child’s input reader as closed. Stop writing, close the parent endpo
 
 The identity classifies a Process Domain error value. A child may also print its own error text or exit nonzero without producing this identity. Native error details and exact message wording can vary by platform.
 
+## Example
+
+Here `input` is a transferred `ChildInput` and `bytes` is a live byte span.
+
+```cpp
+auto written = input.write_some(bytes);
+if (!written &&
+    written.error().identity() == vix::process::errors::broken_pipe)
+{
+    // Stop writing and observe the child outcome.
+}
+```
+
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Errors.hpp)
-- [POSIX provider — Linux, macOS and Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [Windows provider — process handles and stream setup](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
-- [WASI provider — unsupported launch boundary](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWasiUnsupported.cpp)
+- [Errors.hpp: public identity](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Errors.hpp#L269)
+- [ProcessPosix.cpp: POSIX behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 
 - [Process model](/docs/domains/process/)
-- [troubleshooting](/docs/domains/process/troubleshooting/)
+- [Troubleshooting](/docs/domains/process/troubleshooting/)
 - [Process API reference](/docs/reference/process/)
 - [Results and errors](/docs/standard/results-errors/)

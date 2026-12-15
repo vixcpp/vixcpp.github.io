@@ -5,16 +5,30 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] constexpr MissingPathPolicy missing_path_policy() const noexcept { return policy_; }
+[[nodiscard]] constexpr MissingPathPolicy missing_path_policy() const noexcept
+{
+    return policy_;
+}
 ```
 
 Returns the configured missing-path policy.
 
-The selected MissingPathPolicy.
+Returns the selected [`MissingPathPolicy`](/docs/reference/files/enums/missingpathpolicy/) by value. The call does not inspect the filesystem. Synchronize with assignment to the same option object from another thread.
+
+## Example
+
+```cpp
+auto options = vix::files::RemoveTreeOptions::require_existing();
+
+if (options.missing_path_policy() == vix::files::MissingPathPolicy::error)
+{
+    // A missing root will be reported when remove_tree() runs.
+}
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L542)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L542)
 
 ## Related documentation
 

@@ -4,6 +4,19 @@
 
 The buffered path is `receive_request()` then `send_response()`. The streaming path is `receive_request_head()`, repeated `read_request_body()` until `StreamBodyChunk::end`, then `begin_response()`, repeated `write_response_body()`, and `finish_response()`. Do not start a response while the request body is incomplete. The streaming read borrows a nonempty caller buffer through terminal completion and writes at most 16 KiB per call. Its result reports the decoded byte count, whether the body ended, and terminal trailers. The streaming response head contains no body or trailers. `begin_response()` chooses fixed length when supplied and chunked framing when length is absent; `write_response_body()` copies 1–16,384 bytes into its operation before returning. `finish_response()` writes final framing and verifies a declared length was actually met.
 
+For a response with a known two-byte body, the application can select fixed-length framing. The `response` below contains status and headers; the body is supplied in subsequent calls. A successful `begin_response()` preparation is only the first step and must be followed by running that operation, writing exactly two bytes, and finishing the response.
+
+```cpp
+vix::http::Response response{};
+auto prepared = session.begin_response(response, std::uint64_t{2});
+if (!prepared)
+{
+    // The session may be in the wrong phase or the head may be invalid.
+}
+```
+
+The complete operation sequence is shown in the [streaming example](/docs/domains/http/streaming-example/). Supplying `std::nullopt` instead selects chunked framing for a body whose length is not known when the response head is prepared. The choice is a framing contract, not a promise that a partially sent response can be restarted.
+
 ```text
 ready -> receive head -> read body ... end -> response ready
 response ready -> begin head -> write body ... -> finish
@@ -17,12 +30,12 @@ Each persistent receive, send and streaming operation gets a finite 30-second de
 
 ## Source code
 
-- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — message, session, operation and error interfaces.
-- [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — HTTP and TLS composition interfaces.
-- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp) — wire syntax, framing and validation.
-- [HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — one-shot operations and message snapshots.
-- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — serial exchanges and streaming.
-- [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — authenticated transport composition.
+- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
+- [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
+- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): wire syntax, framing and validation.
+- [HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): one-shot operations and message snapshots.
+- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
+- [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
 ## Related documentation
 
@@ -35,7 +48,7 @@ Each persistent receive, send and streaming operation gets a finite 30-second de
 
 ## Specifications and external references
 
-- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/) — methods, statuses and field semantics.
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — wire framing and connection behavior.
-- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/info/rfc9111/) — caching semantics; Vix has no cache engine.
-- [URI Syntax, RFC 3986](https://www.rfc-editor.org/info/rfc3986/) — request-target background.
+- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.
+- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/info/rfc9111/): caching semantics; Vix has no cache engine.
+- [URI Syntax, RFC 3986](https://www.rfc-editor.org/info/rfc3986/): request-target background.

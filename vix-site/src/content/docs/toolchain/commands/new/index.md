@@ -43,7 +43,7 @@ hello/
     └── main.cpp
 ```
 
-**hello/vix.toml — complete generated file**
+**hello/vix.toml: complete generated file**
 
 ```toml
 format = 1
@@ -58,7 +58,7 @@ name = 'hello'
 sources = [ 'src/main.cpp' ]
 ```
 
-**hello/src/main.cpp — complete generated file**
+**hello/src/main.cpp: complete generated file**
 
 ```cpp
 #include <vix/Print.hpp>
@@ -115,9 +115,9 @@ The observed successful creation returned 0; invalid invocation returned 2; dest
 
 ## Source code
 
-- [NewCommand.cpp — public invocation and destination naming](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/NewCommand.cpp)
-- [NewGenerator.cpp — generated manifest and starter source](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/NewGenerator.cpp)
-- [Creation.cpp — guarded directory traversal, writes, and cleanup](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/Creation.cpp)
+- [NewCommand.cpp: public invocation and destination naming](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/NewCommand.cpp)
+- [NewGenerator.cpp: generated manifest and starter source](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/NewGenerator.cpp)
+- [Creation.cpp: guarded directory traversal, writes, and cleanup](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/new/Creation.cpp)
 
 ## Related documentation
 

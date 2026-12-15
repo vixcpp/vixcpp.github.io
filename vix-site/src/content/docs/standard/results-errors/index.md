@@ -83,9 +83,9 @@ A failed `Result` is a value the caller can inspect. A C++ exception follows exc
 
 ## Source code
 
-- [Result.hpp — active value or error storage](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp)
-- [Error.hpp — owned message, context, and cause](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp)
-- [ErrorIdentity.hpp — compile-time domain and code](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/ErrorIdentity.hpp)
+- [Result.hpp: active value or error storage](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp)
+- [Error.hpp: owned message, context, and cause](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp)
+- [ErrorIdentity.hpp: compile-time domain and code](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/ErrorIdentity.hpp)
 
 ## Related documentation
 

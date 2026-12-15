@@ -1,4 +1,4 @@
-# R0000 — Runtime diagnostic
+# R0000: Runtime diagnostic
 
 `runtime.unrecognized` is a runtime diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -38,23 +38,23 @@ The catalog also records: does not establish a specific cause. When the evidence
 
 ## Source code
 
-- [Catalog.hpp — Diagnostic identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L35)
-- [Style.hpp — Default runtime diagnostic category](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/Style.hpp#L103)
-- [BuildCommand.cpp — Ambiguous project authority](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp#L5556)
-- [BuildCommand.cpp — Missing project](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp#L5776)
-- [CLI.cpp — Diagnostic emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/CLI.cpp#L493)
-- [TestsCommand.cpp — Test command failure](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/TestsCommand.cpp#L257)
-- [RunProcess.cpp — Owned process failure](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunProcess.cpp#L194)
-- [SanitizerDiagnostic.cpp — Sanitizer classification](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L63)
-- [RawLogDetectors.cpp — Raw report detection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L716)
-- [RuntimeRuleUtils.cpp — Runtime rule matching](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/runtime/RuntimeRuleUtils.cpp#L527)
+- [Catalog.hpp: Diagnostic identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L35)
+- [Style.hpp: Default runtime diagnostic category](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/Style.hpp#L103)
+- [BuildCommand.cpp: Ambiguous project authority](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp#L5556)
+- [BuildCommand.cpp: Missing project](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp#L5776)
+- [CLI.cpp: Diagnostic emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/CLI.cpp#L493)
+- [TestsCommand.cpp: Test command failure](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/TestsCommand.cpp#L257)
+- [RunProcess.cpp: Owned process failure](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunProcess.cpp#L194)
+- [SanitizerDiagnostic.cpp: Sanitizer classification](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/SanitizerDiagnostic.cpp#L63)
+- [RawLogDetectors.cpp: Raw report detection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L716)
+- [RuntimeRuleUtils.cpp: Runtime rule matching](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/runtime/RuntimeRuleUtils.cpp#L527)
 
 <a id="related-diagnostics"></a>
 
 ## Related documentation
 
-- [R1004 — Use of freed heap memory](/docs/diagnostics/R1004/)
-- [R2001 — Signed integer overflow](/docs/diagnostics/R2001/)
-- [R3001 — Data race](/docs/diagnostics/R3001/)
+- [R1004: Use of freed heap memory](/docs/diagnostics/R1004/)
+- [R2001: Signed integer overflow](/docs/diagnostics/R2001/)
+- [R3001: Data race](/docs/diagnostics/R3001/)
 - [`vix build`](/docs/toolchain/commands/build/)
 - [Diagnostic presentation](/docs/diagnostics/presentation/)

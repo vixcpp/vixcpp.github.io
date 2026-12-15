@@ -10,14 +10,14 @@ A valid `Authorization`, `Cookie` or other credential-bearing header is only pro
 
 Plain HTTP does not provide confidentiality, integrity against active interference, or peer authentication. HTTPS composes a verified TLS client configuration and protects bytes after handshake, subject to the [TLS security model](/docs/domains/tls/security-model/). TLS does not make request bodies trustworthy or prevent resource exhaustion. The HTTP `Host` field and TLS expected peer identity are separate; a correct `Host` value does not prove that the remote certificate belongs to the intended peer.
 
-The focused parser and protocol tests exercise rejection paths, but they do not establish immunity to all parser or intermediary defects. Keep Vix and its dependencies updated, apply application limits, and treat failures as terminal where the session contract says so. Sensitive implementation findings require private investigation; public callers still need the failure and resource boundaries documented here.
+The documented rejection behavior does not establish immunity to every parser or intermediary defect. Keep Vix and its dependencies updated, apply application limits, and treat failures as terminal where the session contract says so. Public callers still need the failure and resource boundaries documented here.
 
 ## Source code
 
-- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp) — wire validation and framing.
-- [One-shot HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — bounded snapshots and session retirement.
-- [Persistent session implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — serial processing and failure cleanup.
-- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — limits and error identities.
+- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): wire validation and framing.
+- [One-shot HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): bounded snapshots and session retirement.
+- [Persistent session implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial processing and failure cleanup.
+- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): limits and error identities.
 
 ## Related documentation
 
@@ -29,5 +29,5 @@ The focused parser and protocol tests exercise rejection paths, but they do not 
 
 ## Specifications and external references
 
-- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/) — method and field semantics.
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — message framing and connection rules.
+- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): method and field semantics.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): message framing and connection rules.

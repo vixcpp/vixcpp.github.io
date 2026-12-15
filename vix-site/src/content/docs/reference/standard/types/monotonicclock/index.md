@@ -1,11 +1,19 @@
 # vix::MonotonicClock
 
-Declared in `<vix/MonotonicClock.hpp>`.
+**Header:** `<vix/MonotonicClock.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
+Public interface excerpt; the inline `now()` body is omitted.
+
 ```cpp
-class MonotonicClock;
+class MonotonicClock
+{
+public:
+    MonotonicClock() = delete;
+
+    [[nodiscard]] static MonotonicInstant now() noexcept;
+};
 ```
 
 Read the C++ steady clock for elapsed time and deadlines.
@@ -25,7 +33,7 @@ This class cannot be constructed. The implementation statically requires `std::c
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`now`](#now) | `static MonotonicInstant now() noexcept` — Read the steady clock and convert to a monotonic instant. |
+| [`now`](#now) | `static MonotonicInstant now() noexcept`: Read the steady clock and convert to a monotonic instant. |
 
 ## Member contracts
 
@@ -37,11 +45,19 @@ Read the steady clock and convert to a monotonic instant.
 
 ## Example
 
-For a complete compiled example, see [the time chapter](/docs/standard/time/).
+```cpp
+auto started = vix::MonotonicClock::now();
+
+// Perform the work being measured.
+
+auto elapsed = vix::MonotonicClock::now() - started;
+```
+
+`elapsed` is a [`vix::Duration`](/docs/reference/standard/types/duration/). It is a measured value, not a guaranteed duration. See [time and deadlines](/docs/standard/time/).
 
 ## Source code
 
-- [MonotonicClock.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/MonotonicClock.hpp)
+- [MonotonicClock.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/MonotonicClock.hpp#L82)
 
 ## Related documentation
 

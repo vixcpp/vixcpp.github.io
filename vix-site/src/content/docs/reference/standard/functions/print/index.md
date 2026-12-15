@@ -1,9 +1,10 @@
 # vix::print()
 
-Declared in `<vix/Print.hpp>`.
+**Header:** `<vix/Print.hpp>` · **Namespace:** `vix`
 
 ```cpp
-template <class... Values> bool print(const Values&... values) noexcept;
+template <typename... Values>
+bool print(const Values &...values) noexcept;
 ```
 
 Writes supported values to stdout separated by spaces and followed by a newline. Returns false if this call detects a write failure. It serializes calls through its own mutex and stages output in bounded chunks. Unsupported types fail compilation; output is not automatically flushed at return. Android and WASI are not supported by this header.
@@ -22,13 +23,21 @@ Writes supported values to stdout separated by spaces and followed by a newline.
 
 ## Example
 
-See the [complete verified example](/docs/standard/input-output/).
+```cpp
+bool written = vix::print("count:", 3);
+if (!written)
+{
+    // The call detected an output failure; some prefix may have been written.
+}
+```
+
+This fragment writes to the current process's standard output. `true` does not prove that a downstream consumer received the bytes. See [input and output](/docs/standard/input-output/) for formatting behavior.
 
 ## Source code
 
-- [Print.hpp — public declaration and implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp)
+- [Print.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp#L267)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
-- [Input error identities](/docs/reference/standard/errors/)
+- [Input and output](/docs/standard/input-output/)

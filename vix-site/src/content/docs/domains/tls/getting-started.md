@@ -343,10 +343,10 @@ The receiver is started separately as above for that failure test; its exact fai
 
 ## Source code
 
-- [TLS configuration declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp) — identity, trust and credential options.
-- [TLS channel declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp) — handshake and secure stream operations.
-- [Configuration implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp) — policy and certificate loading.
-- [Channel implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp) — lifecycle and cleanup.
+- [TLS configuration declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp): identity, trust and credential options.
+- [TLS channel declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp): handshake and secure stream operations.
+- [Configuration implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): policy and certificate loading.
+- [Channel implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp): lifecycle and cleanup.
 
 ## Related documentation
 
@@ -358,5 +358,5 @@ The receiver is started separately as above for that failure test; its exact fai
 
 ## Specifications and external references
 
-- [Service identity in TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/) — background for reference identities.
-- [OpenSSL 3.5 verification documentation](https://docs.openssl.org/3.5/man3/SSL_set1_host/) — provider-level identity checks.
+- [Service identity in TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): background for reference identities.
+- [OpenSSL 3.5 verification documentation](https://docs.openssl.org/3.5/man3/SSL_set1_host/): provider-level identity checks.

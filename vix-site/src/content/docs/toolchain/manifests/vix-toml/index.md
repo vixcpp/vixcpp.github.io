@@ -424,163 +424,9 @@ The package ID, export, and URL in these schema fragments are illustrative; they
 
 ### A project with a Git package
 
-This Unix example uses a local Git repository as the package source. It is independent of the official Registry and does not require Registry trust configuration. The fixed `/tmp/vix-docs-package-example/` directory makes the generated file URL concrete; choose another absolute path if it is already in use, and expect a different URL and commit ID. The complete files before acquisition are:
+A Git requirement identifies a repository and one commit, tag, or branch selector. The package must expose a target through `vix.package.toml`; a consumer binds that export through `[[targets.package-uses]]`. The declaration and binding shapes above are the part of this workflow that belongs to `vix.toml`. [`vix add`](/docs/toolchain/commands/add/) and the [dependency guide](/docs/toolchain/dependencies/) cover acquisition and lockfile creation.
 
-```text
-/tmp/vix-docs-package-example/
-├── math-lib/
-│   ├── .git/
-│   ├── vix.toml
-│   ├── vix.package.toml
-│   ├── include/math.hpp
-│   └── src/math.cpp
-└── app/
-    ├── vix.toml
-    └── src/main.cpp
-```
-
-**math-lib/vix.toml**
-
-```toml
-format = 1
-
-[project]
-name = "math-lib"
-
-[[targets]]
-name = "math"
-kind = "static"
-sources = ["src/math.cpp"]
-
-[targets.includes]
-public = ["include"]
-```
-
-**math-lib/vix.package.toml**
-
-```toml
-format = 1
-
-[package]
-source = "git"
-
-[integration]
-type = "native-vix"
-include-roots = ["include"]
-
-[[exports]]
-name = "core"
-project-target = "math"
-```
-
-**math-lib/include/math.hpp**
-
-```cpp
-#pragma once
-
-int add(int a, int b);
-```
-
-**math-lib/src/math.cpp**
-
-```cpp
-#include "math.hpp"
-
-int add(int a, int b)
-{
-    return a + b;
-}
-```
-
-**app/vix.toml before acquisition**
-
-```toml
-format = 1
-
-[project]
-name = "app"
-
-[[targets]]
-name = "app"
-kind = "executable"
-sources = ["src/main.cpp"]
-```
-
-**app/src/main.cpp**
-
-```cpp
-#include "math.hpp"
-
-#include <vix/Print.hpp>
-
-int main()
-{
-    vix::print(add(2, 3));
-    return 0;
-}
-```
-
-Commit the `math-lib` files to the `main` branch of a local Git repository. From `app/`, acquisition and construction produced this terminal session:
-
-```console
-$ vix add file:///tmp/vix-docs-package-example/math-lib
-Added math-lib@3606563e69e5cdcf920c98b36cf76b8a6d848e2d
-Exports core
-Using core in app
-$ vix build --quiet
-$ vix run --quiet --diagnostics=off
-5
-```
-
-The commit ID above is the one observed in this example; another commit has a different ID. `vix add` wrote the following complete consumer manifest (its TOML writer chose single quotes and indented child tables):
-
-```toml
-format = 1
-
-[project]
-name = 'app'
-
-[[packages]]
-alias = 'git-math-lib'
-repository = 'file:///tmp/vix-docs-package-example/math-lib'
-source = 'git'
-
-    [packages.revision]
-    branch = 'main'
-
-[[targets]]
-kind = 'executable'
-name = 'app'
-sources = [ 'src/main.cpp' ]
-
-    [[targets.package-uses]]
-    package = 'git-math-lib'
-    target = 'core'
-    visibility = 'private'
-```
-
-The generated lockfile for this particular commit was:
-
-**app/vix.lock**
-
-```toml
-format = 1
-root-requirements-digest = "sha256:6389ad0c461e7f44974c5459d6719d1df6bb15fea7cd6e05406b1e13a50fe6f4"
-
-[[roots]]
-alias = "git-math-lib"
-declared = { source = "git", repository = "file:///tmp/vix-docs-package-example/math-lib", branch = "main" }
-node = "sha256:f8257c8596f3fddd5f9030526cdf7232d79f0ee1952176c558b4fef2782c720f"
-
-[[nodes]]
-id = "sha256:f8257c8596f3fddd5f9030526cdf7232d79f0ee1952176c558b4fef2782c720f"
-source = "git"
-repository = "file:///tmp/vix-docs-package-example/math-lib"
-commit = "3606563e69e5cdcf920c98b36cf76b8a6d848e2d"
-digest = "sha256:682dda509f3cb4596199133dcbfe002f51c984559c662ce8f2cb7de8f7b6638e"
-```
-
-The lockfile fixes the resolved full Git commit and content digest. It changes when the repository URL or selected content changes; see the [lockfile reference](/docs/toolchain/manifests/vix-lock/) for its graph contract. The package's public include root and static target reached `app` through the `core` export. A package URL, even a local one, identifies source content outside the consumer's project root; it is not a project-relative source path. For a team project, use an accessible repository URL and review the generated lockfile before committing it.
+The audited native planner reports that target `package-uses` are not represented in its native plan. A manifest that parses and resolves a package therefore does not, by itself, establish that the native engine can link the selected export. Check the selected build backend and its package integration before relying on this configuration. The installed CLI and audited source are different development revisions; this limitation is source-inspected for the pinned CLI revision.
 
 Aliases are unique within a project and identify requirements locally; they are not a publisher identity. A package `source` chooses which sibling fields are accepted. `compatible` cannot use a prerelease base. A Git `commit` must be a full 40- or 64-character lowercase hexadecimal object ID. Duplicate aliases, invalid selectors, unknown aliases in `package-uses`, or duplicate alias/export bindings fail validation. Package export existence and content integrity are checked when the resolved package graph is prepared, not merely when TOML is parsed.
 
@@ -609,7 +455,7 @@ add_executable(hello main.cpp)
 set_property(TARGET hello PROPERTY CXX_STANDARD 20)
 ```
 
-**Terminal — external CMake project**
+**Terminal: external CMake project**
 
 ```console
 $ vix build --quiet
@@ -635,7 +481,7 @@ kind = "executable"
 sources = ["main.cpp"]
 ```
 
-**Terminal — native project**
+**Terminal: native project**
 
 ```console
 $ vix build --quiet
@@ -738,11 +584,11 @@ These paths follow the TOML table nesting. The links in the first column are sta
 
 ## Source code
 
-- [TomlParser.cpp — format-1 grammar and strict field parsing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
-- [Validation.cpp — native project and path constraints](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Validation.cpp)
-- [ProjectDiscovery.cpp — native and external project discovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
-- [NativeBuildPlanner.cpp — compiler, archive, and linker planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
-- [NativeDevelopmentRuntime.cpp — backend choice, package preparation, and test execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
+- [TomlParser.cpp: format-1 grammar and strict field parsing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
+- [Validation.cpp: native project and path constraints](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/Validation.cpp)
+- [ProjectDiscovery.cpp: native and external project discovery](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
+- [NativeBuildPlanner.cpp: compiler, archive, and linker planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
+- [NativeDevelopmentRuntime.cpp: backend choice, package preparation, and test execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
 
 ## Related documentation
 

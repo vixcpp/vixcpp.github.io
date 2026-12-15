@@ -2,6 +2,23 @@
 
 A public HTTP operation can fail during preparation or after being started. Preparation returns `Result<Operation<...>>`; a failed preparation has no operation to run. A running operation completes with a value, an error, or cancellation. Inspect `CompletionStatus` before reading the value or error. Some failures propagate a Network or TLS identity instead of `vix.http`. An HTTP status such as 404 is a valid parsed response, not an operation error. These are runtime values, distinct from Vix Toolchain diagnostics.
 
+For an already completed client exchange, inspect the terminal state before accessing its payload. The `completion` below is a `vix::Completion<vix::http::Response>`; only the success branch has a response, and only the failure branch has an error.
+
+```cpp
+switch (completion.status())
+{
+case vix::CompletionStatus::Success:
+    // completion.value().status_code is the peer's HTTP status.
+    break;
+case vix::CompletionStatus::Failure:
+    // Inspect completion.error().identity() for an operation failure.
+    break;
+case vix::CompletionStatus::Cancelled:
+    // The local operation observed cancellation.
+    break;
+}
+```
+
 | Observation | Layer and likely cause | Response |
 | --- | --- | --- |
 | [`invalid_message`](/docs/reference/http/errors/invalid_message/) | Malformed request fields, invalid Host/target, ambiguous framing or incomplete peer message. | Correct outgoing fields or reject/retire the incoming session. Do not reinterpret residual bytes as a new request. |
@@ -18,12 +35,12 @@ The parser and one-shot exchange also have internal `vix.http` classifications f
 
 ## Source code
 
-- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — message, session, operation and error interfaces.
-- [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — HTTP and TLS composition interfaces.
-- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp) — wire syntax, framing and validation.
-- [HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — one-shot operations and message snapshots.
-- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — serial exchanges and streaming.
-- [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — authenticated transport composition.
+- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
+- [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
+- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): wire syntax, framing and validation.
+- [HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): one-shot operations and message snapshots.
+- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
+- [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
 ## Related documentation
 
@@ -36,7 +53,7 @@ The parser and one-shot exchange also have internal `vix.http` classifications f
 
 ## Specifications and external references
 
-- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/) — methods, statuses and field semantics.
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — wire framing and connection behavior.
-- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/info/rfc9111/) — caching semantics; Vix has no cache engine.
-- [URI Syntax, RFC 3986](https://www.rfc-editor.org/info/rfc3986/) — request-target background.
+- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.
+- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/info/rfc9111/): caching semantics; Vix has no cache engine.
+- [URI Syntax, RFC 3986](https://www.rfc-editor.org/info/rfc3986/): request-target background.

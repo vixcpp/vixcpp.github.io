@@ -3,27 +3,33 @@
 **Header:** `<vix/http/Http.hpp>` · **Namespace:** `vix::http`
 
 ```cpp
-vix::Result<vix::network::Operation<Response>> exchange(vix::network::Provider &, const vix::network::Endpoint &, const Request &, ExchangeOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<Response>> exchange(
+    vix::network::Provider &, const vix::network::Endpoint &,
+    const Request &, ExchangeOptions = {});
 ```
 
-Snapshots and validates a request, then returns a lazy one-shot TCP exchange operation. Transport connect, send, parse and cleanup occur when started; effective deadline is at most 30 seconds.
+## Parameters and outcome
 
-## Parameters and outcomes
+`provider` drives the operation; `endpoint` is the numeric TCP destination and does not generate the HTTP `Host` field. `request` must be a supported HTTP/1.1 message. Preparation validates and serializes a snapshot of it, returning an error before any connection attempt when invalid or oversized. Awaiting the returned operation connects, transmits one request, parses one complete final response, and retires the transport. The effective deadline is the earlier of the caller deadline and 30 seconds from preparation. A valid 4xx or 5xx response is a successful HTTP operation carrying that status.
 
-`provider` drives the lazy operation. `endpoint` chooses the TCP destination; Vix does not derive HTTP `Host` from it. `request` must be a supported HTTP/1.1 message. `options` supplies cancellation, a deadline and message budgets. Preparation validates and snapshots the request and can return `invalid_message`, `unsupported_message`, `message_too_large` or an allocation/provider error. Once started, the operation connects, sends, parses one complete final response and retires its transport. Its effective absolute deadline is at most 30 seconds from preparation. A parsed 4xx or 5xx is a successful `Completion<Response>` carrying that status value.
+## Ownership and lifetime
 
-## Ownership and limitations
-
-Client request values are validated and copied before the operation is returned. Session operations retain their state until terminal completion. Providers and accepted connections follow the Network ownership rules. The caller must not destroy a started operation's awaiter before completion. A deadline or cancellation can leave a remote exchange partially transmitted; do not blindly retry side-effecting requests.
+The operation owns the request snapshot, so the caller may change or destroy the original after successful preparation. Keep the provider available until completion. An interrupted exchange may have transmitted some or all request bytes; absence of a response does not establish that the peer did nothing. Do not retry an effectful request solely because the operation failed. A started operation awaiter must live until completion.
 
 ## Example
 
-See the [complete HTTP exchange](/docs/domains/http/getting-started/) and [sessions and execution](/docs/domains/http/sessions-and-execution/).
+Here `endpoint` is a previously constructed Network endpoint. Preparation snapshots `request`; awaiting `prepared.take()` starts the exchange after confirming that `prepared` contains an operation.
+
+```cpp
+vix::http::Request request;
+request.headers.push_back({"Host", "peer.example"});
+auto prepared = vix::http::exchange(provider, endpoint, request);
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L194): public declaration.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): operation preparation and completion.
 
 ## Related documentation
 

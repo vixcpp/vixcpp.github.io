@@ -6,16 +6,29 @@
 inline constexpr auto invalid_transport_provider = vix::ErrorIdentity::define<"vix.http">(14);
 ```
 
-An HTTPS transport belongs to another Network provider or cannot be associated. Compare a returned `vix::Error::identity()` with this value when the HTTP layer reports a failure. This runtime value is distinct from a Vix Toolchain diagnostic or an HTTP status code. A lower Network or TLS failure can propagate with its original identity; handle the actual error rather than assuming every failed exchange has a `vix.http` identity.
+The accepted TCP connection supplied to `https_handshake()` or `https_handshake_persistent()` belongs to a different Network provider from the one passed to the operation. The implementation checks provider identity before transferring connection ownership. A closed connection is reported with a Network identity instead.
+
+Compare this identity with [`vix::Error::identity()`](/docs/reference/standard/types/error/) after checking that a result contains an error.
 
 ## Handling
 
-Preserve the error message and context while retiring any failed or cancelled session. For an incomplete exchange, the caller cannot infer that the peer received no bytes. See [errors and troubleshooting](/docs/domains/http/errors-and-troubleshooting/).
+Use the provider that owns the accepted connection. When preparation returns this error, the caller still owns the connection and must decide whether to close it. The failed preparation has not started a TLS handshake.
+
+## Example
+
+In this fragment, `error` is a `const vix::Error&` obtained from an unsuccessful HTTP operation.
+
+```cpp
+if (error.identity() == vix::http::invalid_transport_provider)
+{
+    // Keep ownership of the connection and use its original provider.
+}
+```
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L24): supported interface.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): validation and operation behavior.
 
 ## Related documentation
 
@@ -23,6 +36,7 @@ Preserve the error message and context while retiring any failed or cancelled se
 - [HTTP protocol model](/docs/domains/http/protocol-model/)
 - [Sessions and execution](/docs/domains/http/sessions-and-execution/)
 - [Network Domain](/docs/domains/network/)
+- [`https_handshake()`](/docs/reference/http/functions/https_handshake/)
 
 ## Specifications and external references
 

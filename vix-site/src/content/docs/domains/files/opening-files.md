@@ -214,3 +214,14 @@ When opening succeeds, the returned `File` owns the native descriptor. Move the 
 The disposition matrix follows the audited headers and provider branches. Both complete programs on this page compiled and ran on Linux x86-64 against the documented source revision. Windows behavior described here comes from source inspection, not native execution. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
 
 See also [Reading files](/docs/domains/files/reading-files/), [Streaming I/O](/docs/domains/files/streaming-io/), [File positioning](/docs/domains/files/file-positioning/) and [Error handling](/docs/domains/files/error-handling/).
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares `open()`.
+- [Options.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp) defines access and disposition policies.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native opening.
+
+## Related documentation
+
+- [OpenOptions](/docs/reference/files/types/openoptions/) defines each factory and policy.
+- [Resource ownership](/docs/domains/files/resource-ownership/) explains the returned `File` lifetime.

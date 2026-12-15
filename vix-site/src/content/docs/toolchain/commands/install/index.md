@@ -85,10 +85,10 @@ Network need depends on source and cache state. Cached content is not automatica
 
 ## Source code
 
-- [NativePackageInstallCommand.cpp — Public dispatch and source checks](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp)
-- [NativePackageInstall.cpp — Lock validation, acquisition, materialization](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstall.cpp)
-- [ProjectLockState.cpp — Manifest and lock agreement](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/ProjectLockState.cpp)
-- [PackageContentAcquisition.cpp — Locked content planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageContentAcquisition.cpp)
+- [NativePackageInstallCommand.cpp: Public dispatch and source checks](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp)
+- [NativePackageInstall.cpp: Lock validation, acquisition, materialization](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstall.cpp)
+- [ProjectLockState.cpp: Manifest and lock agreement](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/ProjectLockState.cpp)
+- [PackageContentAcquisition.cpp: Locked content planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageContentAcquisition.cpp)
 
 ## Related documentation
 

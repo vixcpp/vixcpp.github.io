@@ -6,8 +6,10 @@ Declared in `<vix/files/FileInfo.hpp>`
 
 ```cpp
 DirectoryEntry(Path path,
-DirectoryEntryTypeHint type_hint) noexcept;
+               DirectoryEntryTypeHint type_hint) noexcept;
+
 DirectoryEntry(const DirectoryEntry &) = default;
+
 DirectoryEntry(DirectoryEntry &&) noexcept = default;
 ```
 
@@ -15,13 +17,23 @@ Constructs a directory entry.
 
 `path`: Path of the discovered entry. `type_hint`: Apparent filesystem object type.
 
-The supplied path is stored by value.
+The supplied `Path` is stored by value, so the resulting entry owns its path independently of the caller and of any iterator. The type hint is copied. Copy and move construction preserve the values without accessing the filesystem. `DirectoryEntry` has no default constructor in its public interface.
+
+## Example
+
+Given a valid `Path path`:
+
+```cpp
+vix::files::DirectoryEntry entry{
+    path,
+    vix::files::DirectoryEntryTypeHint::regular};
+```
 
 ## Source code
 
-- [FileInfo.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L288)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L237)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L274)
+- [FileInfo.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L288)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L237)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L274)
 
 ## Related documentation
 

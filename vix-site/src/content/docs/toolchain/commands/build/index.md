@@ -191,7 +191,7 @@ On the tested host, the executable was under `.vix/build/<context>/backend/hello
 
 The native engine uses the manifest to form a graph of compile and link tasks. On qualified Linux x86-64, ordinary native projects use that engine without requiring CMake or Ninja. A compatible compiler, linker, archiver, system libraries, and appropriate SDK are still required. External CMake projects follow their separate integration path. The tools used to build Vix itself do not define the requirements for building a Vix application.
 
-The audited source selects a CMake compatibility backend on hosts where the native planner is not enabled, and when a resolved native package target requires an external CMake-config package. That backend requires CMake and Ninja. In the same wrapper test, an external CMake project failed at configuration with `BLOCKED cmake`. A native project using such a package also needs the compatibility tools. The native planner rejects nonempty `CXXFLAGS` and `CPPFLAGS` environment variables because it cannot account for their effects in its build plan; use supported manifest declarations instead. Do not treat the Linux qualification above as a portability guarantee for macOS, Windows, Android, or another architecture; those paths were not executed in this audit.
+The audited source selects a CMake compatibility backend on hosts where the native planner is not enabled, and when a resolved native package target requires an external CMake-config package. That backend requires CMake and Ninja. A native project using such a package also needs the compatibility tools. The native planner rejects nonempty `CXXFLAGS` and `CPPFLAGS` environment variables because it cannot account for their effects in its build plan; use supported manifest declarations instead. The Linux execution evidence does not establish behavior for macOS, Windows, Android, or another architecture.
 
 ### Manifest fields that affect construction
 
@@ -440,39 +440,7 @@ This transcript used the first `hello` project above, before later edits. Releas
 
 For a native target, the engine plans tasks from the manifest and selected dependencies. It can reuse compiled objects when the source, observed headers, command identity, relevant include search state, SDK/toolchain identity, and expected outputs still match. Linking can be skipped when the link inputs and artifact remain valid. A missing expected artifact must be reconstructed rather than reported up to date. The engine records `.o.d` header dependencies; this does not establish perfect dependency discovery for every possible compiler input. Changing environment inputs or concurrent files during planning may cause a rebuild or a failure.
 
-The following is the observed sequence for the single-target `hello` project. After the first unchanged build shown above, editing `src/main.cpp`, adding and including `src/message.hpp`, editing that header, changing the manifest's C++ standard, and cleaning each caused a rebuild:
-
-```console
-$ vix build
-Up to date
-$ vix build
-Compiling hello...
-Compiling hello 0.83s
-Linking hello 0.08s
-Finished debug build in 0.96s
-$ vix build
-Compiling hello...
-Compiling hello 0.80s
-Linking hello 0.09s
-Finished debug build in 0.95s
-$ vix build
-Compiling hello...
-Compiling hello 0.96s
-Linking hello 0.13s
-Finished debug build in 1.16s
-$ vix build
-Compiling hello...
-Compiling hello 0.74s
-Linking hello 0.07s
-Finished debug build in 0.86s
-$ vix build --clean
-Compiling hello...
-Compiling hello 0.86s
-Linking hello 0.08s
-Finished debug build in 0.96s
-```
-
-The repeated commands above correspond, in order, to **unchanged**, **source edited**, **new header included**, **header edited**, **manifest changed**, and **clean**. The edited source and header were ordinary variants of the earlier hello program. The `--clean` native path removes the selected Vix build context and reconstructs it; other configuration contexts may remain. It does not delete project sources or arbitrary outputs. The standalone direct script route and external CMake route use different cache mechanisms; this sequence establishes only native engine behavior. An external CMake build was up to date on its second invocation, but CMake/Ninja determined that backend's work.
+For a native target, an unchanged second build can report `Up to date`. Editing a listed source, an included header, or the manifest's C++ standard caused the tested Linux engine to compile and link again. `--clean` removes the selected Vix build context and reconstructs it; another configuration context may remain. It does not delete project sources or arbitrary outputs. Standalone source execution and external CMake projects have different cache mechanisms.
 
 `-j 4` requests four parallel jobs. Independent compilation tasks may overlap, while dependency edges still constrain linking. The default job count is chosen by the engine; `--jobs 0` was accepted and uses the engine's automatic selection on this installation. Prefer a positive integer when setting a limit. Noninteger input fails, and a separated negative value such as `-j -1` is parsed as missing; `--jobs=-1` was accepted by this CLI and should not be used as a documented parallelism setting. No speedup is guaranteed by increasing jobs; the compiler, memory, and storage remain shared resources.
 
@@ -491,17 +459,7 @@ Up to date
 | Standalone `.cpp` | The public value was accepted, but the standalone build delegation did not forward it. A requested AArch64 build published an x86-64 ELF executable. |
 | External CMake project | The value reaches CMake toolchain selection. A compatible cross compiler, linker, SDK, and system libraries are still required; parsing and configuration alone do not prove a usable target artifact. |
 
-For the standalone example, the observed check was:
-
-```console
-$ vix build main.cpp --platform aarch64-linux-gnu -o bin/cross
-Finished debug build in 0.04s
-Output ./bin/cross
-$ file bin/cross
-bin/cross: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=722c1560ce7ce833e8a02501872eed9f9847bca0, for GNU/Linux 3.2.0, not stripped
-```
-
-The exact `file` metadata depends on the local toolchain. The architecture is the relevant observation. External CMake cross construction was attempted with `aarch64-linux-gnu`; it reached a cross compiler but failed at link time because its linker was unavailable. Therefore this environment did not validate a successful cross-target artifact. Platform selection on other hosts was not executed.
+For the standalone example, an AArch64 request still produced an x86-64 ELF executable on the tested Linux host. The requested triple was accepted without changing the resulting architecture. Cross-target construction through external CMake requires a compatible compiler, linker, SDK and system libraries; successful parsing is not enough to establish a usable target artifact. Platform selection on other hosts remains unverified here.
 
 ## Advanced compiler and linker arguments
 
@@ -710,87 +668,15 @@ error[C1001]: absent.hpp: No such file or directory
   = help: Check the reported header path and configured include directories.
 ```
 
-The correction is to provide the header or fix the include name and `[targets.includes]`. [`error[C1001]`](/docs/diagnostics/C1001/) is selected when the compiler evidence supports that classification. Other compiler messages can fall back to [`error[C0000]`](/docs/diagnostics/C0000/). These complete files produced the observed generic compiler finding:
-
-**vix.toml**
-
-```toml
-format = 1
-[project]
-name = "syntax"
-[[targets]]
-name = "syntax"
-kind = "executable"
-sources = ["main.cpp"]
-```
-
-**main.cpp**
-
-```cpp
-int main()
-{
-    return;
-}
-```
-
-**Terminal**
-
-```console
-$ vix build
-Compiling syntax 0.01s
-main.cpp: In function ‘int main()’:
-error[C0000]: return-statement with no value, in function returning ‘int’ [-fpermissive]
-  --> main.cpp:3:5
-  |
-3 |     return;
-  |     ^~~~~~
-```
-
-The compiler's temporary root was removed from the displayed output. The target in this project was named `syntax`. Returning an integer value fixes this example. The next project calls a declared function without defining it.
-
-**vix.toml**
-
-```toml
-format = 1
-[project]
-name = "link"
-[[targets]]
-name = "link"
-kind = "executable"
-sources = ["main.cpp"]
-```
-
-**main.cpp**
-
-```cpp
-int missing();
-
-int main()
-{
-    return missing();
-}
-```
-
-**Terminal**
-
-```console
-$ vix build
-Compiling link 0.02s
-Linking link 0.03s
-/usr/bin/ld: [temporary object path]: in function `main':
-collect2: error: ld returned 1 exit status
-error[L1001]: [source path]:5:(.text+0x9): undefined reference to `missing()'
-```
-
-The linker failure was classified [`error[L1001]`](/docs/diagnostics/L1001/) because the missing definition is evidenced by linker output. Providing the definition in a listed source or linked target fixes it. The temporary object and source roots in this captured output are redacted; the diagnostic identity and source line remain as observed. Generated object paths are not stable application paths. Vix preserves compiler/linker output and source locations when available, but external tool formats and classification coverage vary; the [diagnostic guide](/docs/diagnostics/classification/) explains fallback identities. A failed compile or link can leave intermediate state; it does not create a successful new target artifact. Verify the status before using any previous artifact.
+The correction is to provide the header or fix the include name and `[targets.includes]`. [`error[C1001]`](/docs/diagnostics/C1001/) is selected when the compiler evidence supports that classification. Other compiler messages can fall back to [`error[C0000]`](/docs/diagnostics/C0000/). A missing definition can produce [`error[L1001]`](/docs/diagnostics/L1001/) when linker output supports that classification. Vix preserves source locations and external tool output when available; wording and classification depend on the selected compiler and linker. See the [diagnostic guide](/docs/diagnostics/classification/) for fallback identities. A failed compile or link does not create a successful new target artifact. Check the status before using any previous artifact.
 
 ## Source code
 
-- [BuildCommand.cpp — Public argument normalization and build dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp)
-- [AdvancedArgumentGroups.hpp — Advanced argument groups](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/AdvancedArgumentGroups.hpp)
-- [TomlParser.cpp — Manifest parsing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
-- [NativeDevelopmentRuntime.cpp — Native development runtime](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
-- [NativeBuildPlanner.cpp — Native build planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
+- [BuildCommand.cpp: Public argument normalization and build dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp)
+- [AdvancedArgumentGroups.hpp: Advanced argument groups](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/AdvancedArgumentGroups.hpp)
+- [TomlParser.cpp: Manifest parsing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp)
+- [NativeDevelopmentRuntime.cpp: Native development runtime](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
+- [NativeBuildPlanner.cpp: Native build planning](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
 
 ## Related documentation
 

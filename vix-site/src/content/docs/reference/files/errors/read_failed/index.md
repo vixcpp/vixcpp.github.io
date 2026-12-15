@@ -14,9 +14,26 @@ Domain: `vix.files`. Code: `12`. Compare the full `ErrorIdentity`; native provid
 
 A read may fail after earlier successful transfers. Retain application progress and decide whether retrying is appropriate.
 
+`File::read_some()` uses this identity as its fallback when the native read fails. A recognized native error may be translated to a more specific identity, such as [`interrupted`](/docs/reference/files/errors/interrupted/) on POSIX. A failed call does not return a byte count; successful earlier calls remain observable through their own results.
+
+## Example
+
+Check one read before processing its buffer:
+
+```cpp
+auto received = file.read_some(buffer);
+
+if (!received && received.error().identity() == vix::files::errors::read_failed)
+{
+    // Report or handle this native read failure.
+}
+```
+
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L164)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L164)
+- [FilesPosix.cpp: POSIX read](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L252)
+- [FilesWindows.cpp: Windows read](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L287)
 
 ## Related documentation
 

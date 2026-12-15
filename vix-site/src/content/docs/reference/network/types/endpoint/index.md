@@ -7,7 +7,17 @@ Value combining an Address and a 16-bit TCP port; construction performs no netwo
 ## Public declaration and members
 
 ```cpp
-class Endpoint;
+class Endpoint
+{
+public:
+    static vix::Result<Endpoint> create(Address, std::uint32_t);
+    [[nodiscard]] const Address& address() const noexcept;
+    [[nodiscard]] std::uint16_t port() const noexcept;
+    friend bool operator==(const Endpoint&, const Endpoint&) noexcept = default;
+
+private:
+    // Address and port storage and inline definitions omitted from this excerpt.
+};
 ```
 
 | Member | Observable contract |
@@ -51,18 +61,32 @@ Compares stored address and port; does not test connectivity.
 
 ## Value and lifetime contract
 
-The object owns its address and port data. Ordinary compiler-generated copy and move operations copy or transfer the value; no socket is owned. `Endpoint::address()` is the one borrowed reference in this pair and must not outlive its Endpoint. Parsing and formatting do not resolve a hostname or establish connectivity.
+The endpoint owns its address and port values, with compiler-generated copy and move operations. It owns no socket. The reference from `address()` borrows storage inside this endpoint and must not outlive it or be used across a move of that endpoint. Endpoint construction performs no name resolution or connection attempt.
 
 
 ## Example
 
-[Numeric endpoint validation](/docs/domains/network/addresses-and-endpoints/) creates an endpoint with port zero; the [loopback exchange](/docs/domains/network/getting-started/) obtains the assigned port.
+```cpp
+auto address = vix::network::Address::parse("127.0.0.1");
+
+if (address)
+{
+    auto endpoint = vix::network::Endpoint::create(address.take(), 0);
+
+    if (endpoint)
+    {
+        // Port zero asks a listener to obtain a port during binding.
+        // It is not a usable remote port for connect().
+    }
+}
+```
+
+See [addresses and endpoints](/docs/domains/network/addresses-and-endpoints/) for endpoint validation and the [loopback exchange](/docs/domains/network/getting-started/) for an assigned port.
 
 ## Source code
 
-- [Address.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Address.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp#L385)
+- [Address.cpp: endpoint construction](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp#L54)
 
 ## Related documentation
 

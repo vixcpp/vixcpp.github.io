@@ -6,20 +6,36 @@ Move-only one-request/one-response TCP session. The session owns its accepted tr
 
 ## Public declaration and members
 
+Public interface excerpt; private session state is omitted.
+
 ```cpp
-class ServerSession;
+class ServerSession final
+{
+public:
+    ServerSession(ServerSession &&) noexcept;
+    ServerSession &operator=(ServerSession &&) noexcept;
+    ServerSession(const ServerSession &) = delete;
+    ServerSession &operator=(const ServerSession &) = delete;
+    ~ServerSession();
+
+    [[nodiscard]] vix::Result<vix::network::Operation<Request>> receive_request(
+        vix::network::OperationOptions = {});
+    [[nodiscard]] vix::Result<vix::network::Operation<void>> send_response(
+        const Response &, vix::network::OperationOptions = {});
+    void close() noexcept;
+};
 ```
 
 | Member | Contract |
 | --- | --- |
-| [`ServerSession(ServerSession &&) noexcept;`](#move-constructor) | Transfers the handle; coordinate with active callers. |
-| [`ServerSession &operator=(ServerSession &&) noexcept;`](#move-assignment) | Replaces the handle; the former session is retired. |
-| [`ServerSession(const ServerSession &) = delete;`](#copy-constructor) | Copy construction is unavailable. |
-| [`ServerSession &operator=(const ServerSession &) = delete;`](#copy-assignment) | Copy assignment is unavailable. |
-| [`~ServerSession();`](#destructor) | Calls close; releases resources without promising application-level completion. |
-| [`vix::Result<vix::network::Operation<Request>> receive_request(vix::network::OperationOptions = {});`](#receive-request) | May be started once. Failure or cancellation retires the session. |
-| [`vix::Result<vix::network::Operation<void>> send_response(const Response &, vix::network::OperationOptions = {});`](#send-response) | Requires one successfully received request. Snapshots the response before returning the lazy operation. |
-| [`void close() noexcept;`](#close) | Retires the session and transport; does not complete an unfinished exchange. |
+| [`Move constructor`](#move-constructor) | Transfers the handle; coordinate with active callers. |
+| [`Move assignment`](#move-assignment) | Replaces the handle and releases its previous state; active operations may still retain that state. |
+| [`Copy constructor`](#copy-constructor) | Copy construction is unavailable. |
+| [`Copy assignment`](#copy-assignment) | Copy assignment is unavailable. |
+| [`Destructor`](#destructor) | Calls close; releases resources without promising application-level completion. |
+| [`receive_request()`](#receive-request) | May be started once. Failure or cancellation retires the session. |
+| [`send_response()`](#send-response) | Requires one successfully received request. Snapshots the response before returning the lazy operation. |
+| [`close()`](#close) | Retires the session and transport; does not complete an unfinished exchange. |
 
 ### Move Constructor
 
@@ -35,7 +51,7 @@ Transfers the handle; coordinate with active callers.
 ServerSession &operator=(ServerSession &&) noexcept;
 ```
 
-Replaces the handle; the former session is retired.
+Replaces the handle and releases its previous state; active operations may still retain that state.
 
 ### Copy Constructor
 
@@ -64,7 +80,8 @@ Calls close; releases resources without promising application-level completion.
 ### Receive Request
 
 ```cpp
-vix::Result<vix::network::Operation<Request>> receive_request(vix::network::OperationOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<Request>> receive_request(
+    vix::network::OperationOptions = {});
 ```
 
 May be started once. Failure or cancellation retires the session.
@@ -72,7 +89,8 @@ May be started once. Failure or cancellation retires the session.
 ### Send Response
 
 ```cpp
-vix::Result<vix::network::Operation<void>> send_response(const Response &, vix::network::OperationOptions = {});
+[[nodiscard]] vix::Result<vix::network::Operation<void>> send_response(
+    const Response &, vix::network::OperationOptions = {});
 ```
 
 Requires one successfully received request. Snapshots the response before returning the lazy operation.
@@ -87,16 +105,34 @@ Retires the session and transport; does not complete an unfinished exchange.
 
 ## Lifecycle and ownership
 
-The session owns its transport. Operations are lazy and report a `Result` during preparation and a `Completion` when run. The Network provider must outlive active operations. Close or destruction releases the handle; neither proves that the remote application processed a response. Do not move or destroy the same public handle concurrently with another call without synchronization.
+A successful [`accept()`](/docs/reference/http/functions/accept/) completion yields a session that owns one accepted TCP transport. `receive_request()` prepares a lazy operation; awaiting it marks the single request attempt as started. A successful receive is required before `send_response()` can prepare its response snapshot. The response operation starts at most once. A failed or cancelled receive or send retires the session. The effective session deadline is inherited from admission and may be shortened by each operation's own deadline.
+
+The provider must remain available for active operations. The public handle is move-only; moving or destroying it must not race with another access to that handle. Started operations retain shared session state, but their awaiters must remain alive through terminal completion. `close()` retires the transport and does not prove that the peer processed a response. A `Result` describes preparation; the awaited `Completion` describes execution.
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+Given an accepted `ServerSession session`, preparing a receive returns a result that must be checked before the operation is driven:
+
+```cpp
+auto prepared = session.receive_request();
+
+if (!prepared)
+{
+    // Handle preparation failure.
+}
+else
+{
+    auto operation = prepared.take();
+    // Await the operation before using the request.
+}
+```
+
+The session permits one request and one response. See [sessions and execution](/docs/domains/http/sessions-and-execution/).
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L110): public definition.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): validation and operation behavior.
 
 ## Related documentation
 

@@ -6,14 +6,26 @@ Declared in `<vix/files/File.hpp>`
 
 ```cpp
 File &operator=(const File &) = delete;
+
 File &operator=(File &&) = delete;
 ```
 
-Copy assignment is not supported.
+Copy and move assignment are both deleted. A `File` exclusively owns a native descriptor; an already constructed `File` cannot receive another descriptor through assignment. Move construction is the supported ownership-transfer operation.
+
+## Example
+
+The type traits express both restrictions:
+
+```cpp
+static_assert(!std::is_copy_assignable_v<vix::files::File>);
+static_assert(!std::is_move_assignable_v<vix::files::File>);
+```
+
+Include `<type_traits>` for this fragment.
 
 ## Source code
 
-- [File.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L143)
+- [File.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L143)
 
 ## Related documentation
 

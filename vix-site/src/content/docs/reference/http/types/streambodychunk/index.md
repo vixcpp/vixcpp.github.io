@@ -7,7 +7,12 @@ Outcome of one streamed request-body read, including end-of-body and any termina
 ## Public declaration and members
 
 ```cpp
-struct StreamBodyChunk;
+struct StreamBodyChunk
+{
+    std::size_t bytes{};
+    bool end{};
+    std::vector<HeaderField> trailers;
+};
 ```
 
 | Member | Contract |
@@ -42,16 +47,26 @@ Owned terminal trailers when chunked framing ends.
 
 ## Ownership and validation
 
-The value owns its strings and vectors. Copying duplicates those values; moving transfers their storage. Fields remain writable until a public operation validates and snapshots them. A successful factory or C++ construction does not alone establish valid HTTP wire syntax. References, spans and iterators into a member vector follow ordinary C++ container invalidation rules.
+`StreamBodyChunk` owns its trailer vector. `bytes` counts the bytes placed in the caller-provided read buffer for this operation; `end` marks the end of the request body. Copying duplicates the trailers; moving transfers them. The buffer itself remains caller-owned.
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+After a successful `read_request_body()` completion, use the returned count with the same live input buffer:
+
+```cpp
+auto received = chunk.bytes;
+if (chunk.end)
+{
+    auto trailers = std::move(chunk.trailers);
+}
+```
+
+Here `chunk` is the owned `StreamBodyChunk` from that completion. `received` counts decoded bytes placed in the caller buffer; a successful result may contain zero bytes when the body ends.
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L65): public definition.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): streamed request processing.
 
 ## Related documentation
 

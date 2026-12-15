@@ -1,31 +1,47 @@
 # vix::tls::resource_limit
 
-**Header:** `<vix/tls/Errors.hpp>` · **Domain:** `vix.tls` · **Code:** `6`
+**Header:** `<vix/tls/Errors.hpp>`
+
+**Namespace:** `vix::tls`
+
+**Error domain:** `vix.tls`
+
+**Code:** `6`
 
 ```cpp
 inline constexpr auto resource_limit = vix::ErrorIdentity::define<"vix.tls">(6);
 ```
 
-A TLS allocation or bounded buffer limit was reached.
+A TLS configuration, channel, or provider allocation could not be satisfied, or a bounded TLS buffer limit was reached.
 
-## Handling
+## When it is reported
 
-Reduce per-operation size or concurrency and preserve failure context.
+Configuration and channel construction convert selected allocation failures to this identity. The TLS driver also uses it for a bounded buffer failure. This identity does not specify a universal process-wide or per-session memory cap. A failure can occur before secure communication begins or during a channel operation, depending on where it is returned.
 
-This is a runtime `ErrorIdentity`, not a Toolchain diagnostic. A `Completion` may instead report cancellation, and operation deadlines use Network's `timed_out` identity. Preserve the error context rather than matching message text. Do not treat an authentication failure as permission to continue with plaintext.
+This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
+
+## Example
+
+In a function handling a failed `vix::Result<T>` from TLS configuration or channel creation, `result` denotes that result:
+
+```cpp
+if (!result && result.error().identity() == vix::tls::resource_limit)
+{
+    // Handle this TLS failure; see the guidance below.
+}
+```
+
+Reduce the size or number of concurrent operations where applicable, release unused resources, and preserve the error context. Do not blindly retry an interrupted application message.
 
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp)
-- [OpenSSL classification](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp)
-- [Channel operation handling](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp)
+- [Errors.hpp, line 12](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L12) declares the identity.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L152-L205) contains a relevant reporting path.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1270-L1292) contains another relevant reporting or classification path.
 
 ## Related documentation
 
+- [TLS error identities](/docs/reference/tls/errors/)
 - [TLS troubleshooting](/docs/domains/tls/troubleshooting/)
-- [TLS API reference](/docs/reference/tls/)
-- [Standard errors](/docs/standard/results-errors/)
-
-## Specifications and external references
-
-- [OpenSSL 3.5 documentation](https://docs.openssl.org/3.5/) — provider behavior behind this classification.
+- [Standard results and errors](/docs/standard/results-errors/)
+- [TLS channel](/docs/reference/tls/types/tlschannel/)

@@ -194,7 +194,7 @@ def reference_footer(content):
                     raise ValueError(f"Invalid generated source link: {link}")
                 label, url = match.groups()
                 filename = url.split("#", 1)[0].rsplit("/", 1)[-1]
-                source.append(f"- [{filename} — {'Declaration' if index == 0 else label}]({url})")
+                source.append(f"- [{filename}: {'Declaration' if index == 0 else label}]({url})")
         elif line.startswith("See [") and line.endswith(" for usage and failure behavior."):
             related.append("- " + line[4:].removesuffix(" for usage and failure behavior."))
         elif line.startswith("Related types: "):
@@ -202,7 +202,7 @@ def reference_footer(content):
         elif line.startswith("Native mapping in this revision: "):
             for label, url in re.findall(r"\[([^]]+)\]\((https://[^)]+)\)", line):
                 filename = url.split("#", 1)[0].rsplit("/", 1)[-1]
-                source.append(f"- [{filename} — {label}]({url})")
+                source.append(f"- [{filename}: {label}]({url})")
             lines.append("Native translations for this revision are linked below. Other native failures can use an operation-specific fallback identity.")
         else:
             lines.append(line)
@@ -247,7 +247,7 @@ def page(item, context=None, extra=""):
     if extra:
         body += ["", extra]
     if item["kind"] == "function" and item.get("parameters"):
-        body += ["", "## Parameters", "", *[f"- `{parameter}` — {meaning}" for parameter, meaning in item["parameters"]]]
+        body += ["", "## Parameters", "", *[f"- `{parameter}`: {meaning}" for parameter, meaning in item["parameters"]]]
     if item["kind"] == "function" and item.get("returns"):
         body += ["", "## Return", "", item["returns"]]
     if context:
@@ -318,7 +318,7 @@ for header in HEADER_NAMES:
         route = f"{ROUTE}enums/{name.lower()}/"
         item = record("enum", f"vix::files::{name}", header, declaration, line, route, desc)
         items.append(item)
-        value_lines = [f"- <a id=\"{v}\"></a>`{name}::{v}` — {d or 'See the enum contract above.'} [Source]({source_link(header, value_line)})" for v, d, value_line in values]
+        value_lines = [f"- <a id=\"{v}\"></a>`{name}::{v}`: {d or 'See the enum contract above.'} [Source]({source_link(header, value_line)})" for v, d, value_line in values]
         write_page(OUTPUT / "enums" / name.lower() / "index.md", page(item) + "\n\n## Values\n\n" + "\n".join(value_lines))
         for value, value_desc, value_line in values:
             items.append(record("enumerator", f"vix::files::{name}::{value}", header, value, value_line, route + f"#{value}", value_desc, f"vix::files::{name}"))
@@ -424,13 +424,13 @@ for header in HEADER_NAMES:
                 item["description"] = f"Copy and move assignment are defaulted. Assigning a `{type_name}` copies or transfers the selected policy without accessing the filesystem."
             write_page(OUTPUT / "types" / type_name.lower() / item["route"].rstrip("/").split("/")[-1] / "index.md", page(item, TYPE_CONTEXT[type_name]))
         type_item = next(x for x in items if x["kind"] == "type" and x["qualifiedName"] == f"vix::files::{type_name}")
-        methods = "\n".join(f"- [`{x['qualifiedName'].split('::')[-1]}`]({x['route']}) — {x['description'].split('.')[0].strip() or 'See declaration'}." for x in member_items)
+        methods = "\n".join(f"- [`{x['qualifiedName'].split('::')[-1]}`]({x['route']}): {x['description'].split('.')[0].strip() or 'See declaration'}." for x in member_items)
         write_page(OUTPUT / "types" / type_name.lower() / "index.md", page(type_item, TYPE_CONTEXT[type_name]) + "\n\n## Public members\n\n" + methods)
 
 index = ["# Files API reference", "", f"Declarations are pinned to [Vix source commit `{REVISION}`](https://github.com/vixcpp/vix/tree/{REVISION}/domains/files/include/vix/files). The installed SDK or CLI may have a different revision. Public headers are `Files.hpp`, `Path.hpp`, `File.hpp`, `Options.hpp`, `Errors.hpp`, `FileInfo.hpp` and `DirectoryIterator.hpp` under `vix/files/`. Headers under `detail/` are integration interfaces, not supported application APIs.", "", "## Functions", ""]
 for item in items:
     if item["kind"] == "function":
-        index.append(f"- [`{item['qualifiedName']}`]({item['route']}) — {item['description'].split('.')[0].strip()}.")
+        index.append(f"- [`{item['qualifiedName']}`]({item['route']}): {item['description'].split('.')[0].strip()}.")
 index += ["", "## Types", ""]
 for item in items:
     if item["kind"] == "type":
@@ -442,12 +442,12 @@ for item in items:
 index += ["", "## Error identities", ""]
 for item in items:
     if item["kind"] == "error":
-        index.append(f"- [`{item['qualifiedName']}`]({item['route']}) — `{item['code']}`")
+        index.append(f"- [`{item['qualifiedName']}`]({item['route']}): `{item['code']}`")
 write_page(OUTPUT / "index.md", "\n".join(index))
 for kind, heading in (("function", "Functions"), ("type", "Types"), ("enum", "Enumerations"), ("error", "Error identities")):
     folder = {"function": "functions", "type": "types", "enum": "enums", "error": "errors"}[kind]
     lines = [f"# Files {heading.lower()}", "", "[Files API reference](/docs/reference/files/)", ""]
-    lines += [f"- [`{item['qualifiedName']}`]({item['route']}) — {item['description'].split('.')[0].strip()}." for item in items if item["kind"] == kind]
+    lines += [f"- [`{item['qualifiedName']}`]({item['route']}): {item['description'].split('.')[0].strip()}." for item in items if item["kind"] == kind]
     write_page(OUTPUT / folder / "index.md", "\n".join(lines))
 hashes = {f"vix/files/{name}.hpp": hashlib.sha256((HEADERS / f"{name}.hpp").read_bytes()).hexdigest() for name in HEADER_NAMES}
 validated_examples = SITE / "content/validation/files-examples.json"

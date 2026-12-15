@@ -1,11 +1,50 @@
 # vix::Duration
 
-Declared in `<vix/Duration.hpp>`.
+**Header:** `<vix/Duration.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
 ```cpp
-class Duration;
+class Duration
+{
+public:
+    constexpr Duration() noexcept = default;
+
+    [[nodiscard]] static constexpr Duration nanoseconds(std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr Duration microseconds(std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr Duration milliseconds(std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr Duration seconds(std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr Duration minutes(std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr Duration hours(std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr Duration days(std::int64_t count) noexcept;
+    [[nodiscard]] static constexpr Duration zero() noexcept;
+    [[nodiscard]] static constexpr Duration min() noexcept;
+    [[nodiscard]] static constexpr Duration max() noexcept;
+    [[nodiscard]] static constexpr Duration from_chrono(
+        std::chrono::nanoseconds value) noexcept;
+
+    [[nodiscard]] constexpr std::chrono::nanoseconds to_chrono() const noexcept;
+    [[nodiscard]] constexpr std::int64_t nanosecond_count() const noexcept;
+    [[nodiscard]] constexpr std::optional<Duration> try_add(Duration other) const noexcept;
+    [[nodiscard]] constexpr std::optional<Duration> try_subtract(Duration other) const noexcept;
+    [[nodiscard]] constexpr std::optional<Duration> try_multiply(std::int64_t factor) const noexcept;
+    [[nodiscard]] constexpr std::optional<Duration> try_divide(std::int64_t divisor) const noexcept;
+
+    [[nodiscard]] friend constexpr Duration operator+(Duration left, Duration right) noexcept;
+    [[nodiscard]] friend constexpr Duration operator-(Duration left, Duration right) noexcept;
+    [[nodiscard]] constexpr Duration operator-() const noexcept;
+    [[nodiscard]] friend constexpr Duration operator*(Duration value, std::int64_t factor) noexcept;
+    [[nodiscard]] friend constexpr Duration operator*(std::int64_t factor, Duration value) noexcept;
+    [[nodiscard]] constexpr Duration operator/(std::int64_t divisor) const noexcept;
+    constexpr Duration& operator+=(Duration other) noexcept;
+    constexpr Duration& operator-=(Duration other) noexcept;
+    constexpr Duration& operator*=(std::int64_t factor) noexcept;
+    constexpr Duration& operator/=(std::int64_t divisor) noexcept;
+    [[nodiscard]] friend constexpr auto operator<=>(Duration, Duration) noexcept = default;
+
+private:
+    // Representation and inline definitions omitted from this excerpt.
+};
 ```
 
 Signed nanosecond interval.
@@ -27,14 +66,14 @@ The representation is signed 64-bit nanoseconds. Days are fixed 24-hour interval
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`construction`](#construction) | `Duration() noexcept` — Construct zero duration. |
-| [`units`](#units) | `static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)` — Construct with named units; scaled overflow terminates. |
-| [`bounds`](#bounds) | `static Duration zero() noexcept; static Duration min() noexcept; static Duration max() noexcept` — Return representation boundaries or zero. |
-| [`from_chrono`](#from-chrono) | `static Duration from_chrono(std::chrono::nanoseconds) noexcept` — Convert from chrono nanoseconds. |
-| [`to_chrono`](#to-chrono) | `std::chrono::nanoseconds to_chrono() const noexcept` — Convert to chrono nanoseconds. |
-| [`nanosecond_count`](#nanosecond-count) | `std::int64_t nanosecond_count() const noexcept` — Read signed nanosecond count. |
-| [`checked_arithmetic`](#checked-arithmetic) | `std::optional<Duration> try_add(Duration) const noexcept; std::optional<Duration> try_subtract(Duration) const noexcept; std::optional<Duration> try_multiply(std::int64_t) const noexcept; std::optional<Duration> try_divide(std::int64_t) const noexcept` — Return nullopt on overflow or invalid division. |
-| [`operators`](#operators) | `operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>` — Unchecked arithmetic terminates on invalid results; comparisons order signed counts. |
+| [`construction`](#construction) | `Duration() noexcept`: Construct zero duration. |
+| [`units`](#units) | Construct with named units; scaled overflow terminates. |
+| [`bounds`](#bounds) | Return representation boundaries or zero. |
+| [`from_chrono`](#from-chrono) | `static Duration from_chrono(std::chrono::nanoseconds) noexcept`: Convert from chrono nanoseconds. |
+| [`to_chrono`](#to-chrono) | `std::chrono::nanoseconds to_chrono() const noexcept`: Convert to chrono nanoseconds. |
+| [`nanosecond_count`](#nanosecond-count) | `std::int64_t nanosecond_count() const noexcept`: Read signed nanosecond count. |
+| [`checked_arithmetic`](#checked-arithmetic) | Return `nullopt` on overflow or invalid division. |
+| [`operators`](#operators) | `operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>`: Unchecked arithmetic terminates on invalid results; comparisons order signed counts. |
 
 ## Member contracts
 
@@ -46,13 +85,25 @@ Construct zero duration.
 
 ### Units
 
-`static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)`
+```cpp
+[[nodiscard]] static constexpr Duration nanoseconds(std::int64_t count) noexcept;
+[[nodiscard]] static constexpr Duration microseconds(std::int64_t count) noexcept;
+[[nodiscard]] static constexpr Duration milliseconds(std::int64_t count) noexcept;
+[[nodiscard]] static constexpr Duration seconds(std::int64_t count) noexcept;
+[[nodiscard]] static constexpr Duration minutes(std::int64_t count) noexcept;
+[[nodiscard]] static constexpr Duration hours(std::int64_t count) noexcept;
+[[nodiscard]] static constexpr Duration days(std::int64_t count) noexcept;
+```
 
 Construct with named units; scaled overflow terminates.
 
 ### Bounds
 
-`static Duration zero() noexcept; static Duration min() noexcept; static Duration max() noexcept`
+```cpp
+[[nodiscard]] static constexpr Duration zero() noexcept;
+[[nodiscard]] static constexpr Duration min() noexcept;
+[[nodiscard]] static constexpr Duration max() noexcept;
+```
 
 Return representation boundaries or zero.
 
@@ -76,23 +127,40 @@ Read signed nanosecond count.
 
 ### Checked Arithmetic
 
-`std::optional<Duration> try_add(Duration) const noexcept; std::optional<Duration> try_subtract(Duration) const noexcept; std::optional<Duration> try_multiply(std::int64_t) const noexcept; std::optional<Duration> try_divide(std::int64_t) const noexcept`
+```cpp
+[[nodiscard]] constexpr std::optional<Duration> try_add(Duration other) const noexcept;
+[[nodiscard]] constexpr std::optional<Duration> try_subtract(Duration other) const noexcept;
+[[nodiscard]] constexpr std::optional<Duration> try_multiply(std::int64_t factor) const noexcept;
+[[nodiscard]] constexpr std::optional<Duration> try_divide(std::int64_t divisor) const noexcept;
+```
 
 Return nullopt on overflow or invalid division.
 
 ### Operators
 
-`operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>`
+The declaration above gives each arithmetic and comparison overload separately. Binary operators return new values; compound assignments mutate the left value. Invalid arithmetic terminates rather than returning an optional value. Use the checked methods when failure must be handled.
 
 Unchecked arithmetic terminates on invalid results; comparisons order signed counts.
 
 ## Example
 
-For a complete compiled example, see [the time chapter](/docs/standard/time/).
+Checked arithmetic lets the caller handle an unrepresentable value:
+
+```cpp
+const auto timeout = vix::Duration::seconds(5);
+const auto extension = vix::Duration::milliseconds(250);
+
+if (const auto total = timeout.try_add(extension))
+{
+    // Use *total as a duration of 5.25 seconds.
+}
+```
+
+For a complete program, see [time and deadlines](/docs/standard/time/).
 
 ## Source code
 
-- [Duration.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Duration.hpp)
+- [Duration.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Duration.hpp#L79)
 
 ## Related documentation
 

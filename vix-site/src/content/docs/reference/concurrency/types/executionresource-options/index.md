@@ -2,6 +2,16 @@
 
 Declared in `<vix/concurrency/ExecutionResource.hpp>`. Worker and admission configuration.
 
+## Public declaration
+
+```cpp
+struct Options
+{
+    std::size_t max_concurrency{1};
+    std::size_t max_pending{0};
+};
+```
+
 ## Contract
 
 Value type. Total accepted work capacity is the checked sum. `max_concurrency` must be positive; overflow and unsupported sizes return [`invalid_configuration`](/docs/reference/concurrency/errors/invalid_configuration/) from `create()`.
@@ -29,12 +39,20 @@ Additional accepted work slots beyond the worker count. This does not guarantee 
 
 ## Example
 
-See [the complete program](/docs/domains/concurrency/getting-started/) and [execution model](/docs/domains/concurrency/execution-model/) for locally executed examples and lifecycle rules.
+```cpp
+vix::concurrency::ExecutionResource::Options options;
+options.max_concurrency = 2;
+options.max_pending = 4;
+
+auto resource = vix::concurrency::ExecutionResource::create(options);
+```
+
+Check `resource` before submitting work. The configured maximum is two running callables plus four additional accepted pending slots, subject to successful resource creation. See [capacity and shutdown](/docs/domains/concurrency/capacity-and-shutdown/).
 
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

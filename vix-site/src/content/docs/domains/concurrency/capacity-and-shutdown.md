@@ -66,10 +66,11 @@ Shutdown does not discard a terminal result or invalidate an existing handle. It
 The shutdown operation is synchronous. It cannot force a blocked system call or an infinite loop in application code to return, and it cannot guarantee a bounded completion time. Plan external ownership so the resource outlives every work item and callback, then call `shutdown()` from a thread that is not one of its workers. The destructor invokes shutdown if needed; use explicit shutdown when its return value matters. A `CancellationToken` deliberately retained by application code can accept a later application-owned callback after resource shutdown. That callback follows Standard cancellation rules and is outside the resource-owned notification boundary.
 
 A request to shut down can race with a pending item's deadline, so its final completion may be cancellation or deadline failure. Do not assume that shutdown rewrites an already terminal outcome.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

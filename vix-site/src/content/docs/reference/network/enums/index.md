@@ -1,12 +1,13 @@
 # Network enumerations
 
-- [`AddressFamily`](/docs/reference/network/enums/addressfamily/) — numeric IP family.
+The public Network address family enum distinguishes numeric IPv4 and IPv6 values. It does not create an operating-system socket or prove that a particular address family is enabled on the host.
+
+- [`AddressFamily`](/docs/reference/network/enums/addressfamily/): numeric IP family.
 
 ## Source code
 
-- [Address.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Address.hpp: enum declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp#L76)
+- [Address.cpp: numeric parsing and formatting](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp)
 
 ## Related documentation
 

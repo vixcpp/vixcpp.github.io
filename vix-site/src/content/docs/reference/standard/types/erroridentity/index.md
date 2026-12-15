@@ -1,11 +1,27 @@
 # vix::ErrorIdentity
 
-Declared in `<vix/ErrorIdentity.hpp>`.
+**Header:** `<vix/ErrorIdentity.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
 ```cpp
-class ErrorIdentity;
+class ErrorIdentity
+{
+public:
+    ErrorIdentity() = delete;
+
+    template <detail::static_domain_literal Domain>
+    [[nodiscard]] static consteval ErrorIdentity define(std::uint32_t code);
+
+    [[nodiscard]] constexpr std::string_view domain() const noexcept;
+    [[nodiscard]] constexpr std::uint32_t code() const noexcept;
+
+    friend constexpr bool operator==(ErrorIdentity,
+                                     ErrorIdentity) noexcept = default;
+
+private:
+    // Representation and inline definitions omitted from this excerpt.
+};
 ```
 
 Stable operational error identity: a domain and a code.
@@ -26,16 +42,19 @@ The domain is a static string literal; its view remains valid for the program li
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`define`](#define) | `template <static_domain_literal Domain> static consteval ErrorIdentity define(std::uint32_t code)` — Create an identity at compile time. |
-| [`domain`](#domain) | `std::string_view domain() const noexcept` — Static-lifetime domain string. |
-| [`code`](#code) | `std::uint32_t code() const noexcept` — Nonzero code, meaningful within its domain. |
-| [`operator_equal`](#operator-equal) | `bool operator==(ErrorIdentity, ErrorIdentity) noexcept` — Compare both domain and code. |
+| [`define`](#define) | `template <static_domain_literal Domain> static consteval ErrorIdentity define(std::uint32_t code)`: Create an identity at compile time. |
+| [`domain`](#domain) | `std::string_view domain() const noexcept`: Static-lifetime domain string. |
+| [`code`](#code) | `std::uint32_t code() const noexcept`: Nonzero code, meaningful within its domain. |
+| [`operator_equal`](#operator-equal) | `bool operator==(ErrorIdentity, ErrorIdentity) noexcept`: Compare both domain and code. |
 
 ## Member contracts
 
 ### Define
 
-`template <static_domain_literal Domain> static consteval ErrorIdentity define(std::uint32_t code)`
+```cpp
+template <detail::static_domain_literal Domain>
+[[nodiscard]] static consteval ErrorIdentity define(std::uint32_t code);
+```
 
 Create an identity at compile time.
 
@@ -68,11 +87,19 @@ Default construction is deleted; use define().
 
 ## Example
 
-For a complete compiled example, see [the results and errors chapter](/docs/standard/results-errors/).
+```cpp
+constexpr auto unavailable =
+    vix::ErrorIdentity::define<"example.operation">(1);
+
+static_assert(unavailable.domain() == "example.operation");
+static_assert(unavailable.code() == 1);
+```
+
+Use the domain and numeric code for program decisions. [Results and errors](/docs/standard/results-errors/) shows an identity inside an `Error`.
 
 ## Source code
 
-- [ErrorIdentity.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/ErrorIdentity.hpp)
+- [ErrorIdentity.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/ErrorIdentity.hpp#L80)
 
 ## Related documentation
 

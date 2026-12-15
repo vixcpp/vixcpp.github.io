@@ -6,19 +6,31 @@
 inline constexpr auto address_unavailable = vix::ErrorIdentity::define<"vix.network">(24);
 ```
 
-A selected local address cannot be used on the host.
+A native operation rejected the selected address as unavailable. A local bind may request an address that is not assigned to this host; a connect can also receive the platform equivalent. This differs from `address_in_use`, which reports a bind conflict.
 
 ## Handling
 
-Choose an address assigned or supported on that host.
+Inspect the address family and the host interface configuration, then choose an address the host can use. An `Address` value parsing successfully does not establish that the operating system can bind or connect with it.
 
-This is a runtime `ErrorIdentity`, not a Toolchain diagnostic. The same identity can arise from several native conditions; preserve the associated `Error` context rather than matching message text. An application protocol can also fail without this identity.
+This is a runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), not a Toolchain diagnostic. Preserve the accompanying [`Error`](/docs/reference/standard/types/error/) context rather than matching message text.
+
+## Example
+
+Here `provider` and `endpoint` are existing Network objects. The identity may also be observed through other native socket operations.
+
+```cpp
+auto opened = provider.listen(endpoint);
+if (!opened && opened.error().identity() == vix::network::address_unavailable)
+{
+    // Choose a local address available on this host.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Errors.hpp: public identity](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp#L255)
+- [PosixSocket.cpp: native or operation behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/PosixSocket.cpp)
+- [WindowsSocket.cpp: native or operation behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/WindowsSocket.cpp)
 
 ## Related documentation
 

@@ -63,9 +63,9 @@ The audited headers target C++20. `Result`, `Error`, `Completion`, cancellation,
 
 ## Source code
 
-- [standard.hpp — public umbrella header](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/standard.hpp)
-- [Result.hpp — synchronous outcome representation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp)
-- [Completion.hpp — terminal operation outcomes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp)
+- [standard.hpp: public umbrella header](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/standard.hpp)
+- [Result.hpp: synchronous outcome representation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp)
+- [Completion.hpp: terminal operation outcomes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp)
 
 ## Related documentation
 

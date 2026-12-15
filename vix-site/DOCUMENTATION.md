@@ -1,0 +1,41 @@
+# Contributing to Vix documentation
+
+Vix is a C++ programming platform for native software development. Document the primitives developers can compose, their observable behavior, and their limits. Do not assume an application domain or present a Domain as a framework.
+
+## Put material in the right place
+
+- **Learn** introduces Vix through a small sequence of tasks.
+- **Standard and Domains** explain programming concepts and how related public interfaces work together.
+- **API Reference** documents each public identity precisely enough to use without reading implementation files.
+- **Specifications** state verified contracts, invariants, restrictions, and guarantees. Separate normative statements from explanatory examples.
+- **Internals** explains implementation decisions without promoting them to public guarantees.
+
+Keep technical sources under `src/content/docs/`. Publication is controlled by `content/docs-publication.json`; `_drafts` is not published. Place engineering evidence under `content/validation/`, outside the published documentation. Preserve canonical public routes unless a redirect is provided and verified.
+
+## Establish technical evidence
+
+Read the public header, follow relevant operations into their implementations, and inspect applicable tests before stating a contract. Record the audited source revision separately from the installed CLI version. A field or type in a header does not by itself establish operational support. Distinguish guaranteed, conditional, platform-dependent, implementation-specific, unsupported, and unverified behavior. Report implementation defects separately; do not change Vix implementation merely to make an example succeed.
+
+Use revision-pinned source links to actual declarations and implementations. Verify every destination. Link Toolchain diagnostic identities to their dedicated diagnostic pages, and do not confuse them with library error values or compiler diagnostics. Qualify symbol links by namespace and owning type, especially for common method names.
+
+## Write references and examples
+
+Show the relevant **public definition or full declaration** with its actual C++ qualifiers, defaults, constraints, overloads, inheritance, and operators. A forward declaration alone is insufficient for a page about a public structure with fields. Do not expose private members as supported interfaces. Put separate declarations on separate lines in `cpp` code blocks. Use Allman braces and four-space indentation in examples.
+
+Choose the smallest example that teaches the behavior:
+
+1. A **fragment** shows a field, call, or ownership consequence without unrelated setup. State the required context and compile it in a suitable harness.
+2. A **complete program** demonstrates an observable outcome. Build and run it with the installed Vix CLI, and show only genuine terminal output.
+3. An **integration example** demonstrates interaction among several concepts. Keep it in a suitable learning or integration chapter rather than repeating it on every API page.
+
+An API reference's Example section should contain a useful illustration of that API when one is meaningful, not only a link to a large example. Prefer Vix Standard I/O, arguments, results, errors, cancellation, and time facilities when they fit the subject. Use the C++ Standard Library normally where it is the appropriate tool. Never hide trust configuration, ownership, cleanup, or failure handling merely to shorten an example.
+
+## Edit for clarity and privacy
+
+Write direct technical English. Give each page a clear question to answer; explain the result, failure paths, lifetime, and relevant limits. Avoid marketing language, repetitive boilerplate, em dashes, and theoretical discussion that never reaches a usable interface. Use paragraphs for concepts, tables for concise comparisons, and code blocks for declarations and examples. Do not publish personal paths, private infrastructure, secrets, raw engineering qualification logs, or internal test transcripts.
+
+State platform support at the level actually validated: source availability, successful compilation, runtime execution, and behavioral qualification are different claims. Historical releases and architectures must be clearly labeled as historical.
+
+## Validate before publishing
+
+Run `npm run build` and `npm run check`. Inspect generated pages at desktop and mobile widths, including headings, code blocks, tables, navigation, search metadata, and copy behavior. Verify internal links, fragments, source links, sitemap/search coverage, and draft exclusion. Compile fragments in an appropriate context; compile and execute complete examples after their final edit. Record what was tested, what failed, and what remains unverified in a separate engineering report. A passing build or test suite is evidence for its specific scope, not proof of every documentation claim.

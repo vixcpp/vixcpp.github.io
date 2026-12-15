@@ -268,9 +268,9 @@ sender body: OK
 
 ## Source code
 
-- [Persistent session declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — streaming operations and result values.
-- [Persistent session implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — state and chunk progression.
-- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp) — body and chunk framing.
+- [Persistent session declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): streaming operations and result values.
+- [Persistent session implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): state and chunk progression.
+- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): body and chunk framing.
 
 ## Related documentation
 
@@ -281,4 +281,4 @@ sender body: OK
 
 ## Specifications and external references
 
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — chunked transfer coding and persistence.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): chunked transfer coding and persistence.

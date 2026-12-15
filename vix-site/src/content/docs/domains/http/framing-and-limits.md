@@ -16,16 +16,31 @@ The parser accepts identical comma-separated or repeated `Content-Length` values
 
 These budgets are not a single process-wide allocation ceiling. The parser also has internal limits on chunk lines, metadata and staging. A smaller public limit tightens acceptance; raising a body or wire limit does not raise the fixed one-shot buffered ceiling. Streaming can process body data incrementally, subject to configured totals and its per-call 16 KiB chunk bound. A complete buffered `Request` or `Response` still consumes body memory in addition to parser and transport storage. Concurrent sessions multiply resource use.
 
+Set limits before preparing an operation. This fragment allows a smaller request body while retaining the other defaults. `ExchangeOptions` is copied into the prepared client exchange, so a later change to `options` does not change that operation's budget.
+
+```cpp
+vix::http::ExchangeOptions options{};
+options.limits.request_body_bytes = 8 * 1024;
+
+auto prepared = vix::http::exchange(provider, endpoint, request, options);
+if (!prepared)
+{
+    // Inspect prepared.error(); validation may reject the request here.
+}
+```
+
+The 8 KiB limit applies to decoded request content, not to the entire wire message or all memory held by the process. An outgoing body already larger than this limit is rejected during preparation; an incoming body is checked as parsing progresses. Use the returned error and retire an invalid exchange rather than trying to infer a safe boundary from remaining transport bytes.
+
 Outgoing one-shot serialization generates `Content-Length` and `Connection: close`, validates the complete head and body size before returning the operation, and rejects invalid fields without sending any bytes. Persistent `begin_response()` uses `Content-Length` when a body length is supplied and chunked framing when it is absent, except where status/HEAD rules require no body. If a declared fixed-length stream ends early, `finish_response()` fails and retires the session. If a write would exceed the declared length or configured body budget, it fails; a response already partly sent cannot be replaced with a new status.
 
 ## Source code
 
-- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — message, session, operation and error interfaces.
-- [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — HTTP and TLS composition interfaces.
-- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp) — wire syntax, framing and validation.
-- [HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — one-shot operations and message snapshots.
-- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp) — serial exchanges and streaming.
-- [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — authenticated transport composition.
+- [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
+- [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
+- [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): wire syntax, framing and validation.
+- [HTTP API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): one-shot operations and message snapshots.
+- [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
+- [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
 ## Related documentation
 
@@ -38,7 +53,7 @@ Outgoing one-shot serialization generates `Content-Length` and `Connection: clos
 
 ## Specifications and external references
 
-- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/) — methods, statuses and field semantics.
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — wire framing and connection behavior.
-- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/info/rfc9111/) — caching semantics; Vix has no cache engine.
-- [URI Syntax, RFC 3986](https://www.rfc-editor.org/info/rfc3986/) — request-target background.
+- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.
+- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/info/rfc9111/): caching semantics; Vix has no cache engine.
+- [URI Syntax, RFC 3986](https://www.rfc-editor.org/info/rfc3986/): request-target background.

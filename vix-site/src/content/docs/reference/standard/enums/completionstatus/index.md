@@ -1,14 +1,19 @@
 # vix::CompletionStatus
 
-Declared in `<vix/Completion.hpp>`.
+**Header:** `<vix/Completion.hpp>` · **Namespace:** `vix`
 
 ## Declaration
 
 ```cpp
-enum class CompletionStatus { Success, Failure, Cancelled };
+enum class CompletionStatus
+{
+    Success,
+    Failure,
+    Cancelled,
+};
 ```
 
-Terminal state of a `Completion`.
+Terminal outcome classification of a [`Completion<T>`](/docs/reference/standard/types/completion/) or [`Completion<void>`](/docs/reference/standard/types/completion-void/).
 
 Exactly three enumerators are public: `Success`, `Failure`, and `Cancelled`. It is an outcome classification, not a pending-state flag.
 
@@ -16,7 +21,7 @@ Exactly three enumerators are public: `Success`, `Failure`, and `Cancelled`. It 
 
 | Aspect | Behavior |
 | --- | --- |
-| Values | `Success` means a successful payload or value-free success; `Failure` means an `Error`; `Cancelled` means neither. |
+| Values | `Success` means a successful payload or value-free success; `Failure` means an [`Error`](/docs/reference/standard/types/error/); `Cancelled` means neither. |
 | Meaning | All states are terminal. The enum does not encode pending work. |
 | Inspection | Returned by `Completion<T>::status()` and `Completion<void>::status()`. |
 
@@ -24,9 +29,9 @@ Exactly three enumerators are public: `Success`, `Failure`, and `Cancelled`. It 
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`success`](#success) | `CompletionStatus::Success` — A successful value or value-free success is present. |
-| [`failure`](#failure) | `CompletionStatus::Failure` — An `Error` is present. |
-| [`cancelled`](#cancelled) | `CompletionStatus::Cancelled` — Neither a value nor an error is present. |
+| [`success`](#success) | `CompletionStatus::Success`: A successful value or value-free success is present. |
+| [`failure`](#failure) | `CompletionStatus::Failure`: An `Error` is present. |
+| [`cancelled`](#cancelled) | `CompletionStatus::Cancelled`: Neither a value nor an error is present. |
 
 ## Member contracts
 
@@ -50,11 +55,28 @@ Neither a value nor an error is present.
 
 ## Example
 
-For a complete compiled example, see [the completion and cancellation chapter](/docs/standard/completion-cancellation/).
+Check the status before accessing a completion's value or error:
+
+```cpp
+if (completion.status() == vix::CompletionStatus::Success)
+{
+    // Use completion.value().
+}
+else if (completion.status() == vix::CompletionStatus::Failure)
+{
+    // Inspect completion.error().
+}
+else
+{
+    // The operation was cancelled; there is no value or error.
+}
+```
+
+Here `completion` is a `vix::Completion<int>`. See [completion and cancellation](/docs/standard/completion-cancellation/) for the operation model.
 
 ## Source code
 
-- [Completion.hpp — public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp)
+- [Completion.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp#L39)
 
 ## Related documentation
 

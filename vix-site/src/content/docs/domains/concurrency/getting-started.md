@@ -53,10 +53,11 @@ The transcript is from a cached run. An initial direct-source invocation may sho
 The default resource has one work worker and no extra pending allowance. A second concurrent submission can therefore fail with [`capacity_exhausted`](/docs/reference/concurrency/errors/capacity_exhausted/) while the first work item remains admitted. For multiple outstanding items, configure [`ExecutionResource::Options`](/docs/reference/concurrency/types/executionresource-options/) explicitly.
 
 `shutdown()` closes admission, asks accepted work to stop, waits for its work and notifications, and joins its threads. Call it from an external owner. A callable that never returns can keep shutdown blocked indefinitely.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

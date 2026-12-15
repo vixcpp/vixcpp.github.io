@@ -18,10 +18,29 @@ An already-expired admission is rejected without consuming the callable. Pending
 
 Messages may add human context, but the identity is the programmatic condition. This is a C++ runtime error identity, not a Toolchain diagnostic code.
 
+## Example
+
+An expired deadline can reject admission before a work handle exists:
+
+```cpp
+vix::concurrency::WorkOptions options{
+    vix::Deadline::after(vix::Duration::zero())
+};
+auto submitted = resource.submit(options, [] { return 1; });
+
+if (!submitted && submitted.error().identity() ==
+                      vix::concurrency::errors::deadline_expired)
+{
+    // No work was admitted by this call.
+}
+```
+
+Work accepted before its deadline can instead publish this identity inside its completion.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

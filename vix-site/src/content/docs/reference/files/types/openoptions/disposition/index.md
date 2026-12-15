@@ -5,16 +5,30 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] constexpr OpenDisposition disposition() const noexcept { return disposition_; }
+[[nodiscard]] constexpr OpenDisposition disposition() const noexcept
+{
+    return disposition_;
+}
 ```
 
 Returns the configured opening disposition.
 
-The selected OpenDisposition.
+Returns the selected [`OpenDisposition`](/docs/reference/files/enums/opendisposition/) by value. The call reads only this option object and performs no filesystem operation. Synchronize with assignment to the same object when accessed from another thread.
+
+## Example
+
+```cpp
+auto options = vix::files::OpenOptions::append_existing();
+
+if (options.disposition() == vix::files::OpenDisposition::append_existing)
+{
+    // The policy requests append behavior on an existing file.
+}
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L222)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L222)
 
 ## Related documentation
 

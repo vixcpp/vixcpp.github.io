@@ -6,24 +6,43 @@ Declared in `<vix/files/Files.hpp>`
 
 ```cpp
 [[nodiscard]] vix::Result<bool> exists(
-      const Path &path);
+    const Path &path);
 ```
 
 Returns a successful `true` or `false` observation, or an error if the check fails. Follows symbolic links; a dangling link may report `false`. See [Metadata](/docs/domains/files/metadata/).
 
 ## Parameters
 
-- `path` — Path to examine.
+- `path`: Path to examine.
 
 ## Return
 
-true if the target exists, false if it does not exist, or an Error if the check fails.
+`true` if the target exists, `false` if it does not exist, or an `Error` if the check fails. The POSIX provider also returns `false` when an intermediate component is not a directory. On Windows, `std::filesystem::exists` supplies the observation and errors are translated by the provider.
+
+The call is synchronous and borrows `path` until it returns. The result is an observation at one point in time. It neither reserves the path nor makes a subsequent open, creation, or removal succeed; use the result of that operation for its own error handling.
+
+## Example
+
+Distinguish absence from a failed existence check:
+
+```cpp
+auto found = vix::files::exists(path);
+
+if (!found)
+{
+    // Handle found.error() as an observation failure.
+}
+else if (!found.value())
+{
+    // The target was not found by this check.
+}
+```
 
 ## Source code
 
-- [Files.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L399)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L327)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L394)
+- [Files.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L399)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L327)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L394)
 
 ## Related documentation
 

@@ -7,3 +7,14 @@ An executable plugin is a separately installed native project with a small `vix.
 The plugin executable receives arguments according to its own command contract. Vix.cpp forwards tokens rather than evaluating a shell script. The plugin still runs with your user privileges and may read or write files or access the network as that user. Verified content identity does not establish that third-party code is safe. Review its source, dependencies, and selected revision before installation or update. Workspace activation alone never installs or updates a plugin.
 
 Use the [plugin command reference](/docs/toolchain/commands/plugin/) for exact syntax and the [manifest reference](/docs/toolchain/manifests/vix-plugin-toml/) for all accepted fields. Plugin build and runtime support is bounded by the published host distribution and its compatible compiler, SDK, and operating system.
+
+## Source code
+
+- [Managed.hpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/plugins/Managed.hpp) declares manager entry points.
+- [Managed.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp) implements acquisition, activation and dispatch.
+
+## Related documentation
+
+- [`vix plugin`](/docs/toolchain/commands/plugin/)
+- [`vix.plugin.toml`](/docs/toolchain/manifests/vix-plugin-toml/)
+- [Native build system](/docs/toolchain/build-system/)

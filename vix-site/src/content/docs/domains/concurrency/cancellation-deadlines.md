@@ -94,7 +94,7 @@ int main()
         return 1;
     }
     auto resource = created.take();
-    auto submitted = resource.submit([&](vix::concurrency::WorkContext& context)
+    auto submitted = resource.submit([&](vix::concurrency::WorkContext &context)
     {
         started.count_down();
         release.wait();
@@ -174,10 +174,11 @@ deadline expired
 An initial invocation may show compilation progress. `submitted` contains no handle because admission failed.
 
 A deadline and a cancellation request are distinct: a deadline is a time boundary, while cancellation is a request recorded in shared state. Neither is a rollback mechanism. Do not release a captured resource merely because a deadline passed; wait for terminal work and, separately, callback quiescence.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

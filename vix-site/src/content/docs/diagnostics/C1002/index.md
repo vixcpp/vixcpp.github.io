@@ -1,4 +1,4 @@
-# C1002 — Undeclared name
+# C1002: Undeclared name
 
 `compiler.undeclared_name` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -23,14 +23,15 @@ int main()
 }
 ```
 
-With the published Linux x86-64 3.0.0 CLI and GCC, `vix run error.cpp` returned status 1. The compiler diagnostic on stderr was:
+With the installed `vix 3.0.0-dev.127227c` CLI and GCC on Linux x86-64, `vix build error.cpp` returned status 1 and printed:
 
-```text
+```console
+Compiling error 0.01s
 error[C1002]: ‘missing’ was not declared in this scope
-  --> error.cpp:1:21
+  --> error.cpp:3:12
   |
-1 | int main() { return missing; }
-  |                     ^~~~~~~
+3 |     return missing;
+  |            ^~~~~~~
   = help: Check the identifier's spelling, declaration, and scope.
 ```
 
@@ -38,7 +39,7 @@ error[C1002]: ‘missing’ was not declared in this scope
 
 Declare the intended value in scope or correct a misspelling. This evidence does not identify a particular missing header.
 
-With `CXX=clang++` on the same fixture, the released CLI also returned status 1. Clang reported `use of undeclared identifier 'missing'; did you mean 'using'?` as `C1002` and a separate `expected expression` as `C0000`. The latter is retained rather than merged with the first finding. A compiler's suggested spelling is evidence from that compiler, not a Vix assertion that the suggestion matches the developer's intent.
+With `CXX=clang++` on the same fixture, the installed CLI also returned status 1. Clang reported `use of undeclared identifier 'missing'; did you mean 'using'?` as `C1002` and a separate `expected expression` as `C0000`. The latter is retained rather than merged with the first finding. A compiler's suggested spelling is evidence from that compiler, not a Vix assertion that the suggestion matches the developer's intent.
 
 ## Limits of this classification
 
@@ -51,7 +52,7 @@ The catalog also records: does not prove which header is required. When the evid
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L51)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L236)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L236)
 
 <a id="related-diagnostics"></a>
 

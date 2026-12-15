@@ -213,9 +213,9 @@ Invalid arguments, project or target errors, failed construction, and child fail
 
 ## Source code
 
-- [DevCommand.cpp — command interface](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/DevCommand.cpp)
-- [RunCommand.cpp — native watcher, options, and child execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/RunCommand.cpp)
-- [NativeDevelopmentRuntime.cpp — native construction](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
+- [DevCommand.cpp: command interface](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/DevCommand.cpp)
+- [RunCommand.cpp: native watcher, options, and child execution](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/RunCommand.cpp)
+- [NativeDevelopmentRuntime.cpp: native construction](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
 
 ## Related documentation
 

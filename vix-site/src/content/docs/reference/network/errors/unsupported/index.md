@@ -6,19 +6,32 @@
 inline constexpr auto unsupported = vix::ErrorIdentity::define<"vix.network">(25);
 ```
 
-The selected platform or provider mode does not implement the requested capability.
+The selected platform, provider mode, or native socket backend does not offer the requested operation. For example, background-driven providers are unavailable on the current WASI backend, and `poll()` is a cooperative-provider operation. The identity can also map a native unsupported address family or protocol.
 
 ## Handling
 
-Choose an implemented mode; WASI has no background provider or blocking run helper.
+Choose a capability supported by the target platform and provider mode. A public declaration’s availability does not establish that every backend can execute it. Preserve the error context to identify the unsupported operation.
 
-This is a runtime `ErrorIdentity`, not a Toolchain diagnostic. The same identity can arise from several native conditions; preserve the associated `Error` context rather than matching message text. An application protocol can also fail without this identity.
+This is a runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), not a Toolchain diagnostic. Preserve the associated [`Error`](/docs/reference/standard/types/error/) context rather than matching message text.
+
+## Example
+
+Here `provider` may be background-driven; `poll()` is defined for cooperative providers.
+
+```cpp
+auto progress = provider.poll();
+if (!progress && progress.error().identity() == vix::network::unsupported)
+{
+    // Choose the progress API for this provider mode.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Errors.hpp: public identity](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp#L277)
+- [Engine.cpp: operation or native behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [PosixSocket.cpp: operation or native behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/PosixSocket.cpp)
+- [WindowsSocket.cpp: operation or native behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/WindowsSocket.cpp)
 
 ## Related documentation
 

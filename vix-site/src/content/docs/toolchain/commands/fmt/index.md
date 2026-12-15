@@ -34,7 +34,7 @@ Exit status: 0 success, 1 check differences, 2 operational or partial failure.
 
 The deliberately unformatted input below is the exception to the ordinary C++ style used in these docs.
 
-**main.cpp — before**
+**main.cpp: before**
 
 ```cpp
 #include <vix/Print.hpp>
@@ -56,7 +56,7 @@ $ vix fmt main.cpp
 1 formatted, 0 unchanged, 0 require formatting, 0 failed
 ```
 
-**main.cpp — exact formatter output**
+**main.cpp: exact formatter output**
 
 ```cpp
 #include <vix/Print.hpp>
@@ -151,9 +151,9 @@ error[T0000]: Formatting unavailable
 
 ## Source code
 
-- [FmtCommand.cpp — public options, backend invocation, and reporting](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/FmtCommand.cpp)
-- [FormatFiles.cpp — input discovery and style policy](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/fmt/FormatFiles.cpp)
-- [FormatStorage.cpp — guarded file snapshots and updates](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/fmt/FormatStorage.cpp)
+- [FmtCommand.cpp: public options, backend invocation, and reporting](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/FmtCommand.cpp)
+- [FormatFiles.cpp: input discovery and style policy](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/fmt/FormatFiles.cpp)
+- [FormatStorage.cpp: guarded file snapshots and updates](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/fmt/FormatStorage.cpp)
 
 ## Related documentation
 

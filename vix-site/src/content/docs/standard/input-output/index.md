@@ -47,7 +47,7 @@ The formatter accepts `bool`, `char`, supported integral and floating types, C s
 
 ## Reading a line
 
-`input()` returns a [`Result<std::string>`](/docs/reference/standard/types/result/). A successful empty string means the user entered a blank line. An empty stream before any byte produces [`input_error::end_of_input`](/docs/reference/standard/errors/#end-of-input). A final line without a newline is still returned. The newline is removed; a preceding `\r` is also removed when a newline was present. Other leading and trailing whitespace remains.
+`input()` returns a [`Result<std::string>`](/docs/reference/standard/types/result/). A successful empty string means the user entered a blank line. An empty stream before any byte produces [`input_error::end_of_input`](/docs/reference/standard/errors/end_of_input/). A final line without a newline is still returned. The newline is removed; a preceding `\r` is also removed when a newline was present. Other leading and trailing whitespace remains.
 
 **main.cpp**
 
@@ -73,7 +73,7 @@ $ printf '  hello  \n' | vix main.cpp
 [  hello  ]
 ```
 
-The line limit is 1 MiB. A longer line is drained and reports [`resource_limit`](/docs/reference/standard/errors/#resource-limit), so a following read starts after that line. A prompt overload, `input("value: ")`, writes and flushes the prompt to stdout before reading; failure of that write returns [`prompt_failure`](/docs/reference/standard/errors/#prompt-failure). When output is redirected, the prompt goes into the redirected output too.
+The line limit is 1 MiB. A longer line is drained and reports [`resource_limit`](/docs/reference/standard/errors/resource_limit/), so a following read starts after that line. A prompt overload, `input("value: ")`, writes and flushes the prompt to stdout before reading; failure of that write returns [`prompt_failure`](/docs/reference/standard/errors/prompt_failure/). When output is redirected, the prompt goes into the redirected output too.
 
 ## Prompting at a terminal
 
@@ -132,7 +132,7 @@ $ printf '' | vix main.cpp
 1
 ```
 
-The numeric output in the error branches is the identity code in the `vix.input` domain: `2` is [`invalid_syntax`](/docs/reference/standard/errors/#invalid-syntax), and `1` is end of input. Compare the full identity rather than the numeric code alone in ordinary programs. Values outside the target type produce [`numeric_range`](/docs/reference/standard/errors/#numeric-range); underlying read failures produce [`read_failure`](/docs/reference/standard/errors/#read-failure). A `Result` failure is separate from the process exit status: this example deliberately prints the code and exits successfully.
+The numeric output in the error branches is the identity code in the `vix.input` domain: `2` is [`invalid_syntax`](/docs/reference/standard/errors/invalid_syntax/), and `1` is [end of input](/docs/reference/standard/errors/end_of_input/). Compare the full identity rather than the numeric code alone in ordinary programs. Values outside the target type produce [`numeric_range`](/docs/reference/standard/errors/numeric_range/); underlying read failures produce [`read_failure`](/docs/reference/standard/errors/read_failure/). A `Result` failure is separate from the process exit status: this example deliberately prints the code and exits successfully.
 
 ## In a native project
 
@@ -164,8 +164,8 @@ The first run may also need to compile. `--quiet` reduces Vix messages, not appl
 
 ## Source code
 
-- [Print.hpp — supported values, formatting, and stdout writes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp)
-- [Input.hpp — line and token reads, conversion, and input errors](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp)
+- [Print.hpp: supported values, formatting, and stdout writes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp)
+- [Input.hpp: line and token reads, conversion, and input errors](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp)
 
 ## Related documentation
 

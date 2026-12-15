@@ -14,14 +14,31 @@ Domain: `vix.files`. Code: `22`. Compare the full `ErrorIdentity`; native provid
 
 Native handle or descriptor exhaustion may prevent opening or traversal. Release owned resources and apply an application-defined concurrency limit.
 
+The providers translate recognized open-handle exhaustion conditions. This identity does not establish a fixed Vix process-wide limit or imply that retrying immediately will succeed.
+
 Native translations for this revision are linked below. Other native failures can use an operation-specific fallback identity.
+
+## Example
+
+Handle a failed open at the resource-admission boundary:
+
+```cpp
+auto opened = vix::files::open(
+    path,
+    vix::files::OpenOptions::existing(vix::files::FileAccess::read));
+
+if (!opened && opened.error().identity() == vix::files::errors::resource_exhausted)
+{
+    // Release unused file resources or reduce concurrent opens.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L245)
-- [FilesPosix.cpp — Posix translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L52)
-- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L44)
-- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L84)
+- [Errors.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L245)
+- [FilesPosix.cpp: Posix translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L52)
+- [FilesWindows.cpp: Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L44)
+- [FilesWindows.cpp: Win32 translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L77)
 
 ## Related documentation
 

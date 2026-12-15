@@ -30,11 +30,30 @@ Reading from a closed or write-only File terminates the process.
 
 This operation does not guarantee that the requested buffer is completely filled.
 
+The call is synchronous and borrows the writable span until it returns; keep its storage alive and do not access it concurrently. On success, only the first returned byte count is newly written by this call. With a nonempty buffer, zero reports end-of-file at that observation; a file can later grow. A failed `Result` has no byte count. Do not overlap reads or race a read with seek, close, move, or destruction on the same `File` without coordination.
+
+## Example
+
+Process only the bytes reported by a successful read:
+
+```cpp
+std::array<std::byte, 256> buffer{};
+auto received = file.read_some(buffer);
+
+if (received)
+{
+    const auto count = received.value();
+    // Process buffer.data()[0] through buffer.data()[count - 1].
+}
+```
+
+Include `<array>` for this fragment.
+
 ## Source code
 
-- [File.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L276)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L253)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L286)
+- [File.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L276)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L253)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L286)
 
 ## Related documentation
 

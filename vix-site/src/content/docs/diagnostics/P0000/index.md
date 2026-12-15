@@ -1,4 +1,4 @@
-# P0000 — Package diagnostic
+# P0000: Package diagnostic
 
 `package.unrecognized` is a package diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,7 @@ Examples include invalid/stale locks, content acquisition or materialization fai
 
 ## Example
 
-```text
-A structured dependency mutation/install issue without a more specific catalog assignment.
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
+If a package operation reports that the existing lock is stale, the current catalog uses `P0000` unless a narrower identity applies. Read the accompanying lock-state note before deciding whether to update the dependency graph. This identity does not say that package content is unavailable.
 
 ## What to check
 
@@ -37,10 +33,10 @@ The catalog also records: does not identify a particular package. When the evide
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L39)
-- [`src/project/native/PackagePublication.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp#L590)
-- [`src/project/native/NativePackageInstallCommand.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp#L94)
-- [`src/plugins/Managed.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp#L65)
-- [`src/diagnostics/IssueAdapters.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L59)
+- [`src/project/native/PackagePublication.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp#L590)
+- [`src/project/native/NativePackageInstallCommand.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp#L94)
+- [`src/plugins/Managed.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/plugins/Managed.cpp#L65)
+- [`src/diagnostics/IssueAdapters.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L59)
 
 <a id="related-diagnostics"></a>
 

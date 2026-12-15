@@ -6,24 +6,39 @@ Declared in `<vix/files/Files.hpp>`
 
 ```cpp
 [[nodiscard]] vix::Result<void> remove_file(
-      const Path &path);
+    const Path &path);
 ```
 
 Removes a non-directory entry. The intended contract removes a final symbolic link itself rather than its target. There is no rollback.
 
 ## Parameters
 
-- `path` — Path of the entry to remove.
+- `path`: Path of the entry to remove.
 
 ## Return
 
 Success when removal completes, or an Error if removal fails.
 
+The call is synchronous and borrows `path` until it returns. POSIX checks with `lstat` and removes the final entry with `unlink`; Windows inspects the final entry with `symlink_status` before `std::filesystem::remove`. Both reject a directory. The separate inspection and removal steps can race with other namespace changes; coordinate access to paths when the exact removed object matters. Success does not imply secure erasure or crash durability.
+
+## Example
+
+Check removal of an application-controlled file:
+
+```cpp
+auto removed = vix::files::remove_file(path);
+
+if (!removed)
+{
+    // Handle the failure without assuming the path is still unchanged.
+}
+```
+
 ## Source code
 
-- [Files.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L542)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L420)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L481)
+- [Files.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L542)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L420)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L481)
 
 ## Related documentation
 

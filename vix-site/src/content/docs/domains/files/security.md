@@ -144,7 +144,7 @@ Directory traversal also consumes resources. An application walking a hierarchy 
 
 The audited POSIX provider does not set close-on-exec on ordinary file descriptors at creation. Consequently, descriptor inheritance across process execution is a concern in applications that launch child processes. The internal Process bridge uses a close-on-exec duplication mechanism, but this does not change the flags of the original descriptor. The Windows provider requests non-inheritable handles and CRT descriptors for ordinary file opening.
 
-Do not assume that resources opened by Files are automatically excluded from every child process on every platform. Review the process-launch policy and restrict the authority and inherited resources of child processes. The POSIX descriptor-inheritance defect needs correction and integration testing with the Process domain. The Process implementation was not part of the archives used to prepare this page, so its end-to-end behavior is not established here.
+Do not assume that resources opened by Files are automatically excluded from every child process on every platform. Review the process-launch policy and restrict the authority and inherited resources of child processes. The POSIX descriptor-inheritance defect needs correction and integration validation with the [Process domain](/docs/domains/process/). No general cross-domain inheritance guarantee is established here.
 
 ## Diagnostics
 
@@ -156,8 +156,18 @@ Check results before accessing their values and respect the preconditions of own
 
 ## Restricted execution environments
 
-WASI Preview 2 filesystem access depends on the capabilities supplied by the host. The Files domain does not create additional filesystem authority beyond that environment. A capability test is present in the source tree for access to a preopened directory and denial of access outside the granted authority.
+WASI Preview 2 filesystem access depends on the capabilities supplied by the host. The Files domain does not create additional filesystem authority beyond that environment.
 
 The host's configuration determines what is accessible. Native application deployments likewise depend on their operating system's permissions and isolation mechanisms. Files does not make native execution equivalent to capability-restricted WASI execution.
 
-The security observations in this page are based on the audited Files and Standard sources and Linux validation. The Windows provider was reviewed statically; its security-sensitive behavior has not been validated on a native Windows host during this audit. The WASI capability test has not been executed as part of this page's validation. See [Platform support](/docs/domains/files/platform-support/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) when evaluating a deployment target.
+The security observations on this page are based on the audited Files and Standard sources and Linux validation. Security-sensitive behavior on Windows and WASI remains unverified by native execution for this revision. See [Platform support](/docs/domains/files/platform-support/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) when evaluating a deployment target.
+
+## Source code
+
+- [Path.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp) declares lexical path operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement opening and destructive operations.
+
+## Related documentation
+
+- [Process domain](/docs/domains/process/) covers child process resource ownership.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records known integrity and containment defects.

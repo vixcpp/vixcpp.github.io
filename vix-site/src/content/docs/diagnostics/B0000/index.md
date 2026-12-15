@@ -1,4 +1,4 @@
-# B0000 — Build diagnostic
+# B0000: Build diagnostic
 
 `build.unrecognized` is a build diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,14 +16,6 @@ Examples include an unknown Ninja target, CMake cache mismatch, missing build to
 
 A native build can also use this outer code when package preparation rejects a locked Registry release after authenticating its revocation. The accompanying note identifies the package lifecycle failure. A cached object and an unchanged lockfile do not override a known revocation; consult [Registry lifecycle](/docs/toolchain/registry/) and resolve an eligible replacement.
 
-## Example
-
-```text
-CMake Error: backend-specific configuration failure
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
-
 ## What to check
 
 There is no universal correction. Address the observed issue after reviewing its evidence. Do not change source or configuration based only on this fallback code.
@@ -34,9 +26,9 @@ The code applies only where the existing adapter establishes its category/identi
 
 The catalog also records: may wrap a more specific nested failure. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
-## Verified Toolchain execution
+## Example
 
-With an unterminated `[project` table header in an isolated `vix.toml`, the published Linux x86-64 Vix 3.0.0 `vix build` exited with status 2 and wrote:
+With an unterminated `[project` table header in an isolated `vix.toml`, the installed `vix 3.0.0-dev.127227c` CLI on Linux x86-64 exited with status 2 and wrote:
 
 ```text
 error[B0000]: Native build failed
@@ -49,11 +41,11 @@ error[B0000]: Native build failed
 
 ## Source code
 
-- [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L36)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L596)
-- [`src/build/BuildStyle.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/build/BuildStyle.cpp#L499)
-- [`src/diagnostics/IssueAdapters.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L19)
-- [`src/errors/build/CMakeBuildErrors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1650)
+- [Catalog.hpp, line 36](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L36) declares the fallback identity.
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L596)
+- [`src/build/BuildStyle.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/build/BuildStyle.cpp#L499)
+- [`src/diagnostics/IssueAdapters.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L19)
+- [`src/errors/build/CMakeBuildErrors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1650)
 
 <a id="related-diagnostics"></a>
 

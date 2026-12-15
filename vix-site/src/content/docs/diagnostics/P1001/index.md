@@ -1,4 +1,4 @@
-# P1001 — Package lock missing
+# P1001: Package lock missing
 
 `package.lock_missing` is a package diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,7 @@ Installation requires a package lock that is unavailable.
 
 ## Example
 
-```text
-Structured fixture: NativePackageInstallIssue{code = lock_missing, subject = "vix.lock", message = "package lock missing"}.
-```
-
-This is a representative input or fixture, not a transcript of a successful external operation.
+A native project can declare a package in `[[packages]]` while lacking `vix.lock`. In that state, `vix install --offline` cannot materialize a locked graph and reports `P1001`. The CLI checks the lock state before attempting Registry access. Use the supported dependency resolution workflow to create a current lock; a hand-written placeholder lock is not a substitute.
 
 ## What to check
 
@@ -32,25 +28,12 @@ The code applies only where the existing adapter establishes its category/identi
 
 The catalog also records: does not prove content unavailable. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
-## Verified Toolchain execution
-
-The isolated project declared an exact Registry requirement in a valid `vix.toml` and had no `vix.lock`. No Registry connection was needed for this offline check.
-
-Using the published Linux x86-64 Vix 3.0.0 archive in an isolated project directory, `vix install --offline` exited with status 1. The diagnostic portion of stderr was:
-
-```text
-error[P1001]: install requires a valid current lock; lock state is 1
-  = note: subject: vix.lock
-```
-
-The project root was removed from the subject path, and the activity timer, when present, is omitted. Neither changes the diagnostic evidence.
-
 <a id="source-at-the-documented-revision"></a>
 
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L61)
-- [`src/diagnostics/IssueAdapters.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L115)
+- [`src/diagnostics/IssueAdapters.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L115)
 
 <a id="related-diagnostics"></a>
 

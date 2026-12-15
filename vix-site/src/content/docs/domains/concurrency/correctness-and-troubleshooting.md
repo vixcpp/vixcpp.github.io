@@ -20,10 +20,11 @@ For example, two accepted callables may print in either order. A terminal transc
 Errors in `vix::concurrency::errors` are [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) values with domain `vix.concurrency` and numeric codes. They are runtime values, not Toolchain diagnostic IDs or C++ exceptions. Creation and admission failures appear in `Result`; accepted work failures appear in `Completion`; notification failures appear through registration `wait()` or `reset()`. See the [error identity reference](/docs/reference/concurrency/errors/) for each code and correction.
 
 A callable exception is translated to [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/) in an exception-enabled build. A notification callback exception is reported separately as [`notification_exception`](/docs/reference/concurrency/errors/notification_exception/). In builds without exceptions, user callables must not throw. Process termination from violated contracts or allocation policy is not a recoverable `Result`.
+
 ## Source code
 
-- [ExecutionResource.hpp — public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp — worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
 
 ## Related documentation
 

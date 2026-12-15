@@ -30,11 +30,28 @@ Writing to a closed or read-only File terminates the process.
 
 An operational write failure may occur after some bytes have already been written.
 
+The call is synchronous and borrows the span's storage until it returns; keep it alive and unchanged during the call. A successful byte count means those bytes were accepted by the native write operation, not that they are durable. For a nonempty buffer, the current providers return a positive count on success. A failed result has no transferred-byte count; earlier calls may already have changed the file. Coordinate overlapping writes, seeking, close, move, and destruction on the same `File`.
+
+## Example
+
+Advance the input only by the count returned on success:
+
+```cpp
+auto written = file.write_some(bytes);
+
+if (written)
+{
+    bytes = bytes.subspan(written.value());
+}
+```
+
+Here `bytes` is a mutable `std::span<const std::byte>`. Repeat according to the surrounding workflow while it is nonempty, and handle failure separately.
+
 ## Source code
 
-- [File.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L331)
-- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L261)
-- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L294)
+- [File.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L331)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L261)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L294)
 
 ## Related documentation
 

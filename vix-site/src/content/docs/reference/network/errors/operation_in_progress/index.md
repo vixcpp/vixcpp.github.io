@@ -6,19 +6,31 @@
 inline constexpr auto operation_in_progress = vix::ErrorIdentity::define<"vix.network">(32);
 ```
 
-An operation conflicts with active I/O, thread affinity, polling, or runner reentrancy.
+The requested Network operation conflicts with current resource or execution state. Examples include closing a connection while I/O remains active, starting another write on a connection with an active write, polling a cooperative provider reentrantly, or using a cooperative resource from the wrong thread. The error does not authorize arbitrary concurrent use of the object; some lifetime violations can terminate the process.
 
 ## Handling
 
-Let active work terminalize and respect the provider and resource concurrency rules.
+Finish and observe the active operation, then retry only from a permitted context. Do not use a sleep delay as a substitute for completion. Check the particular provider, connection, or listener contract to determine which operations may overlap.
 
-This is a runtime `ErrorIdentity`, not a Toolchain diagnostic. The same identity can arise from several native conditions; preserve the associated `Error` context rather than matching message text. An application protocol can also fail without this identity.
+This is a runtime [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), not a Toolchain diagnostic. Preserve the associated [`Error`](/docs/reference/standard/types/error/) context rather than matching message text.
+
+## Example
+
+Here `connection` is an owned TCP connection. `close()` can report a conflict without closing it.
+
+```cpp
+auto closed = connection.close();
+if (!closed && closed.error().identity() == vix::network::operation_in_progress)
+{
+    // Observe active I/O completion before closing again.
+}
+```
 
 ## Source code
 
-- [Errors.hpp — public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp)
-- [Network.cpp — public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
-- [Engine.cpp — operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Errors.hpp: public identity](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Errors.hpp#L435)
+- [Network.cpp: operation or native behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)
+- [Engine.cpp: operation or native behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

@@ -4,6 +4,30 @@
 
 [`set_working_directory()`](/docs/reference/process/types/processspec/#set-working-directory) stores a nonempty Files path. The provider checks and applies it during `spawn()`, not when the setter returns. A relative directory is resolved from the parent's launch context; once the child starts, its own relative file opens use its configured working directory. The parent working directory is not changed. The executable's containing directory does not become the child working directory by default.
 
+For a previously constructed `ProcessSpec`, the two settings can be applied independently. This fragment replaces the child's environment with one variable; it leaves the parent environment unchanged:
+
+```cpp
+auto environment = vix::process::Environment::empty().with("MESSAGE", "sample");
+if (!environment)
+{
+    return;
+}
+spec.set_environment(environment.take());
+
+auto directory = vix::files::Path::from_utf8("work-area");
+if (!directory)
+{
+    return;
+}
+auto configured = spec.set_working_directory(directory.take());
+if (!configured)
+{
+    return;
+}
+```
+
+The directory must exist when `spawn()` applies it. A successful setter only stores the requested path; it is not a probe of the child launch environment.
+
 The program below uses a second copy of itself to demonstrate two argument boundaries, a controlled environment, a child working directory and a piped stdout. It creates only the local `work-area` directory. The child's `std::getenv` and `std::filesystem` calls are ordinary C++ facilities used to inspect what it received.
 
 ```text
@@ -152,9 +176,9 @@ The example uses `std::filesystem::absolute(argv[0]).string()` to relaunch itsel
 
 ## Source code
 
-- [Process.hpp — process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp — Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp — Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

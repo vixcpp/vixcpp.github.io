@@ -7,7 +7,11 @@ Server admission deadline/cancellation and message budget.
 ## Public declaration and members
 
 ```cpp
-struct ServerOptions;
+struct ServerOptions
+{
+    vix::network::OperationOptions operation{};
+    Limits limits{};
+};
 ```
 
 | Member | Contract |
@@ -37,12 +41,20 @@ The options value is copied into an operation or configuration step. An operatio
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+The options are copied during admission preparation:
+
+```cpp
+vix::http::ServerOptions options;
+options.limits.request_body_bytes = 4096;
+auto pending = vix::http::accept(provider, listener, options);
+```
+
+Here `provider` owns `listener`. Await the returned operation before using a session. An accepted session owns its transport.
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L93): public definition.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): validation and operation behavior.
 
 ## Related documentation
 

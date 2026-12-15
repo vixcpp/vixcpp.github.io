@@ -1,4 +1,4 @@
-# C0000 — Compiler diagnostic
+# C0000: Compiler diagnostic
 
 `compiler.unrecognized` is a compiler diagnostic identity. This numeric assignment remains provisional pending owner review; its meaning must not be reused for another condition.
 
@@ -16,11 +16,27 @@ Use the original message, retained domain issue code and backend evidence to det
 
 ## Example
 
-```text
-a.cpp:1:1: error: backend-specific constraint
+```cpp
+static_assert(false, "review example");
+
+int main()
+{
+    return 0;
+}
 ```
 
-This is a representative input or fixture, not a transcript of a successful external operation.
+The installed `vix 3.0.0-dev.127227c` CLI with GCC on Linux x86-64 returned status 1 for `vix build assert.cpp` and printed:
+
+```console
+Compiling assert 0.01s
+error[C0000]: static assertion failed: review example
+  --> assert.cpp:1:15
+  |
+1 | static_assert(false, "review example");
+  |               ^~~~~
+```
+
+The compiler supplied a precise assertion message. `C0000` means the classifier did not assign a narrower Vix identity; the message remains the useful evidence. The compilation time may vary.
 
 ## What to check
 
@@ -37,10 +53,10 @@ The catalog also records: does not identify a C++ cause. When the evidence is we
 ## Source code
 
 - [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L31)
-- [`src/ErrorHandler.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L250)
-- [`src/build/BuildStyle.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/build/BuildStyle.cpp#L730)
-- [`src/diagnostics/CompilerRulePresentation.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/CompilerRulePresentation.cpp#L11)
-- [`src/errors/build/CMakeBuildErrors.cpp` — Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1606)
+- [`src/ErrorHandler.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L250)
+- [`src/build/BuildStyle.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/build/BuildStyle.cpp#L730)
+- [`src/diagnostics/CompilerRulePresentation.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/CompilerRulePresentation.cpp#L11)
+- [`src/errors/build/CMakeBuildErrors.cpp`: Classification or emission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1606)
 
 <a id="related-diagnostics"></a>
 

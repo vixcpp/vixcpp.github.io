@@ -5,19 +5,26 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr CopyOptions create_new() noexcept { return CopyOptions{DestinationPolicy::create_new}; }
+[[nodiscard]] static constexpr CopyOptions create_new() noexcept
+{
+    return CopyOptions{DestinationPolicy::create_new};
+}
 ```
 
 Copies only when the destination is absent.
 
-Options requiring a new destination.
+Returns a `CopyOptions` value whose `destination_policy()` is `DestinationPolicy::create_new`. This function does not access the filesystem or reserve a name. [`copy_file()`](/docs/reference/files/functions/copy_file/) applies the policy when called, and an already existing destination is an error.
 
+## Example
 
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`copy_file()`](/docs/reference/files/functions/copy_file/).
+```cpp
+auto options = vix::files::CopyOptions::create_new();
+auto policy = options.destination_policy();
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L408)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L408)
 
 ## Related documentation
 

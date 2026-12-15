@@ -5,21 +5,24 @@
 Declared in `<vix/files/Options.hpp>`
 
 ```cpp
-[[nodiscard]] static constexpr WriteOptions create_new() noexcept { return WriteOptions{DestinationPolicy::create_new}; }
+[[nodiscard]] static constexpr WriteOptions create_new() noexcept
+{
+    return WriteOptions{DestinationPolicy::create_new};
+}
 ```
 
-Requires the destination file to be absent.
+Returns an option value requiring the destination file to be absent when the write begins. The call does not check or reserve the path. [`write_all()`](/docs/reference/files/functions/write_all/) and [`write_utf8()`](/docs/reference/files/functions/write_utf8/) apply the policy later and reject an existing target. A failed write after creation can leave a partial new file.
 
-Options that create a new file.
+## Example
 
-Fails if the destination already exists.
-
-
-This function constructs a policy. It does not access the filesystem. The policy is applied by [`write_all()`](/docs/reference/files/functions/write_all/).
+```cpp
+auto options = vix::files::WriteOptions::create_new();
+auto policy = options.destination_policy();
+```
 
 ## Source code
 
-- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L340)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L340)
 
 ## Related documentation
 

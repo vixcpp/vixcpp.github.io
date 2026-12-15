@@ -30,10 +30,10 @@ Automation uses a scoped Registry-issued token supplied outside source control. 
 
 ## Source code
 
-- [PackageCommandRuntime.cpp — Registry routing, trust configuration, and release selection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
-- [RegistryMetadataSource.cpp — Signed metadata and lifecycle verification](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/RegistryMetadataSource.cpp)
-- [NativePackageInstallCommand.cpp — Online locked-version checks](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp)
-- [PackagePublication.cpp — Publication authorization and submission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp)
+- [PackageCommandRuntime.cpp: Registry routing, trust configuration, and release selection](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp)
+- [RegistryMetadataSource.cpp: Signed metadata and lifecycle verification](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/RegistryMetadataSource.cpp)
+- [NativePackageInstallCommand.cpp: Online locked-version checks](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp)
+- [PackagePublication.cpp: Publication authorization and submission](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp)
 
 ## Related documentation
 

@@ -311,9 +311,9 @@ The sender's completed operation includes server-chain and expected-name verific
 
 ## Source code
 
-- [HTTPS public declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp) — authenticated exchange and session API.
-- [HTTPS implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp) — TLS composition and lifecycle.
-- [TLS configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp) — trust and expected identity.
+- [HTTPS public declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): authenticated exchange and session API.
+- [HTTPS implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): TLS composition and lifecycle.
+- [TLS configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): trust and expected identity.
 
 ## Related documentation
 
@@ -325,5 +325,5 @@ The sender's completed operation includes server-chain and expected-name verific
 
 ## Specifications and external references
 
-- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/) — message framing.
-- [Service identity in TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/) — background for reference identities.
+- [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): message framing.
+- [Service identity in TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): background for reference identities.

@@ -97,3 +97,13 @@ The `Files` SDK component supplies the Files headers and library with its Standa
 Each Files operation in this example returns a [`vix::Result`](/docs/standard/results-errors/). Check it before calling `value()` or `error()`. The comparison with [`errors::already_exists`](/docs/reference/files/errors/already_exists/) is a recovery decision; diagnostic message wording is not a stable identity. A successful write means the bytes were transferred and closing succeeded. It does not establish power-failure durability. If writing fails after creation, a partial file can remain.
 
 Continue with [Paths](/docs/domains/files/paths/), [Resource ownership](/docs/domains/files/resource-ownership/), [Error handling](/docs/domains/files/error-handling/) and the [Files API reference](/docs/reference/files/).
+
+## Source code
+
+- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares the operations used in this program.
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) implements the common UTF-8 read and write paths.
+
+## Related documentation
+
+- [Paths](/docs/domains/files/paths/) explains path construction.
+- [Resource ownership](/docs/domains/files/resource-ownership/) explains the handles returned by other operations.

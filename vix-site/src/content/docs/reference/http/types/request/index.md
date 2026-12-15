@@ -7,7 +7,15 @@ Owned request data. Default method GET, target / and HTTP/1.1; constructing this
 ## Public declaration and members
 
 ```cpp
-struct Request;
+struct Request
+{
+    std::string method{"GET"};
+    std::string target{"/"};
+    std::string version{"HTTP/1.1"};
+    std::vector<HeaderField> headers;
+    std::vector<std::byte> body;
+    std::vector<HeaderField> trailers;
+};
 ```
 
 | Member | Contract |
@@ -69,16 +77,25 @@ Parsed chunked trailers may be returned. Outgoing one-shot trailers are unsuppor
 
 ## Ownership and validation
 
-The value owns its strings and vectors. Copying duplicates those values; moving transfers their storage. Fields remain writable until a public operation validates and snapshots them. A successful factory or C++ construction does not alone establish valid HTTP wire syntax. References, spans and iterators into a member vector follow ordinary C++ container invalidation rules.
+`Request` owns its strings, headers, body bytes, and trailers. Copying duplicates these values; moving transfers them. Construction and mutation do not validate wire syntax. A one-shot outgoing operation validates and snapshots the request before returning; the original may then be edited or destroyed. References and iterators into its vectors obey ordinary C++ invalidation rules.
 
 ## Example
 
-See the complete [loopback HTTP exchange](/docs/domains/http/getting-started/) and [message model](/docs/domains/http/messages-and-headers/).
+Construct a request value before submitting an exchange:
+
+```cpp
+vix::http::Request request;
+request.method = "GET";
+request.target = "/sample";
+request.headers.push_back({"Host", "peer.example"});
+```
+
+Construction does not transmit or validate the request. See the [complete exchange](/docs/domains/http/getting-started/) for the operation that sends it.
 
 ## Source code
 
-- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp) — supported interface.
-- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp) — validation and operation behavior.
+- [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L35): public definition.
+- [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): validation and operation behavior.
 
 ## Related documentation
 
