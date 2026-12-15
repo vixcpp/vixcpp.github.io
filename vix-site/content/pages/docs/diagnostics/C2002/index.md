@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Type mismatch. The instance message and retained evidence provide the specific details.
+The compiler reported incompatible source and destination types or an invalid conversion. The reported type names and related notes establish the mismatch; Vix does not infer whether the programmer intended to change the value, the declaration, or the selected overload.
 
 ## Required evidence
 

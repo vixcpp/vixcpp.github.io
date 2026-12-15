@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Acquisition diagnostic. The instance message and retained evidence provide the specific details.
+Acquisition or Registry processing failed without enough evidence for a narrower acquisition identity. Retained notes can distinguish Git transport, HTTPS transport, authentication, metadata verification, and local acquisition state; this code does not by itself implicate Git.
 
 ## Required evidence
 

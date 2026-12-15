@@ -1158,6 +1158,56 @@
       "name": "VIX_HOME",
       "route": "/docs/toolchain/commands/global/",
       "scope": "experimental-management"
+    },
+    {
+      "name": "AR",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "LDFLAGS",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "PATH",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "CMAKE_PREFIX_PATH",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "XDG_DATA_HOME",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "USERPROFILE",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "TERM",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "ASAN_OPTIONS",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "UBSAN_OPTIONS",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
+    },
+    {
+      "name": "LD_LIBRARY_PATH",
+      "route": "/docs/toolchain/commands/global/",
+      "scope": "platform-or-external"
     }
   ],
   "validation": {
@@ -1244,5 +1294,67 @@
     "otherDiagnostics": "Catalog and emission paths audited against pinned CLI source; not all identities were dynamically reproduced",
     "otherPlatforms": "No local native command execution on Linux ARM64, Windows or macOS; release archive qualification is recorded separately",
     "website": "125 generated pages; build, link, download and source coverage checks passed; Chrome desktop/mobile navigation and exact-code search exercised"
-  }
+  },
+  "internalEnvironment": [
+    {
+      "name": "VIX_BUILD_HEARTBEAT",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_CLI_CLEAR",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_DEBUG",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_DEBUG_FILTER",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_DEBUG_PRESET",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_GRAPH_EXECUTOR",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_MODE",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_NATIVE_ENGINE_PLANNER",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_PERF_TRACE",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_PROCESS_DEBUG",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_RUN_HEARTBEAT",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    },
+    {
+      "name": "VIX_SELECTED_SDK_PREFIX",
+      "scope": "internal-development",
+      "documentation": "Not a supported public project configuration interface"
+    }
+  ]
 }

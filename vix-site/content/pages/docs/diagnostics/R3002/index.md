@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Mutex unlock without ownership. The instance message and retained evidence provide the specific details.
+ThreadSanitizer reported a mutex unlock for which ownership was not established. Its wording may cover an unlocked mutex or unlock by the wrong thread; Vix does not claim to distinguish those cases when the report does not.
 
 ## Required evidence
 

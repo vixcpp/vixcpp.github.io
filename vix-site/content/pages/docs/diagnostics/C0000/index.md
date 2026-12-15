@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Compiler diagnostic. The instance message and retained evidence provide the specific details.
+The external compiler produced a finding that Vix could not classify more narrowly without guessing. The compiler message, severity, source location, and related notes remain the diagnostic evidence. A generic code does not make the underlying compiler finding less specific.
 
 ## Required evidence
 

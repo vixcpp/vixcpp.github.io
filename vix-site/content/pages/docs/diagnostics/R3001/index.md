@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Data race. The instance message and retained evidence provide the specific details.
+ThreadSanitizer reported conflicting accesses without the required synchronization. Examine both access stacks and the shared object lifetime. Availability and reliability of ThreadSanitizer depend on the host environment.
 
 ## Required evidence
 

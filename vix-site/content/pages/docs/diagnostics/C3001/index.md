@@ -4,7 +4,7 @@
 
 ## Meaning
 
-No matching overload. The instance message and retained evidence provide the specific details.
+No available overload matches the call as written. Candidate notes can show why each overload was rejected. When substitution failure is explicitly established, a more specific template diagnostic may apply; a no-match message alone is not proof of that cause.
 
 ## Required evidence
 

@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Compiler syntax error. The instance message and retained evidence provide the specific details.
+The compiler reported a recognized syntax error near the indicated token. Earlier malformed syntax can cause later parser errors, so fix the first independently meaningful compiler finding and then compile again.
 
 ## Required evidence
 

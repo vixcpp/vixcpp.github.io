@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Missing CMakeLists.txt. The instance message and retained evidence provide the specific details.
+The selected CMake route could not configure because its source directory has no `CMakeLists.txt`. This classification concerns an external or compatibility CMake path. A native Vix project is described by `vix.toml`, so creating an unrelated CMake file is not the general remedy.
 
 ## Required evidence
 

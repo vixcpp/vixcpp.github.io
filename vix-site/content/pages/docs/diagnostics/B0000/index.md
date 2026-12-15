@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Build diagnostic. The instance message and retained evidence provide the specific details.
+A build operation failed, but the available evidence does not satisfy a narrower build identity. Read the attached backend output and nested notes before changing source or project configuration; this code alone cannot distinguish planning, compilation orchestration, and external build-system failure.
 
 ## Required evidence
 

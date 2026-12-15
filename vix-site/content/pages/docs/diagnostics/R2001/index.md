@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Signed integer overflow. The instance message and retained evidence provide the specific details.
+UndefinedBehaviorSanitizer reported signed integer arithmetic outside the representable range. Check operands and bounds at the reported operation. A plain process failure or an unrelated arithmetic warning is not sufficient for this identity.
 
 ## Required evidence
 

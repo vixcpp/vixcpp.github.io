@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Package diagnostic. The instance message and retained evidence provide the specific details.
+Dependency or package processing failed without a supported narrower package identity. The notes may identify an unavailable version, a constraint conflict, a revoked lock entry, or a verified-content failure. Preserve those distinctions instead of treating every P0000 as “package not found.”
 
 ## Required evidence
 

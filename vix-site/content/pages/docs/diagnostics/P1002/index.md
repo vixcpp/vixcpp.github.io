@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Offline package content unavailable. The instance message and retained evidence provide the specific details.
+The lock identifies package content that is not present in the verified local content store for offline use. The lock is not thereby invalid. Online acquisition can populate the content if the source remains available and authenticated lifecycle policy permits it.
 
 ## Required evidence
 

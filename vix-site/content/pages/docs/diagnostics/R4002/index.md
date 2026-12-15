@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Segmentation fault. The instance message and retained evidence provide the specific details.
+The child process ended with `SIGSEGV` without corroboration for a narrower cause. This signal identifies how the process terminated, not which pointer, bounds error, or mapping fault caused it.
 
 ## Required evidence
 

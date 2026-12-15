@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Unresolved symbol. The instance message and retained evidence provide the specific details.
+The linker could not resolve a referenced symbol from the objects and libraries supplied for the link. The message identifies the unresolved reference; it does not prove which library or definition was intended to provide it.
 
 ## Required evidence
 

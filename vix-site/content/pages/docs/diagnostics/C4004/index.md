@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Invalid instantiated dependent member type. The instance message and retained evidence provide the specific details.
+An instantiated dependent nested type is invalid at the reported substitution or instantiation site. Preserve the concrete instantiated type and compiler chain when investigating it; a following undeclared-name error can be an independent finding.
 
 ## Required evidence
 

@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Lock-order inversion. The instance message and retained evidence provide the specific details.
+ThreadSanitizer observed incompatible lock acquisition orders and reported a potential deadlock cycle. The code identifies a lock-order hazard, not proof that the program reached an actual deadlock.
 
 ## Required evidence
 

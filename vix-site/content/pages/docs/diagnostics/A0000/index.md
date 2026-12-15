@@ -4,7 +4,7 @@
 
 ## Meaning
 
-CLI argument diagnostic. The instance message and retained evidence provide the specific details.
+Vix rejected the command line before it could perform the requested operation. The reported argument or command scope is authoritative; this fallback does not imply that source compilation, a package transaction, or a project build began.
 
 ## Required evidence
 

@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Manifest diagnostic. The instance message and retained evidence provide the specific details.
+A manifest operation failed without evidence sufficient for a narrower manifest identity. The retained parser or validation message is needed to identify the file, table, field, or semantic rule involved.
 
 ## Required evidence
 

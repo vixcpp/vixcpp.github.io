@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Null pointer access. The instance message and retained evidence provide the specific details.
+UndefinedBehaviorSanitizer reported a load, store, or member access through a null pointer with corroborating report evidence. A bare segmentation fault is insufficient because many unrelated faults can end with the same signal.
 
 ## Required evidence
 

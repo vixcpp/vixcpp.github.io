@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Malformed TOML syntax. The instance message and retained evidence provide the specific details.
+The TOML parser rejected the file before its declarations could be interpreted as a valid Vix manifest. Correct the reported syntax location first; the code does not imply that any particular target or dependency was intended.
 
 ## Required evidence
 

@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Division by zero. The instance message and retained evidence provide the specific details.
+UndefinedBehaviorSanitizer reported division by zero with corroborating evidence. Check the denominator and its input path; SIGFPE on its own cannot prove division by zero.
 
 ## Required evidence
 

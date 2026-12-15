@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Unused definition warning. The instance message and retained evidence provide the specific details.
+The compiler reported a definition that is not used under the selected warning policy. Vix keeps independent template instantiations separate even if the warnings share a source line. Warning flags and compiler choice can change whether this finding is emitted.
 
 ## Required evidence
 

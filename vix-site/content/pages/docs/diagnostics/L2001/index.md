@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Duplicate symbol. The instance message and retained evidence provide the specific details.
+The linker found multiple definitions of a symbol in the linked inputs. Inspect object and library membership as well as definitions in headers; generated objects can participate in the same failure.
 
 ## Required evidence
 

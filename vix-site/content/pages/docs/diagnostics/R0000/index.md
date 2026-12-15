@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Runtime diagnostic. The instance message and retained evidence provide the specific details.
+The child process or corroborated runtime instrumentation reported a failure that Vix could not classify more specifically. The process status, stderr, and any corroborated sanitizer evidence remain available; an exit code alone does not identify a memory or concurrency defect.
 
 ## Required evidence
 

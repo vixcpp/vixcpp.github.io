@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Header not found. The instance message and retained evidence provide the specific details.
+The compiler could not open a header named by an include directive. The missing path may reflect a misspelling, an absent dependency, an incorrect include directory, or a toolchain configuration problem; the diagnostic does not determine which of those is true.
 
 ## Required evidence
 

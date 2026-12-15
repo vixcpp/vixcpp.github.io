@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Manifest missing. The instance message and retained evidence provide the specific details.
+A project operation requiring `vix.toml` did not find it in the selected project context. Standalone source commands have a separate path and do not necessarily require a manifest.
 
 ## Required evidence
 

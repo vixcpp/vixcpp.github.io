@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Template candidate rejected by substitution. The instance message and retained evidence provide the specific details.
+The primary call has no matching overload and a related compiler note explicitly reports template substitution failure for a candidate. Other candidates may have failed for other reasons, and this code does not establish a constraint failure unless the compiler reports one separately.
 
 ## Required evidence
 

@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Program aborted. The instance message and retained evidence provide the specific details.
+The child process ended with `SIGABRT`. An explicit `abort()`, failed assertion, runtime library, or other cause may produce that signal; inspect retained stderr and runtime evidence before attributing it to memory corruption.
 
 ## Required evidence
 

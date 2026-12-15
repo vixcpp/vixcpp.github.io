@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Template argument kind mismatch. The instance message and retained evidence provide the specific details.
+A supplied template argument has the wrong kind for its declared parameter: a type, value, or template was expected in a different position. This code is not assigned merely because the number of arguments is wrong or a constant expression cannot be evaluated.
 
 ## Required evidence
 

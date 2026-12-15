@@ -19,13 +19,22 @@ These variables are read or written by released Toolchain paths. An internal var
 | Variable | Scope |
 | --- | --- |
 | `CXX`, `CC` | External compiler selection and build identity where the relevant native or compatibility path uses them. The compiler and linker remain external prerequisites. |
+| `AR` | Archive tool for static-library targets on the Linux native Engine path. It is invoked as an external executable. |
+| `LDFLAGS` | Additional linker arguments on the Linux native Engine path; they participate in its link signature. Other backends may interpret this conventional variable differently. |
+| `PATH` | Executable discovery for compilers, build tools, Git and other external tools. Vix does not bundle a complete C++ compiler toolchain. |
+| `CMAKE_PREFIX_PATH` | Existing CMake prefix paths are preserved when the CLI prepends its selected SDK prefix for compatibility or external CMake workflows. |
 | `VIX_REGISTRY_CONFIG` | Explicit path to the user [Registry routing and trust file](/docs/toolchain/manifests/registries-toml/). |
 | `VIX_PUBLISH_CONFIG` | Explicit path to the user [publication configuration](/docs/toolchain/manifests/publishing-toml/) for a private Registry. |
 | `VIX_REGISTRY_TOKEN` | Noninteractive publication credential for the official Registry. Keep its value out of source control and logs. |
-| `XDG_CONFIG_HOME`, `HOME` | Default user configuration location when an explicit path is absent. |
+| `XDG_CONFIG_HOME`, `HOME` | Default user configuration location when an explicit path is absent. On Windows, applicable home fallback paths use `USERPROFILE`. |
+| `XDG_DATA_HOME` | Managed plugin data location on platforms using XDG directories. |
 | `XDG_CACHE_HOME`, `HOME` | Package content store location; offline acquisition requires verified local content. |
 | `XDG_STATE_HOME`, `HOME` | Durable authenticated Registry lifecycle and trust state. Do not delete it to evade a known revocation. |
-| `NO_COLOR` | Suppresses diagnostic ANSI color, including when a terminal is attached. |
+| `NO_COLOR` | Suppresses diagnostic ANSI color, including when a terminal is attached. `TERM` also participates in terminal capability detection; it is not a Vix theme setting. |
+| `ASAN_OPTIONS`, `UBSAN_OPTIONS` | Sanitizer runtime settings inherited by a child program. The Run path can add report transport settings while retaining existing values. These external runtime settings do not guarantee a specific Vix diagnostic classification. |
+| `LD_LIBRARY_PATH` | On applicable Linux Run paths, Vix can prepend packaged runtime library locations for the child process while retaining an existing value. |
 | `VIX_LOG_LEVEL` | Logger threshold: `trace`, `debug`, `info`, `warn`, `error`, or `critical`; aliases `warning`, `err`, and `fatal` are accepted. An invalid value produces an argument diagnostic. |
 
 `VIX_HOME` and installation receipts belong to experimental managed distribution paths. They are not required to run a manually extracted release. The CLI sets some variables for child processes and SDK selection; those implementation details should not be treated as a second project manifest. For SDK layout and version matching, see [installation](/docs/installation/).
+
+The implementation also reads internal development switches such as `VIX_NATIVE_ENGINE_PLANNER`, `VIX_GRAPH_EXECUTOR`, and `VIX_SELECTED_SDK_PREFIX`. They are not public configuration contracts for a project. In particular, the last value is set by the CLI after selecting its matching SDK; manually substituting a prefix can defeat version matching.

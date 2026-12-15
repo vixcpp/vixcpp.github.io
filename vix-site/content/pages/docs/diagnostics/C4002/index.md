@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Missing dependent typename. The instance message and retained evidence provide the specific details.
+A compiler explicitly requires `typename` before a dependent qualified name used as a type. The suggestion is tied to that compiler evidence and source context; Vix does not insert `typename` based only on the spelling of a name.
 
 ## Required evidence
 

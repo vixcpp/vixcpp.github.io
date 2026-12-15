@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Linker diagnostic. The instance message and retained evidence provide the specific details.
+The external linker produced a finding that Vix could not safely classify more narrowly. Inspect the original linker text and object inputs; this fallback does not establish that a symbol, file, or particular library is missing.
 
 ## Required evidence
 

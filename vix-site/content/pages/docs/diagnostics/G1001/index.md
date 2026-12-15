@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Invalid Registry routing configuration. The instance message and retained evidence provide the specific details.
+The logical Registry routing directory is invalid, so Vix cannot select a trustworthy metadata authority from it. Correct the registry identity and location configuration rather than treating this as a package version or Git transport failure.
 
 ## Required evidence
 

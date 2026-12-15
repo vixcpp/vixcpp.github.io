@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Toolchain diagnostic. The instance message and retained evidence provide the specific details.
+A Toolchain operation failed without enough evidence for a narrower Toolchain identity. The retained message may concern SDK discovery, distribution state, or an unsupported managed operation; it does not necessarily mean the C++ compiler is absent.
 
 ## Required evidence
 

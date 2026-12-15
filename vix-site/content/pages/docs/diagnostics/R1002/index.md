@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Heap buffer overflow. The instance message and retained evidence provide the specific details.
+AddressSanitizer reported an access beyond a heap allocation with corroborating report evidence. The report describes the accessed address and allocation boundary, but it does not know the intended logical size of the data structure.
 
 ## Required evidence
 

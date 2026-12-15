@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Use of freed heap memory. The instance message and retained evidence provide the specific details.
+AddressSanitizer reported a heap access after the allocation had been freed, with corroborating report evidence. Review ownership, references retained across frees, and the reported allocation/free stacks; a same-privilege child remains capable of forging report artifacts.
 
 ## Required evidence
 

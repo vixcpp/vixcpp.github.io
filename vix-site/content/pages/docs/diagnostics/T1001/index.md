@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Compiler unavailable. The instance message and retained evidence provide the specific details.
+Compiler discovery could not find or invoke a compatible compiler for the selected workflow. This occurs before C++ source diagnostics can be produced; inspect the selected executable, PATH, target requirements, and platform prerequisites.
 
 ## Required evidence
 

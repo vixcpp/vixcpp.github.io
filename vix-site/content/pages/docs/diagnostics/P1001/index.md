@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Package lock missing. The instance message and retained evidence provide the specific details.
+A locked package operation requires `vix.lock`, but no usable lockfile was found. This says nothing about whether the package bytes are available remotely or locally; first establish the intended project and lock-generating workflow.
 
 ## Required evidence
 

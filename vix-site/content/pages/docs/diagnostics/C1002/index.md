@@ -4,7 +4,7 @@
 
 ## Meaning
 
-Undeclared name. The instance message and retained evidence provide the specific details.
+The compiler found a name that is not declared in the visible scope at the reported use. Check its spelling, declaration order, namespace qualification, and the declarations made available by included headers before assuming a package is missing.
 
 ## Required evidence
 
