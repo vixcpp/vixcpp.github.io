@@ -36,6 +36,17 @@ The code applies only where the existing adapter establishes its category/identi
 
 The catalog also records: may wrap a more specific nested failure. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+With an unterminated `[project` table header in an isolated `vix.toml`, the published Linux x86-64 Vix 3.0.0 `vix build` exited with status 2 and wrote:
+
+```text
+error[B0000]: Native build failed
+  = note: Error while parsing table header: expected ']', saw '\n'
+```
+
+`vix install --offline` on the same file instead reported [M1001](/docs/diagnostics/M1001/). This illustrates why the retained note matters: the outer build code alone does not identify a compiler or source-code failure.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L36). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L596). [Classification or emission: `src/build/BuildStyle.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/build/BuildStyle.cpp#L499). [Classification or emission: `src/diagnostics/IssueAdapters.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L19). [Classification or emission: `src/errors/build/CMakeBuildErrors.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1650).

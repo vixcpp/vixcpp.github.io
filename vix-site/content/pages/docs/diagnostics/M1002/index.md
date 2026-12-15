@@ -36,6 +36,16 @@ The code applies only where the existing adapter establishes its category/identi
 
 The catalog also records: standalone source does not require manifest. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+Using the published Linux x86-64 Vix 3.0.0 archive in an isolated project directory, `vix install` exited with status 1. The diagnostic portion of stderr was:
+
+```text
+error[M1002]: native project requires vix.toml
+```
+
+The activity timer, when present, is omitted from this excerpt; it does not change the diagnostic evidence.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L60). [Classification or emission: `src/project/native/NativePackageInstallCommand.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativePackageInstallCommand.cpp#L103).

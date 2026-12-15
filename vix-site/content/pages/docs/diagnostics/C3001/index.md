@@ -35,6 +35,39 @@ Compiler/linker text recognition is backend- and wording-dependent. The supporte
 
 The catalog also records: may arise from templates or constraints. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+The verified fixture declared `f(A)` and `f(B)` and called `f(42)`:
+
+```cpp
+struct A {};
+struct B {};
+int f(A);
+int f(B);
+int main() { return f(42); }
+```
+
+Using the published Linux x86-64 Vix 3.0.0 archive in an isolated fixture, `vix run case.cpp` exited with status 1. The diagnostic portion of stderr was:
+
+```text
+error[C3001]: no matching function for call to ‘f(int)’
+  --> case.cpp:5:22
+  |
+5 | int main() { return f(42); }
+  |                      ^~~~
+  = note: candidate: ‘int f(A)’
+  --> case.cpp:3:5
+  = note: no known conversion for argument 1 from ‘int’ to ‘A’
+  --> case.cpp:3:7
+  = note: candidate: ‘int f(B)’
+  --> case.cpp:4:5
+  = note: no known conversion for argument 1 from ‘int’ to ‘B’
+  --> case.cpp:4:7
+  = help: Compare the call arguments with the reported candidates.
+```
+
+The activity timer, when present, is omitted from this excerpt; it does not change the diagnostic evidence.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L45). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L228).

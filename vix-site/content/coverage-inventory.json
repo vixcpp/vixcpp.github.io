@@ -1289,6 +1289,56 @@
         "code": "T0000",
         "exitStatus": 1,
         "evidence": "Experimental upgrade from manually extracted distribution"
+      },
+      {
+        "code": "C1001",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "C2001",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "C2002",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "C3001",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "L1001",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "R4001",
+        "exitStatus": 134,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "R4002",
+        "exitStatus": 139,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "M1002",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "P1001",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 Linux x86-64 isolated fixture; stderr recorded on dedicated page"
+      },
+      {
+        "code": "M1001",
+        "exitStatus": 1,
+        "evidence": "Published Vix 3.0.0 vix install --offline with malformed vix.toml; stderr recorded on page"
       }
     ],
     "otherDiagnostics": "Catalog and emission paths audited against pinned CLI source; not all identities were dynamically reproduced",

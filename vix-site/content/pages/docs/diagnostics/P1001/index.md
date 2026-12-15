@@ -36,6 +36,19 @@ The code applies only where the existing adapter establishes its category/identi
 
 The catalog also records: does not prove content unavailable. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+The isolated project declared an exact Registry requirement in a valid `vix.toml` and had no `vix.lock`. No Registry connection was needed for this offline check.
+
+Using the published Linux x86-64 Vix 3.0.0 archive in an isolated project directory, `vix install --offline` exited with status 1. The diagnostic portion of stderr was:
+
+```text
+error[P1001]: install requires a valid current lock; lock state is 1
+  = note: subject: /tmp/vix-doc-diagnostics/lock_missing/vix.lock
+```
+
+The activity timer, when present, is omitted from this excerpt; it does not change the diagnostic evidence.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L61). [Classification or emission: `src/diagnostics/IssueAdapters.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L115).

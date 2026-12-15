@@ -35,6 +35,16 @@ Compiler/linker text recognition is backend- and wording-dependent. The supporte
 
 The catalog also records: does not prove which library is missing. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+Using the published Linux x86-64 Vix 3.0.0 archive in an isolated fixture, `vix run case.cpp --diagnostics=off` exited with status 1. The diagnostic portion of stderr was:
+
+```text
+error[L1001]: case.cpp:(.text+0x9): undefined reference to `unresolved_example()'
+```
+
+The activity timer, when present, is omitted from this excerpt; it does not change the diagnostic evidence.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L34). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L542). [Classification or emission: `src/errors/RawLogDetectors.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L441). [Classification or emission: `src/errors/build/CMakeBuildErrors.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1348).

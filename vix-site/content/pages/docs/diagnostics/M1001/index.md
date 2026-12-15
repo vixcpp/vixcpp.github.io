@@ -38,6 +38,17 @@ The code applies only where the existing adapter establishes its category/identi
 
 The catalog also records: does not prove intent. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+In a temporary directory, `vix.toml` began with an unterminated `[project` table header. Using the published Linux x86-64 Vix 3.0.0 archive, `vix install --offline` exited with status 1 and wrote:
+
+```text
+error[M1001]: Error while parsing table header: expected ']', saw '\n'
+  --> vix.toml:1:9
+```
+
+With the same malformed file, `vix build` exited with status 2 and reported `B0000` with the parser error as a note. The command path therefore affects which outer diagnostic identity is visible; the parser evidence is retained.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L38). [Classification or emission: `src/diagnostics/IssueAdapters.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/diagnostics/IssueAdapters.cpp#L93).

@@ -35,6 +35,16 @@ SIGABRT alone does not establish memory corruption or an uncaught exception. A s
 
 The catalog also records: signal alone does not prove memory corruption. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+Using the published Linux x86-64 Vix 3.0.0 archive in an isolated fixture, `vix run case.cpp --diagnostics=off` exited with status 134. The diagnostic portion of stderr was:
+
+```text
+error[R4001]: program terminated by signal 6
+```
+
+The activity timer, when present, is omitted from this excerpt; it does not change the diagnostic evidence.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L66). [Classification or emission: `src/errors/RawLogDetectors.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/RawLogDetectors.cpp#L773).

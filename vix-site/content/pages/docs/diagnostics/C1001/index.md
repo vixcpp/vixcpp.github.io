@@ -35,6 +35,21 @@ Compiler/linker text recognition is backend- and wording-dependent. The supporte
 
 The catalog also records: a missing file is not necessarily a missing dependency. When the evidence is weaker, Vix.cpp retains the original compiler, process, or package information and uses the appropriate generic fallback.
 
+## Verified Toolchain execution
+
+Using the published Linux x86-64 Vix 3.0.0 archive in an isolated fixture, `vix run case.cpp` exited with status 1. The diagnostic portion of stderr was:
+
+```text
+error[C1001]: not_a_real_vix_header_123.hpp: No such file or directory
+  --> case.cpp:1:10
+  |
+1 | #include <not_a_real_vix_header_123.hpp>
+  |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  = help: Check the reported header path and configured include directories.
+```
+
+The activity timer, when present, is omitted from this excerpt; it does not change the diagnostic evidence.
+
 ## Source at the documented revision
 
 [Catalog identity](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/include/vix/cli/diagnostics/Catalog.hpp#L32). [Classification or emission: `src/ErrorHandler.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/ErrorHandler.cpp#L195). [Classification or emission: `src/errors/build/CMakeBuildErrors.cpp`](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/errors/build/CMakeBuildErrors.cpp#L1604).
