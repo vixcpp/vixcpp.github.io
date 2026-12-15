@@ -15,14 +15,14 @@
     {
       "header": "<vix/concurrency.hpp>",
       "group": "Concurrency",
-      "route": "/docs/domains/concurrency/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/concurrency/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/concurrency/ExecutionResource.hpp>",
       "group": "Concurrency",
-      "route": "/docs/domains/concurrency/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/concurrency/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/files/DirectoryIterator.hpp>",

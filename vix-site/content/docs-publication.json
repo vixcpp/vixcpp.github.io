@@ -42,7 +42,16 @@
     "diagnostics/classification/index.md",
     "diagnostics/index.md",
     "diagnostics/presentation/index.md",
+    "domains/concurrency/api-reference.md",
+    "domains/concurrency/cancellation-deadlines.md",
+    "domains/concurrency/capacity-and-shutdown.md",
+    "domains/concurrency/correctness-and-troubleshooting.md",
+    "domains/concurrency/execution-model.md",
+    "domains/concurrency/getting-started.md",
     "domains/concurrency/index.md",
+    "domains/concurrency/ownership-and-synchronization.md",
+    "domains/concurrency/platform-support.md",
+    "domains/concurrency/results-and-notifications.md",
     "domains/files/api-reference.md",
     "domains/files/concurrency-and-consistency.md",
     "domains/files/copying-and-renaming.md",
@@ -123,6 +132,10 @@
     {
       "sourceTree": "reference/standard",
       "inventory": "content/standard-api-inventory.json"
+    },
+    {
+      "sourceTree": "reference/concurrency",
+      "inventory": "content/concurrency-api-inventory.json"
     }
   ],
   "draftRoot": "_drafts"

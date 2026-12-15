@@ -1,0 +1,31 @@
+# vix::concurrency::errors::shutdown_from_worker
+
+Declared in `<vix/concurrency/ExecutionResource.hpp>`. `shutdown_from_worker` is an [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) in the `vix.concurrency` domain with numeric code `9`.
+
+## Declaration
+
+```cpp
+inline constexpr auto shutdown_from_worker = ErrorIdentity::define<"vix.concurrency">(9);
+```
+
+## Emission and handling
+
+Joining the resource from one of its own workers is not permitted.
+
+**Observation:** `ExecutionResource::shutdown()` returns this error when a worker tries to join its own resource.
+
+**Response:** Have an external owner request and check shutdown after the worker returns. Do not destroy the live resource on that worker.
+
+Messages may add human context, but the identity is the programmatic condition. This is a C++ runtime error identity, not a Toolchain diagnostic code.
+
+## Source code
+
+- [ExecutionResource.hpp — public declaration and inline behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
+- [ExecutionResource.cpp — native lifecycle and synchronization](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+
+## Related documentation
+
+- [Concurrency concepts](/docs/domains/concurrency/)
+- [Execution model](/docs/domains/concurrency/execution-model/)
+- [Concurrency API reference](/docs/reference/concurrency/)
+- [Standard completion and cancellation](/docs/standard/completion-cancellation/)

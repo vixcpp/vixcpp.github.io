@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check-links.mjs && node scripts/check-downloads.mjs && node scripts/check-toolchain-coverage.mjs && node scripts/check-files-reference.mjs && node scripts/check-standard-reference.mjs && node scripts/check-docs-publication.mjs",
+    "check": "node scripts/check-links.mjs && node scripts/check-downloads.mjs && node scripts/check-toolchain-coverage.mjs && node scripts/check-files-reference.mjs && node scripts/check-standard-reference.mjs && node scripts/check-concurrency-reference.mjs && node scripts/check-docs-publication.mjs",
     "sync:releases": "node scripts/sync-releases.mjs"
   },
   "dependencies": {

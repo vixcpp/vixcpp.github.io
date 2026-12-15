@@ -1,0 +1,42 @@
+{
+  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "installedCli": "3.0.0-dev.127227c",
+  "records": [
+    {
+      "page": "cancellation-deadlines.md",
+      "block": 1,
+      "sha256": "5d368e7bbb96ad8c42ec561621a22aeda69585876cc03f59e1603e7e43b7d3c7",
+      "transcriptSha256": "023ea0367339db3d56b192b81ef62fce96a1c7392261508b63eb719a434bd32d"
+    },
+    {
+      "page": "cancellation-deadlines.md",
+      "block": 2,
+      "sha256": "26e72f754cb1652ce73bdb6b985adbae175a57e6a04cc4071668d2f5b36c8481",
+      "transcriptSha256": "a24e4116da31a6e88fa2033a2ecb592e03cf33de444c5c91f6746c1bf1f1581c"
+    },
+    {
+      "page": "cancellation-deadlines.md",
+      "block": 3,
+      "sha256": "633203e5a5367ed47b67c0e8a2d91be5a51281849dfd4e692a45de7b003db03c",
+      "transcriptSha256": "8be85ea5cd6c889a426458aaf0dc4f8adb902a5e3ae3ea77b790b50c7478c668"
+    },
+    {
+      "page": "capacity-and-shutdown.md",
+      "block": 1,
+      "sha256": "9a14d46fbea8ff4fe2f92332fab7f78e24efacc4ba1d84139dd77b9ff9f181a4",
+      "transcriptSha256": "c4710c0f8fe0d60991c0dd30cd047290d839d04dcc3156b512733063234791c6"
+    },
+    {
+      "page": "getting-started.md",
+      "block": 1,
+      "sha256": "2b9e17ab49fdbaa12ecea0c7d3bcf1ebaa341652c36cd65dbe6ca458c34b53ed",
+      "transcriptSha256": "990c317ced0bbd49e9390bb657f2780121e44a3122f014499d69698ba1cadeb9"
+    },
+    {
+      "page": "results-and-notifications.md",
+      "block": 1,
+      "sha256": "f5be892f125499e6bad86a9539cb1def5205af440713e8baf01bb32878181bcb",
+      "transcriptSha256": "1dbc37bbf696ce51e89e919f667478976b0660068e51b809f6837933359f7154"
+    }
+  ]
+}

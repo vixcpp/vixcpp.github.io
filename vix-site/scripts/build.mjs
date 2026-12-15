@@ -223,6 +223,16 @@ const filesNavigation = filesChapters.map(([label, entries]) => [
   null,
   entries.map(([name, slug]) => [name, filesPageRoute(slug)]),
 ]);
+const concurrencyRoute = "/docs/domains/concurrency/";
+const concurrencyChapters = [
+  ["Introduction", [["Overview", ""], ["Getting started", "getting-started"]]],
+  ["Execution and safety", [["Execution model", "execution-model"], ["Ownership and synchronization", "ownership-and-synchronization"], ["Results and notifications", "results-and-notifications"], ["Cancellation and deadlines", "cancellation-deadlines"]]],
+  ["Resource lifecycle", [["Capacity and shutdown", "capacity-and-shutdown"], ["Correctness and troubleshooting", "correctness-and-troubleshooting"]]],
+  ["Reference", [["Platform support", "platform-support"], ["API reference", "api-reference"]]],
+];
+const concurrencyNavigation = concurrencyChapters.map(([label, entries]) => [
+  label, null, entries.map(([name, slug]) => [name, slug ? `${concurrencyRoute}${slug}/` : concurrencyRoute]),
+]);
 function referenceNavigation({ routePrefix, inventory }) {
   return [
     ["Overview", routePrefix],
@@ -234,7 +244,7 @@ function referenceNavigation({ routePrefix, inventory }) {
     ])],
     ["Enumerations", `${routePrefix}enums/`, inventory.symbols.filter((item) => item.kind === "enum").map((item) => [item.qualifiedName.split("::").at(-1), item.route])],
     ["Errors", `${routePrefix}errors/`, inventory.symbols.filter((item) => item.kind === "error").map((item) => [item.qualifiedName.split("::").at(-1), item.route])],
-  ];
+  ].filter(([label, , entries]) => label === "Overview" || label === "Types" || entries.length);
 }
 const filesReferenceSequence = [
   ["Files API reference", filesReferenceRoute],
@@ -289,7 +299,7 @@ const docGroups = [
       ["Files", null, filesNavigation],
       ["Process", "/docs/domains/process/"],
       ["Network", "/docs/domains/network/"],
-      ["Concurrency", "/docs/domains/concurrency/"],
+      ["Concurrency", null, concurrencyNavigation],
       ["TLS", "/docs/domains/tls/"],
       ["HTTP", "/docs/domains/http/"],
     ],
