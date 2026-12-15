@@ -1,0 +1,3369 @@
+{
+  "baselineRouteCount": 270,
+  "files": [
+    {
+      "existingPath": "content/pages/docs/diagnostics/A0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/A0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/A0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/A0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "3b8331028520f36e57374856a9ae834a48979e2a1b3a22b21fe4a5ee7b2c26f4",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/B0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/B0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/B0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/B0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "fd95ff7415b3264ee7af6fbbdadabb85dcb64aedce90f9d374a16083c7aef9fb",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/B1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/B1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/B1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/B1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "2073c066902f969171bf899001b7c4599ab995410ccaf830a44f800b17b186c0",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "2b23483bcbbafce580dea311d0e1ac456a974a6ece6c341f096525e873a6699f",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "f9a899c23598c8d3d58dc81a16d2c721945177613a0e102172a5e6912a15ea62",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C1002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C1002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C1002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C1002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "b3899e8ef3fca3a3df840db757634aaef6408f59299cfc462edd3ea5f02442d5",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C2001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C2001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C2001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C2001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "6e2957549db240336b2b6295d9027f461a60b4e270cf5de7729b704cd630331b",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C2002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C2002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C2002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C2002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "72734732c4c7e9460e3f09df5eaf59896fe4f8d6bc59c72604c85d2b04800247",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C3001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C3001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C3001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C3001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "3fa7e5d6592cc0e7385625a79f29507f2ab22a2c958a0356868098b132093c06",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C4001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C4001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C4001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C4001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "488030c5ed2cf0d9b6d3ad1931406f6537eeb82928634a29cb875f7d6f6195cd",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C4002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C4002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C4002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C4002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "0ecbc6be44b9ac560512f0bb4d53faea40d595f751d59fb379a968877db7734c",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C4003/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C4003/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C4003/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C4003/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "bd845e6d5fdb37f0c3ebc3fac883c005149132305440b909ffe0714f4da53afd",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C4004/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C4004/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C4004/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C4004/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "91a6fb83fa78b76b73188c51f4684f1f6d30184e0bc868873dfcd00bd9472d40",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/C5001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/C5001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/C5001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/C5001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "cc42a6c63d3c3f7e872a4b69680f4ece975d9635073a0e81d8b440d568c822b3",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/G0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/G0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/G0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/G0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "a73acda397e95915208b1c95a6cb20d64c67fe3a9e4432adb10ca80add830e5b",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/G1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/G1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/G1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/G1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "d29a3062c1371960cb4f9aece0074a600dd57c3cc99e727e8fe483030d7d2fcb",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/L0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/L0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/L0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/L0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "7ff9fa3449abe4584af9e35e7ddf910982e8d132dfdf60b4ae22e1d3de5a3667",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/L1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/L1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/L1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/L1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "8cfbba8a975f45a4cc5c24a86646c8dbdd15be16c1f0ae7867342c866e474858",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/L2001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/L2001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/L2001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/L2001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "f6d1332d4d20077a9d6dd80f973f4bcce78eccd25f0359bc054bf00fdf340890",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/M0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/M0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/M0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/M0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "cc534978654e7d2247c4a6cd665a5a1af37ccd57eb6c4c4103bded3a79372e7e",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/M1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/M1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/M1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/M1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "a1a6b6e9be048a4f8f3932cefe075131f3e4bb6c33e3215a2c9718efb297e59c",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/M1002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/M1002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/M1002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/M1002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "8169007aa4c368f8939dfabaacf1d314bf3f720b667e8f5a7e3d665d5d8b3d4c",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/P0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/P0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/P0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/P0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "25209a9b7c0e7bddd27d2159453d30ec561736c700bf6a47b03ab4b24c36dd01",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/P1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/P1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/P1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/P1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "1073fcfc1fa31699bfc0622875a05df742e116729a27a65a4ed8a62e42ef0405",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/P1002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/P1002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/P1002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/P1002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "d2e93c0efe215de4a567f86e462a4fa4ec20f5d8e946769730985219ba1c9dfd",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "a96a0f4763cdb33ae0805a3bd3a264638908a0e35da5bbaf8f0f5dd5ed82db27",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "b2338e510b90bb719e3aa457854c293e5296043d16b3d3387c213980159b1c32",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R1002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R1002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R1002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R1002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "c6891e8755206101b411ee272050a559e1ee41409244795e1dd81c9ba1bfccd4",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R1004/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R1004/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R1004/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R1004/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "7fb6a5ea24c6967eaca907e361bee902d39d2a551e39613ca28260610a4070b8",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R2001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R2001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R2001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R2001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "6af021916f72012ecaeda41479bf97d46bcd18af161f48ba69bbd4d8eea599ed",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R2002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R2002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R2002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R2002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "8f2d5e7ef3bfc183d5258b57d05b407c15093cb23186cd6c778e52af32310539",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R3001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R3001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R3001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R3001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "483ab6cbc1b0abec83fba97d99cb5bc91e350354d416071589717730abeb777f",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R3002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R3002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R3002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R3002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "225ff0b099ced2655c4eef97c469fd2ca75631cbcb7b832348cc097eb96a133b",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R3003/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R3003/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R3003/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R3003/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "698ec56ead5dbe86178e338069021ff6dae154093b580fc5fb7fbeac1a04759c",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R4001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R4001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R4001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R4001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "a9dac37d158fc4d918f457a10e16fe07a7f1dd4ee99e9f1bb5844748cc7118f4",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/R4002/index.md",
+      "currentPublicRoute": "/docs/diagnostics/R4002/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/R4002/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/R4002/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "11f1632b926cf4a332d57a4459c75e68b0649bd8b6a767230bd490cf3ec86f95",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/T0000/index.md",
+      "currentPublicRoute": "/docs/diagnostics/T0000/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/T0000/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/T0000/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "8ded9914e5424d1141cd0fe885796c6ae0aa4d0ca4740a20c384777f32451d6f",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/T1001/index.md",
+      "currentPublicRoute": "/docs/diagnostics/T1001/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/T1001/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/T1001/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "62eccd4a24960376b05e7633bb8404219387b1ee5657e133d77223a809cadf9e",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/classification/index.md",
+      "currentPublicRoute": "/docs/diagnostics/classification/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/classification/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/classification/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "f1eaa31c09f83e1e8a99f18dbb89f299f463b739526b836282a32760819af8c6",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/index.md",
+      "currentPublicRoute": "/docs/diagnostics/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "21aaad8838c1d7ffe3164c388a7c1487b2ce49da46e8e3853fe45057c0cd2d97",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/diagnostics/presentation/index.md",
+      "currentPublicRoute": "/docs/diagnostics/presentation/",
+      "proposedCanonicalPath": "src/content/docs/diagnostics/presentation/index.md",
+      "proposedPublicRoute": "/docs/diagnostics/presentation/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "fc023a7df7b585f851d9e9d65c22e5e1642febbf9cf5caf06b25b90c15c601b0",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/domains/concurrency/index.md",
+      "currentPublicRoute": "/docs/domains/concurrency/",
+      "proposedCanonicalPath": "src/content/docs/domains/concurrency/index.md",
+      "proposedPublicRoute": "/docs/domains/concurrency/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "2d973f526dec7d332ec485bd9cf27a3f2e41c47c26fbefe6381132f9cb790838",
+      "action": "move byte-for-byte",
+      "conflictingCandidates": [
+        "src/content/docs/domains/concurrency.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/docs/domains/files/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/legacy-files-overview.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete duplicate",
+      "sha256": "54f4a14cbb4adf54cce714ede3e315aebbcb7b93fedf0455c2845355d789bb9f",
+      "action": "archive; completed Files overview remains published",
+      "conflictingCandidates": [
+        "src/content/docs/domains/files/index.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/docs/domains/http/index.md",
+      "currentPublicRoute": "/docs/domains/http/",
+      "proposedCanonicalPath": "src/content/docs/domains/http/index.md",
+      "proposedPublicRoute": "/docs/domains/http/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "3c08de8fd4c2c17ec0e29720eadf0a3c60d4365d0f8205e7077fae713ad7f9af",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/domains/index.md",
+      "currentPublicRoute": "/docs/domains/",
+      "proposedCanonicalPath": "src/content/docs/domains/index.md",
+      "proposedPublicRoute": "/docs/domains/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "c15ddcc5e36a5e47cc3aa0ff242e4e1507c8d779d7a86d231a76428de9abae2c",
+      "action": "move byte-for-byte",
+      "conflictingCandidates": [
+        "src/content/docs/domains/index.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/docs/domains/network/index.md",
+      "currentPublicRoute": "/docs/domains/network/",
+      "proposedCanonicalPath": "src/content/docs/domains/network/index.md",
+      "proposedPublicRoute": "/docs/domains/network/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "7f2aba81f0680b6f7328ee9bf9ed465fb63164a87b0fe1f9b21e865d516ce5a5",
+      "action": "move byte-for-byte",
+      "conflictingCandidates": [
+        "src/content/docs/domains/network.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/docs/domains/process/index.md",
+      "currentPublicRoute": "/docs/domains/process/",
+      "proposedCanonicalPath": "src/content/docs/domains/process/index.md",
+      "proposedPublicRoute": "/docs/domains/process/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "9538d9437c46a3ec08cdbe5d4be3e179432bebbc4b1ad0298018eee3f1b5348e",
+      "action": "move byte-for-byte",
+      "conflictingCandidates": [
+        "src/content/docs/domains/process.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/docs/domains/tls/index.md",
+      "currentPublicRoute": "/docs/domains/tls/",
+      "proposedCanonicalPath": "src/content/docs/domains/tls/index.md",
+      "proposedPublicRoute": "/docs/domains/tls/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "b77157cccf71864ffafda1daa6eef8285f975040be4360d1cadf5cfc58218cab",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/index.md",
+      "currentPublicRoute": "/docs/",
+      "proposedCanonicalPath": "src/content/docs/index.md",
+      "proposedPublicRoute": "/docs/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "d3db20ad6f3174dda7cc8be66c8230126eb4b1eee2bf9e5f4d0fd0c1e5e09973",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/installation/index.md",
+      "currentPublicRoute": "/docs/installation/",
+      "proposedCanonicalPath": "src/content/docs/installation/index.md",
+      "proposedPublicRoute": "/docs/installation/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "a23d87d68ce795d11be3a8105cdfbace563fe12af00271f8faf99832f0a02c47",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/installation/migration/index.md",
+      "currentPublicRoute": "/docs/installation/migration/",
+      "proposedCanonicalPath": "src/content/docs/installation/migration/index.md",
+      "proposedPublicRoute": "/docs/installation/migration/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "4da12f7a6f7fff980fc0a2d886e0b7dccb6df034c67ceee5bbf18bc5186e9710",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/installation/verification/index.md",
+      "currentPublicRoute": "/docs/installation/verification/",
+      "proposedCanonicalPath": "src/content/docs/installation/verification/index.md",
+      "proposedPublicRoute": "/docs/installation/verification/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "700aa259d3ddef6b259379d24066c042c0fbe927dfb6fdf15312b7a7b0bfdac4",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/platforms/index.md",
+      "currentPublicRoute": "/docs/platforms/",
+      "proposedCanonicalPath": "src/content/docs/platforms/index.md",
+      "proposedPublicRoute": "/docs/platforms/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "5edbd19b25bfdcab852ccc4bf27d6ad86a80af8de69dd95dcd68146b7bd36462",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/reference/coverage/index.md",
+      "currentPublicRoute": "/docs/reference/coverage/",
+      "proposedCanonicalPath": "src/content/docs/reference/coverage/index.md",
+      "proposedPublicRoute": "/docs/reference/coverage/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "2269617bb388f84ac95ac22f92b6b2c792731452085465bd75105c7f05acbb5b",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/reference/index.md",
+      "currentPublicRoute": "/docs/reference/",
+      "proposedCanonicalPath": "src/content/docs/reference/index.md",
+      "proposedPublicRoute": "/docs/reference/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "f72835ce84fed0cd2112eedf809d5d6d99e954bce796a9640f8b3ddc4d8b7744",
+      "action": "move byte-for-byte",
+      "conflictingCandidates": [
+        "src/content/docs/reference/index.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/docs/specifications/index.md",
+      "currentPublicRoute": "/docs/specifications/",
+      "proposedCanonicalPath": "src/content/docs/specifications/index.md",
+      "proposedPublicRoute": "/docs/specifications/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "06cd5f331be87686e13254e82f38bd89accf943043a61ca763d2b827962c1df7",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/standard/arguments/index.md",
+      "currentPublicRoute": "/docs/standard/arguments/",
+      "proposedCanonicalPath": "src/content/docs/standard/arguments/index.md",
+      "proposedPublicRoute": "/docs/standard/arguments/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "4e394f455f190e51eed56aa4ca7cb7a2cf4acaa0193bec9adbe9ce06b657e336",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/standard/completion-cancellation/index.md",
+      "currentPublicRoute": "/docs/standard/completion-cancellation/",
+      "proposedCanonicalPath": "src/content/docs/standard/completion-cancellation/index.md",
+      "proposedPublicRoute": "/docs/standard/completion-cancellation/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "26289344f5cdd9ee8b42cece56f65792abfc5af2e671dfb256c476b9cce86760",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/standard/index.md",
+      "currentPublicRoute": "/docs/standard/",
+      "proposedCanonicalPath": "src/content/docs/standard/index.md",
+      "proposedPublicRoute": "/docs/standard/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "dd0cfbf5f57c27d04d18fb585273a8d2c264547543ed7549e83147f051f86f17",
+      "action": "move byte-for-byte",
+      "conflictingCandidates": [
+        "src/content/docs/standard/index.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/docs/standard/input-output/index.md",
+      "currentPublicRoute": "/docs/standard/input-output/",
+      "proposedCanonicalPath": "src/content/docs/standard/input-output/index.md",
+      "proposedPublicRoute": "/docs/standard/input-output/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "e3f616525abf4ebecc748671c00f30702057bc1a7d510a48058cd69a5d41b775",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/standard/results-errors/index.md",
+      "currentPublicRoute": "/docs/standard/results-errors/",
+      "proposedCanonicalPath": "src/content/docs/standard/results-errors/index.md",
+      "proposedPublicRoute": "/docs/standard/results-errors/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "f5d43d99f1411dcc81264b2aadce41a5fe2f99f0b746a7100a340094761d21e6",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/standard/time/index.md",
+      "currentPublicRoute": "/docs/standard/time/",
+      "proposedCanonicalPath": "src/content/docs/standard/time/index.md",
+      "proposedPublicRoute": "/docs/standard/time/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "2f1b9b67aabe007101d1c0f5a8c1c748ad4602815e46e73a09151aba6227d20c",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/build-system/index.md",
+      "currentPublicRoute": "/docs/toolchain/build-system/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/build-system/index.md",
+      "proposedPublicRoute": "/docs/toolchain/build-system/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "b3cc62d6a6607cb8315ad382b3aabf5f6fc6ab3f099b01b024350e229c41bbee",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/add/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/add/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/add/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/add/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "e88fbd2d42fe5395cfbf12f5cfffdcb93e2716000ed8d96ba104009d1f22cf78",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/build/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/build/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/build/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/build/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "d58fab2fe59032cc709255c852bc9cda85758e06f8a2a42143308bc96106765d",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/dev/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/dev/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/dev/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/dev/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "f9d867c9dac5d6cc3b09eae1004256350ebc496fd63b07259f6a534383491ce5",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/fmt/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/fmt/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/fmt/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/fmt/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "e20bc02fc2e4a469c1f937791d7d9135f927fc22bc9600013291babf4cbc5216",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/global/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/global/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/global/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/global/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "88e5adb992740ef9a2aa646f13498d3cbe472be15b17628971080f82d3a408bc",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "6ec0c49b726e160c5fdedf5488d3f458195e764c40c49487381f6745e29204b8",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/init/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/init/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/init/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/init/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "105b3a993e9638fabb20f81ad0b47bfa36d9311d3c96d2f4699e610dbb6db54a",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/install/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/install/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/install/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/install/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "8557931d6de46e797dd2152898180f5c01704c04c7304600505b2ddaff3318a6",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/new/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/new/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/new/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/new/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "ecbe9b1010b7576af59d6afa7c9a707b086b1f48d0f6d14c0f39ae0aaf145f7b",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/plugin/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/plugin/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/plugin/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/plugin/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "89bbc0a4edb061369c7fafd19a7d96b70783ee5a3df86da952e965134cb6b654",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/publish/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/publish/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/publish/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/publish/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "9b5bada741cd48490b45634bdd65bc2779f4d260d9aced45fba69d4550ab513e",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/remove/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/remove/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/remove/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/remove/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "376838f285eed6b7f14ec89ae03ac6aef09b5bce0695ae8d2aacd7026e98fe19",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/run/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/run/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/run/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/run/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "edd2b1aa44e9baebf7c67cc8ead47a0f2e77c0abbd8d808ad5c4d1a993c527ea",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/test/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/test/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/test/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/test/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "96c0781c2f7ff8368a0cdac4c53053013426d9b7a8aa401b4c85327fbb46fe14",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/update/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/update/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/update/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/update/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "29662064ed4ed5d94a055bcceb68f2feb7d8b39f611c64975ffcad2d5c73143f",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/commands/upgrade/index.md",
+      "currentPublicRoute": "/docs/toolchain/commands/upgrade/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/commands/upgrade/index.md",
+      "proposedPublicRoute": "/docs/toolchain/commands/upgrade/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "a43a4d463fe2cb94ce2c317751d11c4090cbee4eaa7aeff6252823d99d524245",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/dependencies/index.md",
+      "currentPublicRoute": "/docs/toolchain/dependencies/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/dependencies/index.md",
+      "proposedPublicRoute": "/docs/toolchain/dependencies/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "5f04d407332140435ecaebe06053d62c4fc2adb836b4d9a2e055c6a27108b519",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/distributions/index.md",
+      "currentPublicRoute": "/docs/toolchain/distributions/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/distributions/index.md",
+      "proposedPublicRoute": "/docs/toolchain/distributions/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "7d0a3536bfae9439b71012740241143b57872d58807d798af83b3783ce5d4154",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/index.md",
+      "currentPublicRoute": "/docs/toolchain/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/index.md",
+      "proposedPublicRoute": "/docs/toolchain/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "b8c36122c25cb6642275dc265ae0b2380cf554d700e1f83d1b1291c34e3a6bf2",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/manifests/index.md",
+      "currentPublicRoute": "/docs/toolchain/manifests/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/manifests/index.md",
+      "proposedPublicRoute": "/docs/toolchain/manifests/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "4c8d62b072ab0854291c98231a442d6aef47997fca43de1ef499d6ef0da0efc4",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/manifests/publishing-toml/index.md",
+      "currentPublicRoute": "/docs/toolchain/manifests/publishing-toml/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/manifests/publishing-toml/index.md",
+      "proposedPublicRoute": "/docs/toolchain/manifests/publishing-toml/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "84ce14810290d0e62cf4fd0c3c30753a36c803a2dd73348c7e13ac7edc552961",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/manifests/registries-toml/index.md",
+      "currentPublicRoute": "/docs/toolchain/manifests/registries-toml/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/manifests/registries-toml/index.md",
+      "proposedPublicRoute": "/docs/toolchain/manifests/registries-toml/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "f2ab1c4de7fee2fc01b48d9f974b0c0ad24be4752077746eccfd2ca75403f11a",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/manifests/vix-lock/index.md",
+      "currentPublicRoute": "/docs/toolchain/manifests/vix-lock/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/manifests/vix-lock/index.md",
+      "proposedPublicRoute": "/docs/toolchain/manifests/vix-lock/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "9b79cf799a6e648cebe3fbcc9378f91df933f14472add815b3c02a16df888be5",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/manifests/vix-package-toml/index.md",
+      "currentPublicRoute": "/docs/toolchain/manifests/vix-package-toml/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/manifests/vix-package-toml/index.md",
+      "proposedPublicRoute": "/docs/toolchain/manifests/vix-package-toml/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "139d366d8596e41d520aec8bae9a25eeae98d57c7188a46a4b4d8d86ed14633d",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/manifests/vix-plugin-toml/index.md",
+      "currentPublicRoute": "/docs/toolchain/manifests/vix-plugin-toml/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/manifests/vix-plugin-toml/index.md",
+      "proposedPublicRoute": "/docs/toolchain/manifests/vix-plugin-toml/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "8912f84942b28c7a779b69ed001df753f350f360a6cd872bc9fed6e360cd5624",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/manifests/vix-toml/index.md",
+      "currentPublicRoute": "/docs/toolchain/manifests/vix-toml/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/manifests/vix-toml/index.md",
+      "proposedPublicRoute": "/docs/toolchain/manifests/vix-toml/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "6e3f484c860cf2b3933e5ae712ee72bd5c88691d7b533e27dc8249574c48b5f0",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/plugins/index.md",
+      "currentPublicRoute": "/docs/toolchain/plugins/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/plugins/index.md",
+      "proposedPublicRoute": "/docs/toolchain/plugins/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "531e8d3ac6a93d506d9520ca29ef5a7084f267b02041cf3e743a6dff3cb7daf0",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/docs/toolchain/registry/index.md",
+      "currentPublicRoute": "/docs/toolchain/registry/",
+      "proposedCanonicalPath": "src/content/docs/toolchain/registry/index.md",
+      "proposedPublicRoute": "/docs/toolchain/registry/",
+      "publicationStatus": "published",
+      "classification": "currently published documentation",
+      "sha256": "6d10a7b7735acfc07c4878567a9853b030f2c5990ae94426694f74231eecec98",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "src/content/docs/domains/concurrency.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/domains/concurrency/replacement-overview.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "2dd4cac98b72e82af3663a2abe8afa2d7a0d915e0e33a8dcfb1f6def8409dd92",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "content/pages/docs/domains/concurrency/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/api-reference.md",
+      "currentPublicRoute": "/docs/domains/files/api-reference/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/api-reference.md",
+      "proposedPublicRoute": "/docs/domains/files/api-reference/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "5728eb8e1f7eaad266c1a77ab61db223136912885baa6c3c07cee50e068342a2",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/concurrency-and-consistency.md",
+      "currentPublicRoute": "/docs/domains/files/concurrency-and-consistency/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/concurrency-and-consistency.md",
+      "proposedPublicRoute": "/docs/domains/files/concurrency-and-consistency/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "48d87831ab375002ff73a200c00a41a43304b47de07000d204eed0085f265bc8",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/copying-and-renaming.md",
+      "currentPublicRoute": "/docs/domains/files/copying-and-renaming/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/copying-and-renaming.md",
+      "proposedPublicRoute": "/docs/domains/files/copying-and-renaming/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "27064929a8346bd632b67b28febf02b4427c8e7872934343efd456a316f2b8f5",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/directories.md",
+      "currentPublicRoute": "/docs/domains/files/directories/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/directories.md",
+      "proposedPublicRoute": "/docs/domains/files/directories/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "dbc6c0dc912786b1b1cf9e635539e54d8f0372f1296f9d81e9c3d33e056a722d",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/error-handling.md",
+      "currentPublicRoute": "/docs/domains/files/error-handling/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/error-handling.md",
+      "proposedPublicRoute": "/docs/domains/files/error-handling/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a3974659e3f665aaa2f60425d6bd92d9a5ba21b93a812602dc8752047c10d45b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/file-positioning.md",
+      "currentPublicRoute": "/docs/domains/files/file-positioning/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/file-positioning.md",
+      "proposedPublicRoute": "/docs/domains/files/file-positioning/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a5014452a0d4c39e5afd1b61931b13e0acc47e21ec9ee45666668d09ae248ec8",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/getting-started.md",
+      "currentPublicRoute": "/docs/domains/files/getting-started/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/getting-started.md",
+      "proposedPublicRoute": "/docs/domains/files/getting-started/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "b52d57a7e9e15e840432185521716ae236bd571238969edc8c1d0518d4c7b9c7",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/guarantees-and-limitations.md",
+      "currentPublicRoute": "/docs/domains/files/guarantees-and-limitations/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/guarantees-and-limitations.md",
+      "proposedPublicRoute": "/docs/domains/files/guarantees-and-limitations/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "353e7ce6853c8b4371c8121245a379a427f2be263fa3c0aa6d12b7bce1fb612e",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/index.md",
+      "currentPublicRoute": "/docs/domains/files/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/index.md",
+      "proposedPublicRoute": "/docs/domains/files/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "8deae4ab6ba1c6b8afea609808819dc812f551efe91004eb7c54746c4202f57d",
+      "action": "retain unchanged",
+      "conflictingCandidates": [
+        "content/pages/docs/domains/files/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/memory-and-performance.md",
+      "currentPublicRoute": "/docs/domains/files/memory-and-performance/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/memory-and-performance.md",
+      "proposedPublicRoute": "/docs/domains/files/memory-and-performance/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "028781b0cf5190cbddb8ab59afdcfe137db37510c9508b519334cf26103ddddb",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/metadata.md",
+      "currentPublicRoute": "/docs/domains/files/metadata/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/metadata.md",
+      "proposedPublicRoute": "/docs/domains/files/metadata/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "1feb43c01fe7bdcb6b813ec3eaaef9e974e8771fefa0f450da42c937e716e3ba",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/opening-files.md",
+      "currentPublicRoute": "/docs/domains/files/opening-files/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/opening-files.md",
+      "proposedPublicRoute": "/docs/domains/files/opening-files/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c6f08b3cf61bf1ebf7a12f354dfe3fd243ed79f3f0ce942bcc78f936f81c6a98",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/paths.md",
+      "currentPublicRoute": "/docs/domains/files/paths/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/paths.md",
+      "proposedPublicRoute": "/docs/domains/files/paths/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c6b708f78777bf135e58a141301e596387320554debe1044ddddbfb09d2354f4",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/platform-support.md",
+      "currentPublicRoute": "/docs/domains/files/platform-support/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/platform-support.md",
+      "proposedPublicRoute": "/docs/domains/files/platform-support/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "e0de7ea469bf63c969d718560cdf59f46c9e5e06d76c452c82129b1b1b10dc00",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/reading-files.md",
+      "currentPublicRoute": "/docs/domains/files/reading-files/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/reading-files.md",
+      "proposedPublicRoute": "/docs/domains/files/reading-files/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "7f18e74b546d1e097a3987c38cd051e3d178e69b9400a3ceef171baa02e3a5c1",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/removing.md",
+      "currentPublicRoute": "/docs/domains/files/removing/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/removing.md",
+      "proposedPublicRoute": "/docs/domains/files/removing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c6eda477de7cbdd46b982c6129a4cd4797fa0feb93b628314b174f0975edf7e9",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/resource-ownership.md",
+      "currentPublicRoute": "/docs/domains/files/resource-ownership/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/resource-ownership.md",
+      "proposedPublicRoute": "/docs/domains/files/resource-ownership/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "67c1d9b81c4590a9b49a994b0277968a4b08db0fb3a6a99f1d71fad66096cb03",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/security.md",
+      "currentPublicRoute": "/docs/domains/files/security/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/security.md",
+      "proposedPublicRoute": "/docs/domains/files/security/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "38fc8d2c92d22bcd0480341e0d3c98bd7810f57fb1fa78eab34b7f6ca6e009ed",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/streaming-io.md",
+      "currentPublicRoute": "/docs/domains/files/streaming-io/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/streaming-io.md",
+      "proposedPublicRoute": "/docs/domains/files/streaming-io/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "cb656d7f530229b03c752875f77e68c4087fe69f2fb4c84549aeae8b5c5db867",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/files/writing-files.md",
+      "currentPublicRoute": "/docs/domains/files/writing-files/",
+      "proposedCanonicalPath": "src/content/docs/domains/files/writing-files.md",
+      "proposedPublicRoute": "/docs/domains/files/writing-files/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "51cde2dab6974b58471c53d3f6beeb5a91bfde646484947b085a0e8cf507a3c2",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/domains/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/domains/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "7a81613728d2b4a3f8961475ec8e03979ca473655679dd5c492b972456af6369",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "content/pages/docs/domains/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/domains/network.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/domains/network/replacement-overview.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "9088ed1505a03943532a7385f587865194a0429563e075043872f4125ffad948",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "content/pages/docs/domains/network/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/domains/process.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/domains/process/replacement-overview.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "574997a6c146b6d7603bc5901a95c247dd5037c7cc19a66e188a16caf475afd3",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "content/pages/docs/domains/process/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/internals/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/internals/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "2e226f267b993cd22a50901b0e7ae9f269a6853e7bf2cf3ed687b03f5c1d869d",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/internals/providers.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/internals/providers.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "8f1ac06bf831a55ce35ec07d6f71c6d1e9eb2e8072dd7052d92dea601cb28b2c",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/learn/first-program.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/learn/first-program.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "6bb11b0e36561482414e04cb47a512ab224cacf5f4c637843f7ddb374087c648",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/learn/getting-started.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/learn/getting-started.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "c24d045d986c73a9f9ef1b50c61e8ab9b124b0b3d4ad577985fbfdf1e16d06fb",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/learn/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/learn/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "eee016182dcef0dc03a3f6f53f45c537ba2e642e40607e8cebe81a6a17a795f5",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/learn/programming-model.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/learn/programming-model.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "02e3d7924be3e4138fdc15d83b93e17dc909b21fd0a7f493e489c845dbe6f4c4",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/learn/working-with-projects.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/learn/working-with-projects.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "4ef01bd40e5b802df68f19f3645b7524eabd555d1d439eef3d6ca592bdcb9b7b",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/portability/android.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/portability/android.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "9441415d4bad1af2c878a5147491760cb963cbeaa6052aaa22d8f093eecbab53",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/portability/core.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/portability/core.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "a7664f579e6ebac143f38aba46eed43dc735f2f9dfa2e2b538685a7beb764c58",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/portability/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/portability/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "ae500cf50d50be9c46e055ef389f857e5166f8159e16b96f9b5455953604ae3f",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/portability/native.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/portability/native.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "8bf4a1de91a89a11841b34290745b662f4933ec1bdbd799ded934644080e936d",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/portability/webassembly.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/portability/webassembly.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "2cf68419b60a8b23d95f9927ebc113410b448088f8a5b4f4afe61d1b2388c809",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/projects/building-and-running.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/projects/building-and-running.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "04ffc12c760f44f9cd5612c43cd26aca55956b6239e77fa007679a7743af151b",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/projects/creating-projects.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/projects/creating-projects.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "6bc816c951a352152b0432358582ac832de210228c3883c7eebe0edccbb523a9",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/projects/dependencies.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/projects/dependencies.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "9acb23f28423a26d2e048142e057cf011a2662d086feef2536d55ca7a476dc89",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/projects/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/projects/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "d83516253108c80c7f0edfb190f1e74b04645c3c2655d9b1232d87478db39b15",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/projects/publishing-packages.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/projects/publishing-packages.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "beabe0856eee3c44d43083b632d6d2be721f994fcd0da67887bceb7143ad053e",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/projects/testing.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/projects/testing.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "e232136da1cba65cea497b7de12d436cf0c9ac894c9829d9feef55fa5bd19238",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/reference/cli.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/cli.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "6763ec5d5f6f5f617ff405f4eeea9709860a18be7d9cd855104ec07154bcda24",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/reference/concurrency.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/concurrency.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "d88d997b6ffea4f89985ef6f61ad630cfecd9435d55c75c8b1f25d692c7f4ec7",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/destinationpolicy/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/destinationpolicy/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/destinationpolicy/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/destinationpolicy/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "6086475ae44f85ac8b6ca113221958d28439a00b7ff813419094d517c6ce7ba4",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/directoryentrytypehint/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/directoryentrytypehint/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/directoryentrytypehint/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/directoryentrytypehint/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "bfcf058ca5ea99feced396632fbc48e45d8ed0488e21d68caa89f056e8c75d94",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/fileaccess/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/fileaccess/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/fileaccess/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/fileaccess/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "29925207708bfb549f3877f8fac16950be506363638abc4e872cdcd727db2754",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/filetype/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/filetype/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/filetype/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/filetype/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "201be05933b3a90f9d4e534a0a81e34e528d9fae43f53f9a1209f011040ca44f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "4cccdf0baced7f4d08d517bf6cc8928e52f80f5530d05a90333a2d92bda8e325",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/missingpathpolicy/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/missingpathpolicy/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/missingpathpolicy/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/missingpathpolicy/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "494a6dbc0f022d9fb3172cf6f4c0cfd2c5bb4d5d3f33e32d34d1bd580fa2df0b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/opendisposition/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/opendisposition/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/opendisposition/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/opendisposition/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c092eab30e139532ea94481a012bfb3e6216376e78649b594848a0ecc8f5b6cd",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/enums/seekorigin/index.md",
+      "currentPublicRoute": "/docs/reference/files/enums/seekorigin/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/enums/seekorigin/index.md",
+      "proposedPublicRoute": "/docs/reference/files/enums/seekorigin/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "ae1f248e5244cd0bd619095e5cb8279ab4d1e722b00bf9ac58175f1e4c4ab09c",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/already_exists/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/already_exists/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/already_exists/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/already_exists/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a9d6bb15c232401a32cda08f87a2e443d00181adf79619f42bcf6a779639461b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/cleanup_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/cleanup_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/cleanup_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/cleanup_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "ca0c2fedb3d9ab73ef2b1386689d3c4ab31d440588bff9a8d02589ed1f5dc501",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/close_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/close_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/close_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/close_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "233473e8b756052e350b3fe0421e4ae132e0fec531c355036d95b81d77d15af4",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/copy_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/copy_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/copy_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/copy_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "f26806de111394da45dd4dae539bd685b8815c091fe107d5353eeb8b037f82e5",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/create_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/create_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/create_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/create_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "428752f07e31974926386ee17278784cc4f1ce2b89aceede39f9542f52352d90",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/device_failure/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/device_failure/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/device_failure/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/device_failure/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "1ee4b3aed4264014dfc010694d0d540c88695b1c09f9dd2d9c4577a50dc0730b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/flush_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/flush_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/flush_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/flush_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "4575e10deadbd52110a8b08bf94626e8f81e899f16866a3a776803e77fca9472",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "12924c615153b4603f62ef1e1f10b323918a31fc1c4d930d178090dcdb39a102",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/interrupted/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/interrupted/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/interrupted/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/interrupted/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2105421d27621bb077aafaf8d2dde068e9ab4951b82bfd159ca5f68faf5ad6c8",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/invalid_offset/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/invalid_offset/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/invalid_offset/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/invalid_offset/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "873b0b2a826e05e037a557ba6aae6c0d45f6792d4d50d65222653657b0aa95bc",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/invalid_path/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/invalid_path/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/invalid_path/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/invalid_path/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "cfd7914f84fdab08c1126c652e0ce66f1e0bfba2ecd6e30d11b76bdded419093",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/invalid_utf8/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/invalid_utf8/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/invalid_utf8/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/invalid_utf8/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2db8dc4d1f9eec41bcdf257d7945426ed7290ee1113c13ea1fecbdf3efcf146b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/io_failure/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/io_failure/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/io_failure/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/io_failure/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "02f8e63549bceb84473102ee2614981cfbb56dae425fdc462fce94f622e18845",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/name_too_long/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/name_too_long/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/name_too_long/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/name_too_long/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "12e58eae0e324ecef2d875eb67fddcccad7ff9c5bb35e5feef2b199f949e2786",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/no_space/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/no_space/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/no_space/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/no_space/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "b21d12ea12e1b11299cb2fac997960da0de5d90451d027d30ec41791ab1d40a9",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/not_a_directory/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/not_a_directory/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/not_a_directory/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/not_a_directory/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "78c217a6639567c95075ca5bef82ad0b5f70b2fb9795d43bcf33641950106337",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/not_a_file/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/not_a_file/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/not_a_file/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/not_a_file/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "20ade8d8c92e1cfe02fc226e5c2951dbafb7abe57b9ee83f07b3e7b4f8d0d293",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/not_found/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/not_found/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/not_found/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/not_found/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "be78b53f201aedea40c3e49b7aeac205d0c58dd07482772f4935a5e8e5377cc7",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/not_same_filesystem/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/not_same_filesystem/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/not_same_filesystem/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/not_same_filesystem/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "d8f2360aa9493e4d5e6e147a71b63b9d0e65b94353eafd56b8450260432e487c",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/path_not_utf8/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/path_not_utf8/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/path_not_utf8/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/path_not_utf8/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "40483774ec5827adb24cee464148fcb25c53f76cdf86979fc975ca357adda7fb",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/permission_denied/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/permission_denied/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/permission_denied/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/permission_denied/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c5716d911a7dcd4b9614bf2a5e98f8914037c4a98fa0cb06484bf6ad30cb2674",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/quota_exhausted/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/quota_exhausted/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/quota_exhausted/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/quota_exhausted/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a132910f86e218e9d04e859bcb9d7741a417fa5a6145b40b82a75eae825714f9",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/read_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/read_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/read_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/read_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a82efc97fad45b71b6d23af3167cf33a8680365107cc3dd9fb2809ee271c7b15",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/read_only_filesystem/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/read_only_filesystem/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/read_only_filesystem/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/read_only_filesystem/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "ae777af97ac434c1cb93b44d846715d1c56c1a13be47af32cddc080acdbee5df",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/remove_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/remove_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/remove_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/remove_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "312f0d2e2982f7519f96302d58b339c4385abc053b3bcc265606a061bbafc453",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/rename_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/rename_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/rename_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/rename_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "0a9fafb0ef26cc7afa2a81a49c4c5de261d4ed1340d1a90233c356fbc568fa72",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/resource_exhausted/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/resource_exhausted/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/resource_exhausted/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/resource_exhausted/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2577d7d366ad8a1bfd004fbc8ce7d90f0631c3c92cf7049ddbacb9c2d2aa3c75",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/size_limit_exceeded/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/size_limit_exceeded/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/size_limit_exceeded/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/size_limit_exceeded/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "079ff8e68d93711fd28405a6dd16c9225aa2b8f0262381c5bbfb038556d2549f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/symlink_not_allowed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/symlink_not_allowed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/symlink_not_allowed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/symlink_not_allowed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "04b0d3b304422e624ac4ee80680701d200184396550ff14bcbf842ccaf77a0d6",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/errors/write_failed/index.md",
+      "currentPublicRoute": "/docs/reference/files/errors/write_failed/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/errors/write_failed/index.md",
+      "proposedPublicRoute": "/docs/reference/files/errors/write_failed/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "3be84a15a0e6f0271dccd828451b6791690579055c4cf895dd3335a32caf5e40",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/copy_file/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/copy_file/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/copy_file/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/copy_file/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "51ef509064b1def5bd8e25c5d251d32961799e8a705b6289744b326930810f37",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/create_directories/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/create_directories/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/create_directories/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/create_directories/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "53231e3b35e940a57e318bf064a2b5d157f0282ef092fd546fc76ceb97eeb8f7",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/create_directory/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/create_directory/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/create_directory/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/create_directory/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "559dae4e81329941fca800966e5b71137b685dc0a14f8fe0b80a83ff7bba4738",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/exists/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/exists/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/exists/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/exists/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "bb6ed50523cc24b6cedf7e572f667c6995e21c7c6c1578e41dc44e9abf549c98",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "24dd6784eb722ea95ce70924cdfdff9dd60f642a2960ed1ea7b4162c3a375ae2",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/info/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/info/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/info/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/info/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "8ec7cf47e70c86264263fcf663df335b0aea961912e017f0ee60db66187a48ad",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/iterate/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/iterate/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/iterate/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/iterate/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "e1450a22e26602a3e00c71418590cfcbb0e3335b5575e6fae9ed01300c83f828",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/open/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/open/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/open/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/open/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "5c9ff852ff1ceae0e452609136759240ea820c66387bd26aa2fd73dbe140d20e",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/read_all/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/read_all/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/read_all/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/read_all/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a3239204f09556c8aa4d053546f708c0388b9bcc47c63f012d83957dc754f60a",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/read_utf8/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/read_utf8/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/read_utf8/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/read_utf8/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a445901740f75daa839734c6d11bef1b50e22ed96c333641c94aa02293b810cb",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/remove_directory/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/remove_directory/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/remove_directory/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/remove_directory/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "48bdd1167843318c4f51283291198818e73504b13fb3869273dbc1d7f13c78ad",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/remove_file/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/remove_file/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/remove_file/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/remove_file/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "34a5db123eefa3bae1866e59d1ebbf64e9900037921282a476f4e51cde752be0",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/remove_tree/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/remove_tree/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/remove_tree/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/remove_tree/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "642c6fc0b0ad4750528a5b5b544a4caf5f5743c7dceb40638101ed80559b7438",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/rename_replace/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/rename_replace/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/rename_replace/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/rename_replace/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "db1ec030052042679744a9f489aee214afd87830ecd402ade0895145f51d8633",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/write_all/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/write_all/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/write_all/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/write_all/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2b0cc8390c043b5fcbbdb1ef5856866a9ca33b8cdb24d75b2b679c08fbdfaa5b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/functions/write_utf8/index.md",
+      "currentPublicRoute": "/docs/reference/files/functions/write_utf8/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/functions/write_utf8/index.md",
+      "proposedPublicRoute": "/docs/reference/files/functions/write_utf8/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "0d5ad466dc3f50c274373b606eddcfe478601f8c4b55e8b918ce4b2da246587f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/index.md",
+      "currentPublicRoute": "/docs/reference/files/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/index.md",
+      "proposedPublicRoute": "/docs/reference/files/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "92c8c4dd5723aa1a238c2e09ae21ba7fefdbeb71ae3eb926b76d918dcc185bbc",
+      "action": "retain unchanged",
+      "conflictingCandidates": [
+        "src/content/docs/reference/files.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/copyoptions/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/copyoptions/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/copyoptions/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/copyoptions/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "9b4380aac90812e9a32ea3222cb0ecb61ecb6a424522f7b010bda2b999c59cd9",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/copyoptions/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/copyoptions/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/copyoptions/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/copyoptions/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "bc24536a1019baa4e26fea90f61338d4ac93d6a187909899d8548581c3cf9f23",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/copyoptions/create_new/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/copyoptions/create_new/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/copyoptions/create_new/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/copyoptions/create_new/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "367d9e76f2863f8936ce93d7c63b3f19d3bdc6b5f43d944bcb0f9955389e41a4",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/copyoptions/create_or_replace/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/copyoptions/create_or_replace/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/copyoptions/create_or_replace/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/copyoptions/create_or_replace/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "5a469eb841d61d602becfa93a419ef69ce40ce51cd9b76812eb47f626bd14881",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/copyoptions/destination_policy/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/copyoptions/destination_policy/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/copyoptions/destination_policy/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/copyoptions/destination_policy/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "069f331a45daafcd6016bf42b22d38e7fc9e0d89b1b941af072d6a215927c84f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/copyoptions/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/copyoptions/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/copyoptions/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/copyoptions/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "8c027b6b32db0019f7df9d46a1dbd6ef6bbf38d4e4f861d7bbb06a6818bd6f8f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/copyoptions/replace_existing/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/copyoptions/replace_existing/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/copyoptions/replace_existing/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/copyoptions/replace_existing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "7f3e04df5b0b4bba4d1e4b3498c2e33d2a4acfee7b9f06d2c5dea0e6c543eb49",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryentry/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryentry/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryentry/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryentry/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "e8da836b1132ad9b252acfd75dc63b25268005b5df6d78607902a8f64d13e4b5",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryentry/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryentry/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryentry/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryentry/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "9af044e76c502513996cbaff54f86f835eac30a0716527af860a6a9847a8c124",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryentry/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryentry/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryentry/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryentry/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "8359068093b55b8fa942e7604f00786af16adccb4dfdd40d4d92a4d41b5302b1",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryentry/path/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryentry/path/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryentry/path/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryentry/path/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "e4de0e84f3914e4bf1b55b9518ffa58f183c39ae35e1ff4f738728c35993a8ab",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryentry/type_hint/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryentry/type_hint/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryentry/type_hint/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryentry/type_hint/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "60cb3f3a22d066c157680559e07b13dee40d5a269278a1dc81513a72300e2cb8",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryiterator/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryiterator/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryiterator/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryiterator/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "91e2e563398f613dba53ee5a63ad742ad9516108bede6e5298b65ead3e5ced2f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryiterator/close/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryiterator/close/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryiterator/close/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryiterator/close/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "736a4231b8f49b78ebb2158380d32359c6c45c205adb19d79d36ed4dc3b3c933",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryiterator/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryiterator/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryiterator/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryiterator/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "cf260f968989f3a85b165f28e5d7c96210b9d26267e3ee87f604c0e9bc1b2b39",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryiterator/destructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryiterator/destructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryiterator/destructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryiterator/destructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "dd45f7e4b52f2ccca9b7ea83254464b21713fa51b191f849a3a6615da23d3052",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryiterator/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryiterator/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryiterator/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryiterator/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "0b61724f3ca5e2579b53feb40fcf635b18a7bd59b7933c6537c330dc81a4951b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryiterator/is_open/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryiterator/is_open/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryiterator/is_open/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryiterator/is_open/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "7c2c7950ef983ae10f3435186d6a1f29ab88edb6cc94050d298107185e418764",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/directoryiterator/next/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/directoryiterator/next/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/directoryiterator/next/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/directoryiterator/next/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "bfbcac4c73ccad638712cdd92a6f487db8bccd1bf81a14a3de158ef78c275b3b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/access/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/access/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/access/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/access/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "1831612d639dab9f72f2baf79b015333b9f8ba9a1ea2c498aef30971cbc32501",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "d4279a49922e66e03737e620696efcafc709e20244d84f5337752b351cc77f23",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/close/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/close/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/close/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/close/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "8f544ab68f28344296dab3cc22156b07cbf5d12de8dbfc27ab21f050d458a9f1",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "6bd584201ea53391729ecbbe46987a290f90f3a94b541c2705c5c6b7ddc4fefc",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/destructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/destructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/destructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/destructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a9455d7d7dc20d68c9c97b86eef2a8de49487b66968e37ad3abd64bd0eddf77a",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/disposition/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/disposition/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/disposition/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/disposition/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "0b70ee014298115ce9dc9e85b8f25289a607349f5f2b4c2bcae42b6db6492448",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/flush/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/flush/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/flush/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/flush/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "54b6aad36daa9ec5fcbc22f8e26aa4d5016e527d33b612e9a1997bdb23eab194",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "cf7da4e2c7298ce7309229fe9954c3ef5e5e458e6a2bca7a6cf942b9e445202e",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/is_open/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/is_open/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/is_open/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/is_open/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "fa9a953292e24064a62dd1402b5c893be476559c41d88426bb53a82f9ac255a0",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/read_some/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/read_some/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/read_some/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/read_some/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "5ce9562901129923c23b963111f19122efaf3d61bc043a35b45610dfd205d048",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/seek/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/seek/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/seek/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/seek/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "1b97d5813b17c9a8ae7997c186e9431d213ad3a99b56a014b60f69297aea1dd5",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/tell/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/tell/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/tell/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/tell/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2cf33af52c48dd15885e6659928c1e36fd1867c72e84b392c67e637cfbdf4125",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/file/write_some/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/file/write_some/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/file/write_some/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/file/write_some/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "58fc81b3a1466f4e3dd08f247c00e9e07c8ac6632a27a8dcd4824e5cb79c874b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/fileinfo/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/fileinfo/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/fileinfo/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/fileinfo/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "52d897e4b4ce7f8913a0e2b293e67d285e5317003b01e700bd42ff4db3bb01a6",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/fileinfo/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/fileinfo/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/fileinfo/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/fileinfo/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "873f324ff317b7589ecd3e8f8ff6e301ad67685c696be1bcb86456ca39eeb1ad",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/fileinfo/last_modified/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/fileinfo/last_modified/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/fileinfo/last_modified/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/fileinfo/last_modified/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "41ea31fece3be6141710e3de54f6c1c8c58346682a7b170a98fa5fb2283f43c6",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/fileinfo/size/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/fileinfo/size/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/fileinfo/size/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/fileinfo/size/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c72acf11c12ee0a768a6f1c30619dfb352badf9d0783a1fd9f03d35316106715",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/fileinfo/type/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/fileinfo/type/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/fileinfo/type/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/fileinfo/type/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "743acde89e0ea705efd9155e543f4db6d6099c2943dddecf60a9f85c87d5abfe",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "cad17ca216c2885ce22c60542146babe0d2e66403a15a2514f4f3c808516b8f0",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/access/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/access/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/access/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/access/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "487724679da5c74f3a9016988f5ea80b8307bb136853ffd2ed83b5d9254f72c3",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/append_existing/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/append_existing/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/append_existing/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/append_existing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c51c68f3534557b41ac758c8aa8f2fb6673d06ecf6ba9218241c62d9037342ef",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/append_or_create/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/append_or_create/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/append_or_create/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/append_or_create/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "8852962fc4252efb2ff0fb24ea3219770551fe9a2d97adf34a1a5fc12c5c3e1d",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "549b3d34b2cff690e1a76a79528b88225ea38c58b6947ffca92781fe411aeb09",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "b66c91782e34d8d139a92600a36c74dc8d0a1b61ae8409cf1486a4a0e1e825ab",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/create_new/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/create_new/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/create_new/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/create_new/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "22c5d659d3776e6c3950ad7028a3aed4f709cb68d2cbde3409f59a5752095e5c",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/create_or_truncate/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/create_or_truncate/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/create_or_truncate/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/create_or_truncate/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "70cde177496a5a1bbd56fc839b5cdaf4632996c30b1b0cd3412c8650c5ce3424",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/disposition/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/disposition/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/disposition/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/disposition/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "37200b8fb27011110f39c6a0f41fdd4e90f17849c24aab62adfbeec2e4183b00",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/existing/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/existing/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/existing/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/existing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a53dbe60e6970f9f1a43e4a5f01fb492f65198c0d007cfbf7106a91cbb1cf6a9",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "f84b58fce57f63689529f917d0e8eaab57cf1919abc2beba4df2cc3868017722",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/open_or_create/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/open_or_create/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/open_or_create/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/open_or_create/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c284c18f98666838fa94622cbb05495d98d39bb552da5275a8ad49f87e536d60",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/openoptions/truncate_existing/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/openoptions/truncate_existing/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/openoptions/truncate_existing/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/openoptions/truncate_existing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "893a504c9ab6c76daf2bac843649aa7abf3f5ea6dedeb0ccd87a28e837389ce4",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "43d2ce75e027fa36ce18452a75640726e01f98c4b6d159acf70c76ade7d5f7bf",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "e946b706294f232abef4b0ea019270558fab41371ce330a4bcb278156196e06b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/destructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/destructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/destructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/destructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "60b1dca8dc377356ff4a37d68e6b94f9d662bbb89ec14aaf298aec24e5efb210",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/display/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/display/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/display/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/display/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "5eeabd979ae2434e8b78d47d58513fc5689bbd53fdcc2265c9fc730596e7971e",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/empty/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/empty/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/empty/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/empty/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "786994e5512f2a4ca95d5da42e512421694bed4ddfaa6cbedd79e852d7131771",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/equality/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/equality/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/equality/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/equality/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "9891b3bcf22c29570745e0693568660db9d034b6eb3c34e26e14f9673e230370",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/extension/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/extension/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/extension/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/extension/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "bfc933e6fa27903a7768e3d958e52ec6639d2b6f8d75cf3b94c02cea72738904",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/filename/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/filename/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/filename/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/filename/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "f25f76906207a922f0175e6a140af0728c169ce38f300f0039a127143f8c40e2",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/from_utf8/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/from_utf8/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/from_utf8/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/from_utf8/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "dd260c33bf42ced49d7f43ef068438381bc63d3f752332952cddf68fb318e758",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "28b6a9665eb1ca0cc71b4202287b9b07c2513587dcb6bf010d381af66210828b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/inequality/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/inequality/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/inequality/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/inequality/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "b276359e8c3f03c6ec81e611a725b9ed4682205d1dd35af2d86dfab461b87737",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/is_absolute/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/is_absolute/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/is_absolute/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/is_absolute/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "08d26d152fece77062f32448db8b64be186c445da1c78d583c4431633eb1ff9e",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/is_relative/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/is_relative/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/is_relative/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/is_relative/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "496523551adb0af03a58dad3b2b52965a084232fb87d41f5c7b8ecd777e610fc",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/joined/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/joined/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/joined/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/joined/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "ab6db770ebe763682707347388c4485c039f06772dd80a619fe3150b0e69cad3",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/lexically_normal/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/lexically_normal/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/lexically_normal/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/lexically_normal/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "9776a0bb9b787ebc84227464482c374767a7c3993077b11b781bc9842fb66307",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/parent/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/parent/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/parent/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/parent/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "5b54b3bcefa0a040de10036f4b6409bd488e388001d030ae057c4a7f0024a314",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/path/to_utf8/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/path/to_utf8/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/path/to_utf8/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/path/to_utf8/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "cb59a71fec04d761fe9e9a65d9d42a719e24e3df1151087e41928d93d86c2de1",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/readlimit/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/readlimit/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/readlimit/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/readlimit/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "3b576b9765e079a88ceeea6aec4f71da7e88528317fc6543f6ae5efa50446b74",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/readlimit/bytes/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/readlimit/bytes/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/readlimit/bytes/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/readlimit/bytes/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "faf28c1a42cd491bd85a6e0a7d1050e3451fd0a786b42d27a1e4707a5e22e8c1",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/readlimit/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/readlimit/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/readlimit/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/readlimit/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "d7fff228adf4f2125694c1a612bd9c704bfdfce9d3033a3c0650452a73e8f5ea",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/readlimit/equality/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/readlimit/equality/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/readlimit/equality/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/readlimit/equality/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2f9346ad5296324fe88d887f3f8ac54f924bfa69e0bf2c05baed36dc73150a8f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/readlimit/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/readlimit/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/readlimit/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/readlimit/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "721bf7ae8ab11353951c1dca0e2dee20eafbd04478640f2815eed456ba82c79f",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/readlimit/maximum/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/readlimit/maximum/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/readlimit/maximum/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/readlimit/maximum/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "7c0276f638fdc8e5ce8d0adf7552085edc7503bdff47fa3d7d654217ce96b909",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/removetreeoptions/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/removetreeoptions/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/removetreeoptions/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/removetreeoptions/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "60868aa922bf6818b050897ad476e9d390d3bbafd04a56077005de9d2760cf3c",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/removetreeoptions/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/removetreeoptions/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/removetreeoptions/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/removetreeoptions/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "e4071c04a740dbdd7c6671e711519e1ae8ad08548f7ac36eb6d6cfeede9acd7a",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/removetreeoptions/ignore_missing/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/removetreeoptions/ignore_missing/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/removetreeoptions/ignore_missing/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/removetreeoptions/ignore_missing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "19bdfca26ce796b0b569d5005f5a183d3c1d6f535a7ca77a73aaadb10312e2fc",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/removetreeoptions/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/removetreeoptions/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/removetreeoptions/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/removetreeoptions/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "11f4b9b8b5cb848f7fedf93356018227fc66c777e5184a9a5412598ffacda40d",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/removetreeoptions/missing_path_policy/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/removetreeoptions/missing_path_policy/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/removetreeoptions/missing_path_policy/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/removetreeoptions/missing_path_policy/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a6c3638ae655e7892495febb06023dc7ba19830935e1f2699474d6c87bfce44a",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/removetreeoptions/require_existing/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/removetreeoptions/require_existing/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/removetreeoptions/require_existing/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/removetreeoptions/require_existing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2648d9219c54d0f139c3b271ca8759c2269353894318c185ab9349de5a050ff0",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/renameoptions/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/renameoptions/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/renameoptions/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/renameoptions/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a4bc0912d24b58d4f80ea512b4c8fa02af0dae3dea279b8a7e82e61ba387fe12",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/renameoptions/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/renameoptions/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/renameoptions/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/renameoptions/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "c00b7f78355bfacd71848e31a4108fa8537577b15fce2dd60f4183313b83093c",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/renameoptions/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/renameoptions/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/renameoptions/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/renameoptions/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "5b68522b1f991ed06fd7be7b1c4ea2b5a4ce178ba8be2447e61df935a5448f17",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/renameoptions/replace/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/renameoptions/replace/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/renameoptions/replace/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/renameoptions/replace/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "16952edd14135b5d41c35019c80d9bd408e9fb7ade3c7c0930810c48dff7366b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/writeoptions/assignment/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/writeoptions/assignment/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/writeoptions/assignment/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/writeoptions/assignment/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "ae1f4fb5355bfafdb78c273246ecbff8af68ff7daec99dede28a86f046aba318",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/writeoptions/constructor/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/writeoptions/constructor/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/writeoptions/constructor/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/writeoptions/constructor/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "a195ecf10f8b7c4386af9e7d0fc62900436f05c5677c2b2d5ff34b8851c11b8b",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/writeoptions/create_new/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/writeoptions/create_new/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/writeoptions/create_new/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/writeoptions/create_new/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "3cdbdd6ee8c466714fd19b7c3bfab138aebf89d718b753e86df92c2285d3e654",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/writeoptions/create_or_replace/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/writeoptions/create_or_replace/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/writeoptions/create_or_replace/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/writeoptions/create_or_replace/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "d0eee2e58bb97edbc557b79400ac6ffc9d0bf00c6bed39a2337258f99f1dea80",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/writeoptions/destination_policy/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/writeoptions/destination_policy/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/writeoptions/destination_policy/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/writeoptions/destination_policy/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "233357b12056371a138aa3e96993979343875b426fb4f6d77d334ce216aad5f3",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/writeoptions/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/writeoptions/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/writeoptions/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/writeoptions/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "6f297409914b328eea54de0fca1368ccdb28a57b2cf1388172562af041edb6ae",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files/types/writeoptions/replace_existing/index.md",
+      "currentPublicRoute": "/docs/reference/files/types/writeoptions/replace_existing/",
+      "proposedCanonicalPath": "src/content/docs/reference/files/types/writeoptions/replace_existing/index.md",
+      "proposedPublicRoute": "/docs/reference/files/types/writeoptions/replace_existing/",
+      "publicationStatus": "published",
+      "classification": "completed replacement documentation",
+      "sha256": "2a0437616ed352e28a32c76cb7e21ffc5fa689692acada74cc01c65c7a173ff6",
+      "action": "retain unchanged"
+    },
+    {
+      "existingPath": "src/content/docs/reference/files.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/files/alternative-overview.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "901427dd2eaadfbd162704faaffd46673e32366e23dffd11c049e8fd930088ce",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "src/content/docs/reference/files/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/reference/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "550f93a2da474488ec60b5e1e0435edd70726fc5708f1844ae3edb03a611fa9e",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "content/pages/docs/reference/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/reference/network.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/network.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "8af8856bebf7fdfa9e0cfb6c73ae482a49f95953baa048b261d6279cfaa95a2a",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/reference/process.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/process.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "54ffbce9ea558caccceb14b12e181a618b9461c73bacc3217c6a5e29027149ca",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/reference/standard/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/standard/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "src/content/docs/reference/standard.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/reference/standard.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/reference/standard/alternative-overview.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "dd3c697fc5e5a73ea8381989f56336f255da76a12fe39a313688c9afe00bc7a0",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "src/content/docs/reference/standard/index.md"
+      ]
+    },
+    {
+      "existingPath": "src/content/docs/standard/errors/error-identity.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/standard/errors/error-identity.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "eb49f33309f34965005a64f7ccbbc62a16e55028acfbb974e68b03a3943fef88",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/standard/errors/error-propagation.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/standard/errors/error-propagation.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "927871c6d7bdc0032a6bcfee0cf165267cb9ac9b6b29813e4d574880b9662b89",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/standard/errors/error.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/standard/errors/error.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "3ac5df4efa58c45b94a82c1e1f2b60e52ce1cb641b8f485772e0482f1a330b5b",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/standard/errors/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/standard/errors/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "370e11480ce997886906370e0e0e87a61356c73d3668a4093063d344b0d326a4",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/standard/getting-started.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/standard/getting-started.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "d637d5447b3c3de519e5b537563b59a6972e9164c37fa76e006875877b0ad66a",
+      "action": "move to explicit draft area"
+    },
+    {
+      "existingPath": "src/content/docs/standard/index.md",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "src/content/docs/_drafts/standard/index.md",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "unpublished draft",
+      "sha256": "b0a7c190c07b4e724270f48f0b83eb83f6295e6640aa1396725e86fb6e493e3b",
+      "action": "move to explicit draft area",
+      "conflictingCandidates": [
+        "content/pages/docs/standard/index.md"
+      ]
+    },
+    {
+      "existingPath": "content/pages/learn/first-program/index.md",
+      "currentPublicRoute": "/learn/first-program/",
+      "proposedCanonicalPath": "src/content/docs/learn/first-program/index.md",
+      "proposedPublicRoute": "/learn/first-program/",
+      "publicationStatus": "published",
+      "classification": "currently published learning documentation",
+      "sha256": "3f037656304d51dddb41007d94f5aa8627533bfb410edddca0ebfdc601952269",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/learn/first-project/index.md",
+      "currentPublicRoute": "/learn/first-project/",
+      "proposedCanonicalPath": "src/content/docs/learn/first-project/index.md",
+      "proposedPublicRoute": "/learn/first-project/",
+      "publicationStatus": "published",
+      "classification": "currently published learning documentation",
+      "sha256": "e09b6286637dba0b2ed617e487071cbaf29e948c2722051a5823d1a374a9fbe2",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "content/pages/learn/index.md",
+      "currentPublicRoute": "/learn/",
+      "proposedCanonicalPath": "src/content/docs/learn/index.md",
+      "proposedPublicRoute": "/learn/",
+      "publicationStatus": "published",
+      "classification": "currently published learning documentation",
+      "sha256": "e1c32a2293043e99628c84ca1bede6089c0bf3e42c8744fbb1521a060263c12c",
+      "action": "move byte-for-byte"
+    },
+    {
+      "existingPath": "src/generated/docs-content/domains/concurrency.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/domains/concurrency.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "612b80288665acd2fdaa3c0ac5af07c78d7f5d7ee70500208e7ceca4030a5b2c",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/domains/files.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/domains/files.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "dcc52569d0bc266a21fd9c2badc90587009c1043a0412cbf32df68fbf754dc6a",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/domains/network.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/domains/network.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "ad4d7bd21b2b0dad5d9daa2edef69cc894b5d593dc29d89484e895a9df04a34b",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/domains/process.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/domains/process.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "d56a1690ae1793561ff09ca8ebb0c431be0ebe4d6290303da1136ff3496656fe",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/domains.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/domains.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "c8586e82bbbbfe44aa34ee6b607cfba1d2338f89976c9aa446a2d521da324a9c",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/internals/providers.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/internals/providers.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "d8fb1d923ec64016c8e0f9fd01c0e8d79c3164b782345a7b31802e93c899ef5c",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/learn/first-program.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/learn/first-program.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "04ed599777c251cc33d7650c1fb0a7b6720b763274419d3987afcaf36e85b9b2",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/learn/getting-started.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/learn/getting-started.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "625ccf2b9d5c9987db7fd7d82b899bdade150254c25e577107a8edd489b85bf2",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/learn/programming-model.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/learn/programming-model.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "485e7082dba0728ee90f66af26f0bd29df7f32fc2f2566c069196e9f2bfd627f",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/learn/working-with-projects.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/learn/working-with-projects.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "65696d84dde9b977b53123f5b4bb15055b55174f1bdccb85c2c001a46e199dd4",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/learn.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/learn.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "913508deb9af490b43c07b5b7ea611a02b90cba61d4dff9436efc17b673dd7f0",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/portability/android.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/portability/android.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "d1e8e0e568771392f3bb83dae5c4a829b51b0a45ca22c9bdbe6382d2f563759d",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/portability/core.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/portability/core.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "4733cd6917a3857db0e1450a810bb25f86ec1623a7987d99b20253ad334b6e07",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/portability/native.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/portability/native.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "add2266f848ea01b3d92240796f5d88f5275b4c4b83560b8ead556b413fae018",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/portability/webassembly.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/portability/webassembly.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "bd25f1914615e1e490618495dd765d229d446c5c71840e36585d46b58c41ef18",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/portability.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/portability.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "f31a7bd6e6bc15ba044897816b1abdbdf4233f7a57c5c656f19618337399c525",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/projects/building-and-running.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/projects/building-and-running.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "528dbda977ba3feb7cd6d16e3abec9912ab5756152164930b26de79aa7cd48b0",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/projects/creating-projects.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/projects/creating-projects.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "4036393670138830de7e447ad8bec2601d3017b9eeb4d2a29fbb5f0e198d752e",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/projects/dependencies.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/projects/dependencies.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "d4e15cd573f28d7fa03ee746fd8f180a1b600ff164ef56608d9498c8efd0bb79",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/projects/publishing-packages.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/projects/publishing-packages.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "70f84062bd4f00076b77da3233651529afde469c28c39ee4e517b8aab7ede86a",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/projects/testing.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/projects/testing.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "9a3259e168c494cf88a7c3acb61f43a27387c92025ca1dd4adb8fbe3fd2a30ac",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/projects.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/projects.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "26a1cba0f1e96b710214625d75c1c9d28a6012fc59da4233fbebf1388d290191",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/reference/cli.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/reference/cli.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "c51d138cf5ae67fb93b0023f36d7ebb4184f4b155ca446d25ace84b878939417",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/reference/concurrency.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/reference/concurrency.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "d5d4c9d84995d980846680f7c7e59f3fb34145ac19357663eb18ae500a854b87",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/reference/files.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/reference/files.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "6730f54d3fa336afa71c6a01d8ac81420f5ca839b2c89a6fdfbe3960b07978ec",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/reference/network.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/reference/network.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "7bd42e76d002969b5747627354c1f6356ca7589265317d8361854557b6fad908",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/reference/process.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/reference/process.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "74149396245f03a8c22168a54d3947686d7b09257f4e8b0afc73bd963fdf33db",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/reference/standard.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/reference/standard.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "070b2f0994a0198e7dfb7ac78567d8d8435b100369df48d18f09ba1621971550",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/reference.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/reference.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "0af0b263107c61ad3ee4d3e14e4e82742d3db6ac2643d2978059e2094233e443",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/standard/cancellation.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/standard/cancellation.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "97b081b15c0a41ce487a1f5bdecc494f84c810367991164ea28f8d3775e1c599",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/standard/completion.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/standard/completion.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "eea508b1ee9b05564cf31f42975b49699e760d0be0a9aeda57089f07a40831b8",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/standard/errors-and-results.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/standard/errors-and-results.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "0db917ff7b6fa4ed8cc687caaef2db3ac874c6ba1189e385a38153a0fcd43e87",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/standard/execution.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/standard/execution.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "d39e6f23585531b610e0ba881359f5001aaf939fe2db8a2eb2760229ea62536a",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/standard/resources-and-ownership.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/standard/resources-and-ownership.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "7c598d2785ef3dc4ab3e2ac5c6ccaa6034b00ff3966c7c659250e4b345a76e7a",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/standard/time-and-deadlines.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/standard/time-and-deadlines.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "6476bf2f0712e2ac54ad6cd925284a4b2f30c9a0fb5efcf0fec4192705b8d928",
+      "action": "archive byte-for-byte; no build consumer"
+    },
+    {
+      "existingPath": "src/generated/docs-content/standard.json",
+      "currentPublicRoute": null,
+      "proposedCanonicalPath": "content/archive/generated-docs-content/standard.json",
+      "proposedPublicRoute": null,
+      "publicationStatus": "unpublished",
+      "classification": "obsolete generated artifact",
+      "sha256": "a181794ef5976cc69ed579e7b63e20811623ca78344643854fe839a91cf0dd04",
+      "action": "archive byte-for-byte; no build consumer"
+    }
+  ]
+}

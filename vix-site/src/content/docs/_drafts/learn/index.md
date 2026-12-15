@@ -1,0 +1,7 @@
+# Learn Vix
+
+Learning Vix is a progression from writing normal C++ to constructing programs whose interactions with the system remain understandable. The language is C++20, so familiar expressions, functions, containers, templates and RAII continue to apply. What changes is the vocabulary used to express operations that can fail, be cancelled, run concurrently or depend on operating-system capabilities. Rather than asking beginners to understand an internal runtime before doing useful work, Vix exposes a small collection of concepts that are directly visible at the call site.
+
+Begin with [Getting started](/docs/learn/getting-started) to establish a working toolchain and understand the supported distribution. Then write a [first program](/docs/learn/first-program) using an ordinary `main()` function. The [Programming model](/docs/learn/programming-model) explains why `Result`, `Completion`, `Deadline` and cancellation recur throughout the Domains, while [Working with projects](/docs/learn/working-with-projects) shows how isolated source files become repeatable builds.
+
+This section is the guided route, not a substitute for exact API contracts. If you need to determine whether a successful result can be taken more than once, whether a resource may outlive its provider or how a deadline is measured, consult [Standard](/docs/standard) and [Reference](/docs/reference). The examples here intentionally emphasize the public interface and will be qualified against the Vix 3 toolchain before their output is described as verified.

@@ -1,17 +1,23 @@
 # Getting started
 
-This example creates a text file, reads it back and writes its contents to standard output. It uses the public Files interface in `<vix/files/Files.hpp>`.
+This program creates a file, reads it back and prints its contents. Run it in a new directory so that the path belongs to the example.
 
-You will need a C++20 compiler and a build of Vix that includes Files and Standard. The source-based build below requires CMake 3.23 or later and Ninja.
+## First program
 
-## A first program
-
-Create a directory for the example and save the following program as `main.cpp`.
+Save this as `main.cpp`:
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
-#include <iostream>
+#include <cstdio>
+#include <string_view>
+
+bool report(std::string_view message)
+{
+    return std::fwrite(message.data(), 1, message.size(), stderr) == message.size() &&
+           std::fputc('\n', stderr) != EOF;
+}
 
 int main()
 {
@@ -20,110 +26,74 @@ int main()
     auto path = Path::from_utf8("hello.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
+        report(path.error().message());
         return 1;
     }
 
-    auto written = write_utf8(
-        path.value(), "Hello from Vix!\n", WriteOptions::create_new());
+    auto written = write_utf8(path.value(), "Hello from Vix!", WriteOptions::create_new());
     if (!written)
     {
         if (written.error().identity() == errors::already_exists)
-            std::cerr << "hello.txt already exists\n";
+        {
+            report("hello.txt already exists");
+        }
         else
-            std::cerr << written.error().message() << '\n';
+        {
+            report(written.error().message());
+        }
         return 1;
     }
 
     auto content = read_utf8(path.value(), ReadLimit{1024});
     if (!content)
     {
-        std::cerr << content.error().message() << '\n';
+        report(content.error().message());
         return 1;
     }
 
-    std::cout << content.value();
-    return 0;
+    return vix::print(content.value()) ? 0 : 1;
 }
 ```
 
-`Path::from_utf8()` converts the filename into a `Path`. The conversion validates the path text; it does not check whether the file exists. Because `hello.txt` is a relative path, it is resolved against the working directory when the program accesses the filesystem.
-
-`write_utf8()` takes a path, UTF-8 text and a destination policy. `WriteOptions::create_new()` requires the destination to be new. If it already exists, the operation fails rather than replacing its contents. The example uses this policy so that running it again does not overwrite the file created by the first run.
-
-Once the write succeeds, `read_utf8()` opens the file for reading, reads its contents and validates the UTF-8 encoding. `ReadLimit{1024}` allows up to 1024 bytes of content, including the newline. A larger file results in an error rather than a truncated string. The limit is not a bound on the total memory used by the operation.
-
-## Building the example
-
-The following CMake configuration builds Files directly from a Vix source checkout. Save it as `CMakeLists.txt` beside `main.cpp`.
-
-```cmake
-cmake_minimum_required(VERSION 3.23)
-project(files_example LANGUAGES CXX)
-
-set(VIX_SOURCE_ROOT "" CACHE PATH "Path to the Vix source tree")
-add_subdirectory("${VIX_SOURCE_ROOT}/standard" vix-standard)
-add_subdirectory("${VIX_SOURCE_ROOT}/domains/files" vix-files)
-
-add_executable(files_example main.cpp)
-target_link_libraries(files_example PRIVATE vix::files)
-```
-
-The `vix::files` target supplies the required include directories and the dependency on Standard. It also declares the C++20 requirement.
-
-From the example directory, configure and build the program. Replace `/path/to/vix` with the root of your Vix source checkout (the directory containing `standard/` and `domains/`).
-
-```sh
-cmake -S . -B build -G Ninja -DVIX_SOURCE_ROOT=/path/to/vix
-cmake --build build
-```
-
-This build uses the source tree, not an installed SDK.
-
-## Running the program
-
-On Linux, run the executable from a fresh working directory:
-
-```sh
-mkdir run
-cd run
-../build/files_example
-```
-
-The program prints:
-
-```text
+```console
+$ vix main.cpp
 Hello from Vix!
 ```
 
-The working directory now contains `hello.txt`, a 16-byte file with the same text and a trailing newline. The program exits with status `0`.
+[`Path::from_utf8()`](/docs/reference/files/types/path/from_utf8/) validates the UTF-8 spelling; it does not access the filesystem. The relative path is resolved against the process working directory when an operation uses it. [`WriteOptions::create_new()`](/docs/reference/files/types/writeoptions/create_new/) constructs an exclusive creation policy. [`write_utf8()`](/docs/reference/files/functions/write_utf8/) applies that policy and checks the close result after writing. [`read_utf8()`](/docs/reference/files/functions/read_utf8/) accepts at most 1024 bytes, validates the content and returns a string. The read limit does not bound total process memory.
 
-Run the executable again from the same directory:
+The program uses [`vix::print()`](/docs/standard/input-output/) for stdout and keeps diagnostics on stderr. It checks `print()` because output can fail. `Print.hpp` is unavailable on Android and WASI in the audited Standard headers; applications for those targets must use an available output interface.
 
-```sh
-../build/files_example
+## Run with the native Toolchain
+
+The transcript above uses direct source execution with the installed CLI. It shows program stdout; on an uncached run the Toolchain may also print compilation progress to stderr. The first successful run leaves `hello.txt` containing the 15 UTF-8 bytes of that text. A second run reports `hello.txt already exists` on stderr and exits with status one. It does not replace the file. Use a fresh example directory to repeat the successful creation path.
+
+The native command uses the installed Vix SDK. Its Files library must be present and compatible with the CLI. The source revision documented here and a locally installed SDK can differ; [Platform support](/docs/domains/files/platform-support/) explains that distinction. See the [standalone source workflow](/learn/first-program/) and [project workflow](/learn/first-project/) for other build modes.
+
+## Use Files in a native project
+
+For a project containing the same `main.cpp`, place this verified format-1 manifest beside it as `vix.toml`:
+
+```toml
+format = 1
+
+[project]
+name = "files-intro"
+cxx-standard = "c++20"
+
+[[targets]]
+name = "files-intro"
+kind = "executable"
+sources = ["main.cpp"]
+
+[targets.sdk]
+private = ["Files"]
 ```
 
-This time it writes the following message to standard error and exits with status `1`:
+The `Files` SDK component supplies the Files headers and library with its Standard dependency. Run `vix build` to produce the executable, then `vix run` to build if needed and execute it. The example still uses exclusive creation, so run the project in a directory where `hello.txt` is absent. Tests are declared separately in `vix.toml` and run with [`vix test`](/docs/toolchain/commands/test/); the example above does not declare one. The [manifest reference](/docs/toolchain/manifests/vix-toml/) defines the fields and target relationships.
 
-```text
-hello.txt already exists
-```
+## Handle each result
 
-The original file remains unchanged. This is an expected operational failure, not a compilation error or a crash. To run the creation example again, use another empty working directory.
+Each Files operation in this example returns a [`vix::Result`](/docs/standard/results-errors/). Check it before calling `value()` or `error()`. The comparison with [`errors::already_exists`](/docs/reference/files/errors/already_exists/) is a recovery decision; diagnostic message wording is not a stable identity. A successful write means the bytes were transferred and closing succeeded. It does not establish power-failure durability. If writing fails after creation, a partial file can remain.
 
-## Handling the results
-
-All three operations in the example return a `vix::Result`. Test the result before accessing its value or error. `value()` on a failed result and `error()` on a successful result violate the Result contract and terminate the process.
-
-The example compares `written.error().identity()` with `errors::already_exists` because it wants to handle that condition separately. Use error identities for program decisions and `message()` for diagnostics. The English diagnostic in the example is supplied by the application; it does not depend on the wording of a native error message.
-
-A successful `write_utf8()` means that the data was written and the file was closed successfully. It does not guarantee that the contents will survive a power failure. If writing fails after a new file has been created, that file may remain on disk with incomplete contents. The program does not attempt to remove it automatically.
-
-The example was built and run against the Files and Standard sources on Linux x86-64 with GCC 14.2. Both the initial creation and the existing-destination failure were checked. This does not establish the behavior of every filesystem or target platform.
-
-## Where to go next
-
-[Paths](/docs/domains/files/paths/) explains path construction, conversion and lexical operations. See [Resource ownership](/docs/domains/files/resource-ownership/) for working directly with open files and [Error handling](/docs/domains/files/error-handling/) for the Result contract and error identities.
-
-For larger files, see [Streaming I/O](/docs/domains/files/streaming-io/). For other destination policies, see [Writing files](/docs/domains/files/writing-files/).
+Continue with [Paths](/docs/domains/files/paths/), [Resource ownership](/docs/domains/files/resource-ownership/), [Error handling](/docs/domains/files/error-handling/) and the [Files API reference](/docs/reference/files/).

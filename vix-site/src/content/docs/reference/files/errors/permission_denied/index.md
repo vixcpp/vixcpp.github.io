@@ -1,0 +1,30 @@
+# vix::files::errors::permission_denied
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [Errors](/docs/reference/files/errors/)
+
+Declared in `<vix/files/Errors.hpp>`
+
+```cpp
+inline constexpr auto permission_denied = ErrorIdentity::define<"vix.files">(3);
+```
+
+Access was denied by filesystem permissions.
+
+Domain: `vix.files`. Code: `3`. Compare the full `ErrorIdentity`; native providers may report more specific or fallback identities for the same operation.
+
+Native opening, traversal, metadata and mutation may report this identity. Recheck the application's authority and the target's permissions rather than treating it as absence.
+
+Native translations for this revision are linked below. Other native failures can use an operation-specific fallback identity.
+
+## Source code
+
+- [Errors.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp#L85)
+- [FilesPosix.cpp — Posix translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L45)
+- [FilesPosix.cpp — Posix translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L47)
+- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L43)
+- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L64)
+- [FilesWindows.cpp — Windows translation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L83)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)

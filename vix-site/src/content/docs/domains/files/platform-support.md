@@ -20,7 +20,17 @@ The configuration rejects other systems rather than selecting a fallback provide
 
 The Linux, macOS and Windows branches do not define their own architecture allowlists. This does not mean that every architecture, compiler or ABI has been tested, nor that an official SDK distribution exists for each combination. Consult the [platform documentation](/docs/platforms/) for the supported distribution targets of the Vix release being used.
 
-The CMake target is `vix::files`. It carries the C++20 requirement, public include directories and the dependency on `vix::standard` when used through the source build. The domain installs its public headers and library target; its internal `detail` headers are excluded from the public installation.
+In a Vix source build, the CMake alias is `vix::files`. The installed CMake package exports the target as `vix::vix_files`; these are different target names. Both carry the C++20 requirement, public include directories and the Standard dependency in their respective build contexts. The installed header set excludes the two `detail/` integration headers.
+
+An external CMake project using an installed SDK can request Files explicitly:
+
+```cmake
+find_package(Vix CONFIG REQUIRED COMPONENTS Files)
+add_executable(app main.cpp)
+target_link_libraries(app PRIVATE vix::vix_files)
+```
+
+Configure that external project with the intended SDK prefix in `CMAKE_PREFIX_PATH`. This target and package lookup were checked against the installed Linux development SDK. Native Vix applications use `vix.toml` and `vix build` or `vix run` as shown in [Getting started](/docs/domains/files/getting-started/).
 
 ## Native providers
 
@@ -132,14 +142,14 @@ The following records the evidence from the Files documentation audit of the sup
 
 | Target | Evidence available in this audit |
 | --- | --- |
-| Linux x86-64 | Native builds and functional tests; targeted I/O, resource and error-handling experiments |
+| Linux x86-64 | POSIX library compiled with GCC 13.3; registered Files test and 30 chapter programs passed; targeted copy and removal probe executed |
 | Other Linux architectures | Provider configured; no native execution established here |
 | macOS | Shared provider and Apple-specific timestamp branch inspected; no native execution established here |
 | Windows | Windows provider inspected; no native execution established here |
 | Android | Target checks and public-consumer fixture inspected; no Android device or emulator execution established here |
 | WASI Preview 2 | Target checks and capability fixture inspected; no WASI execution established here |
 
-The common functional test was rerun on Linux x86-64 with GCC 14.2 in a Debug build while preparing this page. The Unicode round-trip program in `tests/public_consumer.cpp` also compiled and exited successfully on that host. Running that program on Linux does not validate the Android toolchain or Windows path conversion.
+The installed native CLI ran all 30 complete chapter programs on Linux, but it reports a different development revision from the source audited here. The common functional test passed against the audited source. The Android public-consumer fixture was inspected but not run on an Android target. Linux execution does not validate Android or Windows behavior.
 
 The domain has outstanding integrity and recursive-removal defects, as well as provider-specific limitations involving native resource handling. Configured target support does not imply that those defects are absent on other systems. Consult [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) and the release's known issues before deploying destructive operations.
 

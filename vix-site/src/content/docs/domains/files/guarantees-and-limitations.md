@@ -157,8 +157,6 @@ See [Platform support](/docs/domains/files/platform-support/) for the configured
 
 ## Validation scope
 
-The functional suite of the audited Files source was run on Linux x86-64 using GCC 14.2. Debug, Release, AddressSanitizer and UndefinedBehaviorSanitizer configurations passed the registered Files test. Additional targeted Linux experiments during the documentation audit covered partial transfers, read limits, resource exhaustion, permission failures, large-file positioning, close-time errors and the integrity defects listed above.
-
-These results apply to the exercised source snapshot and test conditions. Sanitizers do not establish filesystem correctness or prove the absence of data loss. The native Windows, macOS, Android and WASI providers or targets were not executed as part of this audit. Crash durability, exhaustive concurrent behavior and every filesystem configuration were not validated. Consult the release's qualification information independently of this audit when selecting a target.
+For source commit `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`, the POSIX library compiled on Linux x86-64 with GCC 13.3, and its registered Files test passed. All 30 complete chapter programs compiled and ran against that library in isolated directories. A temporary public-API probe reproduced self-copy and hard-link copy data loss, and an incorrect failure for removal of an empty directory. All 30 programs also ran through the installed native CLI, which reports a different development revision from this source commit. Native Windows, macOS, Android and WASI targets, crash durability and exhaustive concurrent behavior remain unverified.
 
 The public headers are the source of the API contracts; the known-defect notes describe where the current implementation falls short. For signatures and type definitions, see the [API reference](/docs/domains/files/api-reference/).

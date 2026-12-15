@@ -1,0 +1,23 @@
+# vix::files::CopyOptions::CopyOptions
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [CopyOptions](/docs/reference/files/types/copyoptions/)
+
+Declared in `<vix/files/Options.hpp>`
+
+```cpp
+CopyOptions() = delete;
+CopyOptions(const CopyOptions &) = default;
+CopyOptions(CopyOptions &&) noexcept = default;
+```
+
+Default construction is deleted. Copy and move construction are defaulted and preserve the `CopyOptions` policy value; constructing or copying an option does not access the filesystem.
+
+## Source code
+
+- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L401)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Copying and renaming](/docs/domains/files/copying-and-renaming/)
+- [`CopyOptions`](/docs/reference/files/types/copyoptions/)

@@ -19,11 +19,12 @@ On Linux, renaming a file over an existing destination can leave a previously op
 The following program illustrates the distinction between a path and an open file. Run it in an empty directory owned by the application. It creates two example files and replaces one of them by renaming the other. Both initial writes use exclusive creation, so an existing file is not overwritten by those writes.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
 #include <array>
 #include <cstddef>
-#include <iostream>
+#include <string_view>
 
 int main()
 {
@@ -32,26 +33,22 @@ int main()
     auto current = Path::from_utf8("current.txt");
     auto replacement = Path::from_utf8("replacement.txt");
     if (!current || !replacement)
-        return 1;
-
-    if (auto result = write_utf8(current.value(), "old",
-                                 WriteOptions::create_new()); !result)
     {
-        std::cerr << result.error().message() << '\n';
-        return 1;
-    }
-    if (auto result = write_utf8(replacement.value(), "new",
-                                 WriteOptions::create_new()); !result)
-    {
-        std::cerr << result.error().message() << '\n';
         return 1;
     }
 
-    auto opened = open(current.value(),
-                       OpenOptions::existing(FileAccess::read));
+    if (auto result = write_utf8(current.value(), "old", WriteOptions::create_new()); !result)
+    {
+        return 1;
+    }
+    if (auto result = write_utf8(replacement.value(), "new", WriteOptions::create_new()); !result)
+    {
+        return 1;
+    }
+
+    auto opened = open(current.value(), OpenOptions::existing(FileAccess::read));
     if (!opened)
     {
-        std::cerr << opened.error().message() << '\n';
         return 1;
     }
     auto previous = opened.take();
@@ -59,14 +56,12 @@ int main()
     auto renamed = rename_replace(replacement.value(), current.value());
     if (!renamed)
     {
-        std::cerr << renamed.error().message() << '\n';
         return 1;
     }
 
     auto latest = read_utf8(current.value(), ReadLimit{64});
     if (!latest)
     {
-        std::cerr << latest.error().message() << '\n';
         return 1;
     }
 
@@ -74,32 +69,29 @@ int main()
     auto count = previous.read_some(buffer);
     if (!count)
     {
-        std::cerr << count.error().message() << '\n';
         return 1;
     }
     if (count.value() != 3)
     {
-        std::cerr << "Unexpected read length\n";
         return 1;
     }
     if (auto closed = previous.close(); !closed)
     {
-        std::cerr << closed.error().message() << '\n';
         return 1;
     }
 
-    std::cout << "Current path: " << latest.value() << '\n';
-    std::cout << "Previously opened file: ";
-    std::cout.write(reinterpret_cast<const char*>(buffer.data()),
-                    static_cast<std::streamsize>(count.value()));
-    std::cout << '\n';
-    return 0;
+    if (!vix::print("Current path:", latest.value()))
+    {
+        return 1;
+    }
+    auto previous_text =
+        std::string_view(reinterpret_cast<const char *>(buffer.data()), count.value());
+    return vix::print("Previously opened file:", previous_text) ? 0 : 1;
 }
 ```
 
-On Linux, under the stated conditions, the output is:
-
-```text
+```console
+$ vix main.cpp
 Current path: new
 Previously opened file: old
 ```
@@ -147,11 +139,11 @@ When the intended policy is to create a file only if the name is unused, express
 The following program uses two independent threads to request exclusive creation of `claim.txt`. Each thread has its own operation result; the main thread examines their outcomes only after both threads have joined. Run in an empty application-controlled directory, with no unrelated writers or removers. The example checks native creation behavior, not a distributed locking protocol.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
 #include <array>
 #include <barrier>
-#include <iostream>
 #include <string_view>
 #include <thread>
 
@@ -161,23 +153,33 @@ int main()
 
     auto path = Path::from_utf8("claim.txt");
     if (!path)
+    {
         return 1;
+    }
 
-    const auto& target = path.value();
+    const auto &target = path.value();
     const std::array<std::string_view, 2> contents{"first", "second"};
-    enum class Outcome { created, already_present, failed };
+    enum class Outcome
+    {
+        created,
+        already_present,
+        failed
+    };
     std::array<Outcome, 2> outcomes{Outcome::failed, Outcome::failed};
     std::barrier start{2};
 
     auto create = [&](std::size_t index)
     {
         start.arrive_and_wait();
-        auto result = write_utf8(target, contents[index],
-                                 WriteOptions::create_new());
+        auto result = write_utf8(target, contents[index], WriteOptions::create_new());
         if (result)
+        {
             outcomes[index] = Outcome::created;
+        }
         else if (result.error().identity() == errors::already_exists)
+        {
             outcomes[index] = Outcome::already_present;
+        }
     };
 
     std::thread first(create, 0);
@@ -185,29 +187,31 @@ int main()
     first.join();
     second.join();
 
-    const bool first_won = outcomes[0] == Outcome::created &&
-                           outcomes[1] == Outcome::already_present;
-    const bool second_won = outcomes[1] == Outcome::created &&
-                            outcomes[0] == Outcome::already_present;
+    const bool first_won =
+        outcomes[0] == Outcome::created && outcomes[1] == Outcome::already_present;
+    const bool second_won =
+        outcomes[1] == Outcome::created && outcomes[0] == Outcome::already_present;
     if (!first_won && !second_won)
     {
-        std::cerr << "Unexpected creation outcomes\n";
         return 1;
     }
 
     auto stored = read_utf8(target, ReadLimit{64});
     if (!stored || stored.value() != contents[first_won ? 0 : 1])
     {
-        std::cerr << "Unexpected stored content\n";
         return 1;
     }
 
-    std::cout << "One creation succeeded; the other was rejected.\n";
-    return 0;
+    return vix::print("One creation succeeded; the other was rejected.") ? 0 : 1;
 }
 ```
 
-Either thread may succeed; there is no ordering guarantee. The program leaves the winning file in the working directory. Building this example requires C++20 thread support and the platform's threading configuration in addition to Files (for example, `Threads::Threads` in CMake).
+```console
+$ vix main.cpp
+One creation succeeded; the other was rejected.
+```
+
+Either thread may succeed; there is no ordering guarantee. The program leaves the winning file in the working directory. Run it with `vix main.cpp` on a host with C++20 thread support. An external build must also configure the platform's threading requirements.
 
 Exclusive creation protects the decision to create a new name under the applicable native filesystem semantics. It does not make writing the contents transactional. If the winning writer encounters a later write or close failure, the new file may remain empty or partially written. Nor does creation prevent an independent process from opening or removing the file afterwards. This is not a general-purpose lock file recipe.
 

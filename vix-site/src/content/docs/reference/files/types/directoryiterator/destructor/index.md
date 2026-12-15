@@ -1,0 +1,29 @@
+# vix::files::DirectoryIterator::~DirectoryIterator
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [DirectoryIterator](/docs/reference/files/types/directoryiterator/)
+
+Declared in `<vix/files/DirectoryIterator.hpp>`
+
+```cpp
+~DirectoryIterator();
+```
+
+Destroys the iterator and releases its resources.
+
+Any remaining open directory traversal is closed during destruction.
+
+Destructor-based cleanup does not report operational closing errors.
+
+Use close() explicitly when such errors matter.
+
+## Source code
+
+- [DirectoryIterator.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L187)
+- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L374)
+- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L432)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Directories](/docs/domains/files/directories/)
+- [`DirectoryIterator`](/docs/reference/files/types/directoryiterator/)

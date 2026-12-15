@@ -36,13 +36,13 @@ The disposition specifies what to do with the destination at the time of opening
 
 | Factory | Missing file | Existing file | Access |
 | --- | --- | --- | --- |
-| `existing(access)` | Fail | Open without truncating | Caller-selected |
-| `open_or_create(access)` | Create | Open without truncating | Caller-selected |
-| `create_new(access)` | Create | Fail | Caller-selected |
-| `truncate_existing()` | Fail | Truncate | Write only |
-| `create_or_truncate()` | Create | Truncate | Write only |
-| `append_existing()` | Fail | Open for appending | Write only |
-| `append_or_create()` | Create | Open for appending | Write only |
+| [`existing(access)`](/docs/reference/files/types/openoptions/existing/) | Fail | Open without truncating | Caller-selected |
+| [`open_or_create(access)`](/docs/reference/files/types/openoptions/open_or_create/) | Create | Open without truncating | Caller-selected |
+| [`create_new(access)`](/docs/reference/files/types/openoptions/create_new/) | Create | Fail | Caller-selected |
+| [`truncate_existing()`](/docs/reference/files/types/openoptions/truncate_existing/) | Fail | Truncate | Write only |
+| [`create_or_truncate()`](/docs/reference/files/types/openoptions/create_or_truncate/) | Create | Truncate | Write only |
+| [`append_existing()`](/docs/reference/files/types/openoptions/append_existing/) | Fail | Open for appending | Write only |
+| [`append_or_create()`](/docs/reference/files/types/openoptions/append_or_create/) | Create | Open for appending | Write only |
 
 The first three factories take a `FileAccess` argument. The remaining four select `FileAccess::write` themselves. There is no public factory combining append or truncation with `FileAccess::read_write`.
 
@@ -75,7 +75,7 @@ The following program creates an empty `notes.txt` in its working directory and 
 ```cpp
 #include <vix/files/Files.hpp>
 
-#include <iostream>
+#include <cstdio>
 
 int main()
 {
@@ -84,7 +84,6 @@ int main()
     auto path = Path::from_utf8("notes.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
@@ -92,9 +91,9 @@ int main()
     if (!opened)
     {
         if (opened.error().identity() == errors::already_exists)
-            std::cerr << "notes.txt already exists\n";
-        else
-            std::cerr << opened.error().message() << '\n';
+        {
+            std::fputs("notes.txt already exists\n", stderr);
+        }
         return 1;
     }
 
@@ -102,10 +101,14 @@ int main()
     auto closed = file.close();
     if (!closed)
     {
-        std::cerr << closed.error().message() << '\n';
         return 1;
     }
+    return 0;
 }
+```
+
+```console
+$ vix main.cpp
 ```
 
 The first execution in an empty directory exits with status `0` and creates a zero-length file. A second execution reports `notes.txt already exists` and exits with status `1`, without truncating that file. The message is supplied by the program, not by the native error translator.
@@ -131,7 +134,6 @@ The following program appends a short entry to `events.log`. It loops over the r
 ```cpp
 #include <vix/files/Files.hpp>
 
-#include <iostream>
 #include <span>
 #include <string_view>
 
@@ -142,14 +144,12 @@ int main()
     auto path = Path::from_utf8("events.log");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto opened = open(path.value(), OpenOptions::append_or_create());
     if (!opened)
     {
-        std::cerr << opened.error().message() << '\n';
         return 1;
     }
 
@@ -162,7 +162,6 @@ int main()
         auto written = file.write_some(remaining);
         if (!written)
         {
-            std::cerr << written.error().message() << '\n';
             return 1;
         }
         remaining = remaining.subspan(written.value());
@@ -171,10 +170,14 @@ int main()
     auto closed = file.close();
     if (!closed)
     {
-        std::cerr << closed.error().message() << '\n';
         return 1;
     }
+    return 0;
 }
+```
+
+```console
+$ vix main.cpp
 ```
 
 Running the program twice in a fresh directory produces the following contents:
@@ -208,6 +211,6 @@ An error does not imply that the filesystem was unchanged. Creation or truncatio
 
 When opening succeeds, the returned `File` owns the native descriptor. Move the value out of the result with `take()` when transferring ownership, or use `value()` to access it through the result. Destroying the owner releases the descriptor; call `close()` explicitly when its result matters.
 
-The examples and the existing/missing-file disposition matrix were checked on Linux x86-64 with GCC 14.2 using the Files and Standard sources. Windows behavior described here comes from source inspection, not execution on Windows. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
+The disposition matrix follows the audited headers and provider branches. Both complete programs on this page compiled and ran on Linux x86-64 against the documented source revision. Windows behavior described here comes from source inspection, not native execution. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
 
 See also [Reading files](/docs/domains/files/reading-files/), [Streaming I/O](/docs/domains/files/streaming-io/), [File positioning](/docs/domains/files/file-positioning/) and [Error handling](/docs/domains/files/error-handling/).

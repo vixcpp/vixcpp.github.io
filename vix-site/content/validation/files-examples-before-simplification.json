@@ -1,0 +1,854 @@
+{
+  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "compiler": "g++",
+  "nativeCliVersion": "vix 3.0.0-dev.127227c",
+  "records": [
+    {
+      "page": "concurrency-and-consistency",
+      "block": 1,
+      "sha256": "86279248d137654f8ee50c6d66560d26ac271487f90590dc10ce424df62bd862",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Current path: new\nPreviously opened file: old\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "current.txt"
+      ],
+      "fileBytesHex": {
+        "current.txt": "6e6577"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Current path: new\nPreviously opened file: old\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.82s\n",
+      "nativeFilesAfterRun": [
+        "current.txt"
+      ]
+    },
+    {
+      "page": "concurrency-and-consistency",
+      "block": 2,
+      "sha256": "b1a1974c517cd4569159580a31dad3a7fd369888ec6d32460870faccd455b27b",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "One creation succeeded; the other was rejected.\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "claim.txt"
+      ],
+      "fileBytesHex": {
+        "claim.txt": "6669727374"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "One creation succeeded; the other was rejected.\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.16s\n",
+      "nativeFilesAfterRun": [
+        "claim.txt"
+      ]
+    },
+    {
+      "page": "copying-and-renaming",
+      "block": 1,
+      "sha256": "df9b0a4c7c477386bf32e15d87a1af4af9a118d57886180749947f020e7d451c",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "copying-and-renaming",
+      "block": 2,
+      "sha256": "369c5b20c72c40b18f4e01d50aa6707ba840eca59e16e197d034e1ff2c3a0c2f",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Copied 4 bytes\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "backup.bin",
+        "source.bin"
+      ],
+      "fileBytesHex": {
+        "source.bin": "4100ff42",
+        "backup.bin": "4100ff42"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Copied 4 bytes\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.87s\n",
+      "nativeFilesAfterRun": [
+        "backup.bin",
+        "source.bin"
+      ]
+    },
+    {
+      "page": "copying-and-renaming",
+      "block": 3,
+      "sha256": "e10d1933540b835a96c802f1a738e95686b83477dca949e98de34bb1ccfda08f",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Report ready\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "report.txt"
+      ],
+      "fileBytesHex": {
+        "report.txt": "5265706f72742072656164790a"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Report ready\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.58s\n",
+      "nativeFilesAfterRun": [
+        "report.txt"
+      ]
+    },
+    {
+      "page": "directories",
+      "block": 1,
+      "sha256": "1ea6717189f7ff2bab330b03b6d289d71a58f6c3da54ce3e682ea1c89047c6d7",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "directories",
+      "block": 2,
+      "sha256": "01c70905806f625b88369fe3c64817e2ffb562c7fda56563a19eded6cf4e4033",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "output/build/objects\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [
+        "output",
+        "output/build",
+        "output/build/objects"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "output/build/objects\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.80s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "directories",
+      "block": 3,
+      "sha256": "3cfafcfb50e1a22d37fd1983c88ca7265e10150fd638bb50125ef4fc9dbc10ca",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "directories",
+      "block": 4,
+      "sha256": "925d7574513f5ae5515c7f33402455d8d04dad01c50daed0f591d151a940e91e",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "",
+      "nativeStderr": "Compiling main...\nCompiling main 1.83s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "directories",
+      "block": 5,
+      "sha256": "0ebebb83d4374b1d752ce75db7a07b00ec871f23d961dd0b2e34dc05928eba82",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "error-handling",
+      "block": 1,
+      "sha256": "97e6c1d6524cb34a72eec461dc1a289c8372b17e2d7a95de446ca47ee135a692",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Not found\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Not found\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.83s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "error-handling",
+      "block": 2,
+      "sha256": "22980590cc2e52b892e4a20fff448b88b283390bc098fee3c5da86c062d8db1c",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "mode=default\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "mode=default\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.95s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "error-handling",
+      "block": 3,
+      "sha256": "b7dbadffb535826d6843207413f348aed9b3c7f5a1466c2e393dec4383c4ced7",
+      "kind": "compilable-function",
+      "directCompileExit": 0,
+      "compilerDiagnostic": ""
+    },
+    {
+      "page": "file-positioning",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "file-positioning",
+      "block": 2,
+      "sha256": "bcb74bd36d4474fe1a787a2268bfb8bd46973598028aa32d146a7b243a008c5f",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "file-positioning",
+      "block": 3,
+      "sha256": "475a3fcfe350ab737d6516fb75ebc37403dc2f64373acc545e729828dc6661a3",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Field offset: 4\nField: END!\nFinal position: 8\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "record.bin"
+      ],
+      "fileBytesHex": {
+        "record.bin": "44415441454e4421"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Field offset: 4\nField: END!\nFinal position: 8\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.82s\n",
+      "nativeFilesAfterRun": [
+        "record.bin"
+      ]
+    },
+    {
+      "page": "file-positioning",
+      "block": 4,
+      "sha256": "e971d9d8f776d37b6ce5f43c54d6c7fe2c03189a2732c133505ff1aaa1edfa1f",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "AxyDE\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "position-example.bin"
+      ],
+      "fileBytesHex": {
+        "position-example.bin": "4178794445"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "AxyDE\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.04s\n",
+      "nativeFilesAfterRun": [
+        "position-example.bin"
+      ]
+    },
+    {
+      "page": "getting-started",
+      "block": 1,
+      "sha256": "2643c2bbdd1cc742d792682bb803b04e0fe319be6372cfb8337e15b44dca3ea4",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Hello from Vix!\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "hello.txt"
+      ],
+      "fileBytesHex": {
+        "hello.txt": "48656c6c6f2066726f6d2056697821"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Hello from Vix!\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.83s\n",
+      "nativeFilesAfterRun": [
+        "hello.txt"
+      ]
+    },
+    {
+      "page": "memory-and-performance",
+      "block": 1,
+      "sha256": "9f685eca73312a972d99fc4d34b27c2862d7713cdea0385c64ac1d0cfae9123d",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "3 bytes\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "414243"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "3 bytes\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.10s\n",
+      "nativeFilesAfterRun": [
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "metadata",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "metadata",
+      "block": 2,
+      "sha256": "caace20c9d7aefca6b32dd8ad4e192e3772ff3eaa9b755426d96491e84b3bc77",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "metadata",
+      "block": 3,
+      "sha256": "c4a6691b02aac8292133d57c67d1e5b1f04a488e0de039d7452195c40e77c39b",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "metadata",
+      "block": 4,
+      "sha256": "aa858567e8558fe6180d6680ae9547facbb267ff163e49d49a0cd57681b31ae2",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Type: regular file\nSize: 3 bytes\nModified (Unix ns): 1797307355044397150\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "616263"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Type: regular file\nSize: 3 bytes\nModified (Unix ns): 1797307356502200786\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.62s\n",
+      "nativeFilesAfterRun": [
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "metadata",
+      "block": 5,
+      "sha256": "4123ffebf692a0aa0b896bdb8ed88d24f89e70c30ea17331efc176210050d5a5",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Source has no later modification time\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "other.txt",
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "616263",
+        "other.txt": "646566"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Source has no later modification time\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.65s\n",
+      "nativeFilesAfterRun": [
+        "other.txt",
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "metadata",
+      "block": 6,
+      "sha256": "31ed23d36f9b61360a0bcd5fb8a2bfb98504b9530c762789c129a1a7ad7a6fd2",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "opening-files",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "opening-files",
+      "block": 2,
+      "sha256": "336bc6cfac899ac368bd336add6368df98572c41f92a7563f3f35472e26cad5d",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "opening-files",
+      "block": 3,
+      "sha256": "c49ac72bb4fb1106cadafdc902da5cec2a3511988c56f69c11798df97030cd7d",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "opening-files",
+      "block": 4,
+      "sha256": "36301a0c26277a8937ac346a4f491b82e39582a7b0f1b15d0fce3cbb51387a72",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "",
+      "stderr": "",
+      "filesAfterRun": [
+        "notes.txt"
+      ],
+      "fileBytesHex": {
+        "notes.txt": ""
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "",
+      "nativeStderr": "Compiling main...\nCompiling main 1.72s\n",
+      "nativeFilesAfterRun": [
+        "notes.txt"
+      ]
+    },
+    {
+      "page": "opening-files",
+      "block": 5,
+      "sha256": "134f10ebbc10833d14e2405199f80c9607e0baf2f7b5f5d9299ab6a3e4d6448e",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "",
+      "stderr": "",
+      "filesAfterRun": [
+        "events.log"
+      ],
+      "fileBytesHex": {
+        "events.log": "737461727465640a"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "",
+      "nativeStderr": "Compiling main...\nCompiling main 1.79s\n",
+      "nativeFilesAfterRun": [
+        "events.log"
+      ]
+    },
+    {
+      "page": "paths",
+      "block": 1,
+      "sha256": "fb520c463c78f276010226e08c5c5c76b0c2190852c23c33b0edf2e7d67e9b85",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "paths",
+      "block": 2,
+      "sha256": "fa556d85c9292406e2283732e04b950d2933ea44058ef8ea7d8878765a78ee2a",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Path: reports/annual.tar.gz\nParent: reports\nFilename: annual.tar.gz\nExtension: .gz\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Path: reports/annual.tar.gz\nParent: reports\nFilename: annual.tar.gz\nExtension: .gz\n",
+      "nativeStderr": "Compiling main...\nCompiling main 0.87s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "paths",
+      "block": 3,
+      "sha256": "563fe0841a308de46d2de5b9b054de795d7096a24dd630dae02567da9de366ad",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "data/./cache/../config.json\ndata/config.json\nfalse\ntrue\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "data/./cache/../config.json\ndata/config.json\nfalse\ntrue\n",
+      "nativeStderr": "Compiling main...\nCompiling main 0.90s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "paths",
+      "block": 4,
+      "sha256": "abd75f7ed559dff07c3fd60b527beaea567207dee9eecc6a37cfea0946df55b1",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "",
+      "nativeStderr": "Compiling main...\nCompiling main 1.79s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "reading-files",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "reading-files",
+      "block": 2,
+      "sha256": "2bfe7998151da2b85c4f8e68c8385a6f825e7f17ef2421c32ac89fd97291c676",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "reading-files",
+      "block": 3,
+      "sha256": "bad09a16ca867b3ce640d2b294e5789ca80522e732505ce0ed1ba61e51ad2bac",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "3 bytes\n41 42 43\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "414243"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "3 bytes\n41 42 43\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.75s\n",
+      "nativeFilesAfterRun": [
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "reading-files",
+      "block": 4,
+      "sha256": "1e776139a9cdb7a918b035f722ce0100e84a0384b20e57db028980415cd04128",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "ABC",
+      "stderr": "",
+      "filesAfterRun": [
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "414243"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "ABC",
+      "nativeStderr": "Compiling main...\nCompiling main 1.64s\n",
+      "nativeFilesAfterRun": [
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "reading-files",
+      "block": 5,
+      "sha256": "194aee6c389d84b9b54b3fcca7693eb0e4546210a333c2752c1d8c0b6c5c6db1",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "reading-files",
+      "block": 6,
+      "sha256": "be35a869423d825d2b3dfc3f04261b8015f9d58783d2fcbeb0f506d8fb38a40e",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "removing",
+      "block": 1,
+      "sha256": "ec2d5b0df5a1e401e336cacc0290bc69c5946cd4bf83393c442f02246d7813f6",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "removing",
+      "block": 2,
+      "sha256": "0dfa6df402263ace07e0ee853471a29c5b31edc34114e6ccf569f17047d08cf2",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "File and directory removed\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "File and directory removed\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.82s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "removing",
+      "block": 3,
+      "sha256": "34179c0c6a7442731f07dad59f112d6d4fdde00b5015d1cbdeb1bd555d09ab70",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "No removal required\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "No removal required\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.76s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "resource-ownership",
+      "block": 1,
+      "sha256": "4e41343a5746c79774a57ed627833a35fbb232461d66d468830aec953fd54427",
+      "kind": "compilable-function",
+      "directCompileExit": 0,
+      "compilerDiagnostic": ""
+    },
+    {
+      "page": "resource-ownership",
+      "block": 2,
+      "sha256": "108d8a34c4ee3e513124461855adde1818d4adb2fa3e24520bb69e81eb8db97f",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Open result succeeded: true\nOriginal owner open: false\nNew owner open: true\nBytes read: 3\nNew owner open after close: false\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "414243"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Open result succeeded: true\nOriginal owner open: false\nNew owner open: true\nBytes read: 3\nNew owner open after close: false\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.83s\n",
+      "nativeFilesAfterRun": [
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "resource-ownership",
+      "block": 3,
+      "sha256": "46bd188e929723256ed05bb0dddc8ace701815ad4dbe9c3319c8297b39acdf2e",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Entries: 0\nOriginal owner open: false\nOpen at end: true\nOpen after close: false\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Entries: 0\nOriginal owner open: false\nOpen at end: true\nOpen after close: false\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.75s\n",
+      "nativeFilesAfterRun": []
+    },
+    {
+      "page": "security",
+      "block": 1,
+      "sha256": "74fcbd8f8f700ed6c19c3acc993c0c28f4a491f1102940a84efacd4207791b13",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Overview",
+      "stderr": "",
+      "filesAfterRun": [
+        "overview.txt"
+      ],
+      "fileBytesHex": {
+        "overview.txt": "4f76657276696577"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Overview",
+      "nativeStderr": "Compiling main...\nCompiling main 1.61s\n",
+      "nativeFilesAfterRun": [
+        "overview.txt"
+      ]
+    },
+    {
+      "page": "streaming-io",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "streaming-io",
+      "block": 2,
+      "sha256": "30b90662bff2b8095be8d651cb228d7c143059b08771d3906034eb0bcb68e3d5",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "streaming-io",
+      "block": 3,
+      "sha256": "c0ac1a5122df1503ea5102172ef5d89ff463146ec9f0be997a50db7b5e85c1fb",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Newline bytes: 2\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.txt"
+      ],
+      "fileBytesHex": {
+        "input.txt": "6f6e650a74776f0a"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Newline bytes: 2\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.92s\n",
+      "nativeFilesAfterRun": [
+        "input.txt"
+      ]
+    },
+    {
+      "page": "streaming-io",
+      "block": 4,
+      "sha256": "c89ce32a00148a9c57abe77299ddf0db886691b810a910aabcb6544b611ae151",
+      "kind": "compilable-function",
+      "directCompileExit": 0,
+      "compilerDiagnostic": ""
+    },
+    {
+      "page": "streaming-io",
+      "block": 5,
+      "sha256": "3b9b63299457d8670352ca72eb1494a79c1008dd308a26b74947575d87d91adb",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Transfer complete\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.bin",
+        "output.bin"
+      ],
+      "fileBytesHex": {
+        "output.bin": "4100ff42",
+        "input.bin": "4100ff42"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Transfer complete\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.92s\n",
+      "nativeFilesAfterRun": [
+        "input.bin",
+        "output.bin"
+      ]
+    },
+    {
+      "page": "writing-files",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "writing-files",
+      "block": 2,
+      "sha256": "b0837325cc968d048c734c4a08d714f443ad5fb8b5db1e0c2c87ffcf7a0121c7",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "writing-files",
+      "block": 3,
+      "sha256": "0b80c7e13b3e42c4d72dfcdbe39b0b45ce8bb8c9520996dc2fa5e92fd0a7e1fc",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Wrote 4 bytes\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "sample.bin"
+      ],
+      "fileBytesHex": {
+        "sample.bin": "4100ff42"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Wrote 4 bytes\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.90s\n",
+      "nativeFilesAfterRun": [
+        "sample.bin"
+      ]
+    },
+    {
+      "page": "writing-files",
+      "block": 4,
+      "sha256": "0482f9b1798472d47dc0d02203c7d927121401d26bf7ef50db2ec1a4693f6d85",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Settings written\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "settings.txt"
+      ],
+      "fileBytesHex": {
+        "settings.txt": "6d6f64653d6c6f63616c0a726574726965733d330a"
+      },
+      "directoriesAfterRun": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Settings written\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.76s\n",
+      "nativeFilesAfterRun": [
+        "settings.txt"
+      ]
+    },
+    {
+      "page": "writing-files",
+      "block": 5,
+      "sha256": "d512e713d6846fb9d6250b8b773d053b7bd52ba67c43c14821bf35d924214d2e",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "writing-files",
+      "block": 6,
+      "sha256": "607eac137d165d2756112cf06af38c43753f6bba6c8a09118b1e0e9a677b5c72",
+      "kind": "declaration-only"
+    }
+  ]
+}

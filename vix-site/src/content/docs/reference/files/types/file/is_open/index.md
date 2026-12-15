@@ -1,0 +1,26 @@
+# vix::files::File::is_open
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [File](/docs/reference/files/types/file/)
+
+Declared in `<vix/files/File.hpp>`
+
+```cpp
+[[nodiscard]] bool is_open() const noexcept;
+```
+
+Checks whether the file is open.
+
+true if this object owns an open descriptor, false otherwise.
+
+Returns false after a successful or failed close attempt that releases ownership of the descriptor, or after ownership has been moved away.
+
+## Source code
+
+- [File.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp#L194)
+- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L250)
+- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L283)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Resource ownership](/docs/domains/files/resource-ownership/)

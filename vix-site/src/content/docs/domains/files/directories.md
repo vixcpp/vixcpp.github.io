@@ -25,29 +25,26 @@ Use `create_directories()` when the requirement is that a directory hierarchy ex
 
 These outcomes assume the filesystem permits the required operations and the paths are not being modified concurrently. An empty path is explicitly rejected by `create_directories()` with `errors::invalid_path`.
 
-The following program creates a directory for generated output and a hierarchy beneath it. Run it in an empty working directory. A second invocation fails at the first creation because `output` already exists; it does not remove or overwrite anything in that directory.
+The following program creates a directory and a hierarchy beneath it. Run it in an empty working directory. A second invocation fails at the first creation because `example` already exists.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
 
 int main()
 {
     using namespace vix::files;
 
-    auto root = Path::from_utf8("output");
-    auto relative = Path::from_utf8("build/objects");
+    auto root = Path::from_utf8("example");
+    auto relative = Path::from_utf8("child/grandchild");
     if (!root || !relative)
     {
-        std::cerr << "Invalid output path\n";
         return 1;
     }
 
     auto created = create_directory(root.value());
     if (!created)
     {
-        std::cerr << created.error().message() << '\n';
         return 1;
     }
 
@@ -55,22 +52,19 @@ int main()
     auto prepared = create_directories(objects);
     if (!prepared)
     {
-        std::cerr << prepared.error().message() << '\n';
         return 1;
     }
 
-    std::cout << objects.display() << '\n';
-    return 0;
+    return vix::print(objects.display()) ? 0 : 1;
 }
 ```
 
-On Linux, the program prints:
-
-```text
-output/build/objects
+```console
+$ vix main.cpp
+example/child/grandchild
 ```
 
-If the application needs to reuse the output directory on later invocations, it can use `create_directories()` for the complete hierarchy instead. There is no need to call `exists()` before doing so. Checking for existence separately does not reserve a path and introduces another observation that may already be outdated by the time creation is attempted.
+To accept an existing hierarchy on later invocations, use `create_directories()` for the complete path. There is no need to call `exists()` first. An existence check does not reserve a path.
 
 ### Permissions and partial creation
 
@@ -102,34 +96,24 @@ There are three possible outcomes of a call to `next()`:
 
 Check the `Result` before examining the optional. An empty directory is a normal case, not a failure. It produces a successful end-of-directory result on the first call to `next()`.
 
-The following program lists the entries in a directory supplied on the command line. It prints the path and type hint of each entry without opening the entries themselves.
+The following program lists the entries in an `entries` directory. It prints each path and type hint without opening the entry itself.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
-#include <iostream>
-
-int main(int argc, char *argv[])
+int main()
 {
     using namespace vix::files;
-
-    if (argc != 2)
-    {
-        std::cerr << "Usage: list-directory <path>\n";
-        return 1;
-    }
-
-    auto path = Path::from_utf8(argv[1]);
+    auto path = Path::from_utf8("entries");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto opened = iterate(path.value());
     if (!opened)
     {
-        std::cerr << opened.error().message() << '\n';
         return 1;
     }
 
@@ -139,31 +123,43 @@ int main(int argc, char *argv[])
         auto result = directory.next();
         if (!result)
         {
-            std::cerr << result.error().message() << '\n';
             return 1;
         }
 
         auto entry = result.take();
         if (!entry)
+        {
             break;
+        }
 
         const char *kind = "unknown";
         switch (entry->type_hint())
         {
-        case DirectoryEntryTypeHint::regular:   kind = "file"; break;
-        case DirectoryEntryTypeHint::directory: kind = "directory"; break;
-        case DirectoryEntryTypeHint::symlink:   kind = "symlink"; break;
-        case DirectoryEntryTypeHint::other:     kind = "other"; break;
-        case DirectoryEntryTypeHint::unknown:   break;
+        case DirectoryEntryTypeHint::regular:
+            kind = "file";
+            break;
+        case DirectoryEntryTypeHint::directory:
+            kind = "directory";
+            break;
+        case DirectoryEntryTypeHint::symlink:
+            kind = "symlink";
+            break;
+        case DirectoryEntryTypeHint::other:
+            kind = "other";
+            break;
+        case DirectoryEntryTypeHint::unknown:
+            break;
         }
 
-        std::cout << kind << '\t' << entry->path().display() << '\n';
+        if (!vix::print(kind, entry->path().display()))
+        {
+            return 1;
+        }
     }
 
     auto closed = directory.close();
     if (!closed)
     {
-        std::cerr << closed.error().message() << '\n';
         return 1;
     }
 
@@ -171,14 +167,14 @@ int main(int argc, char *argv[])
 }
 ```
 
-For a directory named `documents` containing a regular file `notes.txt` and a subdirectory `archive`, one possible output on Linux is:
-
-```text
-file    documents/notes.txt
-directory       documents/archive
+```console
+$ mkdir entries
+$ printf sample > entries/notes.txt
+$ vix main.cpp
+file entries/notes.txt
 ```
 
-The actual separator between the type and path is a tab. The entry order is not guaranteed, and the type hints depend on the native filesystem. The program does not enumerate the contents of `archive`.
+`vix::print()` separates the type and path with one space. With several entries, order is not guaranteed, and type hints depend on the native filesystem. The program does not descend into subdirectories.
 
 ## Directory entries
 

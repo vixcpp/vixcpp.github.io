@@ -2,6 +2,8 @@
 
 The Files domain provides synchronous operations for working with files and directories. It covers path manipulation, binary and UTF-8 I/O, file positioning, metadata inspection, directory creation and traversal, copying, renaming, and removal.
 
+This chapter documents the `3.0.0-dev` source at commit [`1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files). The website's release inventory describes Vix 3.0.0 from an earlier source commit. Check the installed SDK revision when using these declarations with a release archive.
+
 The public interface is available in the `vix::files` namespace through `<vix/files/Files.hpp>`. Files requires C++20 and depends on Vix Standard. It does not require the other Vix domains.
 
 ## Paths and open files

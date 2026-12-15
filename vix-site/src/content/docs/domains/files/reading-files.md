@@ -22,63 +22,38 @@ Both functions open an existing file for reading, manage the lifetime of the ope
 
 `read_all()` returns a `std::vector<std::byte>` containing the bytes read from the file. It does not interpret their encoding or assume that the contents represent text. Use it for binary formats, images, serialized data or other inputs where the original byte representation matters.
 
-The following program reads a file of at most 1 MiB and prints its first 16 bytes in hexadecimal, or fewer if the file is smaller. It takes the filename as a command-line argument and does not modify the file.
+The following program reads `input.bin` and reports its byte count. It does not interpret or modify the bytes.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
-#include <algorithm>
-#include <cstddef>
-#include <iomanip>
-#include <iostream>
-
-int main(int argc, char* argv[])
+int main()
 {
     using namespace vix::files;
-
-    if (argc != 2)
-    {
-        std::cerr << "Usage: read_binary <file>\n";
-        return 1;
-    }
-
-    auto path = Path::from_utf8(argv[1]);
+    auto path = Path::from_utf8("input.bin");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto result = read_all(path.value(), ReadLimit{1024 * 1024});
     if (!result)
     {
-        std::cerr << result.error().message() << '\n';
         return 1;
     }
 
-    const auto& bytes = result.value();
-    std::cout << bytes.size() << " bytes\n";
-
-    const auto count = std::min<std::size_t>(bytes.size(), 16);
-    for (std::size_t i = 0; i < count; ++i)
-    {
-        if (i != 0)
-            std::cout << ' ';
-        std::cout << std::hex << std::setfill('0') << std::setw(2)
-                  << std::to_integer<unsigned int>(bytes[i]);
-    }
-    std::cout << '\n';
+    return vix::print(result.value().size(), "bytes") ? 0 : 1;
 }
 ```
 
-Save the program as `main.cpp` and build it using the source-based CMake configuration in [Getting started](/docs/domains/files/getting-started/). For example, a file containing the four bytes `41 00 ff 42` produces the following output:
-
-```text
+```console
+$ printf '\101\000\377\102' > input.bin
+$ vix main.cpp
 4 bytes
-41 00 ff 42
 ```
 
-The zero byte and the byte `ff` are ordinary binary data. Neither causes the read to fail. The program loads the entire file before printing the prefix; if only a prefix is needed, opening a `File` and reading into a small buffer avoids that allocation.
+An input containing the four bytes `41 00 ff 42` reports four bytes. The zero byte and `ff` are ordinary binary data. The function loads the entire file; use `read_some()` when only a small part is needed.
 
 ## Reading UTF-8 text
 
@@ -87,42 +62,32 @@ The zero byte and the byte `ff` are ordinary binary data. Neither causes the rea
 A successful read does not imply that the string is valid JSON, a valid configuration file or a valid input to any other parser. Encoding validation and format validation are separate operations.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
-#include <iostream>
-
-int main(int argc, char* argv[])
+int main()
 {
     using namespace vix::files;
-
-    if (argc != 2)
-    {
-        std::cerr << "Usage: read_text <file>\n";
-        return 1;
-    }
-
-    auto path = Path::from_utf8(argv[1]);
+    auto path = Path::from_utf8("input.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto text = read_utf8(path.value(), ReadLimit{64 * 1024});
     if (!text)
     {
-        const auto& error = text.error();
-        if (error.identity() == errors::invalid_utf8)
-            std::cerr << "Invalid UTF-8\n";
-        else if (error.identity() == errors::size_limit_exceeded)
-            std::cerr << "File exceeds 64 KiB\n";
-        else
-            std::cerr << error.message() << '\n';
         return 1;
     }
 
-    std::cout << text.value();
+    return vix::print(text.value()) ? 0 : 1;
 }
+```
+
+```console
+$ printf ABC > input.txt
+$ vix main.cpp
+ABC
 ```
 
 Files does not convert other encodings to UTF-8. A UTF-8 byte order mark, if present, remains in the string. Line endings are preserved, including CRLF on Windows, where the provider opens descriptors in binary mode. The Windows behavior follows from the provider implementation and has not been verified in a native Windows run for this example.

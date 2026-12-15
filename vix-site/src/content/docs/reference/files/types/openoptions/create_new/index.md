@@ -1,0 +1,26 @@
+# vix::files::OpenOptions::create_new
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [OpenOptions](/docs/reference/files/types/openoptions/)
+
+Declared in `<vix/files/Options.hpp>`
+
+```cpp
+[[nodiscard]] static constexpr OpenOptions create_new(FileAccess access) noexcept { return {access, OpenDisposition::create_new}; }
+```
+
+Returns a policy for creating a file with the requested `FileAccess` only when its name is absent. Applying the policy through `open()` fails when the file already exists.
+
+
+This function constructs a policy. It does not access the filesystem. The policy is applied by [`open()`](/docs/reference/files/functions/open/).
+
+## Source code
+
+- [Options.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L163)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Opening files](/docs/domains/files/opening-files/)
+- [`OpenOptions`](/docs/reference/files/types/openoptions/)
+- [`FileAccess`](/docs/reference/files/enums/fileaccess/)
+- [`OpenDisposition`](/docs/reference/files/enums/opendisposition/)

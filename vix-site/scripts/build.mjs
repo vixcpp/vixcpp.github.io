@@ -16,8 +16,86 @@ import { renderDownloads } from "./downloads.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const pagesRoot = join(root, "content/pages");
-const filesRoot = join(root, "src/content/docs/domains/files");
+const docsRoot = join(root, "src/content/docs");
+const publication = JSON.parse(await readFile(join(root, "content/docs-publication.json"), "utf8"));
+if (publication.version !== 1 || !Array.isArray(publication.published) ||
+    !Array.isArray(publication.references) || publication.draftRoot !== "_drafts" ||
+    Object.keys(publication).sort().join() !== "draftRoot,published,references,version" ||
+    publication.references.some((entry) => !entry ||
+      Object.keys(entry).sort().join() !== "inventory,sourceTree" ||
+      typeof entry.sourceTree !== "string" || typeof entry.inventory !== "string" ||
+      !validSourcePath(`${entry.sourceTree}/index.md`, ".md") ||
+      !entry.sourceTree.startsWith("reference/") ||
+      !validSourcePath(entry.inventory, ".json") ||
+      !entry.inventory.startsWith("content/")))
+  throw new Error("Invalid documentation publication manifest");
+const references = await Promise.all(publication.references.map(async ({ sourceTree, inventory }) => ({
+  sourceTree,
+  routePrefix: `/docs/${sourceTree}/`,
+  inventory: JSON.parse(await readFile(join(root, inventory), "utf8")),
+})));
 const filesRoute = "/docs/domains/files/";
+const filesReferenceRoute = "/docs/reference/files/";
+const filesApi = references.find((entry) => entry.sourceTree === "reference/files")?.inventory;
+if (!filesApi) throw new Error("The published Files reference inventory is missing");
+const referenceSymbols = references.flatMap((entry) => entry.inventory.symbols);
+const symbolLinks = new Map();
+function symbolAlias(label, route) {
+  if (!symbolLinks.has(label)) symbolLinks.set(label, route);
+  else if (symbolLinks.get(label) !== route) symbolLinks.set(label, null);
+}
+for (const symbol of referenceSymbols) {
+  const { qualifiedName, kind, route } = symbol;
+  symbolAlias(qualifiedName, route);
+  const tail = qualifiedName.split("::").at(-1);
+  if (["type", "enum"].includes(kind)) symbolAlias(tail, route);
+  if (kind === "function") {
+    symbolAlias(`${tail}()`, route);
+    symbolAlias(`${qualifiedName}()`, route);
+  }
+  if (["method", "factory", "operator", "constructor", "destructor"].includes(kind)) {
+    const parent = symbol.parent.split("::").at(-1);
+    symbolAlias(`${parent}::${tail}()`, route);
+    symbolAlias(`${qualifiedName}()`, route);
+    if (kind === "method") symbolAlias(`${tail}()`, route);
+  }
+  if (kind === "error") symbolAlias(`errors::${tail}`, route);
+  if (kind === "enumerator") symbolAlias(`${symbol.parent.split("::").at(-1)}::${tail}`, route);
+}
+for (const label of ["vix::Result", "Result<T>", "Result<void>", "vix::Error", "vix::ErrorIdentity"])
+  symbolAlias(label, "/docs/standard/results-errors/");
+symbolAlias("vix::WallInstant", "/docs/standard/time/");
+for (const label of ["value()", "take()", "error()", "with_context()", "cause()", "message()", "contexts()"])
+  symbolAlias(label, "/docs/standard/results-errors/");
+function signatureLinksFor(reference) {
+  const routes = new Map(reference.inventory.symbols
+    .filter((item) => item.kind === "type" || item.kind === "enum")
+    .flatMap((item) => [[item.qualifiedName, item.route], [item.qualifiedName.split("::").at(-1), item.route]]));
+  for (const label of ["vix::Result", "vix::Error", "vix::ErrorIdentity", "ErrorIdentity"])
+    routes.set(label, "/docs/standard/results-errors/");
+  routes.set("vix::WallInstant", "/docs/standard/time/");
+  const pattern = new RegExp(
+    `(?<![A-Za-z0-9_:])(${[...routes.keys()]
+      .sort((a, b) => b.length - a.length)
+      .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|")})(?![A-Za-z0-9_:])`, "g",
+  );
+  return { routes, pattern };
+}
+const signatureLinks = new Map(references.map((reference) => [reference.routePrefix, signatureLinksFor(reference)]));
+function linkSignatureTypes(html, { routes, pattern }) {
+  return html.split(/(<[^>]+>)/g).map((part, index) => index % 2 ? part :
+    part.replace(pattern, (name) => `<a href="${esc(routes.get(name))}">${name}</a>`)).join("");
+}
+const contextSymbolLinks = {
+  "opening-files": { "close": "types/file/close", "is_open": "types/file/is_open", "create_new": "types/openoptions/create_new", "existing": "types/openoptions/existing", "open_or_create": "types/openoptions/open_or_create", "truncate_existing": "types/openoptions/truncate_existing", "create_or_truncate": "types/openoptions/create_or_truncate", "append_existing": "types/openoptions/append_existing", "append_or_create": "types/openoptions/append_or_create" },
+  "reading-files": { "close": "types/file/close" },
+  "writing-files": { "close": "types/file/close", "create_new": "types/writeoptions/create_new", "replace_existing": "types/writeoptions/replace_existing", "create_or_replace": "types/writeoptions/create_or_replace" },
+  "streaming-io": { "close": "types/file/close" },
+  "file-positioning": { "close": "types/file/close" },
+  "directories": { "close": "types/directoryiterator/close", "is_open": "types/directoryiterator/is_open" },
+  "copying-and-renaming": { "create_new": "types/copyoptions/create_new", "replace_existing": "types/copyoptions/replace_existing", "create_or_replace": "types/copyoptions/create_or_replace" },
+};
 const out = join(root, "dist");
 const origin = "https://vixcpp.com";
 for (const [name, grammar] of Object.entries({
@@ -53,6 +131,26 @@ const codeLanguages = {
   js: "javascript",
   javascript: "javascript",
 };
+const codeLabels = {
+  cpp: "C++", "c++": "C++", cxx: "C++", c: "C", sh: "Shell", shell: "Shell",
+  bash: "Bash", console: "Terminal", terminal: "Terminal", text: "Text",
+  plaintext: "Text", txt: "Text", toml: "TOML", json: "JSON", yaml: "YAML",
+  yml: "YAML", cmake: "CMake", python: "Python", py: "Python",
+  javascript: "JavaScript", js: "JavaScript", lua: "Lua", ini: "INI",
+};
+function consoleMarkup(source) {
+  let atStart = true;
+  let commandCount = 0;
+  const html = source.split("\n").map((line) => {
+    if (atStart && line.startsWith("$ ")) {
+      commandCount++;
+      return `<span class="terminal-prompt">$ </span><span class="terminal-command">${esc(line.slice(2))}</span>`;
+    }
+    atStart = false;
+    return esc(line);
+  }).join("\n");
+  return { html, commandCount };
+}
 
 const sections = [
   ["Learn", "/learn/"],
@@ -106,6 +204,33 @@ const filesNavigation = filesChapters.map(([label, entries]) => [
   null,
   entries.map(([name, slug]) => [name, filesPageRoute(slug)]),
 ]);
+function referenceNavigation({ routePrefix, inventory }) {
+  return [
+    ["Overview", routePrefix],
+    ["Functions", `${routePrefix}functions/`, inventory.symbols.filter((item) => item.kind === "function").map((item) => [item.qualifiedName.split("::").at(-1), item.route])],
+    ["Types", `${routePrefix}types/`, inventory.symbols.filter((item) => item.kind === "type").map((type) => [
+      type.qualifiedName.split("::").at(-1), type.route,
+      inventory.symbols.filter((item) => item.route.startsWith(type.route) && item.route !== type.route && item.kind !== "enumerator")
+        .map((item) => [item.qualifiedName.split("::").at(-1), item.route]),
+    ])],
+    ["Enumerations", `${routePrefix}enums/`, inventory.symbols.filter((item) => item.kind === "enum").map((item) => [item.qualifiedName.split("::").at(-1), item.route])],
+    ["Errors", `${routePrefix}errors/`, inventory.symbols.filter((item) => item.kind === "error").map((item) => [item.qualifiedName.split("::").at(-1), item.route])],
+  ];
+}
+const filesReferenceSequence = [
+  ["Files API reference", filesReferenceRoute],
+  ["Functions", `${filesReferenceRoute}functions/`],
+  ...filesApi.symbols.filter((item) => item.kind === "function").map((item) => [item.qualifiedName, item.route]),
+  ["Types", `${filesReferenceRoute}types/`],
+  ...filesApi.symbols.filter((item) => item.kind === "type").flatMap((type) => [
+    [type.qualifiedName, type.route],
+    ...filesApi.symbols.filter((item) => item.route.startsWith(type.route) && item.route !== type.route && item.kind !== "enumerator").map((item) => [item.qualifiedName, item.route]),
+  ]),
+  ["Enumerations", `${filesReferenceRoute}enums/`],
+  ...filesApi.symbols.filter((item) => item.kind === "enum").map((item) => [item.qualifiedName, item.route]),
+  ["Errors", `${filesReferenceRoute}errors/`],
+  ...filesApi.symbols.filter((item) => item.kind === "error").map((item) => [item.qualifiedName, item.route]),
+];
 
 const docGroups = [
   [
@@ -206,7 +331,8 @@ const docGroups = [
       [
         "Reference",
         "/docs/reference/",
-        [["Coverage inventory", "/docs/reference/coverage/"]],
+        [["Coverage inventory", "/docs/reference/coverage/"],
+          ...references.map((reference) => [reference.sourceTree.split("/").at(-1).replace(/^./, (letter) => letter.toUpperCase()), null, referenceNavigation(reference)])],
       ],
     ],
   ],
@@ -217,14 +343,29 @@ const esc = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const plain = (value) =>
-  value
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/!?\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/[#*`_>|]/g, " ")
+const metadataMarkdown = new Marked({ gfm: true });
+function plainHtml(html) {
+  return html
+    .replace(/<\/(?:p|h[1-6]|li|tr|td|th|blockquote)>|<br\s*\/?\s*>/gi, " ")
+    // Strip rendered Markdown elements while retaining C++ template text such as <T>.
+    .replace(/<\/?(?:a|abbr|b|blockquote|br|code|del|div|em|h[1-6]|hr|i|img|input|kbd|li|ol|p|pre|s|span|strong|sub|sup|table|tbody|td|th|thead|tr|u|ul)(?:\s[^<>]*?)?\s*\/?>/gi, "")
+    .replace(/&(?:amp|lt|gt|quot|apos|nbsp|#(?:x[0-9a-f]+|[0-9]+));/gi, (entity) => {
+      const name = entity.slice(1, -1).toLowerCase();
+      if (name.startsWith("#")) {
+        const hex = name[1] === "x";
+        const code = Number.parseInt(name.slice(hex ? 2 : 1), hex ? 16 : 10);
+        return Number.isFinite(code) && code >= 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code) : entity;
+      }
+      return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " }[name];
+    })
     .replace(/\s+/g, " ")
     .trim();
+}
+const plainInline = (value) => plainHtml(metadataMarkdown.parseInline(String(value)));
+const plain = (value) => plainHtml(metadataMarkdown.parse(
+  String(value).replace(/```[\s\S]*?```/g, " "),
+));
 
 async function walk(dir) {
   const found = [];
@@ -243,44 +384,80 @@ function routeOf(file, sourceRoot = pagesRoot, prefix = "/") {
     .replace(/\/$/, "");
   return path ? `${prefix}${path}/` : prefix;
 }
+function docsRoute(file) {
+  const path = relative(docsRoot, file).replaceAll("\\", "/");
+  if (path.startsWith("learn/")) return routeOf(file, join(docsRoot, "learn"), "/learn/");
+  return routeOf(file, docsRoot, "/docs/");
+}
+function validSourcePath(path, suffix) {
+  return typeof path === "string" && path.endsWith(suffix) &&
+    !path.startsWith("/") && !path.includes("\\") &&
+    path.split("/").every((segment) => segment && segment !== "." && segment !== "..");
+}
 
-// Validate the complete publication manifest before removing the old build.
+// The manifest controls publication; navigation only controls discovery.
 async function collectPages() {
   const byRoute = new Map();
-  const replacedRoutes = new Set(filesPages.map(([, slug]) => filesPageRoute(slug)));
-  const legacyRoutes = new Map();
-
-  function register(map, route, file) {
-    if (map.has(route)) {
-      throw new Error(`Duplicate route ${route}: ${map.get(route)} and ${file}`);
-    }
-    map.set(route, file);
+  const publishedSources = new Set();
+  if (publication.version !== 1 || !Array.isArray(publication.published) ||
+      !Array.isArray(publication.references) || publication.draftRoot !== "_drafts" ||
+      Object.keys(publication).sort().join() !== "draftRoot,published,references,version") {
+    throw new Error("Invalid documentation publication manifest");
   }
-
+  function register(route, file) {
+    if (byRoute.has(route)) throw new Error(`Duplicate route ${route}: ${byRoute.get(route)} and ${file}`);
+    byRoute.set(route, file);
+  }
+  for (const source of publication.published) {
+    if (!validSourcePath(source, ".md") || source.startsWith("_drafts/"))
+      throw new Error(`Invalid published documentation path: ${source}`);
+    const file = join(docsRoot, source);
+    if (publishedSources.has(file)) throw new Error(`Duplicate published source: ${source}`);
+    publishedSources.add(file);
+    try { await readFile(file, "utf8"); }
+    catch { throw new Error(`Missing published documentation source: ${source}`); }
+    register(docsRoute(file), file);
+  }
+  const referenceTrees = new Set();
+  for (const { sourceTree, inventory } of publication.references) {
+    if (referenceTrees.has(sourceTree))
+      throw new Error(`Invalid or duplicate reference inventory: ${inventory}`);
+    referenceTrees.add(sourceTree);
+    const dir = join(docsRoot, sourceTree);
+    const files = await walk(dir).catch(() => { throw new Error(`Missing published reference tree: ${sourceTree}`); });
+    if (!files.length || !files.includes(join(dir, "index.md")))
+      throw new Error(`Published reference tree needs an index.md: ${sourceTree}`);
+    for (const file of files) {
+      if (publishedSources.has(file)) throw new Error(`Published source listed twice: ${file}`);
+      publishedSources.add(file);
+      register(docsRoute(file), file);
+    }
+  }
   for (const file of await walk(pagesRoot)) {
     const route = routeOf(file);
-    register(legacyRoutes, route, file);
-    if (route.startsWith(filesRoute)) {
-      if (!replacedRoutes.has(route)) {
-        throw new Error(`Unmapped legacy Files page ${route}: ${file}. Migrate it before building.`);
-      }
-      console.log(`Replacing legacy page ${route} (${relative(root, file)})`);
-      continue;
+    if (route.startsWith("/docs/") || route.startsWith("/learn/"))
+      throw new Error(`Technical documentation remains in content/pages: ${file}`);
+    register(route, file);
+  }
+  for (const file of await walk(docsRoot)) {
+    if (relative(docsRoot, file).startsWith("_drafts/")) continue;
+    if (!publishedSources.has(file)) throw new Error(`Unclassified documentation source: ${file}`);
+  }
+  for (const file of publishedSources) {
+    let section = dirname(file);
+    while (section !== docsRoot) {
+      if (!publishedSources.has(join(section, "index.md")))
+        throw new Error(`Published section lacks an index.md: ${section}`);
+      section = dirname(section);
     }
-    register(byRoute, route, file);
   }
-
-  for (const [, slug] of filesPages) {
-    const file = join(filesRoot, `${slug || "index"}.md`);
-    register(byRoute, filesPageRoute(slug), file);
+  for (const reference of references) {
+    for (const symbol of reference.inventory.symbols) {
+      const route = symbol.route.split("#")[0];
+      if (!route.startsWith(reference.routePrefix) || !byRoute.has(route))
+        throw new Error(`Reference identity has no published page: ${symbol.qualifiedName} -> ${route}`);
+    }
   }
-
-  // Explicitly report unpublished drafts, rather than silently adding routes.
-  const publishedFiles = new Set(filesPages.map(([, slug]) => join(filesRoot, `${slug || "index"}.md`)));
-  for (const file of await walk(filesRoot)) {
-    if (!publishedFiles.has(file)) console.warn(`Unpublished Files draft: ${relative(root, file)}`);
-  }
-
   const pages = [];
   for (const [route, file] of [...byRoute].sort(([a], [b]) => a.localeCompare(b, "en"))) {
     let source;
@@ -289,11 +466,11 @@ async function collectPages() {
     } catch (error) {
       throw new Error(`Cannot read published page ${route}: ${file}`, { cause: error });
     }
-    const title = source.match(/^#\s+(.+)$/m)?.[1]?.trim();
-    if (!title) throw new Error(`Missing first-level heading: ${file}`);
-    if (route.startsWith(filesRoute) && !source.replace(/^#\s+.+$/m, "").trim()) {
-      throw new Error(`Empty Files page: ${file}`);
-    }
+    const heading = source.match(/^#\s+(.+)$/m)?.[1]?.trim();
+    if (!heading) throw new Error(`Missing first-level heading: ${file}`);
+    const title = plainInline(heading);
+    if (!title) throw new Error(`Empty first-level heading: ${file}`);
+    if (!source.replace(/^#\s+.+$/m, "").trim()) throw new Error(`Empty published page: ${file}`);
     pages.push({ route, file, source, title });
   }
   return pages;
@@ -336,7 +513,7 @@ function docItems(available) {
 }
 
 function containsRoute([, href, children], current) {
-  return href === current || children.some((child) => containsRoute(child, current));
+  return href === current || (references.some((reference) => reference.routePrefix === href) && current.startsWith(href)) || children.some((child) => containsRoute(child, current));
 }
 
 function navigationSequence(groups) {
@@ -355,17 +532,17 @@ function navigationSequence(groups) {
 
 function sidebar(current, available) {
   const groups = docItems(available);
-  const item = (node) => {
+  const item = (node, parentKey) => {
     const [label, href, children] = node;
-    const own = href
-      ? `<a href="${esc(href)}"${current === href ? ' aria-current="page"' : ""}>${esc(label)}</a>`
-      : "";
-    if (!children.length) return own;
+    if (!children.length)
+      return `<a href="${esc(href)}"${current === href ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
     const open = containsRoute(node, current) ? " open" : "";
-    const summary = href ? "Pages" : esc(label);
-    return `<div class="sidebar-section">${own}<details${open}><summary aria-label="Browse ${esc(label)} pages">${summary}</summary><div class="sidebar-children">${children.map(item).join("")}</div></details></div>`;
+    const key = `${parentKey}/${href || label}`;
+    const overview = href && !children.some((child) => child[1] === href)
+      ? `<a class="sidebar-overview" href="${esc(href)}"${current === href ? ' aria-current="page"' : ""}>Overview</a>` : "";
+    return `<details class="sidebar-section" data-nav-key="${esc(key)}"${open}><summary>${esc(label)}</summary><div class="sidebar-children">${overview}${children.map((child) => item(child, key)).join("")}</div></details>`;
   };
-  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group"${items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map(item).join("")}</nav></details>`).join("")}</div></aside>`;
+  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
 }
 const externalIcon =
   '<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M6 3h7v7M13 3 5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -392,21 +569,28 @@ function shell({
       ? "Vix.cpp — C++ programming platform"
       : `${title} | Vix.cpp`;
   const canonical = `${origin}${route}`;
-  const tocHtml = toc.length
-    ? `<aside class="page-toc" aria-label="On this page"><div class="toc-inner"><h2>On this page</h2><nav>${toc.map(({ id, label, depth }) => `<a class="toc-depth-${depth}" href="#${esc(id)}">${esc(label)}</a>`).join("")}</nav></div></aside>`
+  const tocHtml = isDocs && toc.length
+    ? `<details class="inline-toc"><summary>On this page</summary><nav aria-label="On this page">${toc.map(({ id, label, depth }) => `<a class="toc-depth-${depth}" href="#${esc(id)}">${esc(label)}</a>`).join("")}</nav></details>`
     : "";
+  const articleBody = tocHtml ? body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${tocHtml}`) : body;
   const neighborsHtml =
     isDocs && neighbors.length
-      ? `<nav class="page-neighbors" aria-label="Documentation navigation">${neighbors.map(([label, target, direction]) => `<a href="${target}"><small>${direction}</small>${esc(label)}</a>`).join("")}</nav>`
+      ? `<nav class="page-neighbors" aria-label="Documentation navigation">${neighbors.map(([label, target, direction]) => `<a href="${target}"><small>${direction}</small>${esc(label).replaceAll("::", "::<wbr>")}</a>`).join("")}</nav>`
       : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg"><link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="/" aria-label="Vix.cpp home"><img src="/assets/vix-logo.svg" alt="" width="42" height="30"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="Vix ecosystem"><a href="https://registry.vixcpp.com/" class="ecosystem-link">Registry${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="Main navigation"><div class="wrap nav-inner">${links(route)}</div></nav></header>
-<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(route, available) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}"><article class="prose">${body}</article>${neighborsHtml}</main>${isDocs ? tocHtml : ""}</div>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="/" aria-label="Vix.cpp home"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="Vix ecosystem"><a href="https://registry.vixcpp.com/" class="ecosystem-link">Registry${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="Main navigation"><div class="wrap nav-inner">${links(route)}</div></nav></header>
+<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(route, available) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}"><article class="prose">${articleBody}</article>${neighborsHtml}</main></div>
 <footer class="site-footer"><div class="wrap"><p>Vix.cpp is a C++ programming platform. Documentation describes the supported contract and its limits.</p><nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/downloads/">Downloads</a><a href="/community/">Community</a><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/main/LICENSE">License</a></nav></div></footer></body></html>`;
 }
 
 const pageFiles = await collectPages();
+const referenceSequences = new Map(references.map((reference) => [
+  reference.routePrefix,
+  reference.routePrefix === filesReferenceRoute
+    ? filesReferenceSequence
+    : pageFiles.filter((page) => page.route.startsWith(reference.routePrefix)).map((page) => [page.title, page.route]),
+]));
 const available = new Set(pageFiles.map(({ route }) => route));
 const coverage = JSON.parse(
   await readFile(join(root, "content/coverage-inventory.json"), "utf8"),
@@ -436,18 +620,39 @@ for (const { route, source, title } of pageFiles) {
   const isDocs = route.startsWith("/docs/") || route.startsWith("/learn/");
   const headings = [];
   const usedIds = new Set();
+  const reference = references.find((entry) => route.startsWith(entry.routePrefix));
+  const referenceDeclaration = reference?.inventory.symbols.find((item) => item.route === route)?.declaration;
+  let insideLink = false;
   const markdown = new Marked({
     gfm: true,
     renderer: {
+      link({ href, title, tokens }) {
+        insideLink = true;
+        const label = this.parser.parseInline(tokens);
+        insideLink = false;
+        return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}>${label}</a>`;
+      },
+      codespan({ text: value }) {
+        const code = `<code>${esc(value)}</code>`;
+        const filesChapter = route.startsWith(filesRoute) ? route.slice(filesRoute.length).split("/")[0] : "";
+        const contextual = contextSymbolLinks[filesChapter] ?? {};
+        const call = value.match(/^(?:([A-Za-z_]\w*)::)?([A-Za-z_]\w*)\([^()]*\)$/);
+        const target = !insideLink && (symbolLinks.get(value)
+          || (call?.[1] && symbolLinks.get(`${call[1]}::${call[2]}()`))
+          || (call && contextual[call[2]] && `${filesReferenceRoute}${contextual[call[2]]}/`)
+          || (call && symbolLinks.get(`${call[2]}()`)));
+        return target ? `<a href="${esc(target)}">${code}</a>` : code;
+      },
       heading({ tokens, depth }) {
         const html = this.parser.parseInline(tokens);
-        const label = html
+        const anchorLabel = html
           .replace(/<[^>]+>/g, "")
           .replaceAll("&amp;", "&")
           .replaceAll("&lt;", "<")
           .replaceAll("&gt;", ">");
+        const label = plainHtml(html);
         const base =
-          label
+          anchorLabel
             .toLowerCase()
             .normalize("NFKD")
             .replace(/[^a-z0-9]+/g, "-")
@@ -457,15 +662,26 @@ for (const { route, source, title } of pageFiles) {
         while (usedIds.has(id)) id = `${base}-${suffix++}`;
         usedIds.add(id);
         if (depth === 2 || depth === 3) headings.push({ id, label, depth });
-        return `<h${depth} id="${id}">${html}</h${depth}>`;
+        const symbolHeading = depth === 1 && reference;
+        const display = symbolHeading
+          ? html.split(/(<[^>]+>)/g).map((part, index) => index % 2 ? part : part.replaceAll("::", "::<wbr>")).join("")
+          : html;
+        return `<h${depth}${symbolHeading ? ' class="symbol-heading"' : ""} id="${id}">${display}</h${depth}>`;
       },
       code({ text, lang }) {
-        const language =
-          codeLanguages[(lang || "").split(/\s+/)[0].toLowerCase()];
-        const html = language
+        const requestedLanguage = (lang || "").split(/\s+/)[0].toLowerCase();
+        const language = codeLanguages[requestedLanguage];
+        const isConsole = requestedLanguage === "console" || requestedLanguage === "terminal";
+        const terminal = isConsole ? consoleMarkup(text) : null;
+        const html = terminal ? terminal.html : language
           ? highlight.highlight(text, { language, ignoreIllegals: true }).value
           : esc(text);
-        return `<pre class="code-block"><code${language ? ` class="language-${language}"` : ""}>${html}</code></pre>`;
+        const linked = language === "cpp" && referenceDeclaration && text.trim() === referenceDeclaration
+          ? linkSignatureTypes(html, signatureLinks.get(reference.routePrefix)) : html;
+        const title = (lang || "").match(/(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|([^\s]+))/)?.slice(1).find(Boolean);
+        const label = title || codeLabels[requestedLanguage] || requestedLanguage || "Text";
+        const codeClass = isConsole ? "console" : requestedLanguage || "text";
+        return `<div class="code-panel"${terminal?.commandCount ? ' data-has-commands="true"' : ""}><div class="code-header"><span class="code-label">${esc(label)}</span><span class="code-actions"></span></div><pre class="code-block"><code class="language-${esc(codeClass)}">${linked}</code></pre></div>`;
       },
     },
   });
@@ -568,7 +784,8 @@ for (const { route, source, title } of pageFiles) {
       );
     }
   }
-  const position = docSequence.findIndex(([, href]) => href === route);
+  const sequence = reference?.routePrefix ? referenceSequences.get(reference.routePrefix) : docSequence;
+  const position = sequence.findIndex(([, href]) => href === route);
   const neighbors =
     position < 0
       ? []
@@ -576,17 +793,17 @@ for (const { route, source, title } of pageFiles) {
           ...(position > 0
             ? [
                 [
-                  docSequence[position - 1][0],
-                  docSequence[position - 1][1],
+                  sequence[position - 1][0],
+                  sequence[position - 1][1],
                   "Previous",
                 ],
               ]
             : []),
-          ...(position + 1 < docSequence.length
+          ...(position + 1 < sequence.length
             ? [
                 [
-                  docSequence[position + 1][0],
-                  docSequence[position + 1][1],
+                  sequence[position + 1][0],
+                  sequence[position + 1][1],
                   "Next",
                 ],
               ]
@@ -641,4 +858,4 @@ await writeFile(
     available,
   }),
 );
-console.log(`Built ${pages.length} pages (${filesPages.length} Files documentation pages)`);
+console.log(`Built ${pages.length} pages (${pageFiles.filter((page) => page.route.startsWith(filesRoute)).length} Files documentation pages)`);

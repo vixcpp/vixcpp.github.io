@@ -47,11 +47,11 @@ Neither replacement policy appends data. Both discard the previous contents duri
 `write_all()` does not interpret the contents of its input. The bytes may represent text, a binary format or arbitrary data, including zero bytes. The following program creates a four-byte file and refuses to replace an existing destination.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
 #include <array>
 #include <cstddef>
-#include <iostream>
 
 int main()
 {
@@ -60,32 +60,28 @@ int main()
     auto path = Path::from_utf8("sample.bin");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
-    const std::array<std::byte, 4> bytes{
-        std::byte{0x41}, std::byte{0x00},
-        std::byte{0xff}, std::byte{0x42}
-    };
+    const std::array<std::byte, 4> bytes{std::byte{0x41}, std::byte{0x00}, std::byte{0xff},
+                                         std::byte{0x42}};
 
     auto written = write_all(path.value(), bytes, WriteOptions::create_new());
     if (!written)
     {
-        std::cerr << written.error().message() << '\n';
         return 1;
     }
 
-    std::cout << "Wrote " << bytes.size() << " bytes\n";
+    return vix::print("Wrote", bytes.size(), "bytes") ? 0 : 1;
 }
 ```
 
-Save the program as `main.cpp` and use the source-based CMake configuration in [Getting started](/docs/domains/files/getting-started/). Run it in a directory reserved for the example, where `sample.bin` does not already exist. The output is:
-
-```text
+```console
+$ vix main.cpp
 Wrote 4 bytes
 ```
 
+Run the program in a directory where `sample.bin` does not already exist.
 The file contains exactly `41 00 ff 42` in hexadecimal. Running the program again without changing the directory fails because the destination already exists. It does not overwrite the four bytes from the first run.
 
 If the bytes represent a structured binary format, the caller is responsible for serialization, byte order, padding and versioning. Files does not serialize C++ objects or define a portable on-disk representation for them.
@@ -94,48 +90,47 @@ If the bytes represent a structured binary format, the caller is responsible for
 
 `write_utf8()` checks the entire supplied string before opening the destination. If the string contains invalid UTF-8, it returns `errors::invalid_utf8` without creating or truncating the file. Valid text is passed to `write_all()` as bytes.
 
-The following program updates an existing file named `settings.txt`. It deliberately uses `replace_existing()`; create a disposable file with that name before running the example. Do not use an existing application configuration for this exercise.
+The following program replaces the contents of an existing `sample.txt`. Create a disposable file with that name before running it.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
-#include <string_view>
 
 int main()
 {
     using namespace vix::files;
 
-    auto path = Path::from_utf8("settings.txt");
+    auto path = Path::from_utf8("sample.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
-    constexpr std::string_view settings = "mode=local\nretries=3\n";
-    auto written = write_utf8(
-        path.value(), settings, WriteOptions::replace_existing());
+    auto written = write_utf8(path.value(), "new text", WriteOptions::replace_existing());
     if (!written)
     {
-        std::cerr << written.error().message() << '\n';
         return 1;
     }
 
-    std::cout << "Settings written\n";
+    return vix::print("Replaced sample.txt") ? 0 : 1;
 }
+```
+
+```console
+$ printf old > sample.txt
+$ vix main.cpp
+Replaced sample.txt
 ```
 
 After a successful run, the file contains:
 
 ```text
-mode=local
-retries=3
+new text
 ```
 
-Any previous contents have been discarded, including bytes beyond the end of the new text. If `settings.txt` is missing, the program reports an error instead of creating it.
+Any previous contents have been discarded, including bytes beyond the end of the new text. If `sample.txt` is missing, the program fails instead of creating it.
 
-UTF-8 validation does not check the meaning of the text. In the example above, Files does not know whether `mode` or `retries` is a valid configuration setting. That belongs to the application.
+UTF-8 validation does not check the meaning of the text. Applications remain responsible for any format or content rules they require.
 
 Embedded NUL bytes are permitted in UTF-8 content. If the supplied `std::string_view` includes them, they are written along with the other bytes. Files does not append a NUL terminator, insert a byte order mark, normalize Unicode or convert line endings. The Windows provider uses binary-mode descriptors, so the implementation also preserves LF and CRLF there; this behavior has not been validated in a native Windows run for this page.
 

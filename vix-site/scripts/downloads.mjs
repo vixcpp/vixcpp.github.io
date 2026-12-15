@@ -4,6 +4,9 @@ import { verifyCurrentRelease } from './verify-current-release.mjs';
 
 const repository = 'https://github.com/vixcpp/vix';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const codePanel = (value, label, language) =>
+  `<div class="code-panel"><div class="code-header"><span class="code-label">${escape(label)}</span><span class="code-actions"></span></div>` +
+  `<pre class="code-block"><code class="language-${language}">${escape(value)}</code></pre></div>`;
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`;
 const size = bytes => `${(bytes / 1048576).toFixed(2)} MiB`;
 const date = value => value?.slice(0, 10) || 'Unknown';
@@ -193,11 +196,12 @@ export async function renderDownloads(root) {
   }
   archiveHtml += '<h3>All previous-generation releases</h3>' + releaseList(previousGeneration) + '</section>';
   archiveHtml += '<section><h2>Legacy signing key</h2><p>The previous-generation installers embed this Minisign key. It verifies the latest 2.9.0 archives shown above. Check each older release’s own signing metadata before use:</p>' +
-    `<pre><code>${escape(legacyKeyValue)}</code></pre>`;
+    codePanel(legacyKeyValue, 'Text', 'text');
   const legacyExample = legacyRows.hosts.find(row => row.os === 'linux' && row.arch === 'x86_64') || legacyRows.hosts[0];
-  if (legacyExample) archiveHtml += '<pre><code>' + escape(
-    "minisign -Vm " + legacyExample.name + " -x " + legacyExample.name + ".minisig -P '" + legacyKeyValue + "'"
-  ) + '</code></pre>';
+  if (legacyExample) archiveHtml += codePanel(
+    "minisign -Vm " + legacyExample.name + " -x " + legacyExample.name + ".minisig -P '" + legacyKeyValue + "'",
+    'Shell', 'bash',
+  );
   archiveHtml += '</section>';
   archiveHtml += '<section><h2>Earlier current-generation releases</h2>' + releaseList(earlierCurrent) + '</section>';
   archiveHtml += '<section><h2>Historical prereleases</h2>' + releaseList(historicalPrereleases) + '</section>';

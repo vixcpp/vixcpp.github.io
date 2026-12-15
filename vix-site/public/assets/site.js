@@ -13,9 +13,43 @@
     try { localStorage.setItem('vix-theme', next); } catch { /* browsing without storage */ }
     describeThemeAction();
   });
+  const mainNav = document.querySelector('.nav-inner');
+  const currentNav = mainNav?.querySelector('[aria-current="page"]');
+  if (mainNav && currentNav) requestAnimationFrame(() => {
+    const area = mainNav.getBoundingClientRect();
+    const item = currentNav.getBoundingClientRect();
+    if (item.left < area.left + 8) mainNav.scrollLeft -= area.left + 8 - item.left;
+    else if (item.right > area.right - 8) mainNav.scrollLeft += item.right - area.right + 8;
+  });
   const docsSidebar = document.querySelector('.sidebar');
   const docsToggle = document.querySelector('.docs-nav-toggle');
   if (docsSidebar && docsToggle) {
+    const sidebarContent = docsSidebar.querySelector('.sidebar-inner');
+    const active = docsSidebar.querySelector('a[aria-current="page"]');
+    for (const section of docsSidebar.querySelectorAll('details[data-nav-key]')) {
+      const key = `vix-nav:${section.dataset.navKey}`;
+      try {
+        const saved = sessionStorage.getItem(key);
+        if (saved) section.open = saved === 'open';
+      } catch { /* storage may be unavailable */ }
+      if (active && section.contains(active)) section.open = true;
+      section.addEventListener('toggle', () => {
+        try { sessionStorage.setItem(key, section.open ? 'open' : 'closed'); } catch { /* storage may be unavailable */ }
+      });
+    }
+    try { sidebarContent.scrollTop = Number(sessionStorage.getItem('vix-sidebar-scroll')) || 0; }
+    catch { /* storage may be unavailable */ }
+    requestAnimationFrame(() => {
+      if (!active) return;
+      const area = sidebarContent.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.top < area.top + 20) sidebarContent.scrollTop -= area.top + 20 - item.top;
+      else if (item.bottom > area.bottom - 20) sidebarContent.scrollTop += item.bottom - area.bottom + 20;
+    });
+    window.addEventListener('pagehide', () => {
+      try { sessionStorage.setItem('vix-sidebar-scroll', String(sidebarContent.scrollTop)); }
+      catch { /* storage may be unavailable */ }
+    });
     const mobile = matchMedia('(max-width: 800px)');
     const update = () => {
       docsToggle.hidden = !mobile.matches;
@@ -29,22 +63,30 @@
       docsToggle.setAttribute('aria-expanded', String(!collapsed));
     });
   }
-  for (const block of document.querySelectorAll('.prose pre')) {
-    const code = block.querySelector('code');
-    if (!code) continue;
-    const button = document.createElement('button');
-    button.className = 'code-copy';
-    button.type = 'button';
-    button.textContent = 'Copy';
-    button.setAttribute('aria-label', 'Copy code');
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(code.textContent);
-        button.textContent = 'Copied';
-        setTimeout(() => { button.textContent = 'Copy'; }, 1800);
-      } catch { button.textContent = 'Copy unavailable'; }
-    });
-    block.append(button);
+  for (const panel of document.querySelectorAll('.code-panel')) {
+    const code = panel.querySelector('pre code');
+    const actions = panel.querySelector('.code-actions');
+    if (!code || !actions) continue;
+    const terminal = code.classList.contains('language-console');
+    const addCopy = (label, className, content) => {
+      const button = document.createElement('button');
+      button.className = `code-copy ${className}`;
+      button.type = 'button';
+      button.textContent = label;
+      button.setAttribute('aria-label', label);
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(content());
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = label; }, 1800);
+        } catch { button.textContent = 'Unavailable'; }
+      });
+      actions.append(button);
+    };
+    if (terminal && panel.dataset.hasCommands)
+      addCopy('Copy commands', 'copy-commands', () =>
+        [...code.querySelectorAll('.terminal-command')].map(command => command.textContent).join('\n'));
+    addCopy(terminal ? 'Copy transcript' : 'Copy', 'copy-transcript', () => code.textContent);
   }
   const input = document.querySelector('#docs-search');
   const results = document.querySelector('#search-results');

@@ -1,0 +1,34 @@
+# vix::files::iterate
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [Functions](/docs/reference/files/functions/)
+
+Declared in `<vix/files/Files.hpp>`
+
+```cpp
+[[nodiscard]] vix::Result<DirectoryIterator> iterate(
+      const Path &path);
+```
+
+Opens an owning, non-recursive iterator. The contract rejects a final symbolic link; do not treat this as a containment guarantee. Entry order is unspecified. See [Directories](/docs/domains/files/directories/).
+
+## Parameters
+
+- `path` — Directory path to traverse.
+
+## Return
+
+An owning DirectoryIterator on success, or an Error if opening fails.
+
+## Source code
+
+- [Files.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L510)
+- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L406)
+- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L465)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Directories](/docs/domains/files/directories/)
+- [`Path`](/docs/reference/files/types/path/)
+- [`DirectoryIterator`](/docs/reference/files/types/directoryiterator/)
+- [`vix::Result`](/docs/standard/results-errors/)

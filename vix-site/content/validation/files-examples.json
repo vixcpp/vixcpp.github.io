@@ -1,0 +1,972 @@
+{
+  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "compiler": "g++",
+  "nativeCliVersion": "vix 3.0.0-dev.127227c",
+  "records": [
+    {
+      "page": "concurrency-and-consistency",
+      "block": 1,
+      "sha256": "946f71766e14ea0f21a925f1e52d489f7fd0b5b4f29ced9f47f0a143b4a9083f",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Current path: new\nPreviously opened file: old\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "current.txt"
+      ],
+      "fileBytesHex": {
+        "current.txt": "6e6577"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Current path: new\nPreviously opened file: old\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.21s\n",
+      "nativeFilesAfterRun": [
+        "current.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "concurrency-and-consistency",
+      "block": 2,
+      "sha256": "59cf785ea763618f6d742f287933222aa9cce195a176d04662d261cc48e0c6bc",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "One creation succeeded; the other was rejected.\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "claim.txt"
+      ],
+      "fileBytesHex": {
+        "claim.txt": "7365636f6e64"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "One creation succeeded; the other was rejected.\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.42s\n",
+      "nativeFilesAfterRun": [
+        "claim.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "copying-and-renaming",
+      "block": 1,
+      "sha256": "df9b0a4c7c477386bf32e15d87a1af4af9a118d57886180749947f020e7d451c",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "copying-and-renaming",
+      "block": 2,
+      "sha256": "9861219c72879a75a63ad341cbb12ec59b5ea6ca7293d39ff489be663f04849f",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Copied 4 bytes\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "backup.bin",
+        "source.bin"
+      ],
+      "fileBytesHex": {
+        "source.bin": "4100ff42",
+        "backup.bin": "4100ff42"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Copied 4 bytes\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.10s\n",
+      "nativeFilesAfterRun": [
+        "backup.bin",
+        "main.cpp",
+        "source.bin"
+      ]
+    },
+    {
+      "page": "copying-and-renaming",
+      "block": 3,
+      "sha256": "e32afd8a2a27d94ed9204a906fd88c39fc85cfec82638116bd0b03af0308ce65",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Ready\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "result.txt"
+      ],
+      "fileBytesHex": {
+        "result.txt": "5265616479"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Ready\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.82s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "result.txt"
+      ]
+    },
+    {
+      "page": "directories",
+      "block": 1,
+      "sha256": "1ea6717189f7ff2bab330b03b6d289d71a58f6c3da54ce3e682ea1c89047c6d7",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "directories",
+      "block": 2,
+      "sha256": "0531542b861cc085d7dbd2174bfbdb0409caf5dd097ef5f8a36c7ac6b9319f07",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "example/child/grandchild\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [
+        "example",
+        "example/child",
+        "example/child/grandchild"
+      ],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "example/child/grandchild\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.56s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "directories",
+      "block": 3,
+      "sha256": "3cfafcfb50e1a22d37fd1983c88ca7265e10150fd638bb50125ef4fc9dbc10ca",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "directories",
+      "block": 4,
+      "sha256": "e48d64e4a56aea87f3617175f9a7b88537615053fa3657c7ab915f1d6753c97a",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "file entries/notes.txt\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "entries/notes.txt"
+      ],
+      "fileBytesHex": {
+        "entries/notes.txt": "73616d706c65"
+      },
+      "directoriesAfterRun": [
+        "entries"
+      ],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "mkdir entries",
+        "printf sample > entries/notes.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "file entries/notes.txt\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.36s\n",
+      "nativeFilesAfterRun": [
+        "entries/notes.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "directories",
+      "block": 5,
+      "sha256": "0ebebb83d4374b1d752ce75db7a07b00ec871f23d961dd0b2e34dc05928eba82",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "error-handling",
+      "block": 1,
+      "sha256": "7f4acd80d23638e5453197a270a6519444a6fd54db24e3f0adee51e2155a27ff",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Not found\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Not found\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.88s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "error-handling",
+      "block": 2,
+      "sha256": "949c626a06e994b207383647e0d035a90f47926ce36d3ddb72ee701d1ce72e73",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "default\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "default\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.30s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "error-handling",
+      "block": 3,
+      "sha256": "b7dbadffb535826d6843207413f348aed9b3c7f5a1466c2e393dec4383c4ced7",
+      "kind": "compilable-function",
+      "directCompileExit": 0,
+      "compilerDiagnostic": ""
+    },
+    {
+      "page": "file-positioning",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "file-positioning",
+      "block": 2,
+      "sha256": "d052385ef32b65d7194d197b611920d327e6ff630331e1d797e22c131d728544",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "file-positioning",
+      "block": 3,
+      "sha256": "62f5fa9c073e46e1b6ea9afe35427aaa5a0f9b9130d521f18e55757fbb551ba8",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Position: 3\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.txt"
+      ],
+      "fileBytesHex": {
+        "input.txt": "4142434445"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "printf ABCDE > input.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Position: 3\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.19s\n",
+      "nativeFilesAfterRun": [
+        "input.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "file-positioning",
+      "block": 4,
+      "sha256": "7c98d8538f1d101b581d6491f317d6999671a7ff1511487602ffb0a96d495816",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "AxCDE\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "position-example.bin"
+      ],
+      "fileBytesHex": {
+        "position-example.bin": "4178434445"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "AxCDE\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.69s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "position-example.bin"
+      ]
+    },
+    {
+      "page": "getting-started",
+      "block": 1,
+      "sha256": "ad5e6d8263313d1dd77c758c8403fa36b3b4ce6a89b08eb6065881459248eee8",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Hello from Vix!\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "hello.txt"
+      ],
+      "fileBytesHex": {
+        "hello.txt": "48656c6c6f2066726f6d2056697821"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Hello from Vix!\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.08s\n",
+      "nativeFilesAfterRun": [
+        "hello.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "metadata",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "metadata",
+      "block": 2,
+      "sha256": "caace20c9d7aefca6b32dd8ad4e192e3772ff3eaa9b755426d96491e84b3bc77",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "metadata",
+      "block": 3,
+      "sha256": "c4a6691b02aac8292133d57c67d1e5b1f04a488e0de039d7452195c40e77c39b",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "metadata",
+      "block": 4,
+      "sha256": "968c2343a8b48279279093ec0ed5f7ca1093adfac2c57fb6216651c5eac0d3a0",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Type: regular file\nSize: 3 bytes\nModified: available\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "616263"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp -- probe.txt",
+      "setupCommands": [
+        "printf abc > probe.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Type: regular file\nSize: 3 bytes\nModified: available\n",
+      "nativeStderr": "Compiling main...\nCompiling main 4.21s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "metadata",
+      "block": 5,
+      "sha256": "09c9c08c6c98d7c6b81f14bf2af93f34b163226dcda1c3f28ccc4ba02ad69639",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "First file is later: false\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "other.txt",
+        "probe.txt"
+      ],
+      "fileBytesHex": {
+        "probe.txt": "616263",
+        "other.txt": "646566"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp -- probe.txt other.txt",
+      "setupCommands": [
+        "printf abc > probe.txt",
+        "printf def > other.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "First file is later: false\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.48s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "other.txt",
+        "probe.txt"
+      ]
+    },
+    {
+      "page": "metadata",
+      "block": 6,
+      "sha256": "31ed23d36f9b61360a0bcd5fb8a2bfb98504b9530c762789c129a1a7ad7a6fd2",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "opening-files",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "opening-files",
+      "block": 2,
+      "sha256": "336bc6cfac899ac368bd336add6368df98572c41f92a7563f3f35472e26cad5d",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "opening-files",
+      "block": 3,
+      "sha256": "c49ac72bb4fb1106cadafdc902da5cec2a3511988c56f69c11798df97030cd7d",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "opening-files",
+      "block": 4,
+      "sha256": "fee5d57a09a3b3eb9e4d4b6bf94b7c0368c7b17c9aa5d0cabf92fb110859cc4f",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "",
+      "stderr": "",
+      "filesAfterRun": [
+        "notes.txt"
+      ],
+      "fileBytesHex": {
+        "notes.txt": ""
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "",
+      "nativeStderr": "Compiling main...\nCompiling main 2.13s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "notes.txt"
+      ]
+    },
+    {
+      "page": "opening-files",
+      "block": 5,
+      "sha256": "3cdb1aa58151baba0f3bf0743fd92bb668ce3114eb2e7071173b18685f482dd1",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "",
+      "stderr": "",
+      "filesAfterRun": [
+        "events.log"
+      ],
+      "fileBytesHex": {
+        "events.log": "737461727465640a"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "",
+      "nativeStderr": "Compiling main...\nCompiling main 2.63s\n",
+      "nativeFilesAfterRun": [
+        "events.log",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "paths",
+      "block": 1,
+      "sha256": "fb520c463c78f276010226e08c5c5c76b0c2190852c23c33b0edf2e7d67e9b85",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "paths",
+      "block": 2,
+      "sha256": "e634b1a8381ff0ff32d85eb967d085433b515986f85f84e4a7ec6da55b9cd660",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Path: reports/annual.tar.gz\nParent: reports\nFilename: annual.tar.gz\nExtension: .gz\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Path: reports/annual.tar.gz\nParent: reports\nFilename: annual.tar.gz\nExtension: .gz\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.55s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "paths",
+      "block": 3,
+      "sha256": "150fc020418de7ee02ee5cee41363773ade64dd5a92f7fdce4e35c9769e81742",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "data/./cache/../config.json\ndata/config.json\nfalse\ntrue\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "data/./cache/../config.json\ndata/config.json\nfalse\ntrue\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.05s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "paths",
+      "block": 4,
+      "sha256": "766d4ea25a732d936e4fecdd40aa53b87ec963f94dcb373dbbe7f315c55d7024",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "entries/name.txt\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "entries/name.txt"
+      ],
+      "fileBytesHex": {
+        "entries/name.txt": "73616d706c65"
+      },
+      "directoriesAfterRun": [
+        "entries"
+      ],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "mkdir entries",
+        "printf sample > entries/name.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "entries/name.txt\n",
+      "nativeStderr": "Compiling main...\nCompiling main 3.29s\n",
+      "nativeFilesAfterRun": [
+        "entries/name.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "reading-files",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "reading-files",
+      "block": 2,
+      "sha256": "2bfe7998151da2b85c4f8e68c8385a6f825e7f17ef2421c32ac89fd97291c676",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "reading-files",
+      "block": 3,
+      "sha256": "9a1a815795e97ec1e0865ffd11e5f5ec8a605a6e1af6e27397524716f7ef01ec",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "4 bytes\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.bin"
+      ],
+      "fileBytesHex": {
+        "input.bin": "4100ff42"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "printf '\\101\\000\\377\\102' > input.bin"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "4 bytes\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.04s\n",
+      "nativeFilesAfterRun": [
+        "input.bin",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "reading-files",
+      "block": 4,
+      "sha256": "29a6a9baabf016b45fa4b6c203955c211b11e646c05179e3924b8a1a6bfe6125",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "ABC\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.txt"
+      ],
+      "fileBytesHex": {
+        "input.txt": "414243"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "printf ABC > input.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "ABC\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.15s\n",
+      "nativeFilesAfterRun": [
+        "input.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "reading-files",
+      "block": 5,
+      "sha256": "194aee6c389d84b9b54b3fcca7693eb0e4546210a333c2752c1d8c0b6c5c6db1",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "reading-files",
+      "block": 6,
+      "sha256": "be35a869423d825d2b3dfc3f04261b8015f9d58783d2fcbeb0f506d8fb38a40e",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "removing",
+      "block": 1,
+      "sha256": "ec2d5b0df5a1e401e336cacc0290bc69c5946cd4bf83393c442f02246d7813f6",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "removing",
+      "block": 2,
+      "sha256": "05c20e9646105474aba4c4256f8232b02a3e81881bcf3a6789008d94a70dfb6c",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "File and directory removed\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "File and directory removed\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.02s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "removing",
+      "block": 3,
+      "sha256": "e508e7eca07bc40889f5b920279e77cfb3bc12c1c7f26673689ae1474c2f4f65",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "No removal required\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "No removal required\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.05s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "resource-ownership",
+      "block": 1,
+      "sha256": "61cabd40ac160296ccc787df5117a4833c668c291662d285c91a92633709e1d6",
+      "kind": "compilable-function",
+      "directCompileExit": 0,
+      "compilerDiagnostic": ""
+    },
+    {
+      "page": "resource-ownership",
+      "block": 2,
+      "sha256": "7bba5d1f7378134a156217b1fc30dd8fcbe3414ce7a0966245e3bfa85357e83c",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Original owner open: false\nNew owner open: true\nBytes read: 3\nOpen after close: false\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.txt"
+      ],
+      "fileBytesHex": {
+        "input.txt": "414243"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "printf ABC > input.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Original owner open: false\nNew owner open: true\nBytes read: 3\nOpen after close: false\n",
+      "nativeStderr": "Compiling main...\nCompiling main 3.12s\n",
+      "nativeFilesAfterRun": [
+        "input.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "resource-ownership",
+      "block": 3,
+      "sha256": "62ac9981f66997ee6f37b3275d3c5a6ee7601c751313229a5a3acff7639d6c2d",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Entries: 0\nOriginal owner open: false\nOpen at end: true\nOpen after close: false\n",
+      "stderr": "",
+      "filesAfterRun": [],
+      "fileBytesHex": {},
+      "directoriesAfterRun": [
+        "entries"
+      ],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "mkdir entries"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Entries: 0\nOriginal owner open: false\nOpen at end: true\nOpen after close: false\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.27s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "security",
+      "block": 1,
+      "sha256": "4deb7643a2b5099ef53bea5a8353398ef2ef194f208144488601eb7fb948e8f2",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Overview\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "overview.txt"
+      ],
+      "fileBytesHex": {
+        "overview.txt": "4f76657276696577"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp -- overview",
+      "setupCommands": [
+        "printf Overview > overview.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Overview\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.33s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "overview.txt"
+      ]
+    },
+    {
+      "page": "streaming-io",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "streaming-io",
+      "block": 2,
+      "sha256": "435d189484e7e8640aec45cea78d05fa8a556737b9b76eb9aed39e375faac88f",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "streaming-io",
+      "block": 3,
+      "sha256": "b8fb462d0d83f9a5d33e9046d83951e9644e6c4d44caceb055ebbc10f82e612e",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Bytes: 8\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.txt"
+      ],
+      "fileBytesHex": {
+        "input.txt": "6f6e650a74776f0a"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "printf 'one\\ntwo\\n' > input.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Bytes: 8\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.14s\n",
+      "nativeFilesAfterRun": [
+        "input.txt",
+        "main.cpp"
+      ]
+    },
+    {
+      "page": "streaming-io",
+      "block": 4,
+      "sha256": "8ad69f604293bf481dcbe7b0b03fdfdf1b86ca34bd7bb8dd669ab463f6d88208",
+      "kind": "compilable-function",
+      "directCompileExit": 0,
+      "compilerDiagnostic": ""
+    },
+    {
+      "page": "streaming-io",
+      "block": 5,
+      "sha256": "ad78609cb8459fa9c3872324c04898ab074b02e85a6fcaa7ea42df3517eae056",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Transfer complete\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "input.bin",
+        "output.bin"
+      ],
+      "fileBytesHex": {
+        "output.bin": "4100ff42",
+        "input.bin": "4100ff42"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "printf '\\101\\000\\377\\102' > input.bin"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Transfer complete\n",
+      "nativeStderr": "Compiling main...\nCompiling main 2.30s\n",
+      "nativeFilesAfterRun": [
+        "input.bin",
+        "main.cpp",
+        "output.bin"
+      ]
+    },
+    {
+      "page": "writing-files",
+      "block": 1,
+      "sha256": "c4198e8b0ce903389ce5fd51d6548c35fcec15307477f4a050a8793d2d0260b8",
+      "kind": "header-snippet"
+    },
+    {
+      "page": "writing-files",
+      "block": 2,
+      "sha256": "b0837325cc968d048c734c4a08d714f443ad5fb8b5db1e0c2c87ffcf7a0121c7",
+      "kind": "declaration-only"
+    },
+    {
+      "page": "writing-files",
+      "block": 3,
+      "sha256": "327a3423a5fec8d269a8a239452cb0ba133a1de0c3144886163ef324b36aa6fb",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Wrote 4 bytes\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "sample.bin"
+      ],
+      "fileBytesHex": {
+        "sample.bin": "4100ff42"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [],
+      "nativeRunExit": 0,
+      "nativeStdout": "Wrote 4 bytes\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.96s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "sample.bin"
+      ]
+    },
+    {
+      "page": "writing-files",
+      "block": 4,
+      "sha256": "fe2602d4f6d0b432cea548ee3596c1fcf215627ce433a520e355178aff0e20b4",
+      "kind": "standalone-program",
+      "directCompileExit": 0,
+      "compilerDiagnostic": "",
+      "directRunExit": 0,
+      "stdout": "Replaced sample.txt\n",
+      "stderr": "",
+      "filesAfterRun": [
+        "sample.txt"
+      ],
+      "fileBytesHex": {
+        "sample.txt": "6e65772074657874"
+      },
+      "directoriesAfterRun": [],
+      "nativeCommand": "vix main.cpp",
+      "setupCommands": [
+        "printf old > sample.txt"
+      ],
+      "nativeRunExit": 0,
+      "nativeStdout": "Replaced sample.txt\n",
+      "nativeStderr": "Compiling main...\nCompiling main 1.98s\n",
+      "nativeFilesAfterRun": [
+        "main.cpp",
+        "sample.txt"
+      ]
+    },
+    {
+      "page": "writing-files",
+      "block": 5,
+      "sha256": "d512e713d6846fb9d6250b8b773d053b7bd52ba67c43c14821bf35d924214d2e",
+      "kind": "illustrative-fragment"
+    },
+    {
+      "page": "writing-files",
+      "block": 6,
+      "sha256": "607eac137d165d2756112cf06af38c43753f6bba6c8a09118b1e0e9a677b5c72",
+      "kind": "declaration-only"
+    }
+  ]
+}

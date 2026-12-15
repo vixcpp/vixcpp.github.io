@@ -1,0 +1,26 @@
+# vix::files::FileInfo::type
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [FileInfo](/docs/reference/files/types/fileinfo/)
+
+Declared in `<vix/files/FileInfo.hpp>`
+
+```cpp
+[[nodiscard]] FileType type() const noexcept
+{
+return type_;
+}
+```
+
+Returns the filesystem object type.
+
+The FileType classification.
+
+## Source code
+
+- [FileInfo.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L153)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Metadata](/docs/domains/files/metadata/)
+- [`FileType`](/docs/reference/files/enums/filetype/)

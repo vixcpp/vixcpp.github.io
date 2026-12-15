@@ -43,9 +43,8 @@ Relative paths are resolved when an operation such as `open()` or `info()` acces
 The following program constructs a path to a report and extracts its components. It does not access the filesystem and can run in an empty directory.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Path.hpp>
-
-#include <iostream>
 
 int main()
 {
@@ -56,27 +55,45 @@ int main()
 
     if (!base || !name)
     {
-        std::cerr << "Invalid path\n";
         return 1;
     }
 
     const auto path = base.value().joined(name.value());
-    std::cout << "Path: " << path.display() << '\n';
+    if (!vix::print("Path:", path.display()))
+    {
+        return 1;
+    }
 
     if (auto parent = path.parent())
-        std::cout << "Parent: " << parent->display() << '\n';
+    {
+        if (!vix::print("Parent:", parent->display()))
+        {
+            return 1;
+        }
+    }
 
     if (auto filename = path.filename())
-        std::cout << "Filename: " << filename->display() << '\n';
+    {
+        if (!vix::print("Filename:", filename->display()))
+        {
+            return 1;
+        }
+    }
 
     if (auto extension = path.extension())
-        std::cout << "Extension: " << extension->display() << '\n';
+    {
+        if (!vix::print("Extension:", extension->display()))
+        {
+            return 1;
+        }
+    }
+
+    return 0;
 }
 ```
 
-Output:
-
-```text
+```console
+$ vix main.cpp
 Path: reports/annual.tar.gz
 Parent: reports
 Filename: annual.tar.gz
@@ -94,9 +111,8 @@ Windows also delegates joining to `std::filesystem::path`. A drive-relative oper
 `lexically_normal()` returns a new path with redundant separators and `.` or `..` components simplified according to the provider's lexical rules. It does not modify the original path.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Path.hpp>
-
-#include <iostream>
 
 int main()
 {
@@ -105,21 +121,30 @@ int main()
     auto original = Path::from_utf8("data/./cache/../config.json");
     auto expected = Path::from_utf8("data/config.json");
     if (!original || !expected)
+    {
         return 1;
+    }
 
     const auto normalized = original.value().lexically_normal();
 
-    std::cout << original.value().display() << '\n';
-    std::cout << normalized.display() << '\n';
-    std::cout << std::boolalpha
-              << (original.value() == expected.value()) << '\n'
-              << (normalized == expected.value()) << '\n';
+    if (!vix::print(original.value().display()))
+    {
+        return 1;
+    }
+    if (!vix::print(normalized.display()))
+    {
+        return 1;
+    }
+    if (!vix::print(original.value() == expected.value()))
+    {
+        return 1;
+    }
+    return vix::print(normalized == expected.value()) ? 0 : 1;
 }
 ```
 
-Output:
-
-```text
+```console
+$ vix main.cpp
 data/./cache/../config.json
 data/config.json
 false
@@ -140,25 +165,25 @@ For example, a path constructed from the UTF-8 spelling of `café.txt` has the d
 
 On POSIX, directory enumeration can return native filenames that are not valid UTF-8. Such a `Path` remains usable with Files operations, subject to normal filesystem rules. Its `to_utf8()` fails with `errors::path_not_utf8`, while `display()` still produces printable diagnostic text. On Windows, the current directory iterator reports `errors::path_not_utf8` if a native entry cannot be converted to UTF-8; it does not return a path containing that unconvertible name.
 
-The following program lists the stored UTF-8 paths in the current directory where conversion is possible, and uses diagnostic output otherwise. Keeping the original `Path` avoids losing access to native names solely because they cannot be represented as UTF-8.
+The following program lists paths in an `entries` directory, using diagnostic output when a native name cannot be converted to UTF-8. Keeping the original `Path` avoids losing access to such a name.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
 
 int main()
 {
     using namespace vix::files;
 
-    auto root = Path::from_utf8(".");
+    auto root = Path::from_utf8("entries");
     if (!root)
+    {
         return 1;
+    }
 
     auto opened = iterate(root.value());
     if (!opened)
     {
-        std::cerr << opened.error().message() << '\n';
         return 1;
     }
 
@@ -168,29 +193,47 @@ int main()
         auto next = iterator.next();
         if (!next)
         {
-            std::cerr << next.error().message() << '\n';
             return 1;
         }
 
         auto entry = next.take();
         if (!entry)
+        {
             break;
+        }
 
-        const Path& path = entry->path();
+        const Path &path = entry->path();
         auto text = path.to_utf8();
         if (text)
-            std::cout << text.value() << '\n';
+        {
+            if (!vix::print(text.value()))
+            {
+                return 1;
+            }
+        }
         else
-            std::cout << path.display() << " (not UTF-8)\n";
+        {
+            if (!vix::print(path.display(), "(not UTF-8)"))
+            {
+                return 1;
+            }
+        }
     }
 
     auto closed = iterator.close();
     if (!closed)
     {
-        std::cerr << closed.error().message() << '\n';
         return 1;
     }
+    return 0;
 }
+```
+
+```console
+$ mkdir entries
+$ printf sample > entries/name.txt
+$ vix main.cpp
+entries/name.txt
 ```
 
 Use `display()` consistently instead if the output is intended for a diagnostic log where literal control bytes or ambiguous Unicode rendering are undesirable. Directory entry order is unspecified. See [Directories](/docs/domains/files/directories/) for the iterator's lifecycle and failure behavior.
@@ -201,4 +244,4 @@ A `Path` is not an authorization token or an open resource. Neither normalizatio
 
 Path conversion errors describe the representation of a name. Errors from subsequent operations describe what happened when the system attempted to use that name. These checks are independent: a valid path can be absent, inaccessible or refer to a different object at a later time. See [Opening files](/docs/domains/files/opening-files/) for the transition from a path to an owning `File`, and [Security considerations](/docs/domains/files/security/) for the limits of path-based checks.
 
-The examples on this page use the source-based build described in [Getting started](/docs/domains/files/getting-started/). The examples and POSIX-specific observations were checked on Linux x86-64; the Windows distinctions are based on inspection of the Windows provider, not a native Windows test run.
+Run complete examples on this page with `vix main.cpp` as described in [Getting started](/docs/domains/files/getting-started/). The three complete programs compiled and ran against the documented source on Linux x86-64 and through the installed native CLI. The Windows distinctions are based on inspection of the Windows provider, not a native Windows test run.

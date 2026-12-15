@@ -1,0 +1,27 @@
+# vix::files::DirectoryIterator::DirectoryIterator
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [DirectoryIterator](/docs/reference/files/types/directoryiterator/)
+
+Declared in `<vix/files/DirectoryIterator.hpp>`
+
+```cpp
+DirectoryIterator() = delete;
+DirectoryIterator(const DirectoryIterator &) = delete;
+DirectoryIterator(DirectoryIterator &&) noexcept;
+```
+
+Default construction is not supported.
+
+Obtain an iterator using vix::files::iterate().
+
+## Source code
+
+- [DirectoryIterator.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp#L140)
+- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L372)
+- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L430)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Directories](/docs/domains/files/directories/)
+- [`DirectoryIterator`](/docs/reference/files/types/directoryiterator/)

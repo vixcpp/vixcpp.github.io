@@ -1,0 +1,33 @@
+# vix::files::Path::lexically_normal
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [Path](/docs/reference/files/types/path/)
+
+Declared in `<vix/files/Path.hpp>`
+
+```cpp
+[[nodiscard]] Path lexically_normal() const;
+```
+
+Returns a lexically normalized path.
+
+A new Path with normalized components.
+
+Lexical normalization simplifies path spelling, including redundant separators and "." or ".." components where applicable.
+
+The original Path remains unchanged.
+
+Normalization does not access the filesystem or resolve symbolic links.
+
+A normalized path is not necessarily safe for use within a restricted directory.
+
+## Source code
+
+- [Path.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp#L304)
+- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L175)
+- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L236)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Paths](/docs/domains/files/paths/)
+- [`Path`](/docs/reference/files/types/path/)

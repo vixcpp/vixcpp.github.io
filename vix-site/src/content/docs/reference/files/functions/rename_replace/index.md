@@ -1,0 +1,38 @@
+# vix::files::rename_replace
+
+[API Reference](/docs/reference/) / [Files](/docs/reference/files/) / [Functions](/docs/reference/files/functions/)
+
+Declared in `<vix/files/Files.hpp>`
+
+```cpp
+[[nodiscard]] vix::Result<void> rename_replace(
+      const Path &source,
+      const Path &destination,
+      RenameOptions options = RenameOptions::replace());
+```
+
+Requests a native rename with replacement, subject to platform restrictions. Source and destination must be on the same filesystem. There is no implicit copy-and-delete fallback or universal atomicity or durability guarantee. See [Copying and renaming](/docs/domains/files/copying-and-renaming/).
+
+## Parameters
+
+- `source` — Path of the existing entry.
+- `destination` — Target path.
+- `options` — Rename replacement policy.
+
+## Return
+
+Success when renaming completes, or an Error if renaming fails.
+
+## Source code
+
+- [Files.hpp — Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L715)
+- [FilesPosix.cpp — Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L530)
+- [FilesWindows.cpp — Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L576)
+
+## Related documentation
+
+- [Files API reference](/docs/reference/files/)
+- [Copying and renaming](/docs/domains/files/copying-and-renaming/)
+- [`Path`](/docs/reference/files/types/path/)
+- [`RenameOptions`](/docs/reference/files/types/renameoptions/)
+- [`vix::Result`](/docs/standard/results-errors/)

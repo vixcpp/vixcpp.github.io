@@ -11,11 +11,9 @@ Streaming in Files is synchronous. A call may block until the underlying operati
 The two transfer operations are members of `vix::files::File`:
 
 ```cpp
-[[nodiscard]] vix::Result<std::size_t> read_some(
-    std::span<std::byte> buffer);
+[[nodiscard]] vix::Result<std::size_t> read_some(std::span<std::byte> buffer);
 
-[[nodiscard]] vix::Result<std::size_t> write_some(
-    std::span<const std::byte> buffer);
+[[nodiscard]] vix::Result<std::size_t> write_some(std::span<const std::byte> buffer);
 ```
 
 Both return the number of bytes actually transferred, not the number requested. The file must be open with the appropriate access mode. Calling either operation on a closed or moved-from file, or with an incompatible access mode, terminates the process.
@@ -24,17 +22,14 @@ Both return the number of bytes actually transferred, not the number requested. 
 
 A read starts at the current file position. On success, the position advances by the number of bytes read, and only that portion of the buffer contains newly received data. A successful read of fewer bytes than requested is not an error and does not, by itself, establish that the end of the file has been reached.
 
-For example, the following program counts newline bytes in `input.txt` without retaining its contents. It uses a 16 KiB buffer regardless of the size of the file.
+The following program counts bytes in `input.txt` with a reusable 16-byte buffer. Its 1024-byte application limit is checked as each chunk arrives.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
 #include <array>
 #include <cstddef>
-#include <cstdint>
-#include <iostream>
-#include <limits>
-#include <span>
 
 int main()
 {
@@ -43,74 +38,51 @@ int main()
     auto path = Path::from_utf8("input.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto opened = open(path.value(), OpenOptions::existing(FileAccess::read));
     if (!opened)
     {
-        std::cerr << opened.error().message() << '\n';
         return 1;
     }
-
     auto file = opened.take();
-    std::array<std::byte, 16 * 1024> buffer{};
-    std::uint64_t newlines = 0;
 
+    std::array<std::byte, 16> buffer{};
+    std::size_t total = 0;
     for (;;)
     {
         auto received = file.read_some(buffer);
         if (!received)
         {
-            std::cerr << received.error().message() << '\n';
             return 1;
         }
-
-        const auto count = received.value();
-        if (count == 0)
-            break;
-
-        for (auto byte : std::span{buffer}.first(count))
+        if (received.value() == 0)
         {
-            if (byte == std::byte{0x0a})
-            {
-                if (newlines == std::numeric_limits<std::uint64_t>::max())
-                {
-                    std::cerr << "Newline count overflow\n";
-                    return 1;
-                }
-                ++newlines;
-            }
+            break;
         }
+        if (received.value() > 1024 - total)
+        {
+            return 1;
+        }
+        total += received.value();
     }
 
-    auto closed = file.close();
-    if (!closed)
+    if (!file.close())
     {
-        std::cerr << closed.error().message() << '\n';
         return 1;
     }
-
-    std::cout << "Newline bytes: " << newlines << '\n';
+    return vix::print("Bytes:", total) ? 0 : 1;
 }
 ```
 
-Save the program as `main.cpp` and build it with the source-based configuration in [Getting started](/docs/domains/files/getting-started/). In a fresh working directory, create the input file:
-
-```sh
-printf 'first\nsecond\nthird' > input.txt
+```console
+$ printf 'one\ntwo\n' > input.txt
+$ vix main.cpp
+Bytes: 8
 ```
 
-The program prints:
-
-```text
-Newline bytes: 2
-```
-
-The last line has no terminating newline. The program counts newline bytes, not logical lines or Unicode characters. The same loop can be used to feed a parser or checksum algorithm instead of counting bytes.
-
-A span does not own the memory it describes. The buffer must remain valid for the duration of each call. If a parser retains a view into the buffer, that view must not be used after the corresponding bytes have been overwritten by a later read. Copy any data that needs to survive buffer reuse, or arrange for the parser to consume it before the next read.
+The loop checks the transfer count and continues after a short read. It tests for EOF only after passing a nonempty buffer. A span does not own its memory; do not keep a view into this buffer after reusing it for a later read.
 
 ## End of file and short reads
 
@@ -138,15 +110,15 @@ The following helper writes a complete span to an already open file. It does not
 #include <span>
 #include <utility>
 
-vix::Result<void> write_chunk(
-    vix::files::File& file,
-    std::span<const std::byte> remaining)
+vix::Result<void> write_chunk(vix::files::File &file, std::span<const std::byte> remaining)
 {
     while (!remaining.empty())
     {
         auto written = file.write_some(remaining);
         if (!written)
+        {
             return std::move(written).error();
+        }
 
         remaining = remaining.subspan(written.value());
     }
@@ -162,11 +134,11 @@ The current providers return an error rather than a successful zero count when a
 A file-to-file transfer needs two loops: the outer loop reads a chunk, and the inner loop completes the write of that chunk before the buffer is reused. The following example uses the public `File` interface rather than `copy_file()` to illustrate this pattern. It creates a new destination and refuses to overwrite an existing entry.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
 #include <array>
 #include <cstddef>
-#include <iostream>
 #include <span>
 
 int main()
@@ -177,24 +149,19 @@ int main()
     auto destination = Path::from_utf8("output.bin");
     if (!source || !destination)
     {
-        std::cerr << "Invalid file path\n";
         return 1;
     }
 
-    auto input_result = open(source.value(),
-                             OpenOptions::existing(FileAccess::read));
+    auto input_result = open(source.value(), OpenOptions::existing(FileAccess::read));
     if (!input_result)
     {
-        std::cerr << input_result.error().message() << '\n';
         return 1;
     }
     auto input = input_result.take();
 
-    auto output_result = open(destination.value(),
-                              OpenOptions::create_new(FileAccess::write));
+    auto output_result = open(destination.value(), OpenOptions::create_new(FileAccess::write));
     if (!output_result)
     {
-        std::cerr << output_result.error().message() << '\n';
         return 1;
     }
     auto output = output_result.take();
@@ -206,22 +173,21 @@ int main()
         auto received = input.read_some(buffer);
         if (!received)
         {
-            std::cerr << received.error().message() << '\n';
             return 1;
         }
 
         if (received.value() == 0)
+        {
             break;
+        }
 
-        std::span<const std::byte> remaining =
-            std::span{buffer}.first(received.value());
+        std::span<const std::byte> remaining = std::span{buffer}.first(received.value());
 
         while (!remaining.empty())
         {
             auto written = output.write_some(remaining);
-            if (!written)
+            if (!written || written.value() == 0)
             {
-                std::cerr << written.error().message() << '\n';
                 return 1;
             }
             remaining = remaining.subspan(written.value());
@@ -230,26 +196,22 @@ int main()
 
     auto input_closed = input.close();
     auto output_closed = output.close();
-    if (!input_closed)
-        std::cerr << input_closed.error().message() << '\n';
-    if (!output_closed)
-        std::cerr << output_closed.error().message() << '\n';
     if (!input_closed || !output_closed)
+    {
         return 1;
+    }
 
-    std::cout << "Transfer complete\n";
+    return vix::print("Transfer complete") ? 0 : 1;
 }
 ```
 
-Run this program in a directory reserved for the example with an existing `input.bin` and no `output.bin`. On Linux, the following commands create a small binary input and compare the output after running the compiled program:
-
-```sh
-printf '\101\000\377\102' > input.bin
-# Run the compiled example from this directory.
-cmp input.bin output.bin
+```console
+$ printf '\101\000\377\102' > input.bin
+$ vix main.cpp
+Transfer complete
 ```
 
-A successful `cmp` produces no output. The same program works with an empty input: the newly created output is empty. It also handles files larger than its buffer, including a final chunk smaller than 64 KiB.
+The transcript creates a binary input in a disposable directory. A successful `cmp input.bin output.bin` produces no output and can verify the bytes after the run. The same program works with an empty input: the newly created output is empty. It also handles files larger than its buffer, including a final chunk smaller than 64 KiB.
 
 If a transfer fails after the destination has been created, the example leaves the destination in place. Its contents may be incomplete. It does not remove a path on failure, restore previous contents, preserve source metadata or synchronize the destination to durable storage. The successful message is printed only after both explicit close operations succeed. On earlier errors, RAII releases the resources, but destructor-based cleanup cannot report secondary close failures.
 
@@ -267,7 +229,7 @@ For a transfer of N bytes using a B-byte reusable buffer, the buffer storage is 
 
 A fixed buffer size is not a total input limit. Unlike `read_all()` and `read_utf8()`, `read_some()` does not take a `ReadLimit`. An application that must stop after a bounded amount of work must track cumulative progress and enforce its own policy. When maintaining byte totals, check for overflow before adding the returned count. Reaching a byte budget is not evidence of EOF unless the application has also established that no further data is available.
 
-Buffer size affects the number of native calls and the amount of memory reserved by the application. The 16 KiB and 64 KiB sizes in these examples are choices, not required sizes or universally optimal values. In particular, a large automatic buffer consumes stack space. Choose a buffer that fits the available memory and measure representative workloads if transfer performance matters.
+Buffer size affects the number of native calls and the amount of memory reserved by the application. The 16-byte and 64 KiB buffers in these examples are choices, not required sizes or universally optimal values. In particular, a large automatic buffer consumes stack space. Choose a buffer that fits the available memory and measure representative workloads if transfer performance matters.
 
 On POSIX the current provider calls `read()` and `write()` directly. On Windows it uses the C runtime's `_read()` and `_write()`, limiting each requested count to `UINT_MAX`. This implementation detail is not a guarantee that transfers of that size are accepted by the runtime. Use reasonably sized chunks rather than relying on the maximum representable span size.
 

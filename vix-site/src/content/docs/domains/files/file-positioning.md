@@ -11,8 +11,7 @@ Positioning is useful when working with binary formats, reading a particular sec
 The positioning operations are members of `vix::files::File`:
 
 ```cpp
-[[nodiscard]] vix::Result<std::uint64_t> seek(
-    std::int64_t offset, SeekOrigin origin);
+[[nodiscard]] vix::Result<std::uint64_t> seek(std::int64_t offset, SeekOrigin origin);
 
 [[nodiscard]] vix::Result<std::uint64_t> tell() const;
 ```
@@ -40,108 +39,71 @@ A negative offset is valid when the resulting position is valid. For example, `s
 
 The signed offset is an `std::int64_t`, while the returned position is an `std::uint64_t`. This distinction allows backward movement without representing successful positions as negative values. The types do not guarantee that every representable offset is supported by the native filesystem. When converting an unsigned offset obtained from metadata or an external file format, check that it fits in `std::int64_t` before passing it to `seek()`. Check arithmetic on offsets and lengths before performing it as well; the native seek cannot detect arithmetic overflow that has already occurred in the calling program.
 
-## Reading a fixed-size field
+## Seeking to a position
 
-A file format may place information at a known byte offset or at a fixed distance from the end of the file. The following program reads the final four bytes of `record.bin`. It opens the file in read-only mode and treats an incomplete field as an application error.
+The following program seeks two bytes back from the end of `input.txt` and reports the resulting position. Create a five-byte file before running it.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <array>
-#include <cstddef>
-#include <iostream>
-#include <span>
 
 int main()
 {
     using namespace vix::files;
 
-    auto path = Path::from_utf8("record.bin");
+    auto path = Path::from_utf8("input.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto opened = open(path.value(), OpenOptions::existing(FileAccess::read));
     if (!opened)
     {
-        std::cerr << opened.error().message() << '\n';
         return 1;
     }
 
     auto file = opened.take();
-    auto position = file.seek(-4, SeekOrigin::end);
+    auto position = file.seek(-2, SeekOrigin::end);
     if (!position)
     {
-        std::cerr << position.error().message() << '\n';
         return 1;
     }
 
-    std::array<std::byte, 4> field{};
-    std::size_t received = 0;
-    while (received < field.size())
+    auto current = file.tell();
+    if (!current)
     {
-        auto result = file.read_some(std::span{field}.subspan(received));
-        if (!result)
-        {
-            std::cerr << result.error().message() << '\n';
-            return 1;
-        }
-        if (result.value() == 0)
-        {
-            std::cerr << "Incomplete field\n";
-            return 1;
-        }
-        received += result.value();
+        return 1;
     }
-
-    auto end = file.tell();
-    if (!end)
+    if (!file.close())
     {
-        std::cerr << end.error().message() << '\n';
         return 1;
     }
 
-    if (auto closed = file.close(); !closed)
-    {
-        std::cerr << closed.error().message() << '\n';
-        return 1;
-    }
-
-    std::cout << "Field offset: " << position.value() << '\n';
-    std::cout << "Field: ";
-    std::cout.write(reinterpret_cast<const char*>(field.data()), field.size());
-    std::cout << "\nFinal position: " << end.value() << '\n';
-    return 0;
+    return vix::print("Position:", current.value()) ? 0 : 1;
 }
 ```
 
-With an unchanged `record.bin` containing the eight ASCII bytes `DATAEND!` (without a trailing newline), the program prints:
-
-```text
-Field offset: 4
-Field: END!
-Final position: 8
+```console
+$ printf ABCDE > input.txt
+$ vix main.cpp
+Position: 3
 ```
 
-A seek does not validate the contents of the selected region. Even if the seek succeeds, a later read may return fewer bytes than requested. The loop is therefore necessary for a fixed-size field. In a real binary format the field must also be interpreted according to its byte order and representation. Reading bytes into a buffer does not deserialize them into a C++ object.
-
-If the file changes between seeking and reading, the selected region may no longer contain the intended field. Files does not provide a snapshot or lock for the sequence of operations.
+For a five-byte file, the position is 3. Seeking does not read bytes or change the file size. The file can change between seeking and a later read, so the position does not reserve the selected region.
 
 ## Updating bytes in place
 
 Opening an existing file with `OpenOptions::existing(FileAccess::write)` or `FileAccess::read_write` does not request truncation. A subsequent write at a selected position replaces bytes at that position; it does not insert bytes or shift the remaining contents. A write that reaches beyond the previous end may extend the file.
 
-The following program creates a new file containing `ABCDE`, opens it for read-write access and replaces the two bytes starting at offset 1. It uses exclusive creation so that running the example cannot overwrite an existing `position-example.bin`. Run it in a private working directory; a second run fails if the example file is still there.
+The following program creates `ABCDE`, seeks to byte 1 and replaces that byte. Exclusive creation prevents a repeat run from overwriting the example file.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
+#include <array>
 #include <cstddef>
-#include <iostream>
-#include <span>
-#include <string_view>
 
 int main()
 {
@@ -150,67 +112,54 @@ int main()
     auto path = Path::from_utf8("position-example.bin");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto initial = write_utf8(path.value(), "ABCDE", WriteOptions::create_new());
     if (!initial)
     {
-        std::cerr << initial.error().message() << '\n';
         return 1;
     }
 
     auto opened = open(path.value(), OpenOptions::existing(FileAccess::read_write));
     if (!opened)
     {
-        std::cerr << opened.error().message() << '\n';
         return 1;
     }
 
     auto file = opened.take();
     if (auto position = file.seek(1, SeekOrigin::begin); !position)
     {
-        std::cerr << position.error().message() << '\n';
         return 1;
     }
 
-    constexpr std::string_view replacement = "xy";
-    auto remaining = std::as_bytes(std::span{replacement.data(), replacement.size()});
-    while (!remaining.empty())
+    const std::array<std::byte, 1> replacement{std::byte{0x78}};
+    auto written = file.write_some(replacement);
+    if (!written || written.value() != replacement.size())
     {
-        auto result = file.write_some(remaining);
-        if (!result)
-        {
-            std::cerr << result.error().message() << '\n';
-            return 1;
-        }
-        if (result.value() == 0)
-        {
-            std::cerr << "Write made no progress\n";
-            return 1;
-        }
-        remaining = remaining.subspan(result.value());
+        return 1;
     }
 
     if (auto closed = file.close(); !closed)
     {
-        std::cerr << closed.error().message() << '\n';
         return 1;
     }
 
     auto contents = read_utf8(path.value(), ReadLimit{5});
     if (!contents)
     {
-        std::cerr << contents.error().message() << '\n';
         return 1;
     }
-    std::cout << contents.value() << '\n';
-    return 0;
+    return vix::print(contents.value()) ? 0 : 1;
 }
 ```
 
-The output is `AxyDE`. The file still contains five bytes. After the last write, the position of the open file was 3; the following whole-file read opens a separate resource and reads from the beginning.
+```console
+$ vix main.cpp
+AxCDE
+```
+
+The output is `AxCDE`. The file still contains five bytes. After the write, the position of the open file was 2; the following whole-file read opens a separate resource and reads from the beginning.
 
 An in-place update is not transactional. If an error occurs after some bytes have been written, the old field is not restored. If the application requires an atomic or durable update, it needs an appropriate storage protocol rather than a sequence of seeks and writes. See [Writing files](/docs/domains/files/writing-files/) for the distinction between writing, synchronization and closing.
 

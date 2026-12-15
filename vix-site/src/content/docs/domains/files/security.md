@@ -17,54 +17,66 @@ If an application accepts a resource identifier from an external caller, conside
 The following program accepts one of two identifiers and reads the corresponding document from a fixed mapping. It does not interpret the argument as a filesystem path. The example assumes that its working directory and the two documents are controlled by the application and cannot be modified by untrusted actors. The operating environment must establish this assumption; the program does not verify it.
 
 ```cpp
+#include <vix/Args.hpp>
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
-#include <iostream>
+#include <cstdio>
 #include <string_view>
 
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
     using namespace vix::files;
+    const auto arguments = vix::args(argc, argv);
 
-    if (argc != 2)
+    if (arguments.size() != 1)
     {
-        std::cerr << "Usage: read-document <overview|help>\n";
+        std::fputs("Usage: main <overview|help>\n", stderr);
         return 1;
     }
 
-    const std::string_view id = argv[1];
+    const std::string_view id = arguments[0];
     std::string_view filename;
 
     if (id == "overview")
+    {
         filename = "overview.txt";
+    }
     else if (id == "help")
+    {
         filename = "help.txt";
+    }
     else
     {
-        std::cerr << "Unknown document\n";
+        std::fputs("Unknown document\n", stderr);
         return 1;
     }
 
     auto path = Path::from_utf8(filename);
     if (!path)
     {
-        std::cerr << "Invalid configured document path\n";
+        std::fputs("Invalid configured document path\n", stderr);
         return 1;
     }
 
     auto content = read_utf8(path.value(), ReadLimit{4096});
     if (!content)
     {
-        std::cerr << "Cannot read document\n";
+        std::fputs("Cannot read document\n", stderr);
         return 1;
     }
 
-    std::cout << content.value();
-    return std::cout ? 0 : 1;
+    return vix::print(content.value()) ? 0 : 1;
 }
 ```
 
-The mapping is an application policy, not a Files feature. A real service must also authorize the caller to access the selected document. A fixed set of identifiers can simplify that policy, but it does not establish the identity of the files stored on disk.
+```console
+$ printf Overview > overview.txt
+$ vix main.cpp -- overview
+Overview
+```
+
+The mapping is an application policy, not a Files feature. The caller still needs appropriate authorization to access the selected document. A fixed set of identifiers does not establish the identity of the files stored on disk.
 
 The example uses a generic failure message. An application that exposes filesystem operations to remote callers should decide separately which diagnostic information belongs in a restricted log and which information may be returned to the caller.
 

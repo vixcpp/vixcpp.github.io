@@ -39,11 +39,11 @@ Prefer `create_new()` when the destination must not already exist. The exclusive
 The following program creates a binary file and copies it to a new destination. Run it in an empty working directory controlled by the application. Neither creation permits overwriting an existing file.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
 #include <array>
 #include <cstddef>
-#include <iostream>
 
 int main()
 {
@@ -53,45 +53,36 @@ int main()
     auto destination = Path::from_utf8("backup.bin");
     if (!source || !destination)
     {
-        std::cerr << "Invalid path\n";
         return 1;
     }
 
-    const std::array<std::byte, 4> bytes{
-        std::byte{0x41}, std::byte{0x00},
-        std::byte{0xff}, std::byte{0x42}
-    };
+    const std::array<std::byte, 4> bytes{std::byte{0x41}, std::byte{0x00}, std::byte{0xff},
+                                         std::byte{0x42}};
 
     auto written = write_all(source.value(), bytes, WriteOptions::create_new());
     if (!written)
     {
-        std::cerr << written.error().message() << '\n';
         return 1;
     }
 
-    auto copied = copy_file(source.value(), destination.value(),
-                            CopyOptions::create_new());
+    auto copied = copy_file(source.value(), destination.value(), CopyOptions::create_new());
     if (!copied)
     {
-        std::cerr << copied.error().message() << '\n';
         return 1;
     }
 
     auto content = read_all(destination.value(), ReadLimit{1024});
     if (!content)
     {
-        std::cerr << content.error().message() << '\n';
         return 1;
     }
 
-    std::cout << "Copied " << content.value().size() << " bytes\n";
-    return 0;
+    return vix::print("Copied", content.value().size(), "bytes") ? 0 : 1;
 }
 ```
 
-The program prints:
-
-```text
+```console
+$ vix main.cpp
 Copied 4 bytes
 ```
 
@@ -135,54 +126,51 @@ Do not retry a failed replacement copy on the assumption that nothing has change
 
 The source may be a regular file or another filesystem entry accepted by the native operation. The destination need not exist, but its parent must exist. When a destination is present, whether it can be replaced depends on the types of the entries, permissions, sharing rules and filesystem restrictions. In particular, do not assume that a non-empty destination directory can be replaced.
 
-The next program creates a staging file and renames it to `report.txt`. Run it in a new, empty working directory. The rename is permitted to replace an existing `report.txt`, so do not run this example in a directory containing an important file with that name.
+The next program creates a temporary file and renames it to `result.txt`. Run it in a new, empty working directory. The rename is permitted to replace an existing `result.txt`.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
 
 int main()
 {
     using namespace vix::files;
 
-    auto staging = Path::from_utf8("report.tmp");
-    auto report = Path::from_utf8("report.txt");
-    if (!staging || !report)
+    auto staging = Path::from_utf8("result.tmp");
+    auto destination = Path::from_utf8("result.txt");
+    if (!staging || !destination)
     {
-        std::cerr << "Invalid path\n";
         return 1;
     }
 
-    auto written = write_utf8(staging.value(), "Report ready\n",
-                              WriteOptions::create_new());
+    auto written = write_utf8(staging.value(), "Ready", WriteOptions::create_new());
     if (!written)
     {
-        std::cerr << written.error().message() << '\n';
         return 1;
     }
 
-    auto renamed = rename_replace(staging.value(), report.value(),
-                                  RenameOptions::replace());
+    auto renamed = rename_replace(staging.value(), destination.value(), RenameOptions::replace());
     if (!renamed)
     {
-        std::cerr << renamed.error().message() << '\n';
         return 1;
     }
 
-    auto content = read_utf8(report.value(), ReadLimit{1024});
+    auto content = read_utf8(destination.value(), ReadLimit{1024});
     if (!content)
     {
-        std::cerr << content.error().message() << '\n';
         return 1;
     }
 
-    std::cout << content.value();
-    return 0;
+    return vix::print(content.value()) ? 0 : 1;
 }
 ```
 
-The program prints `Report ready` followed by a newline. After a successful rename in this example, `report.tmp` is absent and `report.txt` contains the written text. This is an example of native renaming, not a complete crash-safe update protocol.
+```console
+$ vix main.cpp
+Ready
+```
+
+The program prints `Ready`. After a successful rename, `result.tmp` is absent and `result.txt` contains the text. This is an example of native renaming, not a complete crash-safe update protocol.
 
 ### Moving across filesystems
 

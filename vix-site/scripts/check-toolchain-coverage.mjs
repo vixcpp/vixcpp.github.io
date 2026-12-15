@@ -4,6 +4,8 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const site = resolve(import.meta.dirname, '..');
+const docs = join(site, 'src/content/docs');
+const pageFor = (route) => join(docs, route.replace(/^\/docs\//, ''), 'index.md');
 const audit = JSON.parse(await readFile(join(site, 'content/coverage-inventory.json'), 'utf8'));
 const codes = audit.diagnostics.map(row => row.code);
 const commands = audit.commands.map(row => row.command);
@@ -17,7 +19,7 @@ assert.equal(audit.baseline.version, '3.0.0');
 assert.match(audit.baseline.rootCommit, /^[a-f0-9]{40}$/);
 assert.match(audit.baseline.cliCommit, /^[a-f0-9]{40}$/);
 for (const row of audit.commands) {
-  const page = join(site, 'content/pages', row.route, 'index.md');
+  const page = pageFor(row.route);
   const body = await readFile(page, 'utf8');
   assert.ok(body.includes('vix ' + row.command), row.command + ' lacks a command guide');
   for (const option of row.options) {
@@ -25,7 +27,7 @@ for (const row of audit.commands) {
   }
 }
 for (const row of audit.diagnostics) {
-  const page = join(site, 'content/pages', row.route, 'index.md');
+  const page = pageFor(row.route);
   const body = await readFile(page, 'utf8');
   assert.match(body, /^# [A-Z]\d{4} — /);
   assert.ok(body.includes('## Required evidence'), row.code + ' lacks evidence');
@@ -38,7 +40,7 @@ for (const row of audit.diagnostics) {
     row.code + ' retains generic placeholder prose');
 }
 for (const row of audit.formats) {
-  const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
+  const body = await readFile(pageFor(row.route), 'utf8');
   assert.ok(row.fields?.length, row.file + ' lacks a field inventory');
   for (const field of row.fields) {
     const anchor = 'field-' + field.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -47,7 +49,7 @@ for (const row of audit.formats) {
   }
 }
 for (const row of audit.subcommands) {
-  const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
+  const body = await readFile(pageFor(row.route), 'utf8');
   assert.ok(body.includes(`## \`${row.name}\``), row.command + ' subcommand missing: ' + row.name);
 }
 assert.ok(audit.validation?.verifiedWorkflows?.length, 'Missing execution evidence');
@@ -57,7 +59,7 @@ for (const row of audit.validation.reproducedDiagnostics)
 assert.equal(new Set(audit.environment.map(row => row.name)).size, audit.environment.length);
 assert.equal(new Set(audit.internalEnvironment.map(row => row.name)).size, audit.internalEnvironment.length);
 for (const row of [...audit.globalOptions, ...audit.environment]) {
-  const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
+  const body = await readFile(pageFor(row.route), 'utf8');
   assert.ok(body.includes(row.option ?? row.name), 'Shared CLI reference missing ' + (row.option ?? row.name));
 }
 if (process.env.VIX_SOURCE_ROOT) {

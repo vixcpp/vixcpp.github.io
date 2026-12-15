@@ -8,40 +8,34 @@ A `Result<T>` contains either a successful value of type `T` or a `vix::Error`. 
 
 Some successful values also have a notion of absence. `exists()` returns `Result<bool>`, for example, so a successful result containing `false` means that the target was not found. It is different from a failed result, where the operation could not determine whether the target exists. Similarly, `DirectoryIterator::next()` returns a successful empty optional at the end of a directory; an iteration error is a failed result instead.
 
-The following program distinguishes the three outcomes of `exists()`. Save it as `main.cpp` and use the source-based build described in [Getting started](/docs/domains/files/getting-started/).
+The following program distinguishes the three outcomes of `exists()` for `missing.txt`.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
-#include <iostream>
-
-int main(int argc, char* argv[])
+int main()
 {
     using namespace vix::files;
-
-    if (argc != 2)
-    {
-        std::cerr << "Usage: files_example <path>\n";
-        return 2;
-    }
-
-    auto path = Path::from_utf8(argv[1]);
+    auto path = Path::from_utf8("missing.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto present = exists(path.value());
     if (!present)
     {
-        std::cerr << present.error().message() << '\n';
         return 1;
     }
 
-    std::cout << (present.value() ? "Found" : "Not found") << '\n';
-    return 0;
+    return vix::print(present.value() ? "Found" : "Not found") ? 0 : 1;
 }
+```
+
+```console
+$ vix main.cpp
+Not found
 ```
 
 Both `Found` and `Not found` are normal outcomes in this program. An inaccessible path is not necessarily an absent path. Also, a successful existence check does not establish that the next operation on the path will succeed. If the application needs to open the file, it must check the result of `open()` independently.
@@ -54,57 +48,67 @@ An `Error` has an identity consisting of a domain and a numeric code. Files defi
 
 Compare the full identity when deciding how to recover from an error. Do not compare only the numeric code: another domain can use the same number for an unrelated condition. Diagnostic messages are intended for people and may vary between platforms and releases.
 
-The following program reads an optional UTF-8 configuration file. It uses built-in defaults only if Files reports `not_found`. Invalid text, insufficient permissions and other failures are returned to the caller instead of being mistaken for a missing configuration.
+The following program reads optional UTF-8 text. It uses a default value only when Files reports `not_found`. Invalid text, insufficient permissions and other failures are returned rather than treated as absence.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
 
-#include <iostream>
+#include <cstdio>
 #include <string>
 
-vix::Result<std::string> load_config(const vix::files::Path& path)
+vix::Result<std::string> load_text(const vix::files::Path &path)
 {
     using namespace vix::files;
 
     auto content = read_utf8(path, ReadLimit{4096});
     if (content)
+    {
         return content.take();
+    }
 
     if (content.error().identity() == errors::not_found)
-        return std::string{"mode=default\n"};
+    {
+        return std::string{"default"};
+    }
 
     return content.error().with_context({"path", path.display()});
 }
 
 int main()
 {
-    auto path = vix::files::Path::from_utf8("config.txt");
+    auto path = vix::files::Path::from_utf8("optional.txt");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
-    auto config = load_config(path.value());
-    if (!config)
+    auto text = load_text(path.value());
+    if (!text)
     {
-        const auto& error = config.error();
-        std::cerr << error.identity().domain() << ':'
-                  << error.identity().code() << ": "
-                  << error.message() << '\n';
+        const auto &error = text.error();
+        const auto domain = error.identity().domain();
+        std::fprintf(stderr, "%.*s:%u\n", static_cast<int>(domain.size()), domain.data(),
+                     error.identity().code());
 
-        for (const auto& context : error.contexts())
-            std::cerr << context.key << ": " << context.value << '\n';
+        for (const auto &context : error.contexts())
+        {
+            std::fprintf(stderr, "%s: %s\n", context.key.c_str(), context.value.c_str());
+        }
 
         return 1;
     }
 
-    std::cout << config.value();
-    return 0;
+    return vix::print(text.value()) ? 0 : 1;
 }
 ```
 
-Run this example from a directory containing no `config.txt`. It prints `mode=default` and exits successfully. When the file exists and contains valid UTF-8 within the limit, the program prints its contents. A file larger than 4096 bytes produces `errors::size_limit_exceeded` instead. The example does not create, replace or remove the configuration file. It demonstrates a recovery policy, not a parser for configuration syntax.
+```console
+$ vix main.cpp
+default
+```
+
+Run this example from a directory containing no `optional.txt`. It prints `default` and exits successfully. When the file exists and contains valid UTF-8 within the limit, the program prints its contents followed by a newline. A file larger than 4096 bytes produces `errors::size_limit_exceeded` instead. The example does not modify the file.
 
 The call to `with_context()` returns an enriched error without changing its identity or cause. Here the application chooses the key `path` for its diagnostics; Standard does not define a universal set of context keys. The `Error` owns these strings, but the views returned by `message()` and `contexts()` must not outlive their underlying storage.
 
@@ -114,35 +118,35 @@ The following identities are declared by the current public header. Their presen
 
 | Code | Identity in `vix::files::errors` | Meaning |
 | --- | --- | --- |
-| 1 | `not_found` | The requested file or directory was not found. |
-| 2 | `already_exists` | An entry already exists. |
-| 3 | `permission_denied` | Access was denied. |
-| 4 | `invalid_path` | The path is not accepted for the operation. |
-| 5 | `path_not_utf8` | A path cannot be represented as valid UTF-8. |
-| 6 | `symlink_not_allowed` | The operation rejects the encountered symbolic link. |
-| 7 | `not_a_file` | The target is not an expected file. |
-| 8 | `not_a_directory` | The target is not a directory. |
-| 9 | `invalid_offset` | The requested file position is invalid. |
-| 10 | `size_limit_exceeded` | The content exceeds the requested read limit. |
-| 11 | `invalid_utf8` | File contents or supplied text contain invalid UTF-8. |
-| 12 | `read_failed` | A read failed. |
-| 13 | `write_failed` | A write failed. |
-| 14 | `close_failed` | Closing a resource failed. |
-| 15 | `flush_failed` | Synchronization of file data failed. |
-| 16 | `create_failed` | Creation of an entry failed. |
-| 17 | `remove_failed` | Removal of an entry failed. |
-| 18 | `rename_failed` | Renaming an entry failed. |
-| 19 | `copy_failed` | Copying a file failed. |
-| 20 | `cleanup_failed` | Cleanup after an operation failed. |
-| 21 | `not_same_filesystem` | The operation requires both paths to be on the same filesystem. |
-| 22 | `resource_exhausted` | A required system resource is exhausted. |
-| 23 | `no_space` | Insufficient filesystem space. |
-| 24 | `read_only_filesystem` | Modification is prohibited by a read-only filesystem. |
-| 25 | `name_too_long` | A path or name exceeds a supported limit. |
-| 26 | `quota_exhausted` | A filesystem quota is exhausted. |
-| 27 | `interrupted` | A filesystem operation was interrupted. |
-| 28 | `device_failure` | A device reported a failure. |
-| 29 | `io_failure` | A general filesystem I/O failure. |
+| 1 | [`not_found`](/docs/reference/files/errors/not_found/) | The requested file or directory was not found. |
+| 2 | [`already_exists`](/docs/reference/files/errors/already_exists/) | An entry already exists. |
+| 3 | [`permission_denied`](/docs/reference/files/errors/permission_denied/) | Access was denied. |
+| 4 | [`invalid_path`](/docs/reference/files/errors/invalid_path/) | The path is not accepted for the operation. |
+| 5 | [`path_not_utf8`](/docs/reference/files/errors/path_not_utf8/) | A path cannot be represented as valid UTF-8. |
+| 6 | [`symlink_not_allowed`](/docs/reference/files/errors/symlink_not_allowed/) | The operation rejects the encountered symbolic link. |
+| 7 | [`not_a_file`](/docs/reference/files/errors/not_a_file/) | The target is not an expected file. |
+| 8 | [`not_a_directory`](/docs/reference/files/errors/not_a_directory/) | The target is not a directory. |
+| 9 | [`invalid_offset`](/docs/reference/files/errors/invalid_offset/) | The requested file position is invalid. |
+| 10 | [`size_limit_exceeded`](/docs/reference/files/errors/size_limit_exceeded/) | The content exceeds the requested read limit. |
+| 11 | [`invalid_utf8`](/docs/reference/files/errors/invalid_utf8/) | File contents or supplied text contain invalid UTF-8. |
+| 12 | [`read_failed`](/docs/reference/files/errors/read_failed/) | A read failed. |
+| 13 | [`write_failed`](/docs/reference/files/errors/write_failed/) | A write failed. |
+| 14 | [`close_failed`](/docs/reference/files/errors/close_failed/) | Closing a resource failed. |
+| 15 | [`flush_failed`](/docs/reference/files/errors/flush_failed/) | Synchronization of file data failed. |
+| 16 | [`create_failed`](/docs/reference/files/errors/create_failed/) | Creation of an entry failed. |
+| 17 | [`remove_failed`](/docs/reference/files/errors/remove_failed/) | Removal of an entry failed. |
+| 18 | [`rename_failed`](/docs/reference/files/errors/rename_failed/) | Renaming an entry failed. |
+| 19 | [`copy_failed`](/docs/reference/files/errors/copy_failed/) | Copying a file failed. |
+| 20 | [`cleanup_failed`](/docs/reference/files/errors/cleanup_failed/) | Cleanup after an operation failed. |
+| 21 | [`not_same_filesystem`](/docs/reference/files/errors/not_same_filesystem/) | The operation requires both paths to be on the same filesystem. |
+| 22 | [`resource_exhausted`](/docs/reference/files/errors/resource_exhausted/) | A required system resource is exhausted. |
+| 23 | [`no_space`](/docs/reference/files/errors/no_space/) | Insufficient filesystem space. |
+| 24 | [`read_only_filesystem`](/docs/reference/files/errors/read_only_filesystem/) | Modification is prohibited by a read-only filesystem. |
+| 25 | [`name_too_long`](/docs/reference/files/errors/name_too_long/) | A path or name exceeds a supported limit. |
+| 26 | [`quota_exhausted`](/docs/reference/files/errors/quota_exhausted/) | A filesystem quota is exhausted. |
+| 27 | [`interrupted`](/docs/reference/files/errors/interrupted/) | A filesystem operation was interrupted. |
+| 28 | [`device_failure`](/docs/reference/files/errors/device_failure/) | A device reported a failure. |
+| 29 | [`io_failure`](/docs/reference/files/errors/io_failure/) | A general filesystem I/O failure. |
 
 ### Native failures
 
@@ -206,4 +210,4 @@ Heap exhaustion is also outside the ordinary Files error model. Allocations guar
 
 Choose an appropriate `ReadLimit` for whole-file reads and use caller-provided buffers for large or unpredictable inputs. See [Memory and performance](/docs/domains/files/memory-and-performance/) for the costs and limits of these approaches.
 
-The two complete programs on this page and the application error helper were checked against the supplied Files and Standard source snapshot on Linux x86-64. Native behavior on other platforms requires separate validation.
+The two complete programs on this page compiled and ran against the documented source on Linux x86-64 and through the installed native CLI. The application error helper was inspected but was not run independently. Native behavior on other platforms requires separate validation.

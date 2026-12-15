@@ -34,62 +34,54 @@ The POSIX provider calls `rmdir()`. The Windows provider inspects the entry befo
 The following program creates a directory and one file, removes the file, then removes the empty directory. Run it in an empty working directory controlled by the application. It stops if the example directory already exists; no pre-existing directory is selected for cleanup.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
 
 int main()
 {
     using namespace vix::files;
 
     auto directory = Path::from_utf8("removal-example");
-    auto file = Path::from_utf8("removal-example/report.txt");
+    auto file = Path::from_utf8("removal-example/sample.txt");
     if (!directory || !file)
     {
-        std::cerr << "Invalid path\n";
         return 1;
     }
 
     auto created = create_directory(directory.value());
     if (!created)
     {
-        std::cerr << created.error().message() << '\n';
         return 1;
     }
 
-    auto written = write_utf8(file.value(), "Temporary report\n",
-                              WriteOptions::create_new());
+    auto written = write_utf8(file.value(), "Sample", WriteOptions::create_new());
     if (!written)
     {
-        std::cerr << written.error().message() << '\n';
         return 1;
     }
 
     auto removed_file = remove_file(file.value());
     if (!removed_file)
     {
-        std::cerr << removed_file.error().message() << '\n';
         return 1;
     }
 
     auto removed_directory = remove_directory(directory.value());
     if (!removed_directory)
     {
-        std::cerr << removed_directory.error().message() << '\n';
         return 1;
     }
 
-    std::cout << "File and directory removed\n";
+    return vix::print("File and directory removed") ? 0 : 1;
 }
 ```
 
-Expected output on success:
-
-```text
+```console
+$ vix main.cpp
 File and directory removed
 ```
 
-If any step fails, the program reports the error and stops. It does not fall back to recursive removal. Depending on the point of failure, the directory or file created by the program may remain. A production application should decide separately how to handle such residual entries.
+If any step fails, the program stops with a nonzero status. It does not fall back to recursive removal. Depending on the point of failure, the directory or file created by the program may remain.
 
 ## Recursive removal
 
@@ -115,9 +107,8 @@ A cleanup routine may need to accept a workspace that was never created or has a
 The following program demonstrates only the missing-root case. Run it in a newly created, empty, isolated working directory, where `unused-workspace` does not exist. It is not an example of safe recursive cleanup of an existing tree.
 
 ```cpp
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
 
 int main()
 {
@@ -126,24 +117,21 @@ int main()
     auto path = Path::from_utf8("unused-workspace");
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto result = remove_tree(path.value(), RemoveTreeOptions::ignore_missing());
     if (!result)
     {
-        std::cerr << result.error().message() << '\n';
         return 1;
     }
 
-    std::cout << "No removal required\n";
+    return vix::print("No removal required") ? 0 : 1;
 }
 ```
 
-The expected output in that environment is:
-
-```text
+```console
+$ vix main.cpp
 No removal required
 ```
 

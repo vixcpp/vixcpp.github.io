@@ -42,31 +42,29 @@ For example, a FIFO on a POSIX system is classified as `other`. The classificati
 The following program prints the metadata of a path supplied on the command line. It handles missing metadata independently of a failed lookup and does not modify the filesystem.
 
 ```cpp
+#include <vix/Args.hpp>
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
 
 int main(int argc, char *argv[])
 {
     using namespace vix::files;
+    const auto arguments = vix::args(argc, argv);
 
-    if (argc != 2)
+    if (arguments.size() != 1)
     {
-        std::cerr << "Usage: inspect <path>\n";
         return 1;
     }
 
-    auto path = Path::from_utf8(argv[1]);
+    auto path = Path::from_utf8(arguments[0]);
     if (!path)
     {
-        std::cerr << path.error().message() << '\n';
         return 1;
     }
 
     auto result = info(path.value());
     if (!result)
     {
-        std::cerr << result.error().message() << '\n';
         return 1;
     }
 
@@ -74,39 +72,53 @@ int main(int argc, char *argv[])
     switch (metadata.type())
     {
     case FileType::regular:
-        std::cout << "Type: regular file\n";
+        if (!vix::print("Type: regular file"))
+        {
+            return 1;
+        }
         break;
     case FileType::directory:
-        std::cout << "Type: directory\n";
+        if (!vix::print("Type: directory"))
+        {
+            return 1;
+        }
         break;
     case FileType::other:
-        std::cout << "Type: other\n";
+        if (!vix::print("Type: other"))
+        {
+            return 1;
+        }
         break;
     }
 
     if (metadata.size())
-        std::cout << "Size: " << *metadata.size() << " bytes\n";
+    {
+        if (!vix::print("Size:", *metadata.size(), "bytes"))
+        {
+            return 1;
+        }
+    }
     else
-        std::cout << "Size: unavailable\n";
+    {
+        if (!vix::print("Size: unavailable"))
+        {
+            return 1;
+        }
+    }
 
-    if (metadata.last_modified())
-        std::cout << "Modified (Unix ns): "
-                  << metadata.last_modified()->unix_nanosecond_count() << '\n';
-    else
-        std::cout << "Modified: unavailable\n";
-
-    return 0;
+    return vix::print("Modified:", metadata.last_modified() ? "available" : "unavailable") ? 0 : 1;
 }
 ```
 
-Run the program with a regular file or directory as its argument. For a regular file containing five bytes, its first two output lines are:
-
-```text
+```console
+$ printf abc > probe.txt
+$ vix main.cpp -- probe.txt
 Type: regular file
-Size: 5 bytes
+Size: 3 bytes
+Modified: available
 ```
 
-The modification timestamp depends on the file. For a directory, the current providers return `FileType::directory` with no size. See [Getting started](/docs/domains/files/getting-started/) for building a program against Files.
+The transcript uses a three-byte regular file. For a directory, the current providers return `FileType::directory` with no size. Whether modification time is available depends on the file and provider.
 
 ## File size
 
@@ -124,66 +136,64 @@ The size also differs from the position of an open `File`. A successful seek bey
 
 Use `unix_nanosecond_count()` to obtain the numeric timestamp or `to_chrono()` to obtain a `std::chrono::sys_time<std::chrono::nanoseconds>`. The nanosecond representation does not imply that the underlying filesystem records timestamps at nanosecond precision. The representable interval is finite (approximately 1677 to 2262).
 
-Modification times may be useful for deciding whether to inspect or rebuild an artifact. They are not a reliable proof of content identity. Two different versions of a file can have the same timestamp, and timestamps may be set independently of the file contents. A build tool that requires stronger change detection needs additional application-level information, such as a content digest. Files does not calculate that digest.
+Modification times can help decide whether to inspect a file again. They are not proof of content identity. Two versions of a file can have the same timestamp, and timestamps can be set independently of contents. Applications requiring stronger change detection need additional information, such as a content digest. Files does not calculate that digest.
 
-`WallInstant` values can be compared directly. The following program reports whether a source file has a later recorded modification time than an output file. It refuses to make the comparison when either object is not a regular file or either timestamp is missing.
+`WallInstant` values can be compared directly. The following program compares the recorded modification times of two file paths. It stops if either object is not a regular file or either timestamp is missing.
 
 ```cpp
+#include <vix/Args.hpp>
+#include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <iostream>
 
 int main(int argc, char *argv[])
 {
     using namespace vix::files;
+    const auto arguments = vix::args(argc, argv);
 
-    if (argc != 3)
+    if (arguments.size() != 2)
     {
-        std::cerr << "Usage: compare-times <source> <output>\n";
         return 1;
     }
 
-    auto source = Path::from_utf8(argv[1]);
-    auto output = Path::from_utf8(argv[2]);
+    auto source = Path::from_utf8(arguments[0]);
+    auto output = Path::from_utf8(arguments[1]);
     if (!source || !output)
     {
-        std::cerr << "Invalid path\n";
         return 1;
     }
 
     auto source_info = info(source.value());
     if (!source_info)
     {
-        std::cerr << source_info.error().message() << '\n';
         return 1;
     }
 
     auto output_info = info(output.value());
     if (!output_info)
     {
-        std::cerr << output_info.error().message() << '\n';
         return 1;
     }
 
     const auto &a = source_info.value();
     const auto &b = output_info.value();
-    if (a.type() != FileType::regular || b.type() != FileType::regular ||
-        !a.last_modified() || !b.last_modified())
+    if (a.type() != FileType::regular || b.type() != FileType::regular || !a.last_modified() ||
+        !b.last_modified())
     {
-        std::cerr << "Cannot compare regular-file modification times\n";
         return 1;
     }
 
-    if (*a.last_modified() > *b.last_modified())
-        std::cout << "Source has a later modification time\n";
-    else
-        std::cout << "Source has no later modification time\n";
-
-    return 0;
+    return vix::print("First file is later:", *a.last_modified() > *b.last_modified()) ? 0 : 1;
 }
 ```
 
-The program compares two observations, not the current contents of the files. Equal timestamps do not establish that no rebuild is needed. It also does not handle missing outputs as a rebuild decision; such a decision belongs to the build tool.
+```console
+$ printf abc > probe.txt
+$ printf def > other.txt
+$ vix main.cpp -- probe.txt other.txt
+First file is later: false
+```
+
+The program compares two observations, not the current contents of the files. Equal timestamps do not establish equal contents.
 
 Wall-clock time is not monotonic and must not be used to measure elapsed execution time or enforce deadlines. Arithmetic on `WallInstant` has representability limits; use `try_add()` and `try_subtract()` for duration adjustments when an unrepresentable result must be handled rather than terminating the process.
 
