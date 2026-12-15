@@ -1,0 +1,38 @@
+{
+  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "installedCli": "3.0.0-dev.127227c",
+  "platform": "Linux x86-64",
+  "records": [
+    {
+      "page": "getting-started.md",
+      "sha256": "7b28ef3c71eec9dbac187c8dc049ea2995fd9fc045ba7328f1771fb78b4e52d0",
+      "transcriptSha256": "086fe4432177839c9f756e58555a0b7433eb54da63632de1c417f251cd88091a"
+    },
+    {
+      "page": "environment-and-directory.md",
+      "sha256": "85b00a554d8892a274cb4cd0f5839ca19e970159cf48232ba9dc55d827545ee8",
+      "transcriptSha256": "7e9ac31cffd84063358adfafaa29ffc452421f01956235f0adf5cba6971712e4"
+    },
+    {
+      "page": "streams-and-pipes.md",
+      "sha256": "11a45d728b7f5f1d8b11def60f5777db5278d558d2ba3f02f69bb32f83c4b064",
+      "transcriptSha256": "18f36fe152ac768afd7b7c34ff6fc793be4eac2653e0ed2d38e94ed202afbedd"
+    },
+    {
+      "page": "cancellation-and-deadlines.md",
+      "sha256": "9408d2d9bdb52a8056b44817fb85402190a2825ff4d0539442d1a2df22d9dfcd",
+      "transcriptSha256": "72eea43a661a679eb493030b7f62c6a9afb5a351dc3609a93e880018c0525ec0"
+    },
+    {
+      "page": "troubleshooting.md",
+      "sha256": "a764e1468cebf7c08431dc0e5183e869de7ff90904a94fe195b30e38e2a1635b",
+      "transcriptSha256": "d7808fd36de0bb8a2a070b9f795c2dc6e89c93f0d4c0dda2f6618aba8ef4f48c"
+    },
+    {
+      "page": "getting-started.md",
+      "part": "two-target",
+      "sha256": "1e9ede7930b4cc41bb1dcdfe4e1ea174ed94edae6803639b33de7cca841134c6",
+      "transcriptSha256": "e89c4642987559b69cb92e51b486fc8c3e06fc91aa5ab54dcd414f5f6efbab8a"
+    }
+  ]
+}

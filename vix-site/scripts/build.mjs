@@ -233,6 +233,21 @@ const concurrencyChapters = [
 const concurrencyNavigation = concurrencyChapters.map(([label, entries]) => [
   label, null, entries.map(([name, slug]) => [name, slug ? `${concurrencyRoute}${slug}/` : concurrencyRoute]),
 ]);
+const processRoute = "/docs/domains/process/";
+const processNavigation = [
+  ["Overview", processRoute],
+  ["Getting started", `${processRoute}getting-started/`],
+  ["Executables and arguments", `${processRoute}executables-and-arguments/`],
+  ["Environment and working directory", `${processRoute}environment-and-directory/`],
+  ["Standard streams and pipes", `${processRoute}streams-and-pipes/`],
+  ["Waiting and outcomes", `${processRoute}waiting-and-outcomes/`],
+  ["Cancellation and deadlines", `${processRoute}cancellation-and-deadlines/`],
+  ["Termination and cleanup", `${processRoute}termination-and-cleanup/`],
+  ["Ownership and thread safety", `${processRoute}ownership-and-thread-safety/`],
+  ["Platform and security", `${processRoute}platform-security/`],
+  ["Troubleshooting", `${processRoute}troubleshooting/`],
+  ["API reference", `${processRoute}api-reference/`],
+];
 function referenceNavigation({ routePrefix, inventory }) {
   return [
     ["Overview", routePrefix],
@@ -297,7 +312,7 @@ const docGroups = [
     [
       ["Overview", "/docs/domains/"],
       ["Files", null, filesNavigation],
-      ["Process", "/docs/domains/process/"],
+      ["Process", null, processNavigation],
       ["Network", "/docs/domains/network/"],
       ["Concurrency", null, concurrencyNavigation],
       ["TLS", "/docs/domains/tls/"],

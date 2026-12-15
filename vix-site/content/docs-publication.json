@@ -75,7 +75,18 @@
     "domains/http/index.md",
     "domains/index.md",
     "domains/network/index.md",
+    "domains/process/api-reference.md",
+    "domains/process/cancellation-and-deadlines.md",
+    "domains/process/environment-and-directory.md",
+    "domains/process/executables-and-arguments.md",
+    "domains/process/getting-started.md",
     "domains/process/index.md",
+    "domains/process/ownership-and-thread-safety.md",
+    "domains/process/platform-security.md",
+    "domains/process/streams-and-pipes.md",
+    "domains/process/termination-and-cleanup.md",
+    "domains/process/troubleshooting.md",
+    "domains/process/waiting-and-outcomes.md",
     "domains/tls/index.md",
     "index.md",
     "installation/index.md",
@@ -136,6 +147,10 @@
     {
       "sourceTree": "reference/concurrency",
       "inventory": "content/concurrency-api-inventory.json"
+    },
+    {
+      "sourceTree": "reference/process",
+      "inventory": "content/process-api-inventory.json"
     }
   ],
   "draftRoot": "_drafts"

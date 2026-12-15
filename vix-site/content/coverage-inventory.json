@@ -123,62 +123,62 @@
     {
       "header": "<vix/process/ChildInput.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/ChildOutput.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/Environment.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/Errors.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/Executable.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/ExitStatus.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/Process.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/ProcessDomain.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/ProcessSpec.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/Stdio.hpp>",
       "group": "Process",
-      "route": "/docs/domains/process/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/process/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Args.hpp>",
