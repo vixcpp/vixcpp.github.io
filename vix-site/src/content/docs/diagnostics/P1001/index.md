@@ -40,10 +40,10 @@ Using the published Linux x86-64 Vix 3.0.0 archive in an isolated project direct
 
 ```text
 error[P1001]: install requires a valid current lock; lock state is 1
-  = note: subject: /tmp/vix-doc-diagnostics/lock_missing/vix.lock
+  = note: subject: vix.lock
 ```
 
-The activity timer, when present, is omitted from this excerpt; it does not change the diagnostic evidence.
+The project root was removed from the subject path, and the activity timer, when present, is omitted. Neither changes the diagnostic evidence.
 
 <a id="source-at-the-documented-revision"></a>
 

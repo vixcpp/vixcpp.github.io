@@ -201,7 +201,7 @@ Native run
 
 The first invocation built the sole executable; the others reused it. Native Run uses the project root as its default runtime directory. The observed artifact was under `.vix/build/5c58e1026b07f7ce0e9aea38c1927b1e/backend/app`. The context name is internal and must not be hard-coded. Run builds the selected target's dependency closure. [`vix build`](/docs/toolchain/commands/build/) covers its build state in detail.
 
-In an isolated rebuild, temporary `cmake` and `ninja` wrappers exited with status 88 if invoked. `vix run --diagnostics=off` still compiled, linked, and executed this native project, returning 0. This verifies the tested engine route, not every host or dependency combination.
+Native project execution builds through the Vix engine before launching the selected target. Ordinary native projects on the qualified Linux path do not require CMake or Ninja. External CMake projects use a separate compatibility path with their own tool requirements.
 
 ### Multiple executables and target selection
 
@@ -484,14 +484,14 @@ int main(int argc, char **argv)
 **Terminal**
 
 ```console
-$ vix run app --dir /tmp/vix-run-context-mcx_kvzy/project --cwd runtime --env VIX_RUN_DOC_VALUE=child -- --release
+$ vix run app --dir project --cwd runtime --env VIX_RUN_DOC_VALUE=child -- --release
 Compiling app...
-Compiling app 1.46s
-Linking app 0.12s
+Compiling app 1.19s
+Linking app 0.09s
 runtime --release child
 ```
 
-The run returned 0. `--dir` selected the native project; `--cwd runtime` selected its existing `project/runtime` directory; and `--release` after the separator reached the program instead of selecting release construction. The temporary project path is a recorded local test path, not a required location.
+The run returned 0. `--dir` selected the native project; `--cwd runtime` selected its existing `project/runtime` directory; and `--release` after the separator reached the program instead of selecting release construction. The relative `project` path names the selected native project from its parent directory.
 
 The shell environment is inherited. `--env KEY=VALUE` overrides a value for one invocation, accepts an empty value, and applies repeated assignments in order. An absent `=` or empty key fails with [error[A0000]](/docs/diagnostics/A0000/). This example uses a standard C environment facility; no Vix Standard environment accessor was established for this page:
 
@@ -767,6 +767,12 @@ error[R3001]: data race
 This returned 66. The [error[R3001]](/docs/diagnostics/R3001/) identity reports conflicting unsynchronized accesses in this execution; synchronize shared state or avoid sharing it. A separate one-element heap-array example returned 134 under `--asan` with [error[R1002]](/docs/diagnostics/R1002/) at its out-of-bounds write. Sanitizer results depend on the compiler, runtime, platform, and executed path; absence of a report is not proof of safety.
 
 ## Failures and exit status
+
+### Locked package validation
+
+For a native project, `vix run` must prepare a buildable executable before it can start the program. A locked Registry release revoked in authenticated metadata can stop this preparation even when its package content is cached. The Run path reports [`error[R0000]`](/docs/diagnostics/R0000/) with the underlying package reason; no application process runs in that case. A normal nonzero application exit has a different meaning and must not be interpreted as package revocation.
+
+Online acquisition can learn new Registry lifecycle state. An offline operation cannot learn a revocation it has never received, but existing authenticated local revocation state is still enforced. Resolve a suitable replacement with [`vix update`](/docs/toolchain/commands/update/) and consult the [Registry lifecycle reference](/docs/toolchain/registry/). Direct execution of a standalone source file has no project package lock to validate.
 
 Arguments, discovery, target selection, compilation, linking, launch, and the program itself can fail at different stages. A shell can inspect `$?` immediately after Run. Nonzero application termination is not inherently a Vix implementation error; external build tools and signals do not share one universal status table.
 

@@ -45,7 +45,7 @@ Running `--check` in an isolated directory left the bytes unchanged and returned
 
 ```console
 $ vix fmt main.cpp --check
-Requires formatting: "/tmp/vix-command-docs-1unoqiy_/fmt/main.cpp"
+Requires formatting: "main.cpp"
 0 formatted, 0 unchanged, 1 require formatting, 0 failed
 ```
 
@@ -102,7 +102,7 @@ Both `main.cpp` and an undeclared `other.cpp` initially contained unformatted on
 $ vix fmt
 1 formatted, 0 unchanged, 0 require formatting, 0 failed
 $ vix fmt . --check
-Requires formatting: "/tmp/vix-fmt-project-p49fwzpa/other.cpp"
+Requires formatting: "other.cpp"
 0 formatted, 1 unchanged, 1 require formatting, 0 failed
 ```
 

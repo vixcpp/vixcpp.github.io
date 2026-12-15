@@ -14,6 +14,8 @@ An observed failure presented with runtime category and no supported narrower pr
 
 Read the message. It can identify missing or ambiguous project authority, a command setup problem, or an unclassified owned-process failure. The identity itself does not distinguish these causes.
 
+The native `vix run` path can also report this outer code when a locked Registry package is rejected during preparation, including after authenticated revocation. In that case the program has not started; the package reason in the note is decisive. See the [Registry lifecycle policy](/docs/toolchain/registry/) and [`vix run`](/docs/toolchain/commands/run/).
+
 ## Example
 
 ```text

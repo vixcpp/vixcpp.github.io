@@ -8,6 +8,10 @@ Each `[[trusted-key]]` entry requires `authority-id`, `key-id`, `algorithm = "ed
 
 An absent file can leave built-in routing available, but no endpoint is entitled to bypass signature verification. A malformed file fails rather than silently dropping a trust anchor. The CLI also persists authenticated lifecycle and trust state; removing a local object or switching offline does not erase a previously authenticated terminal revocation. See the [Registry guide](/docs/toolchain/registry/) for the trust and freshness policy.
 
+For the official Registry, obtain the Ed25519 public key or recovery public key and its identity through an independently authenticated operator channel. Verify that identity before placing it in this user-level file. The Registry endpoint itself cannot establish the trustworthiness of a key that has not yet been pinned. The website does not publish a key value or fingerprint here because an unverified value would create a false trust anchor. The built-in official route still requires explicit verified trust material.
+
+TLS certificate verification is a separate connection check against the host's CA trust configuration. A valid certificate does not replace signed metadata verification, and an Ed25519 key does not repair a broken TLS certificate chain. On OpenSSL-backed systems, `SSL_CERT_FILE` may change the default CA bundle used by the transport; it is neither a field of this manifest nor a general requirement for official Registry use. Do not disable either verification layer to resolve a configuration error.
+
 | Table | Required fields | Purpose |
 | --- | --- | --- |
 | Root | `format = 1` | Selects the configuration grammar. |

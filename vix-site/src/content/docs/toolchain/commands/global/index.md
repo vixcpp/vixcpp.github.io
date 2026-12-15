@@ -6,6 +6,12 @@ The CLI recognizes `--verbose`, `--quiet` or `-q`, `--help` or `-h`, and `--vers
 
 A Run or Dev command passes everything after `--` to the application. For example, `vix run main.cpp -- --verbose -q` delivers those two tokens to the program rather than changing Vix output. An installed plugin receives its own arguments without Vix parsing them as built-in command options. The `--compiler`, `--linker`, and `--cmake` groups documented on the relevant command pages have their own termination rules; use the `--` boundary for program arguments.
 
+## Placement and precedence
+
+For built-in commands, `vix --verbose build` and `vix build --verbose` select the same verbose presentation mode; `vix --quiet build` and `vix build --quiet` select quiet mode. The same placement rule applies to `run`. In isolated tests, both quiet build forms returned successfully without routine output, while both quiet run forms still printed the program's output. The verbose runs displayed different work because the first invocation compiled and the next reused its artifact; option placement does not force a rebuild.
+
+Combining `--verbose` and `--quiet` on either side of a built-in command is an argument error ([`error[A0000]`](/docs/diagnostics/A0000/), status 2). Options after `--` in a Run or Dev invocation belong to the program. An installed executable plugin is a separate dispatch boundary: global options before its name affect Vix, while tokens after its name, including `--help`, `--verbose`, `--quiet`, and `--`, are passed to the plugin. See [`vix plugin`](/docs/toolchain/commands/plugin/) for that contract.
+
 ## Output and failures
 
 Ordinary status and activity lines belong to the Toolchain; the user's program retains its standard input, output, and error streams. Quiet mode reduces successful Toolchain chatter but does not suppress errors. Verbose mode exposes additional supported technical evidence. `NO_COLOR` disables ANSI styling; redirected diagnostic output is plain text. A diagnostic without a source coordinate does not acquire an invented file or line. The [diagnostic reference](/docs/diagnostics/) explains the codes and evidence model.

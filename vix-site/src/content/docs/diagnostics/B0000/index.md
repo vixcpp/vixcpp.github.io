@@ -14,6 +14,8 @@ Build failure without a supported narrower predicate. Supported evidence sources
 
 Examples include an unknown Ninja target, CMake cache mismatch, missing build tool, failed compiler configuration test, unsupported C++ standard, dependency resolution/configuration failure and unrecognized build-backend errors. These do not all mean source compilation failed.
 
+A native build can also use this outer code when package preparation rejects a locked Registry release after authenticating its revocation. The accompanying note identifies the package lifecycle failure. A cached object and an unchanged lockfile do not override a known revocation; consult [Registry lifecycle](/docs/toolchain/registry/) and resolve an eligible replacement.
+
 ## Example
 
 ```text

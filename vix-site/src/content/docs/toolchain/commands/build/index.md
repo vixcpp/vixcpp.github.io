@@ -189,7 +189,7 @@ Up to date hello
 
 On the tested host, the executable was under `.vix/build/<context>/backend/hello`, with an object under `backend/objects/hello/`. The context directory is derived from configuration and toolchain identity; do not hard-code its hash. `.vix/build/` contains intermediate objects, dependency files, signatures, and build state. It is not itself a distribution layout. The native build did not produce `./hello`; [`vix run hello`](/docs/toolchain/commands/run/) selects and launches the built target.
 
-The inspected native engine uses the manifest to form a graph of compile and link tasks. It checks a GCC or Clang C++ compiler targeting the Linux host architecture, uses an installed SDK when required, and schedules the graph without calling CMake or Ninja for ordinary projects on qualified Linux x86-64. In an isolated test, `cmake` and `ninja` were replaced by wrappers that exit with status 88; `vix build --clean` of a native executable and static-library project still succeeded. This verifies the tested route, not every host or dependency combination. The compiler, linker, archiver, system libraries, and appropriate SDK are still required. Vix's own development build process does not define requirements for building a Vix application.
+The native engine uses the manifest to form a graph of compile and link tasks. On qualified Linux x86-64, ordinary native projects use that engine without requiring CMake or Ninja. A compatible compiler, linker, archiver, system libraries, and appropriate SDK are still required. External CMake projects follow their separate integration path. The tools used to build Vix itself do not define the requirements for building a Vix application.
 
 The audited source selects a CMake compatibility backend on hosts where the native planner is not enabled, and when a resolved native package target requires an external CMake-config package. That backend requires CMake and Ninja. In the same wrapper test, an external CMake project failed at configuration with `BLOCKED cmake`. A native project using such a package also needs the compatibility tools. The native planner rejects nonempty `CXXFLAGS` and `CPPFLAGS` environment variables because it cannot account for their effects in its build plan; use supported manifest declarations instead. Do not treat the Linux qualification above as a portability guarantee for macOS, Windows, Android, or another architecture; those paths were not executed in this audit.
 
@@ -581,7 +581,7 @@ These are the public options in the installed help and audited public argument n
 
 ### Directory: `-d`, `--dir`
 
-`-d <path>` or `--dir <path>` sets the directory from which project discovery starts. Discovery walks toward parent directories and selects the first `vix.toml` or `CMakeLists.txt`; both at one level are ambiguous. With a standalone source, the source argument still names the file and output is relative to the invocation directory. A nonexistent or undiscoverable project fails. `--dir=<path>` is accepted; a missing value is an argument error. Running `vix build --dir /tmp/vix-build-doc-probe/native` from an otherwise empty directory returned `Up to date` in the local test.
+`-d <path>` or `--dir <path>` sets the directory from which project discovery starts. Discovery walks toward parent directories and selects the first `vix.toml` or `CMakeLists.txt`; both at one level are ambiguous. With a standalone source, the source argument still names the file and output is relative to the invocation directory. A nonexistent or undiscoverable project fails. `--dir=<path>` is accepted; a missing value is an argument error. The path may also be relative, as in `vix build --dir project` from its parent directory.
 
 ### Parallel jobs: `-j`, `--jobs`
 
@@ -639,6 +639,12 @@ error[A0000]: Choose at most one diagnostic mode (--san, --asan, --ubsan, or --t
 The rejected combination is an [`error[A0000]`](/docs/diagnostics/A0000/) argument diagnostic; no build starts.
 
 ## Build output, failures, and exit status
+
+### Locked Registry packages and revocation
+
+A native build prepares package content from the current `vix.lock` before compiling dependent targets. When online acquisition checks authenticated Registry metadata, a locked release that has become revoked is rejected even if its bytes remain cached. The build reports a package-preparation failure through [`error[B0000]`](/docs/diagnostics/B0000/) with the revocation evidence in its notes. A lockfile fixes the selected version and digest; it does not override later authenticated revocation.
+
+Offline operation cannot discover a revocation it has never received, but trusted revocation state already stored locally remains effective. Use [`vix install`](/docs/toolchain/commands/install/) for explicit locked acquisition and [`vix update`](/docs/toolchain/commands/update/) to resolve an eligible replacement allowed by the declared requirement. Review source compatibility before building against a different version. See the [Registry lifecycle contract](/docs/toolchain/registry/) for the distinction between deprecated, yanked, and revoked releases.
 
 Normal output identifies compilation, linking, the profile, elapsed time, a standalone published path, or an up-to-date result. Progress, summary, and compiler diagnostics can use different streams: the first standalone build sent compile progress to stderr and its summary to stdout; native progress in the tested project appeared on stdout. Do not parse human-readable timing lines as a build protocol. In a shell or automation, use the process exit status: zero means this command reported success, nonzero means it did not. Exact nonzero numbers vary with argument handling, compiler/linker execution, and external tools; do not rely on a universal code table for all backends. `--quiet` suppresses normal success output without changing the status.
 
@@ -732,7 +738,7 @@ int main()
 ```console
 $ vix build
 Compiling syntax 0.01s
-/tmp/vix-build-doc-formatted/syntax/main.cpp: In function ‘int main()’:
+main.cpp: In function ‘int main()’:
 error[C0000]: return-statement with no value, in function returning ‘int’ [-fpermissive]
   --> main.cpp:3:5
   |
@@ -740,7 +746,7 @@ error[C0000]: return-statement with no value, in function returning ‘int’ [-
   |     ^~~~~~
 ```
 
-The target in this project was named `syntax`. Returning an integer value fixes this example. The next project calls a declared function without defining it.
+The compiler's temporary root was removed from the displayed output. The target in this project was named `syntax`. Returning an integer value fixes this example. The next project calls a declared function without defining it.
 
 **vix.toml**
 
@@ -771,12 +777,12 @@ int main()
 $ vix build
 Compiling link 0.02s
 Linking link 0.03s
-/usr/bin/ld: /tmp/vix-build-doc-formatted/link/.vix/build/db8eeaaad51e39789dc1ad9324f867ea/backend/objects/link/main.cpp.0.o.vix-tmp-310615511026403-0: in function `main':
+/usr/bin/ld: [temporary object path]: in function `main':
 collect2: error: ld returned 1 exit status
-error[L1001]: /tmp/vix-build-doc-formatted/link/main.cpp:5:(.text+0x9): undefined reference to `missing()'
+error[L1001]: [source path]:5:(.text+0x9): undefined reference to `missing()'
 ```
 
-The linker failure was classified [`error[L1001]`](/docs/diagnostics/L1001/) because the missing definition is evidenced by linker output. Providing the definition in a listed source or linked target fixes it. The generated object path above is an observed internal path, not a stable location to script against. Vix preserves compiler/linker output and source locations when available, but external tool formats and classification coverage vary; the [diagnostic guide](/docs/diagnostics/classification/) explains fallback identities. A failed compile or link can leave intermediate state; it does not create a successful new target artifact. Verify the status before using any previous artifact.
+The linker failure was classified [`error[L1001]`](/docs/diagnostics/L1001/) because the missing definition is evidenced by linker output. Providing the definition in a listed source or linked target fixes it. The temporary object and source roots in this captured output are redacted; the diagnostic identity and source line remain as observed. Generated object paths are not stable application paths. Vix preserves compiler/linker output and source locations when available, but external tool formats and classification coverage vary; the [diagnostic guide](/docs/diagnostics/classification/) explains fallback identities. A failed compile or link can leave intermediate state; it does not create a successful new target artifact. Verify the status before using any previous artifact.
 
 ## Source code
 

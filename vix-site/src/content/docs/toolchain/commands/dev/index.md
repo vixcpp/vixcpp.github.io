@@ -94,7 +94,7 @@ Compiling app...
 Compiling app 0.79s
 Linking app 0.07s
 Compiling app 0.01s
-error[R0000]: native dev build failed: native Engine task graph failed; compile:app:0 exited 1: /tmp/vix-dev-docs-f38v7pou/main.cpp:1:10: fatal error: absent.hpp: No such file or directory
+error[R0000]: native dev build failed: native Engine task graph failed; compile:app:0 exited 1: main.cpp:1:10: fatal error: absent.hpp: No such file or directory
                   1 | #include "absent.hpp"
                     |          ^~~~~~~~~~~~
               compilation terminated.
@@ -206,6 +206,8 @@ Dev server stopped cleanly (lifetime ~300ms).
 ```
 
 ## Failures and limits
+
+For a native project with Registry dependencies, each construction attempt still has to prepare its locked package content. If authenticated Registry metadata revokes a locked release, a development session cannot start a new executable from that build; correcting source code alone does not clear the package failure. Resolve an eligible version with [`vix update`](/docs/toolchain/commands/update/) and see the [Registry lifecycle policy](/docs/toolchain/registry/). A cached package or lockfile does not override a revocation already known to the client.
 
 Invalid arguments, project or target errors, failed construction, and child failure have different causes. The native loop waits for another relevant edit after build or runtime failure. It cannot promise a coherent multi-file snapshot during an editor save or force graceful child cleanup. SIGINT and SIGTERM stop the audited POSIX watch path. Watch handles, build state, and child processes consume resources.
 
