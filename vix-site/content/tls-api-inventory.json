@@ -1,0 +1,628 @@
+{
+  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "installedCliVersion": "vix 3.0.0-dev.127227c",
+  "tlsProvider": "OpenSSL 3.5.9",
+  "headerSha256": {
+    "vix/tls/TlsConfig.hpp": "f35dbc9f27decbe5fc8081e0002a46aa3e58ddf5f284c97e318c9e434c380698",
+    "vix/tls/TlsChannel.hpp": "3a3e753a2d0f11d01556b6e7954cefd6a129eb55bbb4b8296213116aaf33c37f",
+    "vix/tls/Errors.hpp": "509d2e060a8a1d5d4187f6ec1f67a40c7b0897c22aba47f8eec66d8fd93f7501"
+  },
+  "namespaces": [
+    {
+      "qualifiedName": "vix::tls",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "namespace vix::tls",
+      "route": "/docs/reference/tls/"
+    }
+  ],
+  "symbols": [
+    {
+      "qualifiedName": "vix::tls::PeerIdentity",
+      "kind": "type",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "struct PeerIdentity;",
+      "route": "/docs/reference/tls/types/peeridentity/",
+      "description": "Reference identity selected by the client: DNS or numeric IP.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::PeerIdentity::kind",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "PeerIdentityKind kind{PeerIdentityKind::dns_name};",
+      "route": "/docs/reference/tls/types/peeridentity/#kind",
+      "description": "Selects DNS or IP verification; the default is DNS.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::PeerIdentity"
+    },
+    {
+      "qualifiedName": "vix::tls::PeerIdentity::value",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "std::string value;",
+      "route": "/docs/reference/tls/types/peeridentity/#value",
+      "description": "Required nonempty reference identity; owned by the options value.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::PeerIdentity"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientOptions",
+      "kind": "type",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "struct TlsClientOptions;",
+      "route": "/docs/reference/tls/types/tlsclientoptions/",
+      "description": "Client trust, reference identity, SNI and version policy.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientOptions::expected_peer",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "PeerIdentity expected_peer;",
+      "route": "/docs/reference/tls/types/tlsclientoptions/#expected-peer",
+      "description": "Required; DNS or numeric IP reference identity verified during handshake.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientOptions::ca_file",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "std::optional<std::string> ca_file;",
+      "route": "/docs/reference/tls/types/tlsclientoptions/#ca-file",
+      "description": "Optional PEM CA file; supplements default roots when enabled or supplies private roots alone.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientOptions::use_system_trust",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "bool use_system_trust{true};",
+      "route": "/docs/reference/tls/types/tlsclientoptions/#use-system-trust",
+      "description": "Loads OpenSSL default verify paths by default; false requires ca_file.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientOptions::server_name",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "std::optional<std::string> server_name;",
+      "route": "/docs/reference/tls/types/tlsclientoptions/#server-name",
+      "description": "Optional DNS SNI; defaults to expected DNS identity and never replaces verification.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientOptions::minimum_version",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsVersion minimum_version{TlsVersion::tls_1_2};",
+      "route": "/docs/reference/tls/types/tlsclientoptions/#minimum-version",
+      "description": "Minimum negotiated version; default TLS 1.2.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientOptions::maximum_version",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsVersion maximum_version{TlsVersion::tls_1_3};",
+      "route": "/docs/reference/tls/types/tlsclientoptions/#maximum-version",
+      "description": "Maximum negotiated version; default TLS 1.3.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerOptions",
+      "kind": "type",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "struct TlsServerOptions;",
+      "route": "/docs/reference/tls/types/tlsserveroptions/",
+      "description": "Server PEM certificate/key files and version policy.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerOptions::certificate_chain_file",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "std::string certificate_chain_file;",
+      "route": "/docs/reference/tls/types/tlsserveroptions/#certificate-chain-file",
+      "description": "Required PEM certificate chain path; contents loaded during config creation.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerOptions::private_key_file",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "std::string private_key_file;",
+      "route": "/docs/reference/tls/types/tlsserveroptions/#private-key-file",
+      "description": "Required PEM private-key path; key must match leaf certificate.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerOptions::minimum_version",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsVersion minimum_version{TlsVersion::tls_1_2};",
+      "route": "/docs/reference/tls/types/tlsserveroptions/#minimum-version",
+      "description": "Minimum negotiated version; default TLS 1.2.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerOptions::maximum_version",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsVersion maximum_version{TlsVersion::tls_1_3};",
+      "route": "/docs/reference/tls/types/tlsserveroptions/#maximum-version",
+      "description": "Maximum negotiated version; default TLS 1.3.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerOptions"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientConfig",
+      "kind": "type",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "class TlsClientConfig;",
+      "route": "/docs/reference/tls/types/tlsclientconfig/",
+      "description": "Copyable immutable shared client context after validated construction.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientConfig::create",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "static vix::Result<TlsClientConfig> create(TlsClientOptions);",
+      "route": "/docs/reference/tls/types/tlsclientconfig/#create",
+      "description": "Validates identity, trust and versions; loads OpenSSL context or returns an Error.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientConfig::copy-constructor",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsClientConfig(const TlsClientConfig &) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsclientconfig/#copy-constructor",
+      "description": "Shares immutable context state.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientConfig::move-constructor",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsClientConfig(TlsClientConfig &&) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsclientconfig/#move-constructor",
+      "description": "Transfers a shared context handle.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientConfig::copy-assignment",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsClientConfig &operator=(const TlsClientConfig &) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsclientconfig/#copy-assignment",
+      "description": "Replaces this handle with another shared context.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsClientConfig::move-assignment",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsClientConfig &operator=(TlsClientConfig &&) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsclientconfig/#move-assignment",
+      "description": "Moves another shared context handle here.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsClientConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerConfig",
+      "kind": "type",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "class TlsServerConfig;",
+      "route": "/docs/reference/tls/types/tlsserverconfig/",
+      "description": "Copyable immutable shared server context after PEM credential validation.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerConfig::create",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "static vix::Result<TlsServerConfig> create(TlsServerOptions);",
+      "route": "/docs/reference/tls/types/tlsserverconfig/#create",
+      "description": "Validates paths and versions; loads matching PEM certificate and key.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerConfig::copy-constructor",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsServerConfig(const TlsServerConfig &) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsserverconfig/#copy-constructor",
+      "description": "Shares immutable context state.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerConfig::move-constructor",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsServerConfig(TlsServerConfig &&) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsserverconfig/#move-constructor",
+      "description": "Transfers a shared context handle.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerConfig::copy-assignment",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsServerConfig &operator=(const TlsServerConfig &) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsserverconfig/#copy-assignment",
+      "description": "Replaces this handle with another shared context.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsServerConfig::move-assignment",
+      "kind": "member",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "TlsServerConfig &operator=(TlsServerConfig &&) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlsserverconfig/#move-assignment",
+      "description": "Moves another shared context handle here.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsServerConfig"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel",
+      "kind": "type",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "class TlsChannel;",
+      "route": "/docs/reference/tls/types/tlschannel/",
+      "description": "Move-only owner of one exclusive TCP transport and TLS session.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::create-client",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "static vix::Result<TlsChannel> create_client(vix::network::TcpConnection &&, const TlsClientConfig &);",
+      "route": "/docs/reference/tls/types/tlschannel/#create-client",
+      "description": "Claims an established TCP connection for the client role; does not handshake.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::create-server",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "static vix::Result<TlsChannel> create_server(vix::network::TcpConnection &&, const TlsServerConfig &);",
+      "route": "/docs/reference/tls/types/tlschannel/#create-server",
+      "description": "Claims an established TCP connection for the server role; does not handshake.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::move-constructor",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "TlsChannel(TlsChannel &&) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlschannel/#move-constructor",
+      "description": "Transfers the public handle; started operations retain internal state.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::copy-constructor",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "TlsChannel(const TlsChannel &) = delete;",
+      "route": "/docs/reference/tls/types/tlschannel/#copy-constructor",
+      "description": "Copying is unavailable.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::move-assignment",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "TlsChannel &operator=(TlsChannel &&) noexcept = default;",
+      "route": "/docs/reference/tls/types/tlschannel/#move-assignment",
+      "description": "Replaces the owned channel handle; synchronize with active callers.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::copy-assignment",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "TlsChannel &operator=(const TlsChannel &) = delete;",
+      "route": "/docs/reference/tls/types/tlschannel/#copy-assignment",
+      "description": "Copy assignment is unavailable.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::destructor",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "~TlsChannel() = default;",
+      "route": "/docs/reference/tls/types/tlschannel/#destructor",
+      "description": "Releases the handle; destruction is not authenticated protocol shutdown.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::handshake",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "vix::network::Operation<void> handshake(vix::network::OperationOptions = {});",
+      "route": "/docs/reference/tls/types/tlschannel/#handshake",
+      "description": "Lazy handshake; client success includes configured chain and identity verification.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::receive",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "vix::network::Operation<std::size_t> receive(std::span<std::byte>, vix::network::OperationOptions = {});",
+      "route": "/docs/reference/tls/types/tlschannel/#receive",
+      "description": "Borrows output to completion; returns actual plaintext count or peer_closed/truncation failure.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::send",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "vix::network::Operation<void> send(std::span<const std::byte>, vix::network::OperationOptions = {});",
+      "route": "/docs/reference/tls/types/tlschannel/#send",
+      "description": "Borrows input to completion; success means TLS consumption and Network ciphertext acceptance.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::shutdown",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "vix::network::Operation<void> shutdown(vix::network::OperationOptions = {});",
+      "route": "/docs/reference/tls/types/tlschannel/#shutdown",
+      "description": "Lazy bidirectional close_notify exchange; terminal outcome retires the channel.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsChannel::close",
+      "kind": "member",
+      "header": "vix/tls/TlsChannel.hpp",
+      "declaration": "void close() noexcept;",
+      "route": "/docs/reference/tls/types/tlschannel/#close",
+      "description": "Abortive close request; not a graceful TLS alert exchange.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsChannel"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsVersion",
+      "kind": "enum",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "enum class TlsVersion { tls_1_2, tls_1_3 };",
+      "route": "/docs/reference/tls/enums/tlsversion/",
+      "description": "Only public protocol version bounds.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsVersion::tls_1_2",
+      "kind": "enumerator",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "tls_1_2",
+      "route": "/docs/reference/tls/enums/tlsversion/#tls-1-2",
+      "description": "TLS 1.2 bound.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsVersion"
+    },
+    {
+      "qualifiedName": "vix::tls::TlsVersion::tls_1_3",
+      "kind": "enumerator",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "tls_1_3",
+      "route": "/docs/reference/tls/enums/tlsversion/#tls-1-3",
+      "description": "TLS 1.3 bound.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::TlsVersion"
+    },
+    {
+      "qualifiedName": "vix::tls::PeerIdentityKind",
+      "kind": "enum",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "enum class PeerIdentityKind { dns_name, ip_address };",
+      "route": "/docs/reference/tls/enums/peeridentitykind/",
+      "description": "Selects DNS-name or numeric-IP certificate identity validation.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::PeerIdentityKind::dns_name",
+      "kind": "enumerator",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "dns_name",
+      "route": "/docs/reference/tls/enums/peeridentitykind/#dns-name",
+      "description": "Validate a DNS subject alternative name using the configured reference name.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::PeerIdentityKind"
+    },
+    {
+      "qualifiedName": "vix::tls::PeerIdentityKind::ip_address",
+      "kind": "enumerator",
+      "header": "vix/tls/TlsConfig.hpp",
+      "declaration": "ip_address",
+      "route": "/docs/reference/tls/enums/peeridentitykind/#ip-address",
+      "description": "Validate a numeric IP address subject alternative name.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "parent": "vix::tls::PeerIdentityKind"
+    },
+    {
+      "qualifiedName": "vix::tls::authentication_failed",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto authentication_failed = vix::ErrorIdentity::define<\"vix.tls\">(1);",
+      "route": "/docs/reference/tls/errors/authentication_failed/",
+      "description": "Certificate chain or other provider authentication check failed.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::peer_identity_mismatch",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto peer_identity_mismatch = vix::ErrorIdentity::define<\"vix.tls\">(2);",
+      "route": "/docs/reference/tls/errors/peer_identity_mismatch/",
+      "description": "A verified certificate did not match the configured DNS or IP reference identity.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::protocol_failure",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto protocol_failure = vix::ErrorIdentity::define<\"vix.tls\">(3);",
+      "route": "/docs/reference/tls/errors/protocol_failure/",
+      "description": "OpenSSL classified a TLS protocol error.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::peer_truncated",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto peer_truncated = vix::ErrorIdentity::define<\"vix.tls\">(4);",
+      "route": "/docs/reference/tls/errors/peer_truncated/",
+      "description": "Transport ended before the required authenticated close notification or during handshake.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::operation_conflict",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto operation_conflict = vix::ErrorIdentity::define<\"vix.tls\">(5);",
+      "route": "/docs/reference/tls/errors/operation_conflict/",
+      "description": "An operation conflicts with another TLS operation or lifecycle phase.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::resource_limit",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto resource_limit = vix::ErrorIdentity::define<\"vix.tls\">(6);",
+      "route": "/docs/reference/tls/errors/resource_limit/",
+      "description": "A TLS allocation or bounded buffer limit was reached.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::channel_closed",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto channel_closed = vix::ErrorIdentity::define<\"vix.tls\">(7);",
+      "route": "/docs/reference/tls/errors/channel_closed/",
+      "description": "The channel is unavailable for the requested operation.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::peer_closed",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto peer_closed = vix::ErrorIdentity::define<\"vix.tls\">(8);",
+      "route": "/docs/reference/tls/errors/peer_closed/",
+      "description": "The peer sent a valid TLS close notification.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::backend_failure",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto backend_failure = vix::ErrorIdentity::define<\"vix.tls\">(9);",
+      "route": "/docs/reference/tls/errors/backend_failure/",
+      "description": "OpenSSL or its integration failed without a narrower public classification.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::invalid_configuration",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto invalid_configuration = vix::ErrorIdentity::define<\"vix.tls\">(10);",
+      "route": "/docs/reference/tls/errors/invalid_configuration/",
+      "description": "TLS configuration or supplied credential material failed validation or loading.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    },
+    {
+      "qualifiedName": "vix::tls::transport_failure",
+      "kind": "error",
+      "header": "vix/tls/Errors.hpp",
+      "declaration": "inline constexpr auto transport_failure = vix::ErrorIdentity::define<\"vix.tls\">(11);",
+      "route": "/docs/reference/tls/errors/transport_failure/",
+      "description": "The underlying TCP transport could not be claimed or attached to TLS.",
+      "documentationStatus": "documented",
+      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+    }
+  ]
+}

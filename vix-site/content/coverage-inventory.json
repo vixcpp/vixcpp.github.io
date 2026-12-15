@@ -81,44 +81,44 @@
     {
       "header": "<vix/network/Address.hpp>",
       "group": "Network",
-      "route": "/docs/domains/network/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/network/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/network/Endpoint.hpp>",
       "group": "Network",
-      "route": "/docs/domains/network/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/network/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/network/Errors.hpp>",
       "group": "Network",
-      "route": "/docs/domains/network/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/network/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/network/Operation.hpp>",
       "group": "Network",
-      "route": "/docs/domains/network/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/network/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/network/Provider.hpp>",
       "group": "Network",
-      "route": "/docs/domains/network/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/network/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/network/TcpConnection.hpp>",
       "group": "Network",
-      "route": "/docs/domains/network/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/network/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/network/TcpListener.hpp>",
       "group": "Network",
-      "route": "/docs/domains/network/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/network/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/process/ChildInput.hpp>",
@@ -273,20 +273,20 @@
     {
       "header": "<vix/tls/Errors.hpp>",
       "group": "Tls",
-      "route": "/docs/domains/tls/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/tls/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/tls/TlsChannel.hpp>",
       "group": "Tls",
-      "route": "/docs/domains/tls/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/tls/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/tls/TlsConfig.hpp>",
       "group": "Tls",
-      "route": "/docs/domains/tls/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/tls/",
+      "depth": "symbol-reference"
     }
   ],
   "commands": [

@@ -1,0 +1,16 @@
+{
+  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "installedCliVersion": "vix 3.0.0-dev.127227c",
+  "tlsProvider": "OpenSSL 3.5.9",
+  "examplePage": "domains/tls/getting-started.md",
+  "blocks": {
+    "vix.toml": "8635c2454252a9602db0cc0bc8d6fb15866a1d80d1c049469a4a8bc0d0557daa",
+    "src/main.cpp": "f018966d76e002405bbe9bca77c96cfb778f0d15a783eb0d0cf57e059c404b69",
+    "certs/ca.cnf": "d8b826acfbc871aeee3a4ff9d4b6e2bf0389d2ed8ca3ef18d53004042da955dc",
+    "certs/server.cnf": "c8568bf84cb811e0c9fccd8d2f417f16a6cc216166be36b15d4e6c7464cffa03",
+    "certs/server.ext": "19e5b22274c5d3ad5bbb77a8dfb753313b3462d1fef37b68ce2963df00177c07",
+    "receiver": "ce70cd872a86a194d6e91ad7335bd6334e89360bd89e0dd828d4e5d674ab5db1",
+    "sender": "17d10d299780105228601793d26771dc52b1d6ec424958148394ff97a73664d1",
+    "mismatch": "b29d0807ed970d63018af48fc46ac8212136d0452b9b9b3a6aaf9f573ae26b74"
+  }
+}

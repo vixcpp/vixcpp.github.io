@@ -248,6 +248,42 @@ const processNavigation = [
   ["Troubleshooting", `${processRoute}troubleshooting/`],
   ["API reference", `${processRoute}api-reference/`],
 ];
+const tlsRoute = "/docs/domains/tls/";
+const tlsNavigation = [
+  ["Overview", tlsRoute],
+  ["Getting started", `${tlsRoute}getting-started/`],
+  ["Security model", `${tlsRoute}security-model/`],
+  ["Configuration and trust", `${tlsRoute}configuration-and-trust/`],
+  ["Certificates and identity", `${tlsRoute}certificates-and-identity/`],
+  ["Handshake and lifecycle", `${tlsRoute}handshake-and-lifecycle/`],
+  ["Secure streams", `${tlsRoute}secure-streams/`],
+  ["Cancellation and deadlines", `${tlsRoute}cancellation-and-deadlines/`],
+  ["Shutdown and truncation", `${tlsRoute}shutdown-and-truncation/`],
+  ["Ownership and concurrency", `${tlsRoute}ownership-and-concurrency/`],
+  ["Provider and platform", `${tlsRoute}provider-and-platform/`],
+  ["Production considerations", `${tlsRoute}production-considerations/`],
+  ["Troubleshooting", `${tlsRoute}troubleshooting/`],
+  ["API reference", `${tlsRoute}api-reference/`],
+];
+
+const networkRoute = "/docs/domains/network/";
+const networkNavigation = [
+  ["Overview", networkRoute],
+  ["Getting started", `${networkRoute}getting-started/`],
+  ["Addresses and endpoints", `${networkRoute}addresses-and-endpoints/`],
+  ["Providers and progress", `${networkRoute}providers-and-progress/`],
+  ["Connections and listeners", `${networkRoute}connections-and-listeners/`],
+  ["Streams and framing", `${networkRoute}streams-and-framing/`],
+  ["Operation outcomes", `${networkRoute}operation-outcomes/`],
+  ["Cancellation and deadlines", `${networkRoute}cancellation-and-deadlines/`],
+  ["Ownership and concurrency", `${networkRoute}ownership-and-concurrency/`],
+  ["Shutdown and cleanup", `${networkRoute}shutdown-and-cleanup/`],
+  ["Resource limits", `${networkRoute}resource-limits/`],
+  ["Security", `${networkRoute}security/`],
+  ["Platform support", `${networkRoute}platform-support/`],
+  ["Troubleshooting", `${networkRoute}troubleshooting/`],
+  ["API reference", `${networkRoute}api-reference/`],
+];
 function referenceNavigation({ routePrefix, inventory }) {
   return [
     ["Overview", routePrefix],
@@ -313,9 +349,9 @@ const docGroups = [
       ["Overview", "/docs/domains/"],
       ["Files", null, filesNavigation],
       ["Process", null, processNavigation],
-      ["Network", "/docs/domains/network/"],
+      ["Network", null, networkNavigation],
       ["Concurrency", null, concurrencyNavigation],
-      ["TLS", "/docs/domains/tls/"],
+      ["TLS", null, tlsNavigation],
       ["HTTP", "/docs/domains/http/"],
     ],
   ],

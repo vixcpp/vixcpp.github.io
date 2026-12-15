@@ -74,7 +74,21 @@
     "domains/files/writing-files.md",
     "domains/http/index.md",
     "domains/index.md",
+    "domains/network/addresses-and-endpoints.md",
+    "domains/network/api-reference.md",
+    "domains/network/cancellation-and-deadlines.md",
+    "domains/network/connections-and-listeners.md",
+    "domains/network/getting-started.md",
     "domains/network/index.md",
+    "domains/network/operation-outcomes.md",
+    "domains/network/ownership-and-concurrency.md",
+    "domains/network/platform-support.md",
+    "domains/network/providers-and-progress.md",
+    "domains/network/resource-limits.md",
+    "domains/network/security.md",
+    "domains/network/shutdown-and-cleanup.md",
+    "domains/network/streams-and-framing.md",
+    "domains/network/troubleshooting.md",
     "domains/process/api-reference.md",
     "domains/process/cancellation-and-deadlines.md",
     "domains/process/environment-and-directory.md",
@@ -87,7 +101,20 @@
     "domains/process/termination-and-cleanup.md",
     "domains/process/troubleshooting.md",
     "domains/process/waiting-and-outcomes.md",
+    "domains/tls/api-reference.md",
+    "domains/tls/cancellation-and-deadlines.md",
+    "domains/tls/certificates-and-identity.md",
+    "domains/tls/configuration-and-trust.md",
+    "domains/tls/getting-started.md",
+    "domains/tls/handshake-and-lifecycle.md",
     "domains/tls/index.md",
+    "domains/tls/ownership-and-concurrency.md",
+    "domains/tls/production-considerations.md",
+    "domains/tls/provider-and-platform.md",
+    "domains/tls/secure-streams.md",
+    "domains/tls/security-model.md",
+    "domains/tls/shutdown-and-truncation.md",
+    "domains/tls/troubleshooting.md",
     "index.md",
     "installation/index.md",
     "installation/migration/index.md",
@@ -151,6 +178,14 @@
     {
       "sourceTree": "reference/process",
       "inventory": "content/process-api-inventory.json"
+    },
+    {
+      "sourceTree": "reference/network",
+      "inventory": "content/network-api-inventory.json"
+    },
+    {
+      "sourceTree": "reference/tls",
+      "inventory": "content/tls-api-inventory.json"
     }
   ],
   "draftRoot": "_drafts"
