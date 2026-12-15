@@ -62,18 +62,37 @@ for (const symbol of referenceSymbols) {
   if (kind === "error") symbolAlias(`errors::${tail}`, route);
   if (kind === "enumerator") symbolAlias(`${symbol.parent.split("::").at(-1)}::${tail}`, route);
 }
-for (const label of ["vix::Result", "Result<T>", "Result<void>", "vix::Error", "vix::ErrorIdentity"])
-  symbolAlias(label, "/docs/standard/results-errors/");
-symbolAlias("vix::WallInstant", "/docs/standard/time/");
-for (const label of ["value()", "take()", "error()", "with_context()", "cause()", "message()", "contexts()"])
-  symbolAlias(label, "/docs/standard/results-errors/");
+const standardTypeRoutes = new Map([
+  ["vix::Result", "/docs/reference/standard/types/result/"],
+  ["Result<T>", "/docs/reference/standard/types/result/"],
+  ["Result", "/docs/reference/standard/types/result/"],
+  ["Result<void>", "/docs/reference/standard/types/result-void/"],
+  ["Completion", "/docs/reference/standard/types/completion/"],
+  ["vix::Error", "/docs/reference/standard/types/error/"],
+  ["vix::ErrorIdentity", "/docs/reference/standard/types/erroridentity/"],
+  ["vix::WallInstant", "/docs/reference/standard/types/wallinstant/"],
+]);
+for (const [label, route] of standardTypeRoutes) symbolLinks.set(label, route);
+for (const [label, route] of [
+  ["value()", "/docs/reference/standard/types/result/#value"],
+  ["take()", "/docs/reference/standard/types/result/#take"],
+  ["error()", "/docs/reference/standard/types/result/#error"],
+  ["with_context()", "/docs/reference/standard/types/error/#with-context"],
+  ["cause()", "/docs/reference/standard/types/error/#cause"],
+  ["message()", "/docs/reference/standard/types/error/#message"],
+  ["contexts()", "/docs/reference/standard/types/error/#contexts"],
+]) symbolLinks.set(label, route);
 function signatureLinksFor(reference) {
   const routes = new Map(reference.inventory.symbols
     .filter((item) => item.kind === "type" || item.kind === "enum")
     .flatMap((item) => [[item.qualifiedName, item.route], [item.qualifiedName.split("::").at(-1), item.route]]));
-  for (const label of ["vix::Result", "vix::Error", "vix::ErrorIdentity", "ErrorIdentity"])
-    routes.set(label, "/docs/standard/results-errors/");
-  routes.set("vix::WallInstant", "/docs/standard/time/");
+  if (reference.routePrefix === filesReferenceRoute) {
+    for (const label of ["vix::Result", "vix::Error", "vix::ErrorIdentity", "ErrorIdentity"])
+      routes.set(label, "/docs/standard/results-errors/");
+    routes.set("vix::WallInstant", "/docs/standard/time/");
+  } else {
+    for (const [label, route] of standardTypeRoutes) routes.set(label, route);
+  }
   const pattern = new RegExp(
     `(?<![A-Za-z0-9_:])(${[...routes.keys()]
       .sort((a, b) => b.length - a.length)

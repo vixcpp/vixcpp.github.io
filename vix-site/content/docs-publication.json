@@ -119,6 +119,10 @@
     {
       "sourceTree": "reference/files",
       "inventory": "content/files-api-inventory.json"
+    },
+    {
+      "sourceTree": "reference/standard",
+      "inventory": "content/standard-api-inventory.json"
     }
   ],
   "draftRoot": "_drafts"

@@ -8,7 +8,8 @@
     "concept-and-contract": "Concept and ownership guide; individual declarations remain to be reviewed",
     "command-guide": "Released usage and behavior guide; Linux x86-64 operations exercised, other hosts rely on release qualification evidence",
     "format-guide": "Parser-recognized field paths inventoried; semantic and platform validation depth varies by field",
-    "identity-page": "Catalog identity, required evidence, classification limits, and pinned source; selected examples reproduced on Linux x86-64"
+    "identity-page": "Catalog identity, required evidence, classification limits, and pinned source; selected examples reproduced on Linux x86-64",
+    "symbol-reference": "Public identities and grouped overload contracts linked to a source-revision inventory and verified examples"
   },
   "headers": [
     {
@@ -182,92 +183,92 @@
     {
       "header": "<vix/Args.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Cancellation.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Completion.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Deadline.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Duration.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Error.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/ErrorIdentity.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Input.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/MonotonicClock.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/MonotonicInstant.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Print.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/Result.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/WallClock.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/WallInstant.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/standard.hpp>",
       "group": "Standard",
-      "route": "/docs/standard/",
-      "depth": "concept-and-contract"
+      "route": "/docs/reference/standard/",
+      "depth": "symbol-reference"
     },
     {
       "header": "<vix/tls/Errors.hpp>",

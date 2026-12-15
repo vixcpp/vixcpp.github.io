@@ -1,9 +1,9 @@
 # Reference
 
-The public headers in a matching Vix.cpp SDK define the exact callable interface for that distribution. The guides below explain the contracts behind those declarations. They are organized by the header groups that actually ship with the released SDK; they are not yet a complete symbol-by-symbol reference.
+The public headers in a matching Vix.cpp SDK define the exact callable interface for that distribution. The guides below explain the contracts behind those declarations. They are organized by the header groups that actually ship with the released SDK; Standard and Files also have symbol-level references; other Domains remain at guide depth.
 
-- [Standard](/docs/standard/)
-- [Files](/docs/domains/files/)
+- [Standard programming model](/docs/standard/) and [Standard API reference](/docs/reference/standard/)
+- [Files Domain](/docs/domains/files/) and [Files API reference](/docs/reference/files/)
 - [Process](/docs/domains/process/)
 - [Network](/docs/domains/network/)
 - [Concurrency](/docs/domains/concurrency/)
