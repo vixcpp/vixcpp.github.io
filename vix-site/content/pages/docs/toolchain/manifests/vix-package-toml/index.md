@@ -68,6 +68,47 @@ The optional `[[packages]]` tables describe dependencies of the package itself. 
 
 These are the same syntactic requirement fields as [`vix.toml`](/docs/toolchain/manifests/vix-toml/). Resolution records exact selected versions, commits, content digests, and graph edges in the consumer's lockfile. Package publication verifies the declared contract and content; it does not grant a mutable package URL authority over an already published version.
 
+## Field path lookup
+
+The Registry metadata entries are declarations bound to one immutable package version. Dependency selector tables use exactly one permitted selector; source-specific alternatives do not mix.
+
+| Field path | Value | Contract |
+| --- | --- | --- |
+| <a id="field-exports"></a>[`exports`](#field-exports) | array of tables | Required public package exports; each name maps to an integration target. |
+| <a id="field-exports-cmake-target"></a>[`exports.cmake-target`](#field-exports-cmake-target) | string | CMake target selected by this export for `cmake-config` integration. |
+| <a id="field-exports-name"></a>[`exports.name`](#field-exports-name) | string | Unique package-facing export name selected by consumers. |
+| <a id="field-exports-project-target"></a>[`exports.project-target`](#field-exports-project-target) | string | Target in the package `vix.toml` for `native-vix` integration. |
+| <a id="field-format"></a>[`format`](#field-format) | integer | Required package grammar version `1`. |
+| <a id="field-integration"></a>[`integration`](#field-integration) | table | Required integration model for package exports. |
+| <a id="field-integration-config-name"></a>[`integration.config-name`](#field-integration-config-name) | string | CMake configuration name for `cmake-config` integration. |
+| <a id="field-integration-include-roots"></a>[`integration.include-roots`](#field-integration-include-roots) | array of relative paths | Published, normalized include roots for `native-vix` integration. |
+| <a id="field-integration-type"></a>[`integration.type`](#field-integration-type) | `native-vix` or `cmake-config` | Required choice of native target or external CMake export model. |
+| <a id="field-package"></a>[`package`](#field-package) | table | Required package identity and optional Registry version metadata. |
+| <a id="field-package-description"></a>[`package.description`](#field-package-description) | single-line string | Optional Registry version description, at most 240 bytes. |
+| <a id="field-package-homepage"></a>[`package.homepage`](#field-package-homepage) | HTTP(S) URL | Optional Registry version homepage, at most 2048 bytes and without credentials. |
+| <a id="field-package-keywords"></a>[`package.keywords`](#field-package-keywords) | array of strings | Optional Registry version search terms: at most 12 unique lowercase ASCII keywords of up to 32 bytes each. |
+| <a id="field-package-license"></a>[`package.license`](#field-package-license) | SPDX expression string | Optional Registry version license expression, at most 256 bytes; legal applicability remains the publisher’s responsibility. |
+| <a id="field-package-name"></a>[`package.name`](#field-package-name) | string | Required Registry package name; omitted for Git package identity. |
+| <a id="field-package-publisher"></a>[`package.publisher`](#field-package-publisher) | string | Required Registry publisher namespace; omitted for Git package identity. |
+| <a id="field-package-registry"></a>[`package.registry`](#field-package-registry) | string | Required logical Registry ID; omitted for Git package identity. |
+| <a id="field-package-repository"></a>[`package.repository`](#field-package-repository) | HTTP(S) URL | Optional Registry version source repository link, at most 2048 bytes and without credentials. |
+| <a id="field-package-source"></a>[`package.source`](#field-package-source) | `registry` or `git` | Required source model; determines which identity and metadata fields are accepted. |
+| <a id="field-package-version"></a>[`package.version`](#field-package-version) | version string | Required immutable Registry version; Git identity instead follows repository and resolved commit. |
+| <a id="field-packages"></a>[`packages`](#field-packages) | array of tables | Optional package-local transitive requirements. |
+| <a id="field-packages-alias"></a>[`packages.alias`](#field-packages-alias) | string | Unique package-local alias used by this requirement. |
+| <a id="field-packages-name"></a>[`packages.name`](#field-packages-name) | string | Registry package name for this requirement. |
+| <a id="field-packages-publisher"></a>[`packages.publisher`](#field-packages-publisher) | string | Registry publisher for this requirement. |
+| <a id="field-packages-registry"></a>[`packages.registry`](#field-packages-registry) | string | Logical Registry ID for this requirement. |
+| <a id="field-packages-repository"></a>[`packages.repository`](#field-packages-repository) | string | Git repository locator for a Git requirement. |
+| <a id="field-packages-requirement"></a>[`packages.requirement`](#field-packages-requirement) | table | Registry version selector: exactly one of `exact` and `compatible`. |
+| <a id="field-packages-requirement-compatible"></a>[`packages.requirement.compatible`](#field-packages-requirement-compatible) | version string | Compatible Registry version selector. |
+| <a id="field-packages-requirement-exact"></a>[`packages.requirement.exact`](#field-packages-requirement-exact) | version string | Exact Registry version selector. |
+| <a id="field-packages-revision"></a>[`packages.revision`](#field-packages-revision) | table | Git revision selector: exactly one of `branch`, `tag`, and `commit`. |
+| <a id="field-packages-revision-branch"></a>[`packages.revision.branch`](#field-packages-revision-branch) | string | Git branch selector, resolved to a commit when locking. |
+| <a id="field-packages-revision-commit"></a>[`packages.revision.commit`](#field-packages-revision-commit) | full Git object ID | Exact Git commit selector. |
+| <a id="field-packages-revision-tag"></a>[`packages.revision.tag`](#field-packages-revision-tag) | string | Git tag selector, resolved to a commit when locking. |
+| <a id="field-packages-source"></a>[`packages.source`](#field-packages-source) | `registry` or `git` | Required acquisition source for this dependency. |
+
 ## Source at the documented revision
 
 [src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp).

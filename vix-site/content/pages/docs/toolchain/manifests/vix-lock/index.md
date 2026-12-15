@@ -28,6 +28,42 @@ A Registry `[[nodes]]` entry fixes `id`, `source`, `registry`, `publisher`, `nam
 
 The root `root-requirements-digest` binds this generated graph to the current manifest's declared roots. It does not make future remote state available offline. Online Install can refresh authenticated Registry lifecycle metadata while preserving the locked versions and content; offline Install uses verified local content and authenticated state previously received. A terminal revocation remains effective in either mode. These rules explain why two clients with identical lockfiles can differ in their knowledge of a newly published revocation while disconnected.
 
+## Field path lookup
+
+These paths follow the TOML table nesting. For generated lock entries, they describe what Vix records; they are not instructions to edit the file by hand.
+
+| Field path | Value | Contract |
+| --- | --- | --- |
+| <a id="field-format"></a>[`format`](#field-format) | integer | Generated lock grammar version `1`. |
+| <a id="field-nodes"></a>[`nodes`](#field-nodes) | array of tables | Resolved package graph nodes. |
+| <a id="field-nodes-commit"></a>[`nodes.commit`](#field-nodes-commit) | full Git object ID | Exact commit for a Git node. |
+| <a id="field-nodes-dependencies"></a>[`nodes.dependencies`](#field-nodes-dependencies) | array of tables | Outgoing dependency edges; omitted when there are none. |
+| <a id="field-nodes-dependencies-alias"></a>[`nodes.dependencies.alias`](#field-nodes-dependencies-alias) | string | Dependency alias as declared by this package. |
+| <a id="field-nodes-dependencies-node"></a>[`nodes.dependencies.node`](#field-nodes-dependencies-node) | string | ID of the selected destination node. |
+| <a id="field-nodes-digest"></a>[`nodes.digest`](#field-nodes-digest) | digest string | Verified immutable content identity of this node. |
+| <a id="field-nodes-id"></a>[`nodes.id`](#field-nodes-id) | string | Generated graph node identity used by roots and edges. |
+| <a id="field-nodes-name"></a>[`nodes.name`](#field-nodes-name) | string | Registry package name for a Registry node. |
+| <a id="field-nodes-publisher"></a>[`nodes.publisher`](#field-nodes-publisher) | string | Registry publisher for a Registry node. |
+| <a id="field-nodes-registry"></a>[`nodes.registry`](#field-nodes-registry) | string | Logical Registry identity for a Registry node. |
+| <a id="field-nodes-repository"></a>[`nodes.repository`](#field-nodes-repository) | string | Repository locator for a Git node. |
+| <a id="field-nodes-source"></a>[`nodes.source`](#field-nodes-source) | `registry` or `git` | Selects source-specific node fields. |
+| <a id="field-nodes-version"></a>[`nodes.version`](#field-nodes-version) | version string | Exact selected version for a Registry node. |
+| <a id="field-root-requirements-digest"></a>[`root-requirements-digest`](#field-root-requirements-digest) | digest string | Generated binding to declared root requirements. |
+| <a id="field-roots"></a>[`roots`](#field-roots) | array of tables | Connections from declared roots to selected nodes. |
+| <a id="field-roots-alias"></a>[`roots.alias`](#field-roots-alias) | string | Project-local alias of a declared root. |
+| <a id="field-roots-declared"></a>[`roots.declared`](#field-roots-declared) | table | Normalized requirement originally declared by the project. |
+| <a id="field-roots-declared-branch"></a>[`roots.declared.branch`](#field-roots-declared-branch) | string | Declared Git branch selector, when selected. |
+| <a id="field-roots-declared-commit"></a>[`roots.declared.commit`](#field-roots-declared-commit) | full Git object ID | Declared exact Git commit selector, when selected. |
+| <a id="field-roots-declared-compatible"></a>[`roots.declared.compatible`](#field-roots-declared-compatible) | version string | Declared compatible Registry selector, when selected. |
+| <a id="field-roots-declared-exact"></a>[`roots.declared.exact`](#field-roots-declared-exact) | version string | Declared exact Registry selector, when selected. |
+| <a id="field-roots-declared-name"></a>[`roots.declared.name`](#field-roots-declared-name) | string | Declared Registry package name. |
+| <a id="field-roots-declared-publisher"></a>[`roots.declared.publisher`](#field-roots-declared-publisher) | string | Declared Registry publisher. |
+| <a id="field-roots-declared-registry"></a>[`roots.declared.registry`](#field-roots-declared-registry) | string | Declared logical Registry ID. |
+| <a id="field-roots-declared-repository"></a>[`roots.declared.repository`](#field-roots-declared-repository) | string | Declared Git repository locator. |
+| <a id="field-roots-declared-source"></a>[`roots.declared.source`](#field-roots-declared-source) | `registry` or `git` | Selects declared source-specific fields. |
+| <a id="field-roots-declared-tag"></a>[`roots.declared.tag`](#field-roots-declared-tag) | string | Declared Git tag selector, when selected. |
+| <a id="field-roots-node"></a>[`roots.node`](#field-roots-node) | string | Selected node ID for this declared root. |
+
 ## Source at the documented revision
 
 [src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp).

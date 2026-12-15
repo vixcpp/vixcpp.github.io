@@ -17,6 +17,22 @@ An absent file can leave built-in routing available, but no endpoint is entitled
 
 All table names and fields above are literal. The key values are public keys; private signing or recovery material must never be placed in this client file. A route is not a trust anchor by itself.
 
+## Field path lookup
+
+| Field path | Value | Contract |
+| --- | --- | --- |
+| <a id="field-format"></a>[`format`](#field-format) | integer | Required routing and trust grammar version `1`. |
+| <a id="field-recovery-key-algorithm"></a>[`recovery-key.algorithm`](#field-recovery-key-algorithm) | `ed25519` | Required recovery signature algorithm. |
+| <a id="field-recovery-key-authority-id"></a>[`recovery-key.authority-id`](#field-recovery-key-authority-id) | string | Authority whose signing-key transitions this independent key may authorize. |
+| <a id="field-recovery-key-public-key"></a>[`recovery-key.public-key`](#field-recovery-key-public-key) | 64 lowercase hexadecimal characters | Pinned public recovery key; private key material belongs elsewhere. |
+| <a id="field-registry-authority-id"></a>[`registry.authority-id`](#field-registry-authority-id) | string | Signing authority that must authenticate this route’s metadata. |
+| <a id="field-registry-id"></a>[`registry.id`](#field-registry-id) | string | Unique logical Registry identity used by package requirements. |
+| <a id="field-registry-locations"></a>[`registry.locations`](#field-registry-locations) | nonempty array of strings | HTTPS or local `file:` metadata bases in route order. |
+| <a id="field-trusted-key-algorithm"></a>[`trusted-key.algorithm`](#field-trusted-key-algorithm) | `ed25519` | Required metadata signing algorithm. |
+| <a id="field-trusted-key-authority-id"></a>[`trusted-key.authority-id`](#field-trusted-key-authority-id) | string | Authority to which this signing key belongs. |
+| <a id="field-trusted-key-key-id"></a>[`trusted-key.key-id`](#field-trusted-key-key-id) | string | Signing-key identity used by authenticated metadata. |
+| <a id="field-trusted-key-public-key"></a>[`trusted-key.public-key`](#field-trusted-key-public-key) | 64 lowercase hexadecimal characters | Pinned public metadata signing key. |
+
 ## Source at the documented revision
 
 [src/project/native/PackageCommandRuntime.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackageCommandRuntime.cpp).

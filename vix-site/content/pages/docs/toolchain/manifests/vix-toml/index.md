@@ -104,6 +104,58 @@ Executables accept `private` usage, interface targets accept `interface` usage f
 | `repository` | Not accepted | Required Git locator |
 | `revision` | Not accepted | Required table with exactly one `commit`, `tag`, or `branch` |
 
+## Field path lookup
+
+These paths follow the TOML table nesting. For generated lock entries, they describe what Vix records; they are not instructions to edit the file by hand.
+
+| Field path | Value | Contract |
+| --- | --- | --- |
+| <a id="field-format"></a>[`format`](#field-format) | integer | Required grammar version `1`. |
+| <a id="field-packages"></a>[`packages`](#field-packages) | array of tables | Optional root package requirements. |
+| <a id="field-packages-alias"></a>[`packages.alias`](#field-packages-alias) | string | Required unique project-local dependency alias. |
+| <a id="field-packages-name"></a>[`packages.name`](#field-packages-name) | string | Registry package name; required for Registry source. |
+| <a id="field-packages-publisher"></a>[`packages.publisher`](#field-packages-publisher) | string | Registry publisher namespace; required for Registry source. |
+| <a id="field-packages-registry"></a>[`packages.registry`](#field-packages-registry) | string | Logical Registry ID; required for Registry source. |
+| <a id="field-packages-repository"></a>[`packages.repository`](#field-packages-repository) | string | Git repository locator; required for Git source. |
+| <a id="field-packages-requirement"></a>[`packages.requirement`](#field-packages-requirement) | table | Registry version requirement; choose exactly one selector. |
+| <a id="field-packages-requirement-compatible"></a>[`packages.requirement.compatible`](#field-packages-requirement-compatible) | version string | Compatible Registry requirement; exclusive with `exact`. |
+| <a id="field-packages-requirement-exact"></a>[`packages.requirement.exact`](#field-packages-requirement-exact) | version string | Exact Registry version; exclusive with `compatible`. |
+| <a id="field-packages-revision"></a>[`packages.revision`](#field-packages-revision) | table | Git revision selector; choose exactly one selector. |
+| <a id="field-packages-revision-branch"></a>[`packages.revision.branch`](#field-packages-revision-branch) | string | Git branch to resolve; exclusive with `tag` and `commit`. |
+| <a id="field-packages-revision-commit"></a>[`packages.revision.commit`](#field-packages-revision-commit) | full Git object ID | Exact Git commit; exclusive with `branch` and `tag`. |
+| <a id="field-packages-revision-tag"></a>[`packages.revision.tag`](#field-packages-revision-tag) | string | Git tag to resolve; exclusive with `branch` and `commit`. |
+| <a id="field-packages-source"></a>[`packages.source`](#field-packages-source) | `registry` or `git` | Required acquisition source; determines valid sibling fields. |
+| <a id="field-project"></a>[`project`](#field-project) | table | Required native project description. |
+| <a id="field-project-cxx-standard"></a>[`project.cxx-standard`](#field-project-cxx-standard) | `c++20` or `c++23` | Optional project default; native Engine uses C++20 when omitted. |
+| <a id="field-project-name"></a>[`project.name`](#field-project-name) | nonempty string | Required project identity. |
+| <a id="field-targets"></a>[`targets`](#field-targets) | array of tables | Required target array; `[]` parses but gives Build no target. |
+| <a id="field-targets-cxx-standard"></a>[`targets.cxx-standard`](#field-targets-cxx-standard) | `c++20` or `c++23` | Optional per-target override of project language mode. |
+| <a id="field-targets-definitions"></a>[`targets.definitions`](#field-targets-definitions) | table | Optional preprocessor definitions by visibility. |
+| <a id="field-targets-definitions-interface"></a>[`targets.definitions.interface`](#field-targets-definitions-interface) | array of strings | Definitions propagated to consumers without compiling this target. |
+| <a id="field-targets-definitions-private"></a>[`targets.definitions.private`](#field-targets-definitions-private) | array of strings | Definitions for this target only. |
+| <a id="field-targets-definitions-public"></a>[`targets.definitions.public`](#field-targets-definitions-public) | array of strings | Definitions for this target and its consumers. |
+| <a id="field-targets-includes"></a>[`targets.includes`](#field-targets-includes) | table | Optional include directories by visibility. |
+| <a id="field-targets-includes-interface"></a>[`targets.includes.interface`](#field-targets-includes-interface) | array of paths | Include roots propagated to consumers. |
+| <a id="field-targets-includes-private"></a>[`targets.includes.private`](#field-targets-includes-private) | array of paths | Include roots used by this target only. |
+| <a id="field-targets-includes-public"></a>[`targets.includes.public`](#field-targets-includes-public) | array of paths | Include roots used here and propagated to consumers. |
+| <a id="field-targets-kind"></a>[`targets.kind`](#field-targets-kind) | enumerated string | Required `executable`, `static`, `shared`, or `interface`. |
+| <a id="field-targets-name"></a>[`targets.name`](#field-targets-name) | nonempty string | Required unique target name. |
+| <a id="field-targets-package-uses"></a>[`targets.package-uses`](#field-targets-package-uses) | array of tables | Optional bindings from package alias to exported package target. |
+| <a id="field-targets-package-uses-package"></a>[`targets.package-uses.package`](#field-targets-package-uses-package) | string | Required alias of a declared package. |
+| <a id="field-targets-package-uses-target"></a>[`targets.package-uses.target`](#field-targets-package-uses-target) | string | Required export name in that package. |
+| <a id="field-targets-package-uses-visibility"></a>[`targets.package-uses.visibility`](#field-targets-package-uses-visibility) | enumerated string | Required visibility of this package use. |
+| <a id="field-targets-sdk"></a>[`targets.sdk`](#field-targets-sdk) | table | Optional built-in SDK component requirements. |
+| <a id="field-targets-sdk-private"></a>[`targets.sdk.private`](#field-targets-sdk-private) | array of strings | SDK components needed by this target only. |
+| <a id="field-targets-sdk-public"></a>[`targets.sdk.public`](#field-targets-sdk-public) | array of strings | SDK components propagated to consumers. |
+| <a id="field-targets-sources"></a>[`targets.sources`](#field-targets-sources) | array of paths | Project-owned translation units; compiled target kinds require sources. |
+| <a id="field-targets-uses"></a>[`targets.uses`](#field-targets-uses) | table | Optional names of other project targets by visibility. |
+| <a id="field-targets-uses-interface"></a>[`targets.uses.interface`](#field-targets-uses-interface) | array of strings | Target requirements propagated to consumers. |
+| <a id="field-targets-uses-private"></a>[`targets.uses.private`](#field-targets-uses-private) | array of strings | Target requirements used here only. |
+| <a id="field-targets-uses-public"></a>[`targets.uses.public`](#field-targets-uses-public) | array of strings | Target requirements used here and propagated. |
+| <a id="field-tests"></a>[`tests`](#field-tests) | array of tables | Optional registered test cases. |
+| <a id="field-tests-name"></a>[`tests.name`](#field-tests-name) | nonempty string | Required test identity used by filtering and reports. |
+| <a id="field-tests-target"></a>[`tests.target`](#field-tests-target) | string | Required name of an executable target to run as a test. |
+
 ## Source at the documented revision
 
 [src/project/native/TomlParser.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/TomlParser.cpp).

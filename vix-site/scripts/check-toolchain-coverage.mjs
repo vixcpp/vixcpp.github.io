@@ -40,9 +40,11 @@ for (const row of audit.diagnostics) {
 for (const row of audit.formats) {
   const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
   assert.ok(row.fields?.length, row.file + ' lacks a field inventory');
-  for (const field of row.fields)
-    assert.ok(body.includes(field.split('.').at(-1).replace(/[<>]/g, '')),
-      row.file + ' lacks field ' + field);
+  for (const field of row.fields) {
+    const anchor = 'field-' + field.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    assert.ok(body.includes(`<a id="${anchor}"></a>`),
+      row.file + ' lacks detailed field anchor ' + field);
+  }
 }
 for (const row of audit.subcommands) {
   const body = await readFile(join(site, 'content/pages', row.route, 'index.md'), 'utf8');
