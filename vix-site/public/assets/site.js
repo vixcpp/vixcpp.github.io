@@ -28,11 +28,12 @@
     const active = docsSidebar.querySelector('a[aria-current="page"]');
     for (const section of docsSidebar.querySelectorAll('details[data-nav-key]')) {
       const key = `vix-nav:${section.dataset.navKey}`;
+      let saved = null;
       try {
-        const saved = sessionStorage.getItem(key);
+        saved = sessionStorage.getItem(key);
         if (saved) section.open = saved === 'open';
       } catch { /* storage may be unavailable */ }
-      if (active && section.contains(active)) section.open = true;
+      if (active && section.contains(active) && !(section.dataset.navKey === 'group:Toolchain' && saved === 'closed')) section.open = true;
       section.addEventListener('toggle', () => {
         try { sessionStorage.setItem(key, section.open ? 'open' : 'closed'); } catch { /* storage may be unavailable */ }
       });
