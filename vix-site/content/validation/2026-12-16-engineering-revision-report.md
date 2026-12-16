@@ -1,6 +1,6 @@
 # Vix.cpp Engineering publication and website revision report
 
-Date: 2026-12-16. This is an engineering record outside the generated website. Publication status and Git outcomes are tracked in the accompanying checklist and final handoff. A passing website check is not an independent audit of all Vix behavior.
+Date: 2026-12-16. This is an engineering record outside the generated website. A passing website check is not an independent audit of all Vix behavior.
 
 ## Original state and source authority
 
@@ -45,4 +45,10 @@ The 510 previously reviewed documentation pages were not all re-executed against
 
 An earlier local DNS failure was transient; subsequent read-only Registry, GitHub API and Git remote requests succeeded. The corrected five host archives were not downloaded and executed during this website revision. Neither the Engineering articles nor previous Domain tests imply complete production, security or platform qualification. Known implementation limitations remain in the public Domain and Toolchain chapters and in the previous revision report.
 
-The site uses `vix-site/vercel.json` for a static Vercel build. No direct project-link file is present locally; the configured repository integration needs verification after a push. Commit, push, deployment and production checks remain pending until final diff and privacy review, and their outcomes must be reported without inventing success.
+The site uses `vix-site/vercel.json` for a static Vercel build. The local Vercel CLI is logged out, so production deployment was verified through the configured GitHub integration and the live website.
+
+## Publication outcome
+
+The final staged diff contained 41 intended website files and passed `git diff --cached --check`. A scoped privacy scan found no personal filesystem paths, private keys or obvious credential values in the new public Engineering material or inventory. The website revision was committed as `168b50ba3e44a63f5f3df8a7447d2f97b417aeac` and pushed to `origin/main` without force. The remote advanced from `6f03d433575d6d0f960155589f188c9e8b5c917b`. GitHub reported the Vercel deployment status for the commit as `success`.
+
+After deployment, 23 Engineering routes and six representative non-Engineering routes returned HTTP 200 and the expected local page titles. The production RSS feed, sitemap, robots file, and Print history article were byte-identical to the local generated files. `/install` and `/blog` returned HTTP 308 to their maintained destinations. An unknown route returned HTTP 404. These checks establish publication of the inspected static output; they do not test every browser, network path or future Vercel rebuild. The final handoff records the SHA of the follow-up report commit.
