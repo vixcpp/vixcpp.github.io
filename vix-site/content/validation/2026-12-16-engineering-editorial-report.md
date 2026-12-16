@@ -57,4 +57,4 @@ The prototype Args numbers were not reproduced against the installed release. Br
 
 ## Publication status
 
-Pending final staged-diff review, commit, push and production verification. The individual page checklist is `2026-12-16-engineering-editorial-review.md`.
+The site revision was committed as `23341ffdfe9b815cd688f61a19d6fcdf21bb4f42` and pushed to `origin/main` without force. GitHub reported Vercel deployment status `success` for that commit. All 23 production Engineering pages, the Engineering feed, sitemap, robots file and three representative documentation pages were byte-identical to local generated output. The production search index matched the local hash. `/install` and `/blog` returned HTTP 308 to their established destinations; an unknown Engineering route returned HTTP 404. The individual page checklist is `2026-12-16-engineering-editorial-review.md`. This final report amendment is a separate nonpublished commit; its SHA belongs in the final handoff.

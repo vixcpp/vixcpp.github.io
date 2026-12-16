@@ -9,7 +9,7 @@ Started 2026-12-16 after feedback on the initial Engineering publication. This f
 - [x] Public routes and metadata remain stable and correct.
 - [x] Build, site checks, source links and whitespace checks pass.
 - [x] Desktop and mobile rendering in light and dark themes are inspected.
-- [ ] Production deployment and representative routes are verified after push.
+- [x] Production deployment and representative routes are verified after push.
 
 ## Individual pages
 
