@@ -1,23 +1,41 @@
-# How Print reached the Standard
+# Designing a predictable output interface for C++
 
-The original Print work began as a private C++20 experiment. Its question was narrower than replacing every output facility: could a small Standard interface print common values predictably without making Files or Process a dependency of Standard? The research compared formatting rules, call cost and resource use. Its candidate contract and later qualification record must be read as different stages, not as three simultaneous public APIs.
+Output looks simple until an interface has to answer what it prints, when it reports failure, and whether a successful call means anyone received the bytes. Vix Print addresses the common case of writing values to standard output while keeping those questions explicit. Its single public operation is a synchronous function template:
 
-## The design choices
+```cpp
+// <vix/Print.hpp>
+namespace vix
+{
+    template <typename... Values>
+    bool print(const Values&... values) noexcept;
+}
+```
 
-The experiment kept one function name, `vix::print(values...)`. Top-level values receive one separating space and a trailing newline, including the zero-argument call. Numeric formatting uses C++20 character conversion rather than the process locale. These rules make the displayed result predictable without requiring a stream object in each application.
+A call such as `vix::print("Position:", 42);` writes `Position: 42` followed by a newline. The separator belongs to the call, not to either argument. A call with no arguments writes just the newline. This choice avoids requiring callers to remember both a separator and a line terminator at every output site, while leaving more specialized formatting to other facilities.
 
-The candidate used a `bool` result so an ordinary statement could ignore it while a caller concerned about output failure could test it. This is deliberately weaker than durable delivery. A C stdout stream may accept bytes during a call and fail later when flushed. A broken pipe also interacts with the process's operating-system signal disposition. The current [`print()` reference](/docs/reference/standard/functions/print/) defines the observable result and supported value types.
+## Values, not format strings
 
-The research also considered extending Print with output options or a caller-supplied sink. Neither had a settled overload, ownership or Unicode policy at that stage. Keeping stdout as the first public destination avoided silently making a file handle, terminal renderer or third-party formatter part of Standard. String literals and string views are treated as values, never as format strings. This avoids a separate class of format-string interpretation that a simple value printer does not need.
+The first argument has no special interpretation. A string containing `%` or braces is printed as data; it does not control conversion of later arguments. The implementation dispatches by C++ type: booleans become `true` or `false`, character and string values are copied as bytes, supported integers use `std::to_chars`, and floating values use `std::to_chars` in general format. Numeric conversion therefore does not consult the process locale. Unsupported types fail at compile time.
 
-## Resource and synchronization boundaries
+```cpp
+vix::print("count:", 3, "ready:", true);
+// count: 3 ready: true
+```
 
-The public implementation formats into bounded chunks and serializes calls made through `vix::print` with its own mutex. This makes two such calls coherent relative to each other, but it does not coordinate independent `printf`, C++ stream or direct descriptor writes. An output failure or nesting limit may leave a prefix visible before `false` is returned. Calling code that requires transactional output needs a different protocol; a single `print()` call is not a transaction.
+Supported finite standard containers have a distinct representation. Their elements appear inside brackets with comma separators; nested string elements are quoted and escaped. Container formatting is bounded to 16 nested levels. This is a formatting policy, not a general serialization format: it does not encode arbitrary objects, preserve type information, or promise that the result can be parsed back into the original value. The [Print reference](/docs/reference/standard/functions/print/) specifies the supported types.
 
-The original prototype used a stack staging buffer. It compared a zero-initialized buffer with one that initialized only the bytes actually written, and examined the cost of flushing every call. The first comparison informed an implementation choice; the second showed a contract trade-off. Flushing could make some errors observable earlier, but changes buffering and throughput and still cannot prove that a terminal or remote consumer received durable output. A reusable thread-local buffer was considered and rejected as unnecessary retained memory for the measured use. Recursive container formatting also required a depth policy before public exposure.
+## A result about local acceptance
 
-The research also examined allocation, formatting and syscall behavior under particular local workloads. Those observations informed the candidate, but they are not general performance guarantees or a claim that `print()` always has lower cost than another C++ output facility. The later qualification established a bounded native execution path and documented platform restrictions. The current audited header rejects Android and WASI, so the historical intention to keep Standard broadly portable did not mean identical availability for this interface.
+The return type is `bool`, rather than a byte count or a [Result](/docs/reference/standard/types/result/). `true` means this call passed its bytes to the C `stdout` stream without detecting an error during the call. `false` means conversion or writing could not complete as requested. The function does not call `fflush` after every line. Consequently, `true` does not establish that an operating system device, pipe reader, terminal, or durable file has consumed the bytes. A later stream flush can still fail. On POSIX, the process's `SIGPIPE` disposition still applies to a broken pipe.
 
-## Historical and current status
+A failure can follow partial output. Formatting a large value may fill and flush the internal staging buffer before a later write or nesting check fails. A caller cannot treat `false` as an atomic rollback. This is why the operation is useful for ordinary reporting but is not a transaction or a reliable message transport.
 
-`vix-print-research.md` was research against revision `919a281d96da6cf86350e4e699d2f6c802107715`; it changed no public API. `vix-print-candidate-contract.md` described a private candidate at `e0d2866`. `vix-print-final-qualification.md` recorded Standard integration work after baseline `85d905556a1f71c6896f5438567eac21de64c8b8`. These are source-stage markers, not publication dates. For current behavior, use [input and output](/docs/standard/input-output/) and the [public header at the audited source revision](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp).
+The 1,024-byte staging buffer is local to each call. It batches formatting work before writes to `stdout` and avoids a heap allocation for that buffer. It does not imply one operating system write per call; the C stream may buffer further, and larger output is flushed in chunks. The design avoids retaining a large thread-local buffer between calls.
+
+## Synchronization has a boundary
+
+A mutex serializes complete `vix::print` calls with one another. Two threads that both use Print do not interleave their formatted calls at this layer. That mutex cannot coordinate a separate `printf`, `std::cout`, or direct descriptor write. The call holds its own output lock while formatting, so lengthy container traversal also occupies that lock. Applications mixing output facilities must coordinate them separately if ordering matters.
+
+Print belongs to [Standard](/docs/standard/) because its interface can express common output without taking a dependency on Files or Process. That boundary is also a limitation: it exposes standard output, not an arbitrary sink, terminal styling system, or logging policy. Applications needing those properties should choose an interface with explicit ownership and delivery semantics.
+
+The implementation and public declaration are in [public Print.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp). The header currently rejects Android and WASI builds pending stdout and synchronization qualification; a general Standard interface should not be mistaken for universal target availability.

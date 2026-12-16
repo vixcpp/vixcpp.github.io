@@ -1,3 +1,3 @@
 # Research papers
 
-No official Vix.cpp research paper is published on this page. Technical reports and benchmark methods are identified separately so that engineering observations are not mislabeled as scientific results.
+No Vix research paper is currently published. Engineering articles and bounded [technical reports](/engineering/reports/) remain available without presenting them as peer-reviewed research.

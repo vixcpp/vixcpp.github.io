@@ -1,19 +1,18 @@
 # Research
 
-Research records questions, alternatives and evidence gathered before a public contract is fixed. It can explain a design even when an early proposal was rejected or changed. The current [Standard](/docs/standard/) and [API reference](/docs/reference/standard/) remain the authority for application code.
+Engineering research starts with a technical uncertainty. The result may be a public interface, a narrower implementation, or a decision not to adopt an attractive design. These articles discuss the problem and evidence without turning an experiment into a platform contract.
 
-## Standard facilities
+## Programming model
 
-- [Finding a common programming model](/engineering/research/standard-model/) traces the semantic foundation behind ownership, completion and capabilities.
-- [How Print reached the Standard](/engineering/research/print/) follows output formatting, failure reporting and synchronization from the private experiment to the public interface.
-- [Designing Input around observable outcomes](/engineering/research/input/) traces the distinction between lines, tokens, end of input and conversion failure.
-- [Why Args is a borrowed view](/engineering/research/args/) explains the argument lifetime and allocation decisions.
+- [A common model for work across different resources](/engineering/research/standard-model/) considers resources, finite operations, completion, cancellation and capability boundaries.
+- [Designing a predictable output interface for C++](/engineering/research/print/) examines value formatting, local acceptance and synchronization.
+- [Input is a sequence of outcomes, not just text](/engineering/research/input/) examines line and token parsing, resource limits and failure identity.
+- [Borrowing process arguments without hiding their lifetime](/engineering/research/args/) compares borrowed and owning representations.
 
-## System architecture
+## Toolchain and distribution
 
-- [Diagnostic evidence and identity](/engineering/research/diagnostics/) explains why raw compiler, linker and runtime evidence cannot always be reduced to a single invented diagnosis.
-- [Registry identity and trust boundaries](/engineering/research/registry-identity-and-trust/) examines package identity, configured authorities and the limits of an implementation-derived protocol draft.
-- [TLS and HTTP qualification boundaries](/engineering/qualification/tls-http/) describes the separation between protocol parsing, transport progress and authenticated communication.
-- [Measuring the complete development loop](/engineering/research/development-latency/) explains the benchmark boundary and why historical timings are not current release claims.
+- [Turning tool output into a useful diagnostic](/engineering/research/diagnostics/) separates raw compiler evidence from a structured finding.
+- [Measuring the time from edit to evidence](/engineering/research/development-latency/) defines the performance boundary for a development workflow.
+- [Package identity is more than a name](/engineering/research/registry-identity-and-trust/) explains authority, content identity and trust.
 
-These articles are editorial syntheses of historical work. They identify the source stage they discuss and link to current documentation for supported behavior. Measurements in private experiments are not presented as current release benchmarks.
+For supported programming behavior, consult [Standard](/docs/standard/), [Toolchain](/docs/toolchain/) and the [API reference](/docs/reference/).

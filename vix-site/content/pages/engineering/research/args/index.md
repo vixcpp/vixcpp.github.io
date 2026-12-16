@@ -1,19 +1,41 @@
-# Why Args is a borrowed view
+# Borrowing process arguments without hiding their lifetime
 
-Ordinary `main(int argc, char** argv)` already receives a usable argument array. The Args research therefore asked what a Vix interface could add without copying every argument or inventing a command-line parser. Its answer was a small read-only view that separates the program name from user arguments and makes iteration convenient. It does not interpret flags, validate application syntax or own the original storage.
+C++ already passes process arguments to `main(int argc, char** argv)`. A platform interface need not copy or parse them merely to make iteration convenient. Vix [Arguments](/docs/reference/standard/types/arguments/) is a read-only view that separates the program name from user arguments. Inside `main`, the view can be used as follows:
 
-## The ownership decision
+```cpp
+auto arguments =
+    vix::args(argc, argv);
 
-The private evaluation compared direct `argv` access and `std::span<char *const>` with an `Arguments` wrapper. A span avoids copying but still exposes mutable character pointers and does not express `argv[0]` separately. The wrapper presents `std::string_view` values and excludes `argv[0]` from `size()` and iteration. Construction does not scan or duplicate the array.
+for (auto argument : arguments)
+{
+    if (!vix::print(argument))
+    {
+        return 1;
+    }
+}
+```
 
-This choice transfers a clear lifetime responsibility to the caller. The pointer array and null-terminated strings must remain valid while the `Arguments` object or a returned view is used. A moved or copied view does not extend that storage lifetime. External mutation requires synchronization and may invalidate observations. The current [`Arguments` reference](/docs/reference/standard/types/arguments/) and [`args()` reference](/docs/reference/standard/functions/args/) state the exact preconditions.
+`size()`, indexing, and iteration refer to the user arguments. `program()` refers to `argv[0]` when present. Construction stores the supplied count and pointer; it neither scans the strings nor copies their bytes. That makes creation independent of total argument length, but it also leaves storage ownership with the host process and caller.
 
-The cost model has a useful nuance. Building the view and asking for its size do not copy or scan the strings. Forming a `std::string_view` from a null-terminated argument must determine its length, so indexed access or dereferencing an iterator can scan that argument. A vector of owning strings pays copying and allocation at construction but retains lengths. The research compared these representations on one machine and workload; it did not establish that borrowing makes every later traversal faster.
+A `std::span<char* const>` could expose the array with little machinery. It does not itself distinguish the program name, and its elements remain character pointers through which mutation is possible. `Arguments` expresses a narrower read-only view as `std::string_view` values. This is a semantic choice, not a claim that wrappers are inherently faster than a span or direct `argv` use.
 
-## A view, not a parser
+## The cost is deferred
 
-`vix::args(argc, argv)` is a borrowed adapter for the arguments supplied by the host process. It does not decide whether `-q` means quiet mode, whether two values form a pair, or whether an argument is a path. Those decisions belong to the program or a separate parser. Invalid metadata is a contract violation and terminates in the audited implementation; there is no `Result` from which to recover. The historical performance experiment supported the representation choice for its measured setup, not a universal speed or allocation claim for all programs.
+The view's construction does not calculate string lengths. Calling `program()`, indexing, or dereferencing an iterator forms a `string_view` from a null-terminated C string and therefore scans that selected string for its length. An owning `std::vector<std::string>` pays for copying and allocations at construction but caches lengths and can survive the original argument storage. The alternatives trade construction cost, traversal cost and lifetime independence.
 
-## Historical and current status
+A prototype comparison used 20 user arguments of 29 bytes each, Linux x86-64, GCC 13.3.0, C++20 `-O2`, and five repetitions. The values below are medians per collection construction or traversal of all 20 arguments:
 
-`vix-args-research.md` was private research against `ff2f060668f0e5a817c44cc851dfa20ab868a430`. `vix-args-final-qualification.md` recorded public integration at `f68c59ac3d9eba4b6c16e617af1b5d11b988af44`. Consult [program arguments](/docs/standard/arguments/) and the [audited `Args.hpp`](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp) for the current interface.
+| Representation | Create | Traverse |
+| --- | ---: | ---: |
+| `argv` | 8.00 ns | 43.26 ns |
+| `std::span` | 11.83 ns | 48.38 ns |
+| `Arguments` | 15.78 ns | 52.22 ns |
+| `std::vector` | 470.66 ns | 21.42 ns |
+
+The first three representations made no measured C++ allocations during construction; the copying `std::vector<std::string>` made 21 for these arguments. The owning vector pays at construction but traverses faster because its strings retain lengths. The CPU was not isolated, and the measurement includes a volatile escape. These are prototype observations rather than a repeat against the current release; single-digit nanosecond differences are directional. The useful conclusion is the shape of the trade-off, not a universal ranking.
+
+## A borrowed value is not an owning value
+
+The pointer array and pointed-to null-terminated strings must remain valid while the view and any returned `string_view` are used. Copying or moving the `Arguments` object does not extend that lifetime. Mutation of the underlying bytes can change later observations or invalidate existing views; concurrent mutation needs synchronization. Invalid count, null accessed entries, or out-of-range indexing violate the current contract and terminate in both Debug and Release builds rather than returning an error result.
+
+`Arguments` does not interpret flags, options, paths, or application syntax. Keeping parsing out of the view lets command-line policy remain with the application. The [public header](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp) shows the view and its contract checks; [program arguments](/docs/standard/arguments/) explains ordinary use.

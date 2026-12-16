@@ -57,7 +57,7 @@ HTTPS composition  --handshake and records---> TLS --owns--> Network TCP
 - [Network Domain](/docs/domains/network/)
 - [TLS security model](/docs/domains/tls/security-model/)
 - [Standard results and errors](/docs/standard/results-errors/)
-- [Engineering history of TLS and HTTP qualification](/engineering/qualification/tls-http/)
+- [Engineering analysis of transport, TLS, and HTTP boundaries](/engineering/qualification/tls-http/)
 
 ## Specifications and external references
 

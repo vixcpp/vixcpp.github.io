@@ -1,8 +1,8 @@
 # Qualification
 
-Qualification records describe what was exercised, against which source and environment, and what remained outside the evidence. They do not replace the public contract or prove all possible behavior.
+Qualification asks whether a stated property was exercised under known conditions. Scope matters: passing a functional test does not qualify every platform, workload or security property.
 
-- [TLS and HTTP Domain qualification](/engineering/qualification/tls-http/) explains the layer boundaries and bounded validation history.
-- [Vix.cpp 3.0.0 release qualification](/engineering/reports/vix-3-0-0-qualification/) records the published release and artifact checks.
+- [Keeping transport, security and protocol boundaries separate](/engineering/qualification/tls-http/) discusses the conditions needed to reason about Network, TLS and HTTP in composition.
+- [What the Vix 3.0.0 release qualified](/engineering/reports/vix-3-0-0-qualification/) distinguishes artifact publication, host checks and target SDK evidence.
 
-For current platform restrictions, use [Platforms](/docs/platforms/) and the relevant Domain documentation.
+For supported platform behavior, consult [Platforms](/docs/platforms/) and each Domain's documentation.

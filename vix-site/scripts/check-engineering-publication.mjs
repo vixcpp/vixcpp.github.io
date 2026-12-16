@@ -46,6 +46,8 @@ for (const file of sourceFiles) {
   const source = await readFile(file, 'utf8');
   assert.doesNotMatch(source, /\/home\/[^\s)]+|\/tmp\/[^\s)]+|BEGIN (?:RSA |EC )?PRIVATE KEY|ghp_[A-Za-z0-9]+|https?:\/\/(?:localhost|127\.0\.0\.1)/i,
     `${route} contains private or local-only material`);
+  assert.doesNotMatch(source, /(?:`[A-Za-z0-9_-]+\.md`|\b(?:historical synthesis|public synthesis|source-stage markers|archived documents|private experiment)\b)/i,
+    `${route} contains internal archive commentary`);
   if (!categories.has(path))
     assert.ok(manifest.publications.some((item) => item.route === route),
       `${route} is an article without publication metadata`);
@@ -70,8 +72,9 @@ for (const item of manifest.publications) {
   assert.ok(routes.has(item.route), `publication has no page: ${item.route}`);
   assert.match(item.published, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(new Date(`${item.published}T00:00:00Z`).toISOString().slice(0, 10), item.published);
-  assert.ok(item.type && item.topic && item.status);
+  assert.ok(item.type && item.topic);
   const html = await readFile(join(outputRoot, item.route.slice(1), 'index.html'), 'utf8');
+  assert.ok(!html.includes('Historical synthesis'), `internal status is visible: ${item.route}`);
   assert.ok(html.includes(`<meta property="article:published_time" content="${item.published}">`));
   assert.ok(html.includes(`<time datetime="${item.published}">${item.published}</time>`));
   assert.ok(sitemap.includes(`<loc>https://vixcpp.com${item.route}</loc><lastmod>${item.updated || item.published}</lastmod>`),

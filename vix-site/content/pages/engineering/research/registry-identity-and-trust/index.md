@@ -1,17 +1,19 @@
-# Registry identity, content and trust
+# Package identity is more than a name
 
-The package architecture audit asked what makes an independently distributed Vix package identifiable and repeatable. A package name alone is insufficient: the Registry authority, publisher, package name and version together distinguish a release. A lockfile then records the selected release and content identity for a consuming project. These records support repeatable acquisition only under the trust and availability conditions of the configured authority.
+Independent package distribution needs an identity that survives changes in download location. A package name and version are not enough when several authorities or publishers may use the same name. Vix's package model includes the Registry identity, publisher, package name and selected version. The endpoint URL tells a client where to contact an authority; it is not a substitute for the logical package identity.
 
-## Distinct boundaries
+The separation matters during resolution. A project asks for a package under a particular authority. The resolver chooses a release, records an exact version and content identity in a lock, and later acquisition checks the downloaded bytes against that identity. If the authority changes while a lock still names the same package string, that is a trust decision, not merely a new mirror address.
 
-Package publication and package consumption are separate operations. A publication command can report that an endpoint accepted a submission without independently proving that readers can discover and install it. The historical protocol reconstruction calls this out explicitly. It also separates the logical Registry ID from an endpoint URL: a location is a way to reach an authority, while the ID participates in package identity.
+## Three different checks
 
-Content hashing establishes that acquired bytes match an expected digest. It does not by itself establish that the expected digest came from the correct authority. Signed metadata and configured trust keys address a different question: whether the selected version and content identity were asserted by a trusted authority. Freshness, namespace authorization and recovery after authority compromise remain separate policy concerns. A lockfile's exact guarantees therefore depend on its recorded fields and the current resolver's verification path.
+| Question | Relevant evidence |
+| --- | --- |
+| Are these the bytes selected by the lock? | Content digest verified against the acquired object. |
+| Who asserted that this release and digest belong together? | Authenticated authority metadata under a configured trust key. |
+| Is the assertion recent enough for this policy? | Snapshot sequence and freshness information, with application or client policy. |
 
-The source audit found partial Registry independence and marked the protocol reconstruction **unfrozen** for independent interoperability. These observations are not a promise that any third-party Registry implementation will work. They also do not make the official Registry the only possible authority. See the [current package-management documentation](/docs/toolchain/dependencies/) for supported commands and configuration.
+A digest detects byte changes relative to an expected digest. It cannot authenticate the origin of that expected value. A signature authenticates an assertion under a trusted key; it does not by itself decide which publisher may own a namespace or whether an old but valid signed snapshot is still acceptable. Rollback checks help after a client has observed a newer state, while first contact has a different freshness boundary. These properties should not be described collectively as “the lockfile is secure.”
 
-## Provenance
+Publication has its own state transitions. Preparing and hashing a source tree, submitting it to an endpoint, receiving acceptance, indexing the release, and allowing a consumer to retrieve its content are distinct events. A successful submission response does not prove that the package is already discoverable or installable. The current command and resolver behavior belong to [package-management documentation](/docs/toolchain/dependencies/); this article explains why those steps remain separate.
 
-The source documents are `registry/VIX_PACKAGES_ARCHITECTURE_AUDIT.md` and `registry/VIX_REGISTRY_PROTOCOL_V1.md`, together with package-management engineering records. The former records a bounded architecture audit; the latter describes an implementation-derived wire protocol with explicit underspecified areas. Neither should be mistaken for a finalized open interoperability standard.
-
-At the audited CLI revision, [RegistryAuthority.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/RegistryAuthority.cpp) handles authority metadata and [PackagePublication.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp) handles submission.
+In the current CLI source, [authority routing](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/RegistryAuthority.cpp) and [publication handling](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/PackagePublication.cpp) are separate implementation boundaries. The current system has not established a complete, independently specified third-party Registry interoperability contract. An application also remains responsible for evaluating the packages it chooses to execute or link; package integrity does not prove source code safety.

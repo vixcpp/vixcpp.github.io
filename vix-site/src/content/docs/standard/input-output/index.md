@@ -174,4 +174,4 @@ The first run may also need to compile. `--quiet` reduces Vix messages, not appl
 - [Input error identities](/docs/reference/standard/errors/)
 - [Results and errors](/docs/standard/results-errors/)
 - [`vix run` streams](/docs/toolchain/commands/run/#standard-streams-and-shell-redirection)
-- [Engineering history of Print](/engineering/research/print/) and [Input](/engineering/research/input/)
+- [Engineering analysis of Print](/engineering/research/print/) and [Input](/engineering/research/input/)

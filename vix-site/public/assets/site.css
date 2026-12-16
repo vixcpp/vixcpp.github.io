@@ -101,12 +101,15 @@ button, input { font: inherit; }
 .prose blockquote { margin: 1.5rem 0; padding: .1rem 1rem; border-left: 3px solid var(--accent); color: var(--muted); }
 .prose hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
 .prose .lead { color: var(--muted); font-size: 1.12rem; }
-.engineering .prose { max-width: 880px; }
-.engineering .prose > p { max-width: 72ch; }
-.engineering .prose h1 { margin-bottom: 1.1rem; }
-.engineering .prose h2 { padding-top: .2rem; border-top: 1px solid var(--line); }
-.engineering .prose li { margin-block: .5rem; }
-.engineering .publication-meta { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; max-width: none; margin: -.25rem 0 1.7rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+.engineering { width: 100%; }
+.engineering .prose { width: min(100%, 790px); max-width: none; margin-inline: auto; font-size: 1.035rem; line-height: 1.78; }
+.engineering .prose h1 { margin-bottom: .8rem; max-width: 24ch; font-size: clamp(2rem, 3.2vw, 2.85rem); }
+.engineering .prose h2 { margin-top: 3rem; padding-top: 0; border: 0; }
+.engineering .prose h3 { margin-top: 2rem; }
+.engineering .prose li { margin-block: .35rem; }
+.engineering .prose .code-panel, .engineering .prose table { margin-block: 1.75rem; }
+.engineering .publication-meta { display: flex; flex-wrap: wrap; gap: .3rem 1.35rem; max-width: none; margin: 0 0 2.2rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.engineering .publication-meta span + span::before { content: "·"; margin-right: 1.35rem; color: var(--muted); }
 
 .code-panel { max-width: 100%; margin: 1.4rem 0; overflow: hidden; background: var(--code); border: 1px solid var(--line); border-radius: 5px; }
 .code-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.15rem; padding: .18rem .55rem .18rem .9rem; background: var(--code-head); border-bottom: 1px solid var(--line); }

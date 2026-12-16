@@ -1,17 +1,21 @@
-# Measuring the complete development loop
+# Measuring the time from edit to evidence
 
-The performance research framed a developer-facing metric: the time from an edit to the next running program or useful diagnostic. Compiler time is only part of that interval. Project discovery, dependency checks, build-context selection, backend startup, artifact lookup, process launch, output capture and diagnostic presentation may all contribute.
+A developer does not experience compilation as a single compiler process. The useful interval begins after a source change and ends when the next program runs or a meaningful diagnostic appears. Project discovery, package resolution, context selection, cache checks, compiler startup, linking, process launch and diagnostic rendering may all fall inside that interval. Optimizing one step without measuring the whole path can make a local benchmark look better while leaving the workflow unchanged.
 
-## A measurement must describe its boundary
+The relevant workloads are different:
 
-An unchanged source file can avoid compilation yet still spend time validating a cache fingerprint or launching the resulting program. A no-op project build can still invoke a backend. Conversely, a cold compile may include one-time setup that should not be attributed to every run. The archived research identified these paths and proposed measuring cold, cached and one-file incremental cases separately.
+| Workload | What it reveals |
+| --- | --- |
+| First run of one source file | Setup, compilation, linking and execution. |
+| Cached run of unchanged source | Fingerprint validation, artifact lookup and launch overhead. |
+| Native project with no changes | Graph validation and no-op build cost. |
+| One changed translation unit | Dependency tracking, affected compilation and relinking. |
+| Diagnostic build | Cost and fidelity of failure collection and presentation. |
 
-The document included timings supplied by a developer's local runs. Engineering automation did not independently execute those measurements, and their source revision predates the current audited Toolchain. They are not current release benchmarks. The [Benchmarks](/engineering/benchmarks/) page therefore does not publish them as performance claims.
+These cases should not be collapsed into one “build time.” A cold cache includes work a warm cache may avoid. A no-op build still needs enough validation to know that it is a no-op. Sanitizer modes alter generated code and may require separate context state.
 
-## Correctness constrains optimization
+## An incremental result is a correctness claim
 
-An incremental shortcut is valid only if it detects relevant changes in source, headers, compiler identity, SDK, package graph, configuration and diagnostic mode. A faster apparent no-op result is a defect if it reuses stale output. The build-state research consequently treated context identity and cache invalidation as correctness questions before performance questions. It also distinguished Vix's orchestration overhead from backend compile and link freshness.
+Reusing an object file asserts that all inputs relevant to that object remain compatible. Source and included headers are obvious inputs. Compiler identity, flags, SDK, package graph, target ABI and diagnostic instrumentation can also change the result. A faster cache that misses one of these changes is not an optimization; it is a stale build. This is why [build-context ownership](/engineering/decisions/build-state/) and the [native build engine](/engineering/evolution/native-build-engine/) are also performance concerns.
 
-The practical research conclusion was methodological: measure the complete loop with a defined workload and environment, then improve the measured bottleneck without weakening diagnostic behavior or artifact validity. No universal millisecond target or comparative superiority claim followed from the historical numbers.
-
-Source: `VIX_PERFORMANCE_CONTRACT_RESEARCH.md`, a research record that explicitly froze no performance contract. See [build-state ownership](/engineering/decisions/build-state/) and [native build evolution](/engineering/evolution/native-build-engine/) for the related architectural decisions.
+No historical timing observation establishes current release latency without a matched, reproducible run. The public [Benchmarks](/engineering/benchmarks/) page explains the evidence needed before a comparative result is presented. For now, the engineering result is a measurement boundary: assess the complete edit-to-evidence path, report the cache state and workload, and keep correctness checks in the measured path. The current [Toolchain guide](/docs/toolchain/) describes supported workflows rather than promising a fixed latency.

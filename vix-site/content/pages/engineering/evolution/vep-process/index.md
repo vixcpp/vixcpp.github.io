@@ -1,39 +1,27 @@
-# The Vix Evolution Proposal process
+# How a programming model should evolve
 
-A Vix Evolution Proposal, or VEP, addresses a change whose meaning should survive a particular implementation. The historical Standard evolution documents proposed this process to prevent a local provider or API experiment from becoming an accidental platform guarantee. This page explains that proposed process; it does not claim that a numbered VEP registry or final governance authority already exists.
+A local implementation change can accidentally become a platform expectation. Once programs depend on an observed behavior, changing it later may be costly even if no specification ever promised it. Vix Evolution Proposals, or VEPs, are intended to put semantic changes through explicit review before they enter the Standard.
 
-## When a proposal is needed
-
-The question is whether a change alters what programmers or conforming implementations may rely on. Ownership, cancellation, completion, deadlines, capabilities, provider requirements and conformance are examples. An internal refactor or a faster algorithm that preserves the contract usually needs engineering review but no VEP.
-
-Research comes first when the problem is not yet understood. It may compare incompatible models and may conclude that the Standard should stay as it is. An implementation experiment remains evidence, even if it is merged. It does not become normative merely by existing in a repository.
-
-## Proposed path
+A VEP is appropriate when a change alters what programs or conforming implementations may rely on: ownership, completion, cancellation, deadlines, capability requirements or cross-Domain behavior. A refactor that preserves those contracts still needs engineering review, but it need not redefine the programming model.
 
 ```text
 Observation → Research → Draft VEP → Review → Decision
     → Standard integration → Implementation → Conformance tests → Release
 ```
 
-The decision may reject or withdraw a proposal, returning the subject to research. An accepted proposal records an approved semantic direction; implementation and qualification can still be incomplete. The applicable Standard revision, after integration, states the normative behavior. Conformance tests then check that implementations satisfy that behavior. A release may claim the revised contract only at the relevant stage.
+Research may find that no change is needed. A prototype can supply evidence during review, but merging a prototype does not itself change the Standard. Acceptance approves a semantic direction; it does not certify that the code is complete or qualified. Normative behavior begins when the accepted change is incorporated into the applicable Standard revision. Conformance tests then check implementations against that revision. The release identifies when users may rely on the result.
 
-## Status has a precise meaning
+## Proposal states
 
-| Status | Meaning in the historical process design |
+| State | Meaning |
 | --- | --- |
-| Draft | Work in progress; questions and design may change. |
-| Under Review | Mature enough for a semantic decision, without implying likely acceptance. |
-| Accepted | Approved direction; not necessarily implemented or yet integrated into the Standard. |
-| Rejected | Considered and not adopted; retained with its reasoning. |
-| Withdrawn | No longer being pursued by its author or responsible maintainers. |
-| Superseded | Replaced by a later proposal; the applicable Standard revision decides which semantics apply. |
+| Draft | The problem and design are still being developed. |
+| Under Review | The proposal is ready for a semantic decision. |
+| Accepted | The direction is approved; integration and implementation may remain. |
+| Rejected | The direction was considered and not adopted. |
+| Withdrawn | The proposal is no longer being pursued. |
+| Superseded | A later proposal replaces it; the applicable Standard decides the current rule. |
 
-Only an **Accepted** VEP incorporated into the applicable Standard revision has normative effect. The process documents recommend recording motivation, current behavior, alternatives, compatibility, migration, implementation experience and conformance consequences before making that decision. A public VEP should keep its later decision separate from its original research date and implementation status.
+Keeping a rejected proposal can be useful. It preserves the reasoning against an attractive but flawed approach. A proposal should distinguish motivation, alternatives, compatibility consequences, implementation experience and conformance consequences so a later review can understand the decision.
 
-## Governance still to establish
-
-The archived process leaves the permanent VEP location, identifier allocation, review period, acceptance authority, consensus rule and packaging into Standard releases open. Repository write permission alone is not a semantic acceptance rule. Until these questions are resolved publicly, this page describes a proposed workflow, not a complete governance charter. No existing historical note is silently treated as an accepted VEP.
-
-## Sources and current contracts
-
-This account is based on the historical `standard/evolution/README.md` and `standard/evolution/vep-process.md`. They contain proposed normative language but are not automatically incorporated into the current Standard. Consult [Specifications](/docs/specifications/), [Standard](/docs/standard/) and the [API reference](/docs/reference/standard/) for the published platform contract. See [Engineering decisions](/engineering/decisions/) for the relationship between design records and current behavior.
+The permanent public proposal location, identifier allocation, review period and final decision authority have not yet been established as a complete governance policy. Until that governance is settled, this page explains the intended semantic review path, not a claim that every step is already operating as a formal public process. Current contracts remain in [Specifications](/docs/specifications/), [Standard](/docs/standard/) and the [API reference](/docs/reference/).

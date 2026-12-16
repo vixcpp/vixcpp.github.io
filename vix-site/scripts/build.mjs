@@ -24,7 +24,7 @@ const engineeringPublications = new Map();
 for (const item of engineeringManifest.publications) {
   if (!item.route?.startsWith("/engineering/") || !/^\d{4}-\d{2}-\d{2}$/.test(item.published) ||
       (item.updated && (!/^\d{4}-\d{2}-\d{2}$/.test(item.updated) || item.updated < item.published)) ||
-      !item.type || !item.topic || !item.status || engineeringPublications.has(item.route))
+      !item.type || !item.topic || engineeringPublications.has(item.route))
     throw new Error(`Invalid or duplicate Engineering publication: ${item.route}`);
   engineeringPublications.set(item.route, item);
 }
@@ -824,7 +824,7 @@ for (const { route, source, title } of pageFiles) {
   // otherwise heading IDs are allocated twice and the generated anchors drift.
   let body = route === "/" ? "" : markdown.parse(source);
   if (engineeringPublication) {
-    const summary = `<p class="publication-meta"><span>Published <time datetime="${engineeringPublication.published}">${engineeringPublication.published}</time></span>${engineeringPublication.updated ? `<span>Updated <time datetime="${engineeringPublication.updated}">${engineeringPublication.updated}</time></span>` : ""}<span>${esc(engineeringPublication.type)}</span><span>${esc(engineeringPublication.topic)}</span><span>${esc(engineeringPublication.status)}</span></p>`;
+    const summary = `<p class="publication-meta"><span>${esc(engineeringPublication.topic)}</span><span>Published <time datetime="${engineeringPublication.published}">${engineeringPublication.published}</time></span>${engineeringPublication.updated ? `<span>Updated <time datetime="${engineeringPublication.updated}">${engineeringPublication.updated}</time></span>` : ""}</p>`;
     body = body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${summary}`);
   }
   if (route === "/docs/diagnostics/") {

@@ -1,19 +1,21 @@
-# Commands as developer intentions
+# Commands should name work, not machinery
 
-The CLI research began with a question about vocabulary: should a user-facing command describe the developer's intended action, or expose the mechanism used to perform it? The candidate model chose the action. `build`, `run`, `test` and package commands name ordinary work; options modify that work. A compiler flag, backend cache setting or process launcher may still exist internally without becoming a top-level Vix command.
+A development tool accumulates mechanisms: compilers, graph schedulers, caches, package stores and compatibility backends. Exposing each mechanism as a first-class command makes the interface harder to learn and ties scripts to implementation choices. Vix instead organizes its common commands around developer intentions: create a project, build a target, run a program, test, or manage a dependency.
 
-## A boundary for command options
+```console
+vix new example
+vix build
+vix run
+```
 
-The research classified candidate controls into ordinary Vix intent, generic C++ development controls, explicit compatibility escape hatches, internal engine knobs and historical or application-specific behavior. This classification avoided giving two spellings to the same concept and avoided teaching users a backend's implementation details as though they were the Vix project model.
+These words remain useful even if the implementation of a native build changes. The distinction is most visible in native projects. A `vix.toml` describes Vix targets; it does not require the user to maintain a CMake project. CMake compatibility is a separate path for projects that already use CMake. The [Toolchain documentation](/docs/toolchain/) states the supported syntax of each current command.
 
-The resulting contract kept a separate path for compatibility. Native `vix.toml` projects use Vix's build model; an external CMake project has a distinct adapter. An explicit backend escape hatch can expose a necessary backend option without making that option part of every native project's vocabulary. This distinction still matters even if the native engine changes again.
+## What deserves an option?
 
-The historical contract is not itself an up-to-date CLI manual. It grew through later additions, and some early retired-syntax statements differ from later supported behavior. For example, the installed `vix` executable accepts direct source execution. The [current Toolchain guide](/docs/toolchain/) and each command's page describe the actual supported syntax. The command decision explains *why* the interface is organized as it is; it should not be used to infer an option absent from current help.
+An option should describe a stable choice the developer understands: a target, configuration, platform, number of jobs, or program argument. A backend cache key, scheduler heartbeat, or internal graph node is different. Exposing the latter as ordinary command syntax would make an implementation detail look like a permanent user concept.
 
-## Provenance and status
+Some users still need backend-specific controls. A named compatibility boundary can expose them without implying that every native project understands the same flags. Compiler and linker arguments for a single source file, CMake configure arguments for an external CMake project, and runtime arguments for the program are three different channels. Combining them into an ambiguous trailing argument list risks sending a flag to the wrong process. Where a channel is supported, its command reference should define the boundary explicitly.
 
-`VIX_CLI_CONTRACT_RESEARCH.md` is explicitly research, with unresolved decisions. `VIX_CLI_CONTRACT.md` was marked frozen for its development stage; it is a historical design record, not a substitute for the current implementation and installed CLI. The audited source for this publication is [the CLI submodule at `076a8be`](https://github.com/vixcpp/cli/tree/076a8be52e91219d7ed5425770acf73f28750440). The installed executable identifies itself as `vix 3.0.0-dev.127227c` and must be evaluated separately.
+The principle is also a restraint on domain-specific commands. Vix is [a C++ programming platform for native software development](/docs/), so its foundational CLI should not assume that a project is a server, a website, or any other application category. A project can build such software without placing its architecture in the Toolchain grammar.
 
-The [audited Build command implementation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp) is one current implementation point, not the historical contract itself.
-
-See [build-state ownership](/engineering/decisions/build-state/), [Toolchain documentation](/docs/toolchain/) and [diagnostic design](/engineering/research/diagnostics/).
+There is no timeless list of perfect commands. Direct source execution, for example, is a current supported workflow alongside project commands. The stable decision is to keep the public language about work and to document exceptional compatibility controls as such. The [Build command implementation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp) is one implementation of this boundary.

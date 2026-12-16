@@ -1,19 +1,90 @@
 {
   "version": 1,
   "publications": [
-    { "route": "/engineering/research/standard-model/", "type": "Research", "topic": "Vix Standard", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/research/development-latency/", "type": "Research", "topic": "Toolchain performance", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/research/print/", "type": "Research", "topic": "Vix Standard", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/research/input/", "type": "Research", "topic": "Vix Standard", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/research/args/", "type": "Research", "topic": "Vix Standard", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/research/diagnostics/", "type": "Research", "topic": "Toolchain", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/research/registry-identity-and-trust/", "type": "Research", "topic": "Packages", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/decisions/cli-language/", "type": "Decision", "topic": "Toolchain", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/decisions/build-state/", "type": "Decision", "topic": "Toolchain", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/decisions/distribution/", "type": "Decision", "topic": "Distribution", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/evolution/vep-process/", "type": "Process", "topic": "Vix Standard", "published": "2026-12-16", "status": "Proposed governance" },
-    { "route": "/engineering/evolution/native-build-engine/", "type": "Evolution", "topic": "Toolchain", "published": "2026-12-16", "status": "Historical synthesis" },
-    { "route": "/engineering/qualification/tls-http/", "type": "Qualification", "topic": "Network, TLS and HTTP", "published": "2026-12-16", "status": "Bounded historical evidence" },
-    { "route": "/engineering/reports/vix-3-0-0-qualification/", "type": "Report", "topic": "Release", "published": "2026-12-14", "updated": "2026-12-16", "status": "Release qualification" }
+    {
+      "route": "/engineering/research/standard-model/",
+      "type": "Research",
+      "topic": "Vix Standard",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/research/development-latency/",
+      "type": "Research",
+      "topic": "Toolchain performance",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/research/print/",
+      "type": "Research",
+      "topic": "Vix Standard",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/research/input/",
+      "type": "Research",
+      "topic": "Vix Standard",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/research/args/",
+      "type": "Research",
+      "topic": "Vix Standard",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/research/diagnostics/",
+      "type": "Research",
+      "topic": "Toolchain",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/research/registry-identity-and-trust/",
+      "type": "Research",
+      "topic": "Packages",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/decisions/cli-language/",
+      "type": "Decision",
+      "topic": "Toolchain",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/decisions/build-state/",
+      "type": "Decision",
+      "topic": "Toolchain",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/decisions/distribution/",
+      "type": "Decision",
+      "topic": "Distribution",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/evolution/vep-process/",
+      "type": "Process",
+      "topic": "Vix Standard",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/evolution/native-build-engine/",
+      "type": "Evolution",
+      "topic": "Toolchain",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/qualification/tls-http/",
+      "type": "Qualification",
+      "topic": "Network, TLS and HTTP",
+      "published": "2026-12-16"
+    },
+    {
+      "route": "/engineering/reports/vix-3-0-0-qualification/",
+      "type": "Report",
+      "topic": "Release",
+      "published": "2026-12-14",
+      "updated": "2026-12-16"
+    }
   ]
 }

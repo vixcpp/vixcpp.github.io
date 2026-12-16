@@ -1,9 +1,9 @@
-# Architectural decisions
+# Design decisions
 
-A decision records a chosen direction and its reasons at a particular point in the platform's development. It does not by itself prove that every intended feature was implemented or released.
+A design decision explains why one boundary or model was chosen. Its usefulness is in the trade-off, even when a later implementation changes the machinery behind it.
 
-- [Commands as developer intentions](/engineering/decisions/cli-language/) explains the public CLI vocabulary and compatibility boundary.
-- [Who owns build state?](/engineering/decisions/build-state/) explains project files, generated state and context isolation.
-- [Release artifacts and target SDKs](/engineering/decisions/distribution/) explains the separation between host distributions and cross-compilation inputs.
+- [Commands should name work, not machinery](/engineering/decisions/cli-language/) explains why ordinary CLI verbs describe developer intentions.
+- [Build state has an owner](/engineering/decisions/build-state/) connects safe cleaning with context isolation and incremental correctness.
+- [Separating host tools from target SDKs](/engineering/decisions/distribution/) distinguishes installation, cross-compilation and runtime evidence.
 
-Read [current Toolchain documentation](/docs/toolchain/) for supported commands and formats. The [VEP process](/engineering/evolution/vep-process/) describes how a proposed semantic change may reach a Standard revision.
+The [Toolchain guide](/docs/toolchain/) defines current command behavior. [Specifications](/docs/specifications/) define published semantic requirements.

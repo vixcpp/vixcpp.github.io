@@ -1,19 +1,21 @@
-# Who owns build state?
+# Build state has an owner
 
-The build-state research separated two kinds of files in a Vix project. Source and authoritative configuration belong to the developer. Generated objects, dependency files, build graphs and caches are consequences of a selected build context. Vix can manage those consequences without claiming ownership of an unrelated `build/` directory or a root-level `compile_commands.json` that the developer created.
+A source tree contains authoritative inputs: source files, `vix.toml` or `CMakeLists.txt`, and any lockfile chosen by the project. A build also creates derived objects, dependency files, backend caches, compile databases and executables. Those outputs can be regenerated, but only if the Toolchain knows which ones it owns. The distinction determines whether cleaning a build is safe.
 
-## The context problem
+A directory named `build/` is not automatically Vix-owned. A developer or another tool may have created it. A clean command that removes it based only on its name risks deleting unrelated work. Vix-owned state needs an explicit location or marker, and cleaning must remain scoped to the selected context. Package materialization, a global content store and the project's lockfile have different lifetimes from disposable object files.
 
-An incremental result is reusable only when the inputs that made it valid are still compatible. Configuration, platform, compiler, diagnostic instrumentation and backend selection can all change the result. The historical contract therefore called for context isolation under project-local `.vix/` state, with a deterministic context identity and an inspectable description. Different target names in one compatible graph need not create different contexts. Arbitrary CMake configuration arguments for an external project may require separate contexts.
+## Why contexts cannot casually share a cache
 
-This is an ownership rule as well as a cache rule. `--clean` must not recursively delete a conventional user-owned build tree merely because it has a familiar name. Package materialization and lock state are also different from disposable build output. Failed configuration should not cause stale artifacts to be presented as successful results.
+An object file is valid for a particular combination of inputs. Build mode, compiler, target ABI, SDK, instrumentation and relevant configuration can change its contents or binary compatibility. Two builds that share mutable backend state without distinguishing these dimensions can reuse stale artifacts or race while configuring. Conversely, including the target name in every context key can duplicate work when several targets belong to one compatible graph.
 
-The archived `VIX_BUILD_STATE_CONTRACT.md` recorded a frozen design at its time, including layout examples. Exact directory names and cache keys remain implementation details unless the current public Toolchain documentation promises them. The [build guide](/docs/toolchain/commands/build/) is the current interface for users; the historical contract explains the reasoning behind it.
+```text
+Project inputs ──→ selected build context ──→ objects and artifacts
+                         │
+                         └── configuration and toolchain identity
+```
 
-## From generated backends to a native engine
+A human-readable context description helps diagnose why two builds do or do not share work. The exact cache key and directory spelling are implementation details, but the correctness requirement is not: an incremental result must be based on compatible inputs. A failed configuration must not make stale output appear current.
 
-Earlier native projects generated CMake input inside Vix-owned state. The December 2026 planner experiment assembled compile, archive and link tasks directly from the native manifest, using the Engine for dependency scheduling. At that stage the direct planner was opt-in and package-free; it did not establish equivalence for Registry packages, all SDK components or cross-platform builds. Later Toolchain revisions must be judged on their own source and tests. The experiment matters because it shows that native project semantics and a particular build backend are separate design concerns.
+Native projects and external CMake projects differ in their backend structures, but neither requires adopting arbitrary user-owned build directories. A standalone `vix file.cpp` invocation has no necessary project root, so its cache needs a different ownership rule. The [native engine article](/engineering/evolution/native-build-engine/) describes how planning changed; the current [build command](/docs/toolchain/commands/build/) defines user-visible behavior.
 
-This decision is based on `VIX_BUILD_STATE_RESEARCH.md`, `VIX_BUILD_STATE_CONTRACT.md`, `vix3-native-build-planner-2026-12-10.md` and the later Toolchain records. See [native build evolution](/engineering/evolution/native-build-engine/) and [the current Toolchain overview](/docs/toolchain/).
-
-The audited [NativeBuildState implementation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildState.cpp) shows how one current CLI revision stores native context state.
+The [native state implementation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildState.cpp) is a useful concrete example of context selection and reset. It should not be read as a promise that every future backend uses the same on-disk layout.

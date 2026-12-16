@@ -1,29 +1,28 @@
 # Engineering
 
-Engineering preserves the reasoning and evidence behind Vix. It records research questions, design choices, architectural changes and bounded qualification results. The [documentation](/docs/) explains how to use the current platform; the [API reference](/docs/reference/) and [specifications](/docs/specifications/) state its published interfaces and contracts. An older experiment does not enlarge those contracts.
+Vix is a C++ programming platform for native software development. Engineering examines the design questions behind its interfaces and Toolchain: what an operation means, how resources are owned, how builds remain reproducible, and where experimental evidence stops short of a public guarantee.
+
+The [documentation](/docs/) explains how to use Vix. The [API reference](/docs/reference/) gives public declarations and behavior, and [specifications](/docs/specifications/) define established requirements. These publications explain the reasoning and trade-offs that shaped those contracts.
 
 ## Recent publications
 
-- [How Print reached the Standard](/engineering/research/print/) traces its research, candidate and qualification stages.
-- [Designing Input around observable outcomes](/engineering/research/input/) explains line and token semantics and distinct failures.
-- [Why Args is a borrowed view](/engineering/research/args/) examines ownership and argument representation.
-- [The native build engine's evolution](/engineering/evolution/native-build-engine/) follows the path from generated backend input to direct native planning.
-- [Qualifying TLS and HTTP as separate Domains](/engineering/qualification/tls-http/) explains the security, protocol and transport boundaries.
+- [Designing a predictable output interface for C++](/engineering/research/print/) examines formatting, buffering, concurrency and what a successful `print()` call means.
+- [Input is a sequence of outcomes, not just text](/engineering/research/input/) explains line and token boundaries, conversion errors and interactive progress.
+- [Borrowing process arguments without hiding their lifetime](/engineering/research/args/) compares a view with direct `argv`, span and owning storage.
+- [Building from a native project model](/engineering/evolution/native-build-engine/) separates a project's meaning from its build scheduler.
+- [Keeping transport, security and protocol boundaries separate](/engineering/qualification/tls-http/) examines the composition of Network, TLS and HTTP.
 
-These articles were first published on 2026-12-16. Historical source revisions inside them describe the research stage, not the public publication date. [Subscribe to the Engineering feed](/engineering/feed.xml).
+[Subscribe to the Engineering RSS feed](/engineering/feed.xml).
 
-## Browse by subject and evidence type
+## Explore by subject
 
-| Subject | Publications |
+| Subject | Engineering questions |
 | --- | --- |
-| Standard programming model | [Common model](/engineering/research/standard-model/), [Print](/engineering/research/print/), [Input](/engineering/research/input/), [Args](/engineering/research/args/), [VEP process](/engineering/evolution/vep-process/) |
-| Toolchain architecture | [CLI language](/engineering/decisions/cli-language/), [build state](/engineering/decisions/build-state/), [native engine evolution](/engineering/evolution/native-build-engine/), [diagnostics](/engineering/research/diagnostics/) |
-| Packages and releases | [Registry identity and trust](/engineering/research/registry-identity-and-trust/), [release artifacts](/engineering/decisions/distribution/), [3.0.0 release qualification](/engineering/reports/vix-3-0-0-qualification/) |
-| Communication Domains | [TLS and HTTP qualification](/engineering/qualification/tls-http/) |
-| Performance research | [Development latency](/engineering/research/development-latency/), [benchmark policy](/engineering/benchmarks/) |
+| Standard and API design | [Shared work model](/engineering/research/standard-model/), [Print](/engineering/research/print/), [Input](/engineering/research/input/), [Args](/engineering/research/args/), [evolution process](/engineering/evolution/vep-process/) |
+| Toolchain and build systems | [Command language](/engineering/decisions/cli-language/), [build state](/engineering/decisions/build-state/), [native build planning](/engineering/evolution/native-build-engine/), [development latency](/engineering/research/development-latency/) |
+| Diagnostics | [From tool output to a diagnostic](/engineering/research/diagnostics/) |
+| Packages and distribution | [Package identity and trust](/engineering/research/registry-identity-and-trust/), [host tools and target SDKs](/engineering/decisions/distribution/) |
+| Communication and security | [Network, TLS and HTTP boundaries](/engineering/qualification/tls-http/) |
+| Release evidence | [Vix 3.0.0 qualification](/engineering/reports/vix-3-0-0-qualification/), [benchmark methods](/engineering/benchmarks/) |
 
-Browse [Research](/engineering/research/), [Decisions](/engineering/decisions/), [Evolution](/engineering/evolution/), [Qualification](/engineering/qualification/) and [Reports](/engineering/reports/) by their different evidentiary roles. The existing [Proposals](/engineering/proposals/), [Papers](/engineering/papers/) and [Benchmarks](/engineering/benchmarks/) routes remain available; no proposal, paper or performance result is invented to fill them.
-
-## Reading a historical record
-
-Each publication identifies its source documents and status. A research baseline, a candidate implementation, an accepted design and a qualified release are different claims. If an article discusses historical behavior, follow its links to the current documentation before relying on that behavior in a program. The archive itself remains outside the published site because many records include private paths, internal fixtures or superseded claims.
+Browse [Research](/engineering/research/), [Decisions](/engineering/decisions/), [Evolution](/engineering/evolution/), [Qualification](/engineering/qualification/) and [Reports](/engineering/reports/) for more focused reading. Published [proposals](/engineering/proposals/), [papers](/engineering/papers/) and [benchmarks](/engineering/benchmarks/) have separate routes so those forms of evidence are not confused with articles.

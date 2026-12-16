@@ -1,9 +1,8 @@
-# Standard evolution
+# Evolution
 
-Vix Evolution Proposals, or VEPs, are the proposed mechanism for deciding changes to the shared programming model. They sit between research and a revised Standard. A merged experiment, accepted design or passing test does not by itself change what current users may rely on.
+A programming platform changes through research, design review, implementation and qualification. Each stage answers a different question. An experiment can demonstrate feasibility without establishing a public guarantee; a specification can define a requirement before every platform has been qualified.
 
-- [The VEP process](/engineering/evolution/vep-process/) explains the intended states, evidence and authority boundaries.
-- [Specifications](/docs/specifications/) explains the current status of normative documentation.
-- [Standard](/docs/standard/) describes the current public vocabulary.
+- [How a programming model should evolve](/engineering/evolution/vep-process/) describes the intended Vix Evolution Proposal path and the distinction between acceptance and Standard integration.
+- [Building from a native project model](/engineering/evolution/native-build-engine/) follows the architectural change from generated backend input to direct task planning.
 
-No historical research document has been assigned a VEP identifier retrospectively. The permanent proposal location, numbering policy and final acceptance authority remain governance questions.
+Current programming contracts remain in [Standard](/docs/standard/) and [Specifications](/docs/specifications/).

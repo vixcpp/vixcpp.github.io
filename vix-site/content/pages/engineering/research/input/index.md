@@ -1,23 +1,27 @@
-# Designing Input around observable outcomes
+# Input is a sequence of outcomes, not just text
 
-Input research exposed a basic ambiguity: reading a line and reading a typed token are different operations. A returned empty string can be a successful blank line, while end of input is a distinct terminal condition. Invalid text, a number outside its range, stream failure and prompt-write failure also need different treatment. The early work compared a line-oriented call with typed extraction before settling on one function name with distinct overload forms.
+An empty line, end of input, malformed number, range overflow, and a failed read are different events. A text input interface that collapses them into an empty string or a default value makes the caller guess what happened. Vix Input uses [Result](/docs/reference/standard/types/result/) values and distinct error identities so the program can choose how to respond.
 
-## Lines and tokens
+The two principal operations have different boundaries. `vix::input()` reads a line, removes its line ending, and returns an owning string. `vix::input<T>()` skips leading ASCII whitespace, reads one token, and converts that whole token to a supported type. Explicit `input<std::string>()` reads one token; it is not a spelling for line input. This difference matters whenever line and token reads are combined.
 
-In the qualified design, `input()` reads a complete line and returns an owning `Result<std::string>`. `input<T>()` reads one ASCII-whitespace-delimited token and converts the entire token to one supported type. Explicit `input<std::string>()` is therefore a token operation, not a synonym for the non-template line operation. This distinction matters when a program alternates typed and line reads: the delimiter after a typed token can affect the next line read.
+```cpp
+// <vix/Input.hpp>
+auto line = vix::input();          // complete line, including ordinary spaces
+auto count = vix::input<int>();    // one whitespace-delimited token
+```
 
-The line operation removes its line terminator but does not trim ordinary spaces. An empty line is a successful empty string. A typed operation must consume a complete token before conversion; accepting a numeric prefix and leaving trailing letters would make a malformed value look valid. The research compared these choices with familiar stream extraction behavior because a single ambiguous overload would make error handling unreliable.
+A blank line is successful input with an empty string. End of input before any line bytes is `vix::input_error::end_of_input`. End of input after some line bytes returns that final line. Typed conversion rejects a valid numeric prefix followed by other characters; `12x` is not silently accepted as 12. Invalid syntax and a value outside the destination type's range are reported separately. These distinctions let a caller decide whether to request new data, terminate input, or report a specific error without relying on a sentinel value.
 
-The candidate evaluation checked malformed tokens, numeric overflow, end of input and buffer limits as separate outcomes. The public API now uses [Standard results and input error identities](/docs/reference/standard/errors/) rather than collapsing them into `std::optional`. A failed conversion does not produce a partially converted value. The [current `input()` reference](/docs/reference/standard/functions/input/) states the supported types and exact failure contract.
+## The delimiter is part of the model
 
-The implementation's input limit is a resource bound on a single line or token, not a guarantee about all process memory. Repeated calls can still allocate result strings. A caller processing untrusted or long-running input must choose its own session limits and response to each error. A returned `Result` distinguishes an ordinary blank line from end of input, which is why a nullable string would have lost relevant information.
+A typed read consumes its token but leaves the first following delimiter for the next operation. If a number ends at a newline, the next line read can therefore return an empty line. Discarding that delimiter automatically would make mixed token and line input lose information. The behavior is useful when parsing a structured stream, but applications that change parsing modes must account for it explicitly. The [Input reference](/docs/reference/standard/functions/input/) defines the exact supported conversions and error identities.
 
-## Prompt and stream ownership
+The reader processes an open input stream incrementally. A line becomes available when its newline arrives; it need not wait for the producer to close the stream. A large block read that waited to fill its entire buffer would have reduced call overhead for some bulk workloads but could delay an interactive line indefinitely. That latency and progress trade-off shaped the character-oriented implementation.
 
-An optional prompt is borrowed for the call, written literally to stdout and flushed before a blocking read. Prompt failure is observable independently of a read failure. Calls to `input()` coordinate through an input mutex, and prompt output coordinates with `vix::print`; other code writing to stdout or reading stdin is outside that synchronization boundary. The returned line owns its storage. A prompt view is not retained beyond the call.
+A single line or string token is limited to 1 MiB. A floating token is limited to 256 bytes. When a line exceeds its limit, the implementation drains the rest of that line before reporting `resource_limit`, so the next line begins at a defined boundary if draining succeeds. A failure while draining is a read failure. These are per-operation limits, not bounds on a process's total allocations or time spent waiting for a producer.
 
-The research measured local input paths, but those measurements did not define a latency guarantee. The final qualification also retained platform limits: the audited header rejects Android and WASI, and floating typed input requires a standard library supporting floating `std::from_chars`. A program must account for those conditions rather than assuming a general Standard interface is present on every target.
+## Prompts and ownership
 
-## Historical and current status
+An optional prompt is borrowed for the duration of a call. It is written literally to stdout and flushed before the read begins. Prompt failure has its own error identity because a caller may care whether the user saw the question. Input calls serialize access to their own stdin path. Prompt output coordinates with `vix::print`, but Input does not own stdin or prevent other libraries from buffering it independently. Mixing `std::cin`, `scanf`, direct descriptor reads, and Vix Input against the same stream requires an application-level ownership rule.
 
-`vix-input-research.md` examined a private design from baseline `2b99fa9d058ffb7300e33da2f7387057e3634b67`. `vix-input-candidate-qualification.md` evaluated an uninstalled candidate at `e73a62122503aa35895ec5ce44aa355ab028ac18`. `vix-input-final-qualification.md` recorded public integration at `b603f12c0402962a059b86c428e5d34ac8f4d618`. The current programming contract is in [input and output](/docs/standard/input-output/) and the [audited public header](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp).
+The returned string owns its bytes; the prompt is not retained. Floating conversion depends on floating `std::from_chars` availability in the selected C++ library. The public header rejects Android and WASI, and some tested Apple libc++ configurations do not provide the floating conversion overload. The [public implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp) makes these limits visible at compile time. Other failures remain runtime outcomes, not compiler diagnostics.
