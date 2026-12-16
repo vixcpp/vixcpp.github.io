@@ -103,7 +103,7 @@
     });
     let index;
     try { index = await indexPromise; }
-    catch { results.innerHTML = '<li>Documentation search is unavailable.</li>'; return; }
+    catch { results.innerHTML = '<li>Site search is unavailable.</li>'; return; }
     const matches = index.flatMap(page => {
       const title = page.title.toLocaleLowerCase();
       const body = page.text.toLocaleLowerCase();
@@ -113,7 +113,7 @@
       const score = terms.every(term => title.includes(term)) ? 3 : matchedHeading ? 2 : 1;
       return [{ page, heading: matchedHeading, score }];
     }).sort((a, b) => b.score - a.score || a.page.title.localeCompare(b.page.title)).slice(0, 15);
-    results.innerHTML = matches.length ? matches.map(({ page, heading }) => `<li><a href="${page.route}${heading ? `#${heading.id}` : ''}">${escape(page.title)}${heading ? ` · ${escape(heading.label)}` : ''}</a><small>${escape(page.description)}</small></li>`).join('') : '<li>No matching documentation pages.</li>';
+    results.innerHTML = matches.length ? matches.map(({ page, heading }) => `<li><a href="${page.route}${heading ? `#${heading.id}` : ''}">${escape(page.title)}${heading ? ` · ${escape(heading.label)}` : ''}</a><small>${escape(page.description)}</small></li>`).join('') : '<li>No matching pages.</li>';
   };
   input.addEventListener('input', search);
   input.addEventListener('keydown', event => {

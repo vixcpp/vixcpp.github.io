@@ -17,6 +17,17 @@ import { renderDownloads } from "./downloads.mjs";
 const root = resolve(import.meta.dirname, "..");
 const pagesRoot = join(root, "content/pages");
 const docsRoot = join(root, "src/content/docs");
+const engineeringManifest = JSON.parse(await readFile(join(root, "content/engineering-publications.json"), "utf8"));
+if (engineeringManifest.version !== 1 || !Array.isArray(engineeringManifest.publications))
+  throw new Error("Invalid Engineering publication manifest");
+const engineeringPublications = new Map();
+for (const item of engineeringManifest.publications) {
+  if (!item.route?.startsWith("/engineering/") || !/^\d{4}-\d{2}-\d{2}$/.test(item.published) ||
+      (item.updated && (!/^\d{4}-\d{2}-\d{2}$/.test(item.updated) || item.updated < item.published)) ||
+      !item.type || !item.topic || !item.status || engineeringPublications.has(item.route))
+    throw new Error(`Invalid or duplicate Engineering publication: ${item.route}`);
+  engineeringPublications.set(item.route, item);
+}
 const publication = JSON.parse(await readFile(join(root, "content/docs-publication.json"), "utf8"));
 if (publication.version !== 1 || !Array.isArray(publication.published) ||
     !Array.isArray(publication.references) || publication.draftRoot !== "_drafts" ||
@@ -468,6 +479,13 @@ const plainInline = (value) => plainHtml(metadataMarkdown.parseInline(String(val
 const plain = (value) => plainHtml(metadataMarkdown.parse(
   String(value).replace(/```[\s\S]*?```/g, " "),
 ));
+function descriptionOf(source) {
+  const value = plain(source.replace(/^#\s+.+$/m, ""));
+  if (value.length <= 180) return value;
+  const prefix = value.slice(0, 179);
+  const boundary = prefix.lastIndexOf(" ");
+  return `${prefix.slice(0, boundary > 110 ? boundary : 179).trimEnd()}…`;
+}
 
 async function walk(dir) {
   const found = [];
@@ -644,7 +662,7 @@ function sidebar(current, available) {
       ? `<a class="sidebar-overview" href="${esc(href)}"${current === href ? ' aria-current="page"' : ""}>Overview</a>` : "";
     return `<details class="sidebar-section" data-nav-key="${esc(key)}"${open}><summary>${esc(label)}</summary><div class="sidebar-children">${overview}${children.map((child) => item(child, key)).join("")}</div></details>`;
   };
-  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${group === "Toolchain" || items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
+  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search docs and engineering</label><input id="docs-search" type="search" placeholder="Search docs and engineering" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${group === "Toolchain" || items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
 }
 const externalIcon =
   '<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M6 3h7v7M13 3 5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -665,12 +683,23 @@ function shell({
   isDocs = false,
   isHome = false,
   isDownloads = false,
+  engineeringPublication = null,
 }) {
   const fullTitle =
     title === "Vix.cpp"
       ? "Vix.cpp: C++ programming platform"
       : `${title} | Vix.cpp`;
   const canonical = `${origin}${route}`;
+  const structuredData = engineeringPublication ? `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: title,
+    description,
+    datePublished: engineeringPublication.published,
+    ...(engineeringPublication.updated ? { dateModified: engineeringPublication.updated } : {}),
+    articleSection: engineeringPublication.topic,
+    mainEntityOfPage: canonical,
+  }).replaceAll("<", "\\u003c")}</script>` : "";
   const tocHtml = isDocs && toc.length
     ? `<details class="inline-toc"><summary>On this page</summary><nav aria-label="On this page">${toc.map(({ id, label, depth }) => `<a class="toc-depth-${depth}" href="#${esc(id)}">${esc(label)}</a>`).join("")}</nav></details>`
     : "";
@@ -680,9 +709,9 @@ function shell({
       ? `<nav class="page-neighbors" aria-label="Documentation navigation">${neighbors.map(([label, target, direction]) => `<a href="${target}"><small>${direction}</small>${esc(label).replaceAll("::", "::<wbr>")}</a>`).join("")}</nav>`
       : "";
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg"><link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${engineeringPublication ? `<meta property="article:published_time" content="${engineeringPublication.published}">${engineeringPublication.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="/engineering/feed.xml">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="/" aria-label="Vix.cpp home"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="Vix ecosystem"><a href="https://registry.vixcpp.com/" class="ecosystem-link">Registry${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="Main navigation"><div class="wrap nav-inner">${links(route)}</div></nav></header>
-<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(route, available) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}"><article class="prose">${articleBody}</article>${neighborsHtml}</main></div>
+<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(route, available) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${route.startsWith("/engineering/") ? " engineering" : ""}"><article class="prose">${articleBody}</article>${neighborsHtml}</main></div>
 <footer class="site-footer"><div class="wrap"><p>Vix.cpp is a C++ programming platform. Documentation describes the supported contract and its limits.</p><nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/downloads/">Downloads</a><a href="/community/">Community</a><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/main/LICENSE">License</a></nav></div></footer></body></html>`;
 }
 
@@ -694,6 +723,8 @@ const referenceSequences = new Map(references.map((reference) => [
     : pageFiles.filter((page) => page.route.startsWith(reference.routePrefix)).map((page) => [page.title, page.route]),
 ]));
 const available = new Set(pageFiles.map(({ route }) => route));
+for (const route of engineeringPublications.keys())
+  if (!available.has(route)) throw new Error(`Engineering publication has no page: ${route}`);
 const coverage = JSON.parse(
   await readFile(join(root, "content/coverage-inventory.json"), "utf8"),
 );
@@ -718,8 +749,9 @@ for (const { route: path, title } of diagnosticFiles) {
 }
 const pages = [];
 for (const { route, source, title } of pageFiles) {
-  const description = plain(source.replace(/^#\s+.+$/m, "")).slice(0, 180);
+  const description = descriptionOf(source);
   const isDocs = route.startsWith("/docs/") || route.startsWith("/learn/");
+  const engineeringPublication = engineeringPublications.get(route);
   const headings = [];
   const usedIds = new Set();
   const reference = references.find((entry) => route.startsWith(entry.routePrefix));
@@ -791,6 +823,10 @@ for (const { route, source, title } of pageFiles) {
   // The home page is rendered in two parts below. Do not render it twice,
   // otherwise heading IDs are allocated twice and the generated anchors drift.
   let body = route === "/" ? "" : markdown.parse(source);
+  if (engineeringPublication) {
+    const summary = `<p class="publication-meta"><span>Published <time datetime="${engineeringPublication.published}">${engineeringPublication.published}</time></span>${engineeringPublication.updated ? `<span>Updated <time datetime="${engineeringPublication.updated}">${engineeringPublication.updated}</time></span>` : ""}<span>${esc(engineeringPublication.type)}</span><span>${esc(engineeringPublication.topic)}</span><span>${esc(engineeringPublication.status)}</span></p>`;
+    body = body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${summary}`);
+  }
   if (route === "/docs/diagnostics/") {
     const categoryNames = {
       C: "Compilation",
@@ -923,6 +959,7 @@ for (const { route, source, title } of pageFiles) {
     isDocs,
     isHome: route === "/",
     isDownloads: route.startsWith("/downloads/"),
+    engineeringPublication,
   });
   const target = join(out, route.slice(1), "index.html");
   await mkdir(dirname(target), { recursive: true });
@@ -939,13 +976,19 @@ await writeFile(
   join(out, "search-index.json"),
   JSON.stringify(
     pages.filter(
-      (p) => p.route.startsWith("/docs/") || p.route.startsWith("/learn/"),
+      (p) => p.route.startsWith("/docs/") || p.route.startsWith("/learn/") || p.route.startsWith("/engineering/"),
     ),
   ),
 );
+await mkdir(join(out, "engineering"), { recursive: true });
+const engineeringFeedItems = [...engineeringPublications.values()]
+  .map((item) => ({ ...item, page: pages.find((page) => page.route === item.route) }))
+  .sort((a, b) => b.published.localeCompare(a.published) || a.route.localeCompare(b.route));
+await writeFile(join(out, "engineering/feed.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Vix Engineering</title><link>${origin}/engineering/</link><description>Research, decisions, evolution and qualification behind Vix.cpp.</description>${engineeringFeedItems.map(({ route, published, page }) => `<item><title>${esc(page.title)}</title><link>${origin}${route}</link><guid isPermaLink="true">${origin}${route}</guid><dc:date>${published}</dc:date><description>${esc(page.description)}</description></item>`).join("")}</channel></rss>`);
 await writeFile(
   join(out, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${origin}${p.route}</loc></url>`).join("")}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${origin}${p.route}</loc>${engineeringPublications.has(p.route) ? `<lastmod>${engineeringPublications.get(p.route).updated || engineeringPublications.get(p.route).published}</lastmod>` : ""}</url>`).join("")}</urlset>`,
 );
 await writeFile(
   join(out, "robots.txt"),

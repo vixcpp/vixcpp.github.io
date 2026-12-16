@@ -9,8 +9,11 @@ Vix is a C++ programming platform for native software development. Document the 
 - **API Reference** documents each public identity precisely enough to use without reading implementation files.
 - **Specifications** state verified contracts, invariants, restrictions, and guarantees. Separate normative statements from explanatory examples.
 - **Internals** explains implementation decisions without promoting them to public guarantees.
+- **Engineering** preserves dated research, decisions, evolution and bounded qualification evidence. Its historical status and source revision must be clear; a report does not silently become a current contract.
 
 Keep technical sources under `src/content/docs/`. Publication is controlled by `content/docs-publication.json`; `_drafts` is not published. Place engineering evidence under `content/validation/`, outside the published documentation. Preserve canonical public routes unless a redirect is provided and verified.
+
+Publish Engineering articles under `content/pages/engineering/` and record their public date, type, topic, and status in `content/engineering-publications.json`. The build derives the visible metadata, JSON-LD, search entry, sitemap entry, and RSS feed from that record. Keep original research dates distinct from publication and revision dates. The 135-document historical archive remains outside published content; its per-file inventory under `content/validation/` records provenance and editorial disposition. Extract knowledge from that archive only after checking the current implementation and removing private fixtures, paths, secrets, and raw security investigations.
 
 ## Establish technical evidence
 

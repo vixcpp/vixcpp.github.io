@@ -30,7 +30,7 @@ This engineering checklist is outside the published documentation tree. Check of
 - [x] 22. Website interface: sidebar, responsive rendering, dark theme, mobile toggle, code copying and focus styling reviewed in Chrome/source
 - [x] 23. Public documentation and privacy: published privacy and internal-fixture scans passed; drafts excluded
 - [x] 24. Local validation of examples: published complete examples backed by per-domain execution evidence; fragments and command examples checked
-- [ ] 25. SEO, links and generated content — generated titles, metadata, canonical URLs, internal links, fragments, search and sitemap pass; RFC 9111/9112 now retrieved; live Registry destination retrieval remains blocked by external DNS/retrieval failures
+- [x] 25. SEO, links and generated content — generated titles, metadata, canonical URLs, internal links, fragments, search and sitemap pass; RFC 9111/9112 were retrieved. On 2026-12-16 the previously blocked live Registry destination returned HTTP 200 to a read-only request.
 - [x] 26. Permanent quality checks: API, diagnostic, link, fragment, source, search, sitemap, draft and example-hash checks maintained
 - [x] 27. Permanent editorial guidelines — `DOCUMENTATION.md` created; `npm run build` and `npm run check` passed
 - [x] 28. Final validation — build, both check modes, Git whitespace and generator syntax passed; desktop/mobile and browser interaction inspected

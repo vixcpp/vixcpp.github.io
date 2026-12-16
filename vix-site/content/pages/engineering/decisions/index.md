@@ -1,5 +1,9 @@
 # Architectural decisions
 
-Vix.cpp separates a shared Standard from system Domains and lets a native Toolchain build and manage projects. The [architecture overview](/docs/specifications/) explains where current normative contracts live. Historical decision records are preserved in the website repository's source archive for provenance; their original wording may describe earlier development states.
+A decision records a chosen direction and its reasons at a particular point in the platform's development. It does not by itself prove that every intended feature was implemented or released.
 
-Owner-reviewed decision records will be linked here as they are prepared for public reading. Do not infer current support from an archived decision alone.
+- [Commands as developer intentions](/engineering/decisions/cli-language/) explains the public CLI vocabulary and compatibility boundary.
+- [Who owns build state?](/engineering/decisions/build-state/) explains project files, generated state and context isolation.
+- [Release artifacts and target SDKs](/engineering/decisions/distribution/) explains the separation between host distributions and cross-compilation inputs.
+
+Read [current Toolchain documentation](/docs/toolchain/) for supported commands and formats. The [VEP process](/engineering/evolution/vep-process/) describes how a proposed semantic change may reach a Standard revision.

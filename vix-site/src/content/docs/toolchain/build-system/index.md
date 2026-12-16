@@ -52,3 +52,5 @@ The generated compatibility backend has different configuration and cache mechan
 - [`vix build`](/docs/toolchain/commands/build/)
 - [`vix.toml`](/docs/toolchain/manifests/vix-toml/)
 - [Platform support](/docs/platforms/)
+- [Engineering decision on build-state ownership](/engineering/decisions/build-state/)
+- [Native build engine evolution](/engineering/evolution/native-build-engine/)

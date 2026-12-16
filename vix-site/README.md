@@ -11,7 +11,7 @@ npm run build
 npm run check
 ```
 
-Serve `vix-site/dist` with any static HTTP server to inspect the output. The build creates permanent `index.html` paths, a documentation search index, a sitemap, and a 404 page. Vercel configuration is in `vix-site/vercel.json`; this repository change does not deploy the site.
+Serve `vix-site/dist` with any static HTTP server to inspect the output. The build creates permanent `index.html` paths, a documentation and Engineering search index, an Engineering RSS feed, a sitemap, and a 404 page. Vercel configuration is in `vix-site/vercel.json`. Deployment follows the repository's configured Vercel integration when `main` is published; a local build does not deploy the site.
 
 `install.sh` and `install.ps1` at the repository root remain compatibility endpoints. The site build copies them into the static output. Release artifacts and verification data must be published separately; the website does not advertise development-stage builds as official distributions.
 
@@ -36,3 +36,9 @@ The build rejects missing, empty or unclassified published sources, duplicate ro
 Run `npm run build` and `npm run check` after changing documentation. The checks cover internal links and fragments, downloads, Toolchain and Diagnostics coverage, Files API coverage and signature links. `scripts/check-docs-publication.mjs` verifies that the published source set matches search and sitemap output and that drafts stay private. The migration's before-and-after route comparison is recorded under `content/validation/`.
 
 The source archive intentionally omits the internal package architecture audit. That record remains in the owner's private engineering documents and must not be copied into public pages without a separate sensitivity review. Other archived files remain provenance, not automatically adopted specifications.
+
+## Engineering publications
+
+Engineering source pages live under `content/pages/engineering/`. Category indexes explain the evidentiary role of research, decisions, evolution, qualification and reports. A publication has a stable route and an entry in `content/engineering-publications.json` with its public date, type, topic and status. Add an `updated` date only when the public article is revised. The build derives visible publication metadata, structured data, sitemap modification date, search inclusion and `/engineering/feed.xml` from this manifest. It rejects missing article pages; `npm run check` also rejects articles without metadata and checks feed, search, sitemap and privacy boundaries.
+
+The historical engineering inventory is `content/validation/2026-12-16-engineering-archive-inventory.json`. It records each of 135 source documents by relative name, hash, status evidence and editorial destination. The original private archive is not a build input and must not be copied into `content/pages/`. A public synthesis must distinguish historical research, a stage-specific decision, implemented behavior, qualification evidence and a current contract. The contributor rules in `DOCUMENTATION.md` apply to these pages.

@@ -57,3 +57,4 @@ A negative `argc`, a null `argv` with positive `argc`, indexing past `size()`, o
 - [`args()` API](/docs/reference/standard/functions/args/)
 - [`vix run` argument forwarding](/docs/toolchain/commands/run/#program-arguments)
 - [Input and output](/docs/standard/input-output/)
+- [Engineering history of the borrowed Args view](/engineering/research/args/)
