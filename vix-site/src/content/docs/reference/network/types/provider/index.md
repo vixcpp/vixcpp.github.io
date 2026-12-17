@@ -131,6 +131,15 @@ vix::Result<TcpListener> listen(const Endpoint &, ListenOptions = {});
 
 Synchronously binds and listens; port zero requests OS assignment.
 
+<!-- version-history:listener-restart:start -->
+## Version history
+
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="listener-restart version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>POSIX TCP listeners after accepted connections close</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>An immediate bind to the same endpoint could fail with EADDRINUSE when earlier connections left TCP state behind.</td><td>The failure required a closed listener and relevant prior connection state; it did not affect every bind.</td></tr><tr><td>3.0.1</td><td>Supported POSIX TCP listeners</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>Provider::listen() configures listener address reuse before bind, allowing restart after the earlier listener closes.</td><td>A conflicting live listener remains rejected. No shared-port behavior is enabled. Windows retains its separate socket policy.</td></tr></tbody></table></div>
+
+The Vix 3.0.1 entry was checked against the [published implementation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/PosixSocket.cpp). Other source links and execution records on this page retain their stated revisions.
+<!-- version-history:listener-restart:end -->
+
 ## Execution and lifecycle contract
 
 Background progression can resume a coroutine on a Network continuation worker. Cooperative progression is confined to its creating thread; `poll()` is nonblocking and cannot be recursive. `run()` is a blocking bridge and may drive cooperative turns. The provider must outlive active resources and operations. `shutdown()` returns `provider_in_use` while leases or operations remain; its destructor does not silently cancel those dependencies. Destroying a provider with live dependencies, or destroying a cooperative provider from a different thread, currently terminates. A moved-from provider reports `provider_stopped` from `shutdown()` and `poll()`. On WASI, background creation and blocking `run()` are unsupported.
@@ -159,6 +168,8 @@ if (created)
 This fragment has no pending resources; a real application must retire them before shutdown. The [loopback exchange](/docs/domains/network/getting-started/) shows a background provider with connections.
 
 ## Source code
+
+The links below identify the earlier reference inventory snapshot. The version history above links to the published Vix 3.0.1 listener implementation.
 
 - [Provider.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp#L250)
 - [Network.cpp: public operation implementations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp)

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "histories": [
+    {
+      "id": "listener-restart",
+      "source": "https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/PosixSocket.cpp",
+      "routes": ["/docs/reference/network/types/provider/", "/docs/reference/network/types/tcplistener/", "/docs/domains/network/connections-and-listeners/"],
+      "rows": [
+        {"release":"3.0.0","scope":"POSIX TCP listeners after accepted connections close","status":"known-issue","behavior":"An immediate bind to the same endpoint could fail with EADDRINUSE when earlier connections left TCP state behind.","limitations":"The failure required a closed listener and relevant prior connection state; it did not affect every bind."},
+        {"release":"3.0.1","scope":"Supported POSIX TCP listeners","status":"addressed","behavior":"Provider::listen() configures listener address reuse before bind, allowing restart after the earlier listener closes.","limitations":"A conflicting live listener remains rejected. No shared-port behavior is enabled. Windows retains its separate socket policy."}
+      ]
+    },
+    {
+      "id": "persistent-https",
+      "source": "https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/http/src/PersistentSession.cpp",
+      "routes": ["/docs/reference/http/types/persistentserversession/", "/docs/reference/http/functions/https_handshake_persistent/", "/docs/domains/http/shutdown-and-closure/"],
+      "rows": [
+        {"release":"3.0.0","scope":"Persistent HTTPS; client-initiated authenticated close after keep-alive responses","status":"known-issue","behavior":"The client could receive complete HTTP responses yet observe an unexpected EOF while waiting for reciprocal TLS shutdown because the server retired the transport first.","limitations":"This concerned TLS closure after responses; it does not imply that the completed HTTP messages were lost."},
+        {"release":"3.0.1","scope":"Persistent HTTPS receive paths, including buffered and streaming requests","status":"addressed","behavior":"The session recognizes authenticated peer closure before retirement and attempts the bounded reciprocal TLS shutdown sequence while operation state remains owned.","limitations":"Incomplete headers or bodies still fail. Bare TCP EOF is not authenticated closure; cancellation and deadlines may interrupt shutdown."}
+      ]
+    },
+    {
+      "id": "tls-http-integration",
+      "source": "https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/http/src/PersistentSession.cpp",
+      "routes": ["/docs/reference/tls/types/tlschannel/", "/docs/domains/tls/shutdown-and-truncation/"],
+      "rows": [
+        {"release":"3.0.0","scope":"TlsChannel owned by a persistent HTTPS server session","status":"known-issue","behavior":"After an authenticated client close_notify, HTTP transport retirement could prevent the reciprocal alert from completing; the client could report unexpected EOF.","limitations":"The public TlsChannel::shutdown() contract itself was unchanged."},
+        {"release":"3.0.1","scope":"Persistent HTTPS integration with TlsChannel","status":"addressed","behavior":"The HTTP session handles peer close_notify before retiring its TLS transport and attempts reciprocal shutdown.","limitations":"TlsChannel::shutdown() still requires both notifications for success. Abortive close, transport EOF, cancellation and incomplete HTTP messages do not become graceful completion."}
+      ]
+    },
+    {
+      "id": "managed-runtime",
+      "source": "https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/project/native/SdkUsage.cpp",
+      "routes": ["/docs/toolchain/distributions/", "/docs/toolchain/commands/build/", "/docs/toolchain/commands/run/"],
+      "rows": [
+        {"release":"3.0.0","scope":"Linux native project and standalone C++ builds using SDK-managed OpenSSL","status":"known-issue","behavior":"A build could omit .vix-runtime when SDK filenames differed from ELF SONAMEs. The executable could fail to load or use an available system library instead.","limitations":"The issue required a managed dynamic dependency; it did not affect every build or static library."},
+        {"release":"3.0.1","scope":"Linux ELF native and standalone runtime publication","status":"addressed","behavior":"The Toolchain reads the verified SDK library SONAME, publishes the matching bytes under that runtime name, and checks SHA-256 identities and runtime receipts, including on cached builds.","limitations":"The bundle must travel with the executable when relocated. The correction does not qualify arbitrary system libraries or change non-Linux runtime rules."}
+      ]
+    }
+  ]
+}

@@ -39,10 +39,11 @@ function validateDetails(details, releases, statuses) {
           (entry.items && (!Array.isArray(entry.items) || entry.items.some(text => typeof text !== 'string' || !text.trim()))) ||
           (entry.paragraphs && (!Array.isArray(entry.paragraphs) || entry.paragraphs.some(text => typeof text !== 'string' || !text.trim())))) ||
         (item.changes && (!Array.isArray(item.changes) || item.changes.some(change =>
+          !/^[a-z]+(?:-[a-z]+)*$/.test(change.id) ||
           typeof change.title !== 'string' || !change.title.trim() || typeof change.component !== 'string' ||
           !Array.isArray(change.paragraphs) || change.paragraphs.some(text => typeof text !== 'string' || !text.trim()) ||
           !Array.isArray(change.links) || change.links.some(item => typeof item.label !== 'string' ||
-            !/^\/docs\/[a-z0-9_/-]+\/$/.test(item.url))))) ||
+            !/^\/docs\/[a-z0-9_/-]+\/(?:#[a-z0-9-]+)?$/.test(item.url))))) ||
         !Array.isArray(item.qualification) || item.qualification.some(row =>
           !['area', 'status', 'scope'].every(key => typeof row[key] === 'string' && row[key].trim()) ||
           statuses.get(row.status)?.category !== 'qualification'))

@@ -186,6 +186,15 @@ void close() noexcept;
 
 Retires the persistent session and transport.
 
+<!-- version-history:persistent-https:start -->
+## Version history
+
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="persistent-https version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>Persistent HTTPS; client-initiated authenticated close after keep-alive responses</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>The client could receive complete HTTP responses yet observe an unexpected EOF while waiting for reciprocal TLS shutdown because the server retired the transport first.</td><td>This concerned TLS closure after responses; it does not imply that the completed HTTP messages were lost.</td></tr><tr><td>3.0.1</td><td>Persistent HTTPS receive paths, including buffered and streaming requests</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>The session recognizes authenticated peer closure before retirement and attempts the bounded reciprocal TLS shutdown sequence while operation state remains owned.</td><td>Incomplete headers or bodies still fail. Bare TCP EOF is not authenticated closure; cancellation and deadlines may interrupt shutdown.</td></tr></tbody></table></div>
+
+The Vix 3.0.1 entry was checked against the [published implementation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/http/src/PersistentSession.cpp). Other source links and execution records on this page retain their stated revisions.
+<!-- version-history:persistent-https:end -->
+
 ## Lifecycle and ownership
 
 A successful [`accept_persistent()`](/docs/reference/http/functions/accept_persistent/) or [`https_handshake_persistent()`](/docs/reference/http/functions/https_handshake_persistent/) completion yields a session owning its transport. The phase sequence is: ready for request, receiving request, ready for response, sending response, then ready for another request or closed. Streaming reception separates the request head from its body; the body must be read to `StreamBodyChunk::end` before responding. Streaming response construction proceeds through `begin_response()`, zero or more `write_response_body()` calls, and `finish_response()`. Failure or cancellation retires the session rather than restoring the previous phase.
@@ -207,6 +216,8 @@ if (session.ready_for_request())
 Do not begin a second exchange until the preceding response has completed. See [persistence and streaming](/docs/domains/http/persistence-and-streaming/).
 
 ## Source code
+
+The links below identify the earlier reference inventory snapshot. The version history above links to the published Vix 3.0.1 persistent-session implementation.
 
 - [Public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp#L142): public definition.
 - [Implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): validation and operation behavior.

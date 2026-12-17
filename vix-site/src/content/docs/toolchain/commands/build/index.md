@@ -10,6 +10,15 @@ With no positional argument, Vix discovers a project from the current directory 
 
 The observations on this page were made on Linux x86-64 with installed `vix 3.0.0-dev.127227c`. The inspected Vix checkout is `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`, with CLI source at [`076a8be52e91219d7ed5425770acf73f28750440`](https://github.com/vixcpp/cli/tree/076a8be52e91219d7ed5425770acf73f28750440) and its native engine dependency at `53812205c13c51bdc787ba9642f3338f6a210737`. The installed CLI identifies a **different revision** from the inspected CLI source; its commit was not available in this checkout for a complete source diff. No difference was established for the exercised public syntax, but source-only paths are not claimed as installed-binary validation. The shown output and artifact checks come from the installed binary. Build timings and internal context names are observations, not stable output contracts.
 
+<!-- version-history:managed-runtime:start -->
+## Version history
+
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="managed-runtime version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>Linux native project and standalone C++ builds using SDK-managed OpenSSL</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>A build could omit .vix-runtime when SDK filenames differed from ELF SONAMEs. The executable could fail to load or use an available system library instead.</td><td>The issue required a managed dynamic dependency; it did not affect every build or static library.</td></tr><tr><td>3.0.1</td><td>Linux ELF native and standalone runtime publication</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>The Toolchain reads the verified SDK library SONAME, publishes the matching bytes under that runtime name, and checks SHA-256 identities and runtime receipts, including on cached builds.</td><td>The bundle must travel with the executable when relocated. The correction does not qualify arbitrary system libraries or change non-Linux runtime rules.</td></tr></tbody></table></div>
+
+The Vix 3.0.1 entry was checked against the [published implementation](https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/project/native/SdkUsage.cpp). Other source links and execution records on this page retain their stated revisions.
+<!-- version-history:managed-runtime:end -->
+
 ## Command help
 
 This is the complete output of `vix build --help` from the installed CLI. `vix help build` returned the same text.
@@ -671,6 +680,8 @@ error[C1001]: absent.hpp: No such file or directory
 The correction is to provide the header or fix the include name and `[targets.includes]`. [`error[C1001]`](/docs/diagnostics/C1001/) is selected when the compiler evidence supports that classification. Other compiler messages can fall back to [`error[C0000]`](/docs/diagnostics/C0000/). A missing definition can produce [`error[L1001]`](/docs/diagnostics/L1001/) when linker output supports that classification. Vix preserves source locations and external tool output when available; wording and classification depend on the selected compiler and linker. See the [diagnostic guide](/docs/diagnostics/classification/) for fallback identities. A failed compile or link does not create a successful new target artifact. Check the status before using any previous artifact.
 
 ## Source code
+
+The links below identify the earlier command-guide source snapshot. The version history above links to the published Vix 3.0.1 managed-runtime implementation.
 
 - [BuildCommand.cpp: Public argument normalization and build dispatch](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/BuildCommand.cpp)
 - [AdvancedArgumentGroups.hpp: Advanced argument groups](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/AdvancedArgumentGroups.hpp)

@@ -108,6 +108,7 @@
     ],
     "changes": [
       {
+        "id": "files-copy",
         "title": "Copying and replacing files",
         "component": "Files Domain",
         "paragraphs": [
@@ -126,6 +127,7 @@
         ]
       },
       {
+        "id": "files-remove",
         "title": "Removing directory trees",
         "component": "Files Domain",
         "paragraphs": [
@@ -144,6 +146,7 @@
         ]
       },
       {
+        "id": "files-open",
         "title": "Opening regular files on POSIX",
         "component": "Files Domain",
         "paragraphs": [
@@ -166,6 +169,7 @@
         ]
       },
       {
+        "id": "managed-runtime",
         "title": "Publishing managed OpenSSL libraries",
         "component": "Vix Toolchain",
         "paragraphs": [
@@ -178,12 +182,17 @@
             "url": "/docs/toolchain/commands/build/"
           },
           {
+            "label": "Standalone source execution",
+            "url": "/docs/toolchain/commands/run/"
+          },
+          {
             "label": "Complete distributions",
             "url": "/docs/toolchain/distributions/"
           }
         ]
       },
       {
+        "id": "persistent-https",
         "title": "Closing persistent HTTPS sessions",
         "component": "HTTP and TLS Domains",
         "paragraphs": [
@@ -202,10 +211,15 @@
           {
             "label": "Persistent server session",
             "url": "/docs/reference/http/types/persistentserversession/"
+          },
+          {
+            "label": "TLS channel shutdown",
+            "url": "/docs/reference/tls/types/tlschannel/#shutdown"
           }
         ]
       },
       {
+        "id": "listener-restart",
         "title": "Restarting TCP listeners",
         "component": "Network Domain",
         "paragraphs": [
@@ -216,6 +230,10 @@
           {
             "label": "TcpListener reference",
             "url": "/docs/reference/network/types/tcplistener/"
+          },
+          {
+            "label": "Provider::listen() reference",
+            "url": "/docs/reference/network/types/provider/#listen"
           },
           {
             "label": "Connections and listeners",
