@@ -348,7 +348,7 @@ $ vix run
 
 The observed state included `backend/libvalues.a` and `backend/app`. Editing `include/value.hpp` caused both targets to compile and link again before printing `42`. Changes that do not affect compile or link inputs need not cause a rebuild.
 
-The manifest supports Git and Registry package requirements and `package-uses`, but parsing a requirement does not establish that the native engine can build every package use. The inspected native planner has limits on representing package uses. Local project-target uses above are verified; no network-backed package run was validated. See [the manifest](/docs/toolchain/manifests/vix-toml/) and [dependency guide](/docs/toolchain/dependencies/).
+The manifest supports Git and Registry package requirements and `package-uses`. The published Vix 3.0.1 CLI verifies the locked package graph and can pass native package uses to the Linux x86-64 Engine path; an explicitly used `cmake-config` export selects the compatibility backend. Local project-target uses in the examples above were verified against their stated development revision. No network-backed package run was executed for those examples. See [the manifest](/docs/toolchain/manifests/vix-toml/) and [dependency guide](/docs/toolchain/dependencies/).
 
 ## Standard streams and shell redirection
 
