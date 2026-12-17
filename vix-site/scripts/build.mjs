@@ -13,6 +13,7 @@ import python from "highlight.js/lib/languages/python";
 import lua from "highlight.js/lib/languages/lua";
 import javascript from "highlight.js/lib/languages/javascript";
 import { renderDownloads } from "./downloads.mjs";
+import { renderReleasePages } from "./release-pages.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const pagesRoot = join(root, "content/pages");
@@ -187,6 +188,7 @@ const sections = [
   ["Documentation", "/docs/"],
   ["Engineering", "/engineering/"],
   ["Downloads", "/downloads/"],
+  ["Releases", "/releases/"],
   ["Community", "/community/"],
   ["News", "/news/"],
 ];
@@ -662,7 +664,7 @@ function sidebar(current, available) {
       ? `<a class="sidebar-overview" href="${esc(href)}"${current === href ? ' aria-current="page"' : ""}>Overview</a>` : "";
     return `<details class="sidebar-section" data-nav-key="${esc(key)}"${open}><summary>${esc(label)}</summary><div class="sidebar-children">${overview}${children.map((child) => item(child, key)).join("")}</div></details>`;
   };
-  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search docs and engineering</label><input id="docs-search" type="search" placeholder="Search docs and engineering" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${group === "Toolchain" || items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
+  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search docs, releases and engineering</label><input id="docs-search" type="search" placeholder="Search docs, releases and engineering" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${group === "Toolchain" || items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
 }
 const externalIcon =
   '<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M6 3h7v7M13 3 5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -711,11 +713,15 @@ function shell({
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${engineeringPublication ? `<meta property="article:published_time" content="${engineeringPublication.published}">${engineeringPublication.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="/engineering/feed.xml">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="/" aria-label="Vix.cpp home"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="Vix ecosystem"><a href="https://registry.vixcpp.com/" class="ecosystem-link">Registry${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="Main navigation"><div class="wrap nav-inner">${links(route)}</div></nav></header>
-<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(route, available) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${route.startsWith("/engineering/") ? " engineering" : ""}"><article class="prose">${articleBody}</article>${neighborsHtml}</main></div>
-<footer class="site-footer"><div class="wrap"><p>Vix.cpp is a C++ programming platform. Documentation describes the supported contract and its limits.</p><nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/downloads/">Downloads</a><a href="/community/">Community</a><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/main/LICENSE">License</a></nav></div></footer></body></html>`;
+<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(route, available) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${route.startsWith("/releases/") ? " releases" : ""}${route.startsWith("/engineering/") ? " engineering" : ""}"><article class="prose">${articleBody}</article>${neighborsHtml}</main></div>
+<footer class="site-footer"><div class="wrap"><p>Vix.cpp is a C++ programming platform. Documentation describes the supported contract and its limits.</p><nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/downloads/">Downloads</a><a href="/releases/">Releases</a><a href="/community/">Community</a><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/main/LICENSE">License</a></nav></div></footer></body></html>`;
 }
 
 const pageFiles = await collectPages();
+const downloadPages = await renderDownloads(root);
+const releasePages = await renderReleasePages(root, downloadPages.catalog);
+for (const page of releasePages)
+  if (pageFiles.some(existing => existing.route === page.route)) throw new Error(`Duplicate release route: ${page.route}`);
 const referenceSequences = new Map(references.map((reference) => [
   reference.routePrefix,
   reference.routePrefix === filesReferenceRoute
@@ -723,6 +729,7 @@ const referenceSequences = new Map(references.map((reference) => [
     : pageFiles.filter((page) => page.route.startsWith(reference.routePrefix)).map((page) => [page.title, page.route]),
 ]));
 const available = new Set(pageFiles.map(({ route }) => route));
+for (const page of releasePages) available.add(page.route);
 for (const route of engineeringPublications.keys())
   if (!available.has(route)) throw new Error(`Engineering publication has no page: ${route}`);
 const coverage = JSON.parse(
@@ -907,7 +914,7 @@ for (const { route, source, title } of pageFiles) {
     body = `<div class="home-hero"><div class="hero-copy">${markdown.parse(intro)}</div><img src="/assets/vix-logo.svg" alt="Official Vix fox" width="300" height="215"></div>${markdown.parse(following.join(""))}`;
   }
   if (route === "/downloads/" || route === "/downloads/archive/") {
-    const downloads = await renderDownloads(root);
+    const downloads = downloadPages;
     body += route === "/downloads/" ? downloads.html : downloads.archiveHtml;
     await mkdir(join(out, "downloads"), { recursive: true });
     if (route === "/downloads/")
@@ -972,11 +979,21 @@ for (const { route, source, title } of pageFiles) {
     text: plain(source).slice(0, 20000),
   });
 }
+for (const page of releasePages) {
+  const target = join(out, page.route.slice(1), "index.html");
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, shell({
+    route: page.route, title: page.title, description: page.description,
+    body: page.html, available,
+  }));
+  pages.push({ route: page.route, title: page.title, description: page.description,
+    headings: [], text: page.text });
+}
 await writeFile(
   join(out, "search-index.json"),
   JSON.stringify(
     pages.filter(
-      (p) => p.route.startsWith("/docs/") || p.route.startsWith("/learn/") || p.route.startsWith("/engineering/"),
+      (p) => p.route.startsWith("/docs/") || p.route.startsWith("/learn/") || p.route.startsWith("/engineering/") || p.route.startsWith("/releases/"),
     ),
   ),
 );

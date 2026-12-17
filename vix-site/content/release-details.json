@@ -1,0 +1,76 @@
+{
+  "v3.0.0": {
+    "source_commit": "53e3ca96b8f89355fa272e1c937568025de93f05",
+    "cli_commit": "076a8be52e91219d7ed5425770acf73f28750440",
+    "engine_commit": "53812205c13c51bdc787ba9642f3338f6a210737",
+    "summary": "The initial complete Vix 3 distribution combines the native toolchain, matching SDK, and the Vix Standard and Domains in one versioned archive for each host.",
+    "sections": [
+      {
+        "title": "What Vix 3.0 introduced",
+        "items": [
+          "Vix Standard and the Files, Process, Network, Concurrency, TLS, and HTTP Domains.",
+          "A native Toolchain and matching native SDK in each complete host archive.",
+          "Bundled Android ARM64 API 21, Android x86-64 API 21, and WASI Preview 2 target SDKs. External compilers and platform SDKs remain necessary where applicable."
+        ]
+      },
+      {
+        "title": "Publication history",
+        "paragraphs": [
+          "The first publication contained only a Linux x86-64 archive. It was replaced on December 14, 2026 by the complete five-host distribution under the same software version. The replacement has signed release sequence 193 and different binary bytes. The current Linux x86-64 filename ends in -r2. Use the current signed manifest to identify the published files."
+        ]
+      },
+      {
+        "title": "Known behavior corrected in Vix 3.0.1",
+        "items": [
+          "Copying a file to the same underlying object, including through a hard link, could destroy source data. A failed replacement could remove a pre-existing destination.",
+          "Recursive removal could cross intended traversal boundaries. Some POSIX file opens could inherit descriptors or block on special files.",
+          "Linux managed OpenSSL libraries could be omitted from .vix-runtime for native and standalone builds when SDK filenames differed from ELF SONAMEs.",
+          "A client-initiated authenticated TLS close after persistent HTTPS exchanges could end with an unexpected EOF. A closed POSIX TCP listener could fail to rebind immediately after accepted connections closed."
+        ]
+      },
+      {
+        "title": "Compatibility and limitations",
+        "paragraphs": [
+          "Vix 3.0.0 remains a published release. These known defects affect the stated operations; they do not establish that every 3.0.0 program is affected. Vix 3.0.1 is recommended for those paths. The release evidence does not establish a general binary ABI guarantee, universal filesystem atomicity, or durability for every operation. Automatic vix upgrade is experimental."
+        ]
+      }
+    ],
+    "qualification": [
+      { "area": "Complete host archives", "status": "Tested", "scope": "Each of the five archives on its designated CI runner." },
+      { "area": "Android target cross-compilation", "status": "Tested", "scope": "From the Linux x86-64 complete archive." },
+      { "area": "WASI target", "status": "Partially tested", "scope": "Cross-compilation and the documented limited runtime checks." },
+      { "area": "Other host to target combinations", "status": "Not verified", "scope": "Equivalent target compilation from the other four host archives was not established." },
+      { "area": "Android physical devices and macOS notarization", "status": "Not verified", "scope": "Outside the recorded release qualification." }
+    ]
+  },
+  "v3.0.1": {
+    "source_commit": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
+    "cli_commit": "484e4c92819ad6144dfcc9de8dbafb5b0845359a",
+    "engine_commit": "53812205c13c51bdc787ba9642f3338f6a210737",
+    "summary": "A corrective release for the Vix 3.0 programming model. It addresses confirmed filesystem safety and network reliability defects without adding new public features.",
+    "sections": [
+      {
+        "title": "Corrections",
+        "items": [
+          "Files: copy_file rejects source and destination aliases, including hard links; failed replacement preserves an existing destination. Recursive removal avoids symlink descent and filesystem crossings. Supported POSIX opens prevent descriptor inheritance and blocking opens of special files.",
+          "CLI: Linux native and standalone builds identify managed OpenSSL libraries by verified ELF SONAME, publish the SDK-managed bytes in .vix-runtime, and reject altered runtime bundles.",
+          "HTTP and TLS: persistent HTTPS sessions attempt reciprocal TLS shutdown after an authenticated client close notification before retiring the connection.",
+          "Network: supported POSIX listeners can rebind after closed connections enter TIME_WAIT. A conflicting live listener remains rejected; this does not enable shared-port listening."
+        ]
+      },
+      {
+        "title": "Compatibility and observable behavior",
+        "paragraphs": [
+          "The public Vix 3.0 programming model is preserved. Operations that previously damaged files or silently omitted managed runtime libraries can now fail with an explicit error. The release evidence does not establish a general ABI guarantee, universal filesystem atomicity, or durability for every operation. Automatic vix upgrade remains experimental."
+        ]
+      }
+    ],
+    "qualification": [
+      { "area": "Complete host archives", "status": "Tested", "scope": "Each of the five archives on its designated CI runner." },
+      { "area": "Android target cross-compilation", "status": "Tested", "scope": "From the Linux x86-64 complete archive; physical-device execution was not established." },
+      { "area": "WASI target", "status": "Partially tested", "scope": "Cross-compilation and the documented limited runtime checks." },
+      { "area": "Other host to target combinations", "status": "Not verified", "scope": "Equivalent target compilation from the other four host archives was not established." },
+      { "area": "macOS Developer ID signing and notarization", "status": "Not verified", "scope": "Outside this release qualification." }
+    ]
+  }
+}

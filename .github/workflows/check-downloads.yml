@@ -1,4 +1,4 @@
-name: Check Downloads page
+name: Check Downloads and Releases
 
 on:
   pull_request:
@@ -8,10 +8,16 @@ on:
       - 'vix-site/content/pages/downloads/**'
       - 'vix-site/content/releases.json'
       - 'vix-site/content/release-trust.json'
+      - 'vix-site/content/release-details.json'
       - 'vix-site/public/assets/site.css'
       - 'vix-site/scripts/downloads.mjs'
       - 'vix-site/scripts/check-downloads.mjs'
       - 'vix-site/scripts/verify-current-release.mjs'
+      - 'vix-site/scripts/release-pages.mjs'
+      - 'vix-site/scripts/check-releases.mjs'
+      - 'vix-site/scripts/build.mjs'
+      - 'vix-site/scripts/check-docs-publication.mjs'
+      - 'vix-site/package.json'
   workflow_dispatch:
 
 permissions:

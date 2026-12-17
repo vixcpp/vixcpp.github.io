@@ -19,6 +19,8 @@ The Downloads catalog and `/downloads/index.json` are generated from `content/re
 
 Current releases are listed as installable only after their published manifest verifies against the public Ed25519 authority in `content/release-trust.json`, and every current distribution agrees with the signed manifest and GitHub asset metadata. The older Minisign key remains limited to previous-series archives. Changes to the public authority key require an explicit trust review; release automation does not create or replace it.
 
+The `/releases/` history and version pages are generated from the same validated catalog. Every published tag receives a stable page; older records show only available publication metadata and assets. Reviewed explanations and verified source/submodule identities for selected releases live in `content/release-details.json`. Add an entry there when a version needs a detailed public account; do not copy artifact digests, sizes, dates, or URLs into it. Current Vix 3 artifact tables come only from manifests verified against `content/release-trust.json`. `scripts/check-releases.mjs` checks route, search, sitemap, asset and signing boundaries. The Downloads page remains the installation entry point.
+
 Public pages should state implemented behavior and its qualification limits. Specifications, decisions, proposals, technical reports, and research papers must keep distinct statuses. Official performance results require a controlled published environment and raw measurement data.
 
 ## Documentation sources and publication

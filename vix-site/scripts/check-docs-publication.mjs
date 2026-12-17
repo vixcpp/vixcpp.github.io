@@ -34,7 +34,7 @@ const searchRoutes = new Set(search.map(row => row.route));
 for (const publicRoute of routes)
   assert.ok(searchRoutes.has(publicRoute), `search omits published documentation ${publicRoute}`);
 for (const publicRoute of searchRoutes)
-  assert.ok(routes.has(publicRoute) || publicRoute.startsWith('/engineering/'),
+  assert.ok(routes.has(publicRoute) || publicRoute.startsWith('/engineering/') || publicRoute.startsWith('/releases/'),
     `search contains an unclassified route ${publicRoute}`);
 for (const publicRoute of routes) {
   assert.ok(await stat(join(dist, publicRoute.slice(1), 'index.html')).catch(() => null),
