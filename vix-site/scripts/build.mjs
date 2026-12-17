@@ -14,6 +14,7 @@ import python from "highlight.js/lib/languages/python";
 import lua from "highlight.js/lib/languages/lua";
 import javascript from "highlight.js/lib/languages/javascript";
 import { renderDownloads } from "./downloads.mjs";
+import { loadTechnicalStatus, renderTechnicalStatus } from "./technical-status.mjs";
 import { renderReleasePages } from "./release-pages.mjs";
 import { loadVepSnapshot, renderVepIndex } from "./vep-index.mjs";
 import { loadNews, renderNewsIndex } from "./news.mjs";
@@ -356,7 +357,7 @@ const docGroups = [
     "Getting started",
     [
       ["Overview", "/docs/"],
-      ["Technical status terms", "/docs/statuses/"],
+      ["Technical status", "/docs/statuses/"],
       ["Project policies", "/docs/project/", [
         ["Versioning", "/docs/project/versioning/"],
         ["Compatibility", "/docs/project/compatibility/"],
@@ -757,6 +758,7 @@ const referenceSequences = new Map(references.map((reference) => [
 ]));
 const available = new Set(pageFiles.map(({ route }) => route));
 for (const page of releasePages) available.add(page.route);
+const technicalStatusHtml = renderTechnicalStatus(await loadTechnicalStatus(root, downloadPages.catalog, available));
 for (const route of engineeringPublications.keys())
   if (!available.has(route)) throw new Error(`Engineering publication has no page: ${route}`);
 const coverage = JSON.parse(
@@ -784,6 +786,7 @@ for (const { route: path, title } of diagnosticFiles) {
 const pages = [];
 for (const { route, source: pageSource, title } of pageFiles) {
   const insertions = {
+    "/docs/statuses/": ["<!-- TECHNICAL_STATUS_REGISTRY -->", technicalStatusHtml],
     "/engineering/evolution/proposals/": ["<!-- VEP_INDEX -->", vepIndexHtml],
     "/engineering/": ["<!-- ENGINEERING_RECENT -->", engineeringRecentHtml],
     "/news/": ["<!-- NEWS_INDEX -->", newsIndexHtml],
@@ -794,7 +797,9 @@ for (const { route, source: pageSource, title } of pageFiles) {
   if (insertion && source === pageSource) throw new Error(`Missing insertion point: ${route}`);
   const description = route === "/"
     ? "A C++ programming platform for native software development."
-    : descriptionOf(source);
+    : route === "/docs/statuses/"
+      ? "Published technical issues and limitations for Vix releases, with version and platform scope."
+      : descriptionOf(source);
   const isDocs = route.startsWith("/docs/") || route.startsWith("/learn/");
   const engineeringPublication = engineeringPublications.get(route);
   const newsPublication = newsPublications.get(route);

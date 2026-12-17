@@ -89,6 +89,44 @@
         [...code.querySelectorAll('.terminal-command')].map(command => command.textContent).join('\n'));
     addCopy(terminal ? 'Copy transcript' : 'Copy', 'copy-transcript', () => code.textContent);
   }
+  const registry = document.querySelector('[data-status-registry]');
+  if (registry) {
+    const filters = {
+      version: registry.querySelector('#status-version'),
+      component: registry.querySelector('#status-component'),
+      platform: registry.querySelector('#status-platform'),
+      state: registry.querySelector('#status-state'),
+      query: registry.querySelector('#status-query'),
+    };
+    const groups = [...registry.querySelectorAll('[data-status-group]')];
+    const update = () => {
+      const query = filters.query.value.trim().toLocaleLowerCase();
+      let total = 0;
+      for (const group of groups) {
+        let count = 0;
+        for (const row of group.querySelectorAll('[data-status-row]')) {
+          const match = row.dataset.version === filters.version.value &&
+            (!filters.component.value || row.dataset.component === filters.component.value) &&
+            (!filters.platform.value || row.dataset.platforms.split(' ').includes(filters.platform.value)) &&
+            (!filters.state.value || group.dataset.statusGroup === filters.state.value) &&
+            (!query || row.dataset.search.includes(query));
+          row.hidden = !match;
+          if (match) count++;
+        }
+        group.querySelector('[data-status-count]').textContent = `(${count})`;
+        group.querySelector('[data-status-empty]').hidden = count !== 0;
+        group.querySelector('.technical-table-scroll').hidden = count === 0;
+        group.querySelector('.technical-scroll-hint').hidden = count === 0;
+        group.dataset.matchCount = String(count);
+        total += count;
+      }
+      registry.querySelector('[data-status-groups]').append(...groups.toSorted((a, b) =>
+        Number(b.dataset.matchCount) - Number(a.dataset.matchCount) || groups.indexOf(a) - groups.indexOf(b)));
+      registry.querySelector('[data-status-total]').textContent = String(total);
+    };
+    for (const filter of Object.values(filters)) filter.addEventListener(filter.tagName === 'INPUT' ? 'input' : 'change', update);
+    update();
+  }
   const input = document.querySelector('#docs-search');
   const results = document.querySelector('#search-results');
   if (!input || !results) return;
