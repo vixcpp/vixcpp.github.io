@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "statuses": [
+    { "id": "known-issue", "category": "behavior", "label": "Known issue", "tone": "caution" },
+    { "id": "addressed", "category": "behavior", "label": "Addressed", "tone": "positive" },
+    { "id": "limitation", "category": "behavior", "label": "Limitation", "tone": "neutral" },
+    { "id": "under-investigation", "category": "behavior", "label": "Under investigation", "tone": "info" },
+    { "id": "tested", "category": "qualification", "label": "Tested", "tone": "positive" },
+    { "id": "partially-tested", "category": "qualification", "label": "Partially tested", "tone": "info" },
+    { "id": "not-verified", "category": "qualification", "label": "Not verified", "tone": "neutral" },
+    { "id": "supported", "category": "capability", "label": "Supported", "tone": "positive" },
+    { "id": "experimental", "category": "capability", "label": "Experimental", "tone": "caution" },
+    { "id": "unsupported", "category": "capability", "label": "Unsupported", "tone": "unavailable" }
+  ]
+}

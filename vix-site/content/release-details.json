@@ -34,27 +34,27 @@
     "qualification": [
       {
         "area": "Complete host archives",
-        "status": "Tested",
+        "status": "tested",
         "scope": "Each of the five archives on its designated CI runner."
       },
       {
         "area": "Android target cross-compilation",
-        "status": "Tested",
+        "status": "tested",
         "scope": "From the Linux x86-64 complete archive."
       },
       {
         "area": "WASI target",
-        "status": "Partially tested",
+        "status": "partially-tested",
         "scope": "Cross-compilation and the documented limited runtime checks."
       },
       {
         "area": "Other host to target combinations",
-        "status": "Not verified",
+        "status": "not-verified",
         "scope": "Equivalent target compilation from the other four host archives was not established."
       },
       {
         "area": "Android physical devices and macOS notarization",
-        "status": "Not verified",
+        "status": "not-verified",
         "scope": "Outside the recorded release qualification."
       }
     ]
@@ -82,27 +82,27 @@
     "qualification": [
       {
         "area": "Complete host archives",
-        "status": "Tested",
+        "status": "tested",
         "scope": "Each of the five archives on its designated CI runner."
       },
       {
         "area": "Android target cross-compilation",
-        "status": "Tested",
+        "status": "tested",
         "scope": "From the Linux x86-64 complete archive; physical-device execution was not established."
       },
       {
         "area": "WASI target",
-        "status": "Partially tested",
+        "status": "partially-tested",
         "scope": "Cross-compilation and the documented limited runtime checks."
       },
       {
         "area": "Other host to target combinations",
-        "status": "Not verified",
+        "status": "not-verified",
         "scope": "Equivalent target compilation from the other four host archives was not established."
       },
       {
         "area": "macOS Developer ID signing and notarization",
-        "status": "Not verified",
+        "status": "not-verified",
         "scope": "Outside this release qualification."
       }
     ],

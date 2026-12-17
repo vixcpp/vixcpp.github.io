@@ -11,6 +11,8 @@ The published material has different responsibilities. [Standard](/docs/standard
 - [Migrate an existing setup](/docs/installation/migration/) with the documented version boundaries.
 - [Run a first program](/learn/first-program/) from one C++ source file, then [create a native project](/learn/first-project/).
 
+The [technical status terms](/docs/statuses/) explain behavior, qualification, and capability labels used in release and API tables.
+
 The [Downloads](/downloads/) page lists current release artifacts. The [Toolchain overview](/docs/toolchain/) explains how the installed CLI uses its SDK and an external C++ compiler.
 
 ## Standard

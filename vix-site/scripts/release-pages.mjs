@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { loadStatuses, statusLabel } from './status-system.mjs';
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`;
@@ -25,7 +26,7 @@ const kind = release => {
 const section = (heading, body) => `<section><h2>${escape(heading)}</h2>${body}</section>`;
 const table = (headers, rows, label) => `<p class="release-scroll-hint">Scroll horizontally to see every column.</p><div class="release-table-wrap" role="region" aria-label="${escape(label)}" tabindex="0"><table class="release-table"><thead><tr>${headers.map(name => `<th scope="col">${escape(name)}</th>`).join('')}</tr></thead><tbody>${rows.map(cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
-function validateDetails(details, releases) {
+function validateDetails(details, releases, statuses) {
   if (!details || typeof details !== 'object' || Array.isArray(details)) throw new Error('Invalid release details');
   const tags = new Set(releases.map(item => item.tag));
   for (const [tag, item] of Object.entries(details)) {
@@ -44,7 +45,7 @@ function validateDetails(details, releases) {
             !/^\/docs\/[a-z0-9_/-]+\/$/.test(item.url))))) ||
         !Array.isArray(item.qualification) || item.qualification.some(row =>
           !['area', 'status', 'scope'].every(key => typeof row[key] === 'string' && row[key].trim()) ||
-          !['Tested', 'Partially tested', 'Not verified'].includes(row.status)))
+          statuses.get(row.status)?.category !== 'qualification'))
       throw new Error(`Invalid authored release details: ${tag}`);
   }
 }
@@ -94,7 +95,7 @@ function history(releases, details) {
     text: `Vix release history. Latest stable ${stable.tag}. ` + releases.map(item => `${item.tag} ${shortDate(item.published_at)}`).join(' ') };
 }
 
-function releasePage(release, latest, detail, notes, verifiedRows) {
+function releasePage(release, latest, detail, notes, verifiedRows, statuses) {
   const tag = release.tag;
   const current = !!verifiedRows;
   const sequence = current ? Number(release.manifest_text.match(/^sequence = (\d+)$/m)?.[1]) : null;
@@ -118,9 +119,10 @@ function releasePage(release, latest, detail, notes, verifiedRows) {
     const hosts = verifiedRows.filter(row => row.kind === 'host');
     if (detail?.qualification?.length) html += section('Platform qualification',
       '<p>A published archive and an included SDK do not imply every host and target combination was tested. ' +
-      '<a href="/docs/platforms/">Read the platform requirements</a>.</p>' +
+      '<a href="/docs/platforms/">Read the platform requirements</a>. ' +
+      '<a href="/docs/statuses/#qualification-status">What the status labels mean</a>.</p>' +
       table(['Area', 'Status', 'Recorded scope'], detail.qualification.map(row =>
-        [escape(row.area), `<span class="release-status release-status-${row.status.toLowerCase().replaceAll(' ', '-')}">${escape(row.status)}</span>`, escape(row.scope)]), 'Platform qualification'));
+        [escape(row.area), statusLabel(statuses, row.status, 'qualification'), escape(row.scope)]), 'Platform qualification'));
     const targets = verifiedRows.filter(row => row.kind === 'target-sdk');
     if (!targets.length && notes?.bundled_targets?.length) html += section('Included target SDKs',
       '<p>These SDKs are bundled in each complete host archive. They are not separate release assets.</p>' +
@@ -176,12 +178,13 @@ function releasePage(release, latest, detail, notes, verifiedRows) {
 
 export async function renderReleasePages(root, catalog) {
   const { releases, notes, verifiedCurrent } = catalog;
+  const statuses = await loadStatuses(root);
   const details = JSON.parse(await readFile(join(root, 'content/release-details.json'), 'utf8'));
-  validateDetails(details, releases);
+  validateDetails(details, releases, statuses);
   const latest = releases.find(item => !item.prerelease);
   if (!latest) throw new Error('Release history needs a published stable release');
   const pages = [history(releases, details), ...releases.map(release =>
-    releasePage(release, latest, details[release.tag], notes[release.tag], verifiedCurrent.get(release.tag)))];
+    releasePage(release, latest, details[release.tag], notes[release.tag], verifiedCurrent.get(release.tag), statuses))];
   if (new Set(pages.map(page => page.route)).size !== pages.length) throw new Error('Duplicate release route');
   return pages;
 }

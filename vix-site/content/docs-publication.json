@@ -149,6 +149,7 @@
     "standard/input-output/index.md",
     "standard/results-errors/index.md",
     "standard/time/index.md",
+    "statuses/index.md",
     "toolchain/build-system/index.md",
     "toolchain/commands/add/index.md",
     "toolchain/commands/build/index.md",

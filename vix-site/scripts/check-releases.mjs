@@ -71,6 +71,13 @@ assert.ok(html301.indexOf('Platform qualification') < html301.indexOf('Complete 
 assert.ok(html301.indexOf('Complete host distributions') < html301.indexOf('Technical release identity'));
 assert.ok(html301.indexOf('Copying and replacing files') < html301.indexOf('Platform qualification'));
 assert.ok(html300.indexOf('Platform qualification') < html300.indexOf('Complete host distributions'));
+for (const html of [html300, html301]) {
+  assert.match(html, /href="\/docs\/statuses\/#qualification-status"/);
+  for (const name of ['technical-status--tested', 'technical-status--partially-tested', 'technical-status--not-verified'])
+    assert.ok(html.includes(name), `Release qualification omits ${name}`);
+  assert.doesNotMatch(html, /release-status-(?:tested|partially-tested|not-verified)/);
+  assert.doesNotMatch(html, /\b(?:critical|fatal)\b/i);
+}
 assert.match(html301, /484e4c92819ad6144dfcc9de8dbafb5b0845359a/);
 assert.match(html301, /53812205c13c51bdc787ba9642f3338f6a210737/);
 assert.notEqual(html300, html301);

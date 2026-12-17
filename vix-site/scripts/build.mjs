@@ -352,6 +352,7 @@ const docGroups = [
     "Getting started",
     [
       ["Overview", "/docs/"],
+      ["Technical status terms", "/docs/statuses/"],
       [
         "Installation",
         "/docs/installation/",
