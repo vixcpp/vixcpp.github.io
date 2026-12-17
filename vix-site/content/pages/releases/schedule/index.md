@@ -35,6 +35,6 @@ A confirmed security, data-integrity or similarly serious issue may justify qual
 
 ## Historical context
 
-[Vix 3.0.0](/releases/v3.0.0/) was published on December 14, 2026. [Vix 3.0.1](/releases/v3.0.1/) followed on December 17 to address confirmed filesystem, runtime packaging, HTTPS closure and listener restart behavior. This recurring calendar was established afterward; the 3.0.1 correction did not predate or violate it.
+[Vix 3.0.0](/releases/v3.0.0/) was published on December 14, 2026. [Vix 3.0.1](/releases/v3.0.1/) followed on December 17 to address confirmed filesystem, runtime packaging, HTTPS closure and listener restart behavior. This recurring calendar was established afterward and did not govern the 3.0.1 publication.
 
 Discuss proposed scope and timing in [GitHub Discussions](https://github.com/vixcpp/vix/discussions/categories/ideas). Specific release decisions are recorded in [release pages](/releases/) and [News](/news/).

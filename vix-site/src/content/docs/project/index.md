@@ -7,4 +7,4 @@ Vix is a C++ programming platform for native software development. These policie
 - [Maintenance](/docs/project/maintenance/) explains which minor series is maintained and how a correction is selected.
 - [Technical status terms](/docs/statuses/) distinguish support, qualification and observed behavior.
 
-[Release history](/releases/) records what was published. [Downloads](/downloads/) lists the current verified artifacts. A publication record is not a maintenance commitment, and a version number alone is not qualification evidence.
+[Release history](/releases/) records what was published. The [release schedule](/releases/schedule/) lists planned windows separately. [Downloads](/downloads/) lists the current verified artifacts. A publication record is not a maintenance commitment, and a version number alone is not qualification evidence.
