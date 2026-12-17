@@ -91,8 +91,10 @@ for (const type of ['openoptions', 'writeoptions', 'copyoptions']) {
 }
 for (const operation of ['copy_file', 'remove_tree', 'open']) {
   const page = await readFile(join(root, 'functions', operation, 'index.md'), 'utf8');
-  if (!page.includes('### Vix 3.0.0') || !page.includes('### Vix 3.0.1'))
-    errors.push(`missing version history for ${operation}`);
+  if (!page.includes('class="technical-table version-history-table"') ||
+      !page.includes('<td>3.0.0</td>') || !page.includes('<td>3.0.1</td>') ||
+      page.includes('### Vix 3.0.0') || page.includes('### Vix 3.0.1'))
+    errors.push(`missing version-history table for ${operation}`);
   if (/current providers do not|current POSIX provider uses path-based recursion|current `open\(\)` call does not set `O_CLOEXEC`/.test(page))
     errors.push(`stale current-version defect claim for ${operation}`);
 }

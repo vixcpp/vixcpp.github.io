@@ -7,10 +7,12 @@ never edits the implementation and is only run when updating the source snapshot
 
 import json
 import hashlib
+import html
 import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
@@ -21,8 +23,6 @@ INVENTORY = SITE / "content/files-api-inventory.json"
 REVISION = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SOURCE, text=True).strip()
 if (SOURCE / "domains/files/src/FilesPosix.cpp").exists() is False:
     raise SystemExit(f"Files source is unavailable: {SOURCE}")
-if OUTPUT.exists():
-    shutil.rmtree(OUTPUT)
 HEADER_NAMES = ["Files", "Path", "File", "Options", "Errors", "FileInfo", "DirectoryIterator"]
 ROUTE = "/docs/reference/files/"
 CONCEPT = "/docs/domains/files/"
@@ -58,20 +58,91 @@ SPECIAL = {
     "read_utf8": "The implementation first accumulates bytes in a vector, then constructs a separate string before UTF-8 validation. Peak live storage can therefore exceed twice the file size, apart from vector capacity and other allocations.",
     "open": "Opening a write-capable file rejects a final symbolic link. Read-only opening may follow one. The opened object must be a regular file. Where supported, POSIX opens use close-on-exec and nonblocking flags so FIFO and device opens can be rejected after inspection without waiting for a peer. This does not provide a deadline for ordinary filesystem I/O.",
 }
-VERSION_HISTORY = {
-    "copy_file": (
-        "Vix 3.0.0", "Replacement copies could truncate a source reached through the destination path or a hard-link alias. A failed transfer could remove a pre-existing destination.",
-        "Vix 3.0.1", "Source and destination identity is checked; the copy is staged before publication. An alias is rejected with `errors::copy_failed`, and a transfer failure leaves an existing destination intact. Concurrent path changes and crash durability remain outside this guarantee."
-    ),
-    "remove_tree": (
-        "Vix 3.0.0", "POSIX traversal could descend outside the intended tree through links and could report a false enumeration error from stale `errno`.",
-        "Vix 3.0.1", "POSIX traversal uses directory-relative operations, rejects filesystem crossings and limits depth; symlink entries are removed without descent. Partial deletion on failure and concurrent namespace changes remain possible."
-    ),
-    "open": (
-        "Vix 3.0.0", "On POSIX, file descriptors could remain inheritable by executed child processes, and a special-file open could block before regular-file validation.",
-        "Vix 3.0.1", "Where the host provides the flags, POSIX opens use close-on-exec and nonblocking mode before checking for a regular file. Ordinary filesystem I/O still has no public deadline."
-    ),
-}
+HISTORY_DATA = json.loads((SITE / "content/files-version-history.json").read_text(encoding="utf8"))
+STATUS_DATA = json.loads((SITE / "content/statuses.json").read_text(encoding="utf8"))
+if HISTORY_DATA.get("version") != 1 or STATUS_DATA.get("version") != 1:
+    raise SystemExit("Unsupported version-history or status vocabulary format")
+VERSION_HISTORY = HISTORY_DATA["operations"]
+STATUSES = {entry["id"]: entry for entry in STATUS_DATA["statuses"]}
+if len(STATUSES) != len(STATUS_DATA["statuses"]):
+    raise SystemExit("Duplicate status identity")
+for entry in STATUSES.values():
+    if (not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", entry["id"]) or
+        entry["category"] not in {"behavior", "qualification", "capability"} or
+        entry["tone"] not in {"positive", "caution", "info", "neutral", "unavailable"} or
+        not re.fullmatch(r"[A-Za-z ]+", entry["label"])):
+        raise SystemExit("Invalid status vocabulary entry")
+
+def render_version_history(name):
+    if not re.fullmatch(r"[a-z_]+", name):
+        raise ValueError(f"Invalid version-history operation: {name}")
+    rows = VERSION_HISTORY[name]
+    if not rows:
+        raise ValueError(f"Empty version history: {name}")
+    cells = []
+    previous = (0, 0, 0)
+    has_severity = any("severity" in row for row in rows)
+    for row in rows:
+        required = {"release", "scope", "status", "behavior", "limitations"}
+        if not required.issubset(row) or not set(row).issubset(required | {"severity"}):
+            raise ValueError(f"Invalid version-history row: {name}")
+        match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", row["release"])
+        if not match or tuple(map(int, match.groups())) < previous:
+            raise ValueError(f"Unordered version history: {name}")
+        previous = tuple(map(int, match.groups()))
+        status = STATUSES.get(row["status"])
+        if not status or status["category"] != "behavior":
+            raise ValueError(f"Invalid behavior status: {name}")
+        if any(not isinstance(row[key], str) or not row[key].strip() for key in required):
+            raise ValueError(f"Empty version-history field: {name}")
+        severity = row.get("severity")
+        if severity is not None and (not isinstance(severity, dict) or set(severity) != {"label", "evidence"} or
+                                     not isinstance(severity["label"], str) or not severity["label"].strip() or
+                                     not isinstance(severity["evidence"], str) or
+                                     not re.fullmatch(r"/(?:docs|engineering)/[a-z0-9/-]+/", severity["evidence"])):
+            raise ValueError(f"Severity needs a published assessment: {name}")
+        label = html.escape(status["label"])
+        tone = status["tone"]
+        badge = f'<span class="technical-status technical-status--{row["status"]} technical-status-tone-{tone}">{label}</span>'
+        values = [
+            html.escape(row["release"]), html.escape(row["scope"]), badge,
+            html.escape(row["behavior"]), html.escape(row["limitations"])]
+        if has_severity:
+            values.append((html.escape(severity["label"]) +
+                           f' <a href="{html.escape(severity["evidence"])}">Assessment</a>')
+                          if severity else "Not assessed")
+        cells.append("<tr>" + "".join(f"<td>{value}</td>" for value in values) + "</tr>")
+    return ("## Version history\n\n"
+            "<p class=\"technical-scroll-hint\">Scroll horizontally to see every column.</p>\n"
+            f"<div class=\"technical-table-scroll\" role=\"region\" aria-label=\"{html.escape(name)} version history\" tabindex=\"0\">"
+            "<table class=\"technical-table version-history-table\"><thead><tr>"
+            "<th scope=\"col\">Version</th><th scope=\"col\">Applies to</th>"
+            "<th scope=\"col\"><a href=\"/docs/statuses/#behavior-status\">Status</a></th>"
+            "<th scope=\"col\">Observable behavior</th><th scope=\"col\">Remaining limits</th>" +
+            ("<th scope=\"col\">Severity</th>" if has_severity else "") +
+            "</tr></thead><tbody>" + "".join(cells) + "</tbody></table></div>")
+
+if sys.argv[1:] == ["--history-only"]:
+    inventory = json.loads(INVENTORY.read_text(encoding="utf8"))
+    if REVISION != inventory["sourceRevision"]:
+        raise SystemExit("History update requires the inventory's pinned source revision")
+    updates = []
+    for name in VERSION_HISTORY:
+        path = OUTPUT / "functions" / name / "index.md"
+        source = path.read_text(encoding="utf8")
+        updated, count = re.subn(r"## Version history\n[\s\S]*?(?=\n## Source code)",
+                                 lambda _: render_version_history(name) + "\n", source)
+        if count != 1:
+            raise SystemExit(f"Missing version-history section: {path}")
+        updates.append((path, updated))
+    for path, updated in updates:
+        path.write_text(updated, encoding="utf8")
+    print(f"Updated {len(VERSION_HISTORY)} Files version-history tables")
+    sys.exit(0)
+if sys.argv[1:]:
+    raise SystemExit("Usage: generate-files-reference.py [--history-only]")
+if OUTPUT.exists():
+    shutil.rmtree(OUTPUT)
 OPEN_POLICY_DESCRIPTIONS = {
     "existing": "Returns a policy for opening an existing file with the requested `FileAccess`, without creating or truncating it. Applying the policy through `open()` fails when the file is missing.",
     "open_or_create": "Returns a policy for opening a file with the requested `FileAccess`, creating it if missing. Applying the policy through `open()` preserves the contents of an existing file.",
@@ -269,9 +340,7 @@ def page(item, context=None, extra=""):
     if extra:
         body += ["", extra]
     if item["kind"] == "function" and title in VERSION_HISTORY:
-        old_label, old_text, new_label, new_text = VERSION_HISTORY[title]
-        body += ["", "## Version history", "", f"### {old_label}", "", old_text,
-                 "", f"### {new_label}", "", new_text]
+        body += ["", render_version_history(title)]
     if item["kind"] == "function" and item.get("parameters"):
         body += ["", "## Parameters", "", *[f"- `{parameter}`: {meaning}" for parameter, meaning in item["parameters"]]]
     if item["kind"] == "function" and item.get("returns"):

@@ -54,13 +54,8 @@ For example, opening a FIFO on a supported POSIX host is rejected as a non-regul
 
 ## Version history
 
-### Vix 3.0.0
-
-POSIX file descriptors could be inherited across execution and some special-file opens could block before validation.
-
-### Vix 3.0.1
-
-Supported POSIX opens request close-on-exec and nonblocking flags before regular-file validation. There is no general filesystem deadline or sandbox.
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="open version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>POSIX</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>An opened descriptor could be inherited after process execution. Opening a FIFO or device could block before regular-file validation.</td><td>These observations do not describe the Windows opening policy.</td></tr><tr><td>3.0.1</td><td>POSIX hosts providing O_CLOEXEC and O_NONBLOCK</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>Opening requests close-on-exec and nonblocking flags before rejecting non-regular files.</td><td>The flags are conditional on host support. Ordinary filesystem I/O still has no public deadline.</td></tr></tbody></table></div>
 
 ## Source code
 

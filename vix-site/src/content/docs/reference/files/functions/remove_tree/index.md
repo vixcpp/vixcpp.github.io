@@ -49,13 +49,8 @@ A symbolic link inside a disposable tree that points outside the tree is removed
 
 ## Version history
 
-### Vix 3.0.0
-
-POSIX traversal could cross intended boundaries through links and could report a false enumeration failure.
-
-### Vix 3.0.1
-
-Descriptor-relative traversal rejects symlink descent and filesystem crossings. Partial deletion and concurrent namespace changes remain possible.
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="remove_tree version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>POSIX</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>Recursive traversal could descend through symbolic links outside the selected tree. Stale errno could also produce a false enumeration failure.</td><td>An error could follow partial deletion.</td></tr><tr><td>3.0.1</td><td>POSIX</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>Descriptor-relative traversal removes link entries without descent, refuses filesystem crossings, and clears the enumeration error state.</td><td>Deletion is still partial on failure, has a depth limit, and is not a general filesystem sandbox.</td></tr></tbody></table></div>
 
 ## Source code
 

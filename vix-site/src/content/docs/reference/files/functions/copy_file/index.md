@@ -52,13 +52,8 @@ For example, two disposable names `original.txt` and `alias.txt` can refer to th
 
 ## Version history
 
-### Vix 3.0.0
-
-Replacement copies could truncate the source through the same path or a hard-link alias, and a failed transfer could remove a pre-existing destination.
-
-### Vix 3.0.1
-
-Identity checks reject aliases and staging protects an existing destination during transfer failure. Concurrent path changes and crash durability remain application concerns.
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="copy_file version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>POSIX and Windows; same-object copies</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>A replacement copy could truncate the source when both paths identified one file, including hard-link aliases.</td><td>The outcome depended on the destination policy and file identity.</td></tr><tr><td>3.0.0</td><td>POSIX; failed replacement transfer</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>Failure cleanup could remove a destination that existed before the copy.</td><td>This was a separate failure path from a same-object copy.</td></tr><tr><td>3.0.1</td><td>POSIX and Windows</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>File-identity checks reject source aliases. An operation-owned staging file protects a pre-existing destination when transfer fails.</td><td>Concurrent namespace changes, a changing source, and crash durability remain outside this guarantee.</td></tr></tbody></table></div>
 
 ## Source code
 
