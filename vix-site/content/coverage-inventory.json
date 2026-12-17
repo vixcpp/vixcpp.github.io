@@ -4,7 +4,7 @@
     "rootCommit": "53e3ca96b8f89355fa272e1c937568025de93f05",
     "cliCommit": "076a8be52e91219d7ed5425770acf73f28750440"
   },
-  "currentSourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+  "auditedSourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
   "depths": {
     "concept-and-contract": "Concept and ownership guide; individual declarations remain to be reviewed",
     "command-guide": "Released usage and behavior guide; Linux x86-64 operations exercised, other hosts rely on release qualification evidence",

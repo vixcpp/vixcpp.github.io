@@ -18,7 +18,7 @@ assert.equal(new Set(commands).size, commands.length);
 assert.equal(audit.baseline.version, '3.0.0');
 assert.match(audit.baseline.rootCommit, /^[a-f0-9]{40}$/);
 assert.match(audit.baseline.cliCommit, /^[a-f0-9]{40}$/);
-assert.match(audit.currentSourceRevision, /^[a-f0-9]{40}$/);
+assert.match(audit.auditedSourceRevision, /^[a-f0-9]{40}$/);
 for (const row of audit.commands) {
   const page = pageFor(row.route);
   const body = await readFile(page, 'utf8');
@@ -76,7 +76,7 @@ if (process.env.VIX_SOURCE_ROOT) {
   for (const row of audit.diagnostics)
     assert.equal(found.find(item => item.code === row.code)?.identity, row.identity);
   const currentCliCommit = execFileSync('git', ['-C', root, 'rev-parse',
-    audit.currentSourceRevision + ':modules/cli'], { encoding: 'utf8' }).trim();
+    audit.auditedSourceRevision + ':modules/cli'], { encoding: 'utf8' }).trim();
   const currentCatalog = execFileSync('git', ['-C', cli, 'show',
     currentCliCommit + ':include/vix/cli/diagnostics/Catalog.hpp'],
     { encoding: 'utf8' });

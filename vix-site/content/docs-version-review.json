@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewedStableTag": "v3.0.1",
+  "currentGuides": [
+    "/docs/",
+    "/docs/installation/",
+    "/docs/installation/verification/",
+    "/docs/platforms/",
+    "/docs/specifications/",
+    "/docs/toolchain/build-system/",
+    "/docs/domains/files/",
+    "/docs/reference/coverage/"
+  ],
+  "historicalExamples": [
+    "/docs/standard/",
+    "/docs/domains/process/",
+    "/docs/domains/network/",
+    "/docs/domains/concurrency/",
+    "/docs/domains/tls/",
+    "/docs/domains/files/opening-files/",
+    "/docs/domains/files/resource-ownership/",
+    "/docs/toolchain/commands/build/",
+    "/docs/toolchain/commands/run/"
+  ]
+}

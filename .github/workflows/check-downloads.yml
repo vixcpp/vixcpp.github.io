@@ -4,20 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/check-downloads.yml'
-      - 'vix-site/content/downloads-notes.json'
-      - 'vix-site/content/pages/downloads/**'
-      - 'vix-site/content/releases.json'
-      - 'vix-site/content/release-trust.json'
-      - 'vix-site/content/release-details.json'
-      - 'vix-site/public/assets/site.css'
-      - 'vix-site/scripts/downloads.mjs'
-      - 'vix-site/scripts/check-downloads.mjs'
-      - 'vix-site/scripts/verify-current-release.mjs'
-      - 'vix-site/scripts/release-pages.mjs'
-      - 'vix-site/scripts/check-releases.mjs'
-      - 'vix-site/scripts/build.mjs'
-      - 'vix-site/scripts/check-docs-publication.mjs'
-      - 'vix-site/package.json'
+      - 'vix-site/**'
   workflow_dispatch:
 
 permissions:
@@ -46,8 +33,16 @@ jobs:
           git clone --filter=blob:none --no-checkout https://github.com/vixcpp/vix.git "$source_directory"
           git -C "$source_directory" checkout --detach "$source_revision"
           test "$(git -C "$source_directory" rev-parse HEAD)" = "$source_revision"
+          stable_tag="$(node -p "require('./vix-site/content/docs-version-review.json').reviewedStableTag")"
+          release_revision="$(node -p "require('./vix-site/content/release-details.json')[process.argv[1]].source_commit" "$stable_tag")"
+          git -C "$source_directory" fetch --no-tags origin "refs/tags/$stable_tag"
+          test "$(git -C "$source_directory" rev-parse FETCH_HEAD^{commit})" = "$release_revision"
+          git -C "$source_directory" worktree add --detach "$GITHUB_WORKSPACE/../vix-current" "$release_revision"
       - name: Build and check site
         working-directory: vix-site
+        env:
+          VIX_FILES_SOURCE_ROOT: ${{ github.workspace }}/../vix-current
         run: |
+          python3 scripts/generate-files-reference.py --check-descriptions
           npm run build
           npm run check
