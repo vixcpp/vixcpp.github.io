@@ -139,9 +139,10 @@ button, input { font: inherit; }
 .engineering-publication-entry h3 { margin: .1rem 0 .35rem; font-size: 1.08rem; }
 .engineering-publication-entry p:last-child { margin: .3rem 0 0; color: var(--muted); font-size: .94rem; line-height: 1.55; }
 .news-list { max-width: 850px; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.news .publication-meta { display: flex; flex-wrap: wrap; gap: .3rem 1.35rem; color: var(--muted); font-size: .85rem; }
+.news .publication-meta span + span::before { content: "·"; margin-right: 1.35rem; color: var(--muted); }
 .news-entry { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 .news-entry .publication-meta { margin: 0 0 .2rem; }
-.news-entry .publication-meta span + span::before { content: "·"; margin-inline: .65rem; color: var(--muted); }
 .news-entry h2 { margin: .2rem 0 .45rem; font-size: 1.2rem; }
 .news-entry p { margin: .45rem 0; }
 .discussion-invite { max-width: 790px; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
