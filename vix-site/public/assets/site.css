@@ -15,6 +15,8 @@
   --link-visited: #c6a4e8;
   --accent: #ffb557;
   --focus: #ffb557;
+  --editorial-copy-width: 790px;
+  --editorial-wide-width: 1080px;
   --status-positive-ink: #93d6a9;
   --status-positive-bg: #1c3024;
   --status-positive-line: #315b40;
@@ -131,8 +133,10 @@ button, input { font: inherit; }
 .prose hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
 .prose .lead { color: var(--muted); font-size: 1.12rem; }
 .engineering { width: 100%; }
-.engineering .prose { width: min(100%, 790px); max-width: none; margin-inline: auto; font-size: 1.035rem; line-height: 1.78; }
-.engineering-landing .prose { width: 100%; max-width: 1080px; margin-inline: 0; }
+.engineering .prose { width: 100%; max-width: none; margin-inline: 0; font-size: 1.035rem; line-height: 1.78; }
+.engineering .prose > :is(p, ul, ol, dl, blockquote, h2, h3) { max-width: var(--editorial-copy-width); }
+.engineering .prose > :is(.code-panel, .technical-table-scroll, table) { max-width: min(100%, var(--editorial-wide-width)); }
+.engineering-landing .prose { width: 100%; max-width: var(--editorial-wide-width); }
 .engineering-publication-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.2rem; border-top: 1px solid var(--line); }
 .engineering-publication-entry { min-width: 0; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 .engineering-publication-entry .publication-meta { margin-bottom: .25rem; }
@@ -146,7 +150,7 @@ button, input { font: inherit; }
 .news-entry h2 { margin: .2rem 0 .45rem; font-size: 1.2rem; }
 .news-entry p { margin: .45rem 0; }
 .release-schedule td { white-space: nowrap; }
-.discussion-invite { max-width: 790px; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.discussion-invite { max-width: var(--editorial-copy-width); margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .discussion-invite h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
 .discussion-invite p { margin: .2rem 0; color: var(--muted); font-size: .91rem; }
 .engineering .prose h1 { margin-bottom: .8rem; max-width: 24ch; font-size: clamp(2rem, 3.2vw, 2.85rem); }
@@ -154,7 +158,7 @@ button, input { font: inherit; }
 .engineering .prose h3 { margin-top: 2rem; }
 .engineering .prose li { margin-block: .35rem; }
 .engineering .prose .code-panel, .engineering .prose table { margin-block: 1.75rem; }
-.engineering .publication-meta { display: flex; flex-wrap: wrap; gap: .3rem 1.35rem; max-width: none; margin: 0 0 2.2rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.engineering .publication-meta { display: flex; flex-wrap: wrap; gap: .3rem 1.35rem; margin: 0 0 2.2rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .engineering .publication-meta span + span::before { content: "·"; margin-right: 1.35rem; color: var(--muted); }
 
 .code-panel { max-width: 100%; margin: 1.4rem 0; overflow: hidden; background: var(--code); border: 1px solid var(--line); border-radius: 5px; }

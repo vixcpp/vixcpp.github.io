@@ -52,6 +52,26 @@ assert.ok(engineering.includes('publication-meta'));
 const css = await read('assets/site.css');
 assert.match(css, /\.engineering-landing \.prose \{ width: 100%;/);
 assert.match(css, /\.engineering-publication-list \{ display: grid;/);
+const rule = (selector) => {
+  const start = css.indexOf(`${selector} {`);
+  return start < 0 ? null : css.slice(start, css.indexOf('}', start) + 1);
+};
+const articleLayout = rule('.engineering .prose');
+assert.ok(articleLayout, 'Engineering articles need a shared prose layout');
+assert.match(articleLayout, /width:\s*100%/);
+assert.match(articleLayout, /margin-inline:\s*0/);
+assert.doesNotMatch(articleLayout, /margin-inline:\s*auto/);
+assert.match(rule('.engineering .prose > :is(p, ul, ol, dl, blockquote, h2, h3)'), /max-width:\s*var\(--editorial-copy-width\)/);
+assert.match(rule('.engineering .prose > :is(.code-panel, .technical-table-scroll, table)'), /max-width:\s*min\(100%,\s*var\(--editorial-wide-width\)\)/);
+assert.match(rule('.discussion-invite'), /max-width:\s*var\(--editorial-copy-width\)/);
+for (const route of ['engineering/research/print', 'engineering/decisions/distribution',
+  'engineering/evolution/vep-process', 'engineering/evolution/proposals',
+  'engineering/qualification/tls-http', 'engineering/reports/vix-3-0-0-qualification']) {
+  const html = await read(`${route}/index.html`);
+  assert.match(html, /<main[^>]*class="[^"]*engineering[^"]*"><article class="prose">/,
+    `${route} must use the shared Engineering article layout`);
+  assert.match(html, /class="publication-meta"/, `${route} must keep publication metadata`);
+}
 const community = await read('community/index.html');
 const guidelines = await read('community/guidelines/index.html');
 for (const category of ['general', 'q-a', 'ideas', 'announcements', 'show-and-tell'])
