@@ -8,8 +8,8 @@ Read [commands](/docs/toolchain/commands/), [manifests](/docs/toolchain/manifest
 
 ## Source code
 
-- [Dispatch.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/Dispatch.cpp) registers built-in commands and shared invocation behavior.
-- [ProjectDiscovery.cpp](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp) selects the project authority for an invocation.
+- [Vix 3.0.1 Dispatch.cpp](https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/commands/Dispatch.cpp) registers built-in commands and shared invocation behavior.
+- [Vix 3.0.1 ProjectDiscovery.cpp](https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/project/ProjectDiscovery.cpp) selects the project authority for an invocation.
 
 ## Related documentation
 

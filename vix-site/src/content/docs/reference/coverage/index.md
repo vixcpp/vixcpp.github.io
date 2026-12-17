@@ -4,7 +4,7 @@ The API reference is organized by public identity, with [Domain guides](/docs/do
 
 ## Baselines
 
-The inventory of released Toolchain commands, formats, and diagnostics is tied to Vix 3.0.0 source revision [`53e3ca9`](https://github.com/vixcpp/vix/tree/53e3ca96b8f89355fa272e1c937568025de93f05) and its separate CLI revision [`076a8be`](https://github.com/vixcpp/cli/tree/076a8be52e91219d7ed5425770acf73f28750440). Domain and Standard reference pages cite the separately audited source revision [`1f9d541`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6). The executable installed for local examples reports `vix 3.0.0-dev.127227c`. Use a version-matched SDK when checking the precise declarations available in your installation.
+The Toolchain command, format and diagnostic inventory was prepared from Vix 3.0.0 source revision [`53e3ca9`](https://github.com/vixcpp/vix/tree/53e3ca96b8f89355fa272e1c937568025de93f05) and CLI revision [`076a8be`](https://github.com/vixcpp/cli/tree/076a8be52e91219d7ed5425770acf73f28750440). Standard, Process, Network, Concurrency, TLS and HTTP reference declarations remain linked to their separately audited [`1f9d541`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6) snapshot. The inventoried public header bytes for those groups were also compared with the published Vix 3.0.1 source and were unchanged. Files references instead use the [Vix 3.0.1 source](/docs/reference/files/) directly. Implementation behavior can change while a public header remains identical; consult the affected version histories. Local examples reporting `vix 3.0.0-dev.127227c` remain evidence for that development build, not Vix 3.0.1 runtime qualification.
 
 ## Public header groups
 
@@ -30,7 +30,8 @@ Automated checks compare the inventory with published routes and page content. O
 
 - [Vix 3.0.0 source revision: released inventory baseline](https://github.com/vixcpp/vix/tree/53e3ca96b8f89355fa272e1c937568025de93f05)
 - [Vix CLI revision: command and diagnostic baseline](https://github.com/vixcpp/cli/tree/076a8be52e91219d7ed5425770acf73f28750440)
-- [Current audited public headers: declarations for the Domain reference](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6)
+- [Earlier audited public-header snapshot for Standard and five Domains](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6)
+- [Vix 3.0.1 public-header comparison source](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c)
 
 ## Related documentation
 

@@ -10,11 +10,11 @@ inline constexpr auto copy_failed = ErrorIdentity::define<"vix.files">(19);
 
 Copying a file failed.
 
-A failed copy may leave a partially written destination.
+In Vix 3.0.1, a failed staging transfer preserves a pre-existing destination. Publication or cleanup can still fail; inspect the returned error and filesystem state.
 
 Domain: `vix.files`. Code: `19`. Compare the full `ErrorIdentity`; native providers may report more specific or fallback identities for the same operation.
 
-A copy can fail after changing the destination. The current providers can report a more specific identity; the POSIX provider also has a cleanup defect that can remove a pre-existing destination after a failed copy. Inspect both objects before recovery.
+A copy can fail while inspecting the source, transferring bytes or publishing the staged result. The providers can report a more specific identity. Vix 3.0.0 had a separate POSIX cleanup path that could remove a pre-existing destination after failure; Vix 3.0.1 corrects that path. See the [`copy_file()` version history](/docs/reference/files/functions/copy_file/#version-history).
 
 ## Example
 
@@ -30,7 +30,7 @@ if (!copied && copied.error().identity() == vix::files::errors::copy_failed)
 }
 ```
 
-Current copy correctness risks are described in [copying and renaming](/docs/domains/files/copying-and-renaming/).
+Current copy limits are described in [copying and renaming](/docs/domains/files/copying-and-renaming/).
 
 ## Source code
 

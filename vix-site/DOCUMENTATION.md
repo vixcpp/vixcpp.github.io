@@ -45,6 +45,12 @@ Write direct technical English. Give each page a clear question to answer; expla
 
 State platform support at the level actually validated: source availability, successful compilation, runtime execution, and behavioral qualification are different claims. Historical releases and architectures must be clearly labeled as historical.
 
+## Record behavior across releases
+
+Describe the current stable contract in the main text. Add version-history rows only when a reviewed release changed observable public behavior. Use the shared status vocabulary in `content/statuses.json` and the existing table columns for version, applicability, status, behavior and limits. Separate Linux, Windows or other scoped entries when their behavior differs. An addressed defect does not imply that unrelated limitations disappeared. Leave older examples at their recorded source and execution versions.
+
+Release explanations belong in `content/release-details.json`; API and Toolchain history records belong in `content/files-version-history.json` or `content/public-version-histories.json`. Map every declared public change to its reference routes and regression evidence in `content/version-history-coverage.json`. Add a new release entry to that map instead of changing renderer logic. Review current guides and record the reviewed stable tag in `content/docs-version-review.json`. The checks compare this tag with the signed Downloads catalog, enforce mapped histories, and compare pinned public headers with the release source. When a header changes, inspect the declaration and update only its affected inventory and generated reference. Older test transcripts remain historical evidence, not tests of the new release.
+
 ## Validate before publishing
 
 Run `npm run build` and `npm run check`. Inspect generated pages at desktop and mobile widths, including headings, code blocks, tables, navigation, search metadata, and copy behavior. Verify internal links, fragments, source links, sitemap/search coverage, and draft exclusion. Compile fragments in an appropriate context; compile and execute complete examples after their final edit. Record what was tested, what failed, and what remains unverified in a separate engineering report. A passing build or test suite is evidence for its specific scope, not proof of every documentation claim.

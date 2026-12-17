@@ -1,6 +1,6 @@
 # Documentation
 
-This is the entry point to the published Vix.cpp documentation. Use [Learn](/learn/) for a guided route through the programming model. Use the pages below for supported interfaces, command behavior, configuration formats, platform boundaries, and diagnostic identities.
+This is the entry point to the published Vix.cpp documentation. The current stable release is [Vix 3.0.1](/releases/v3.0.1/). Use [Learn](/learn/) for a guided route through the programming model. Use the pages below for public interfaces, command behavior, configuration formats, platform boundaries, and diagnostic identities. Pages that retain examples from earlier development builds identify those executions separately from current release behavior.
 
 The published material has different responsibilities. [Standard](/docs/standard/) and each [Domain](/docs/domains/) explain programming concepts and behavior. The [API reference](/docs/reference/) documents public symbols individually. [Specifications](/docs/specifications/) state broader contracts where they exist. The [coverage inventory](/docs/reference/coverage/) records what has been audited; unpublished drafts are not public contracts.
 

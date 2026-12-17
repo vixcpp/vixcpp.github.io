@@ -1,14 +1,132 @@
 {
-  "version": 1,
-  "release": "v3.0.1",
-  "sourceRevision": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
-  "cliRevision": "484e4c92819ad6144dfcc9de8dbafb5b0845359a",
-  "changes": [
-    {"id":"files-copy","component":"Files","change":"Same-object copy rejection and preservation of an existing destination after failed replacement","versions":["3.0.0","3.0.1"],"history":["/docs/reference/files/functions/copy_file/"],"guides":["/docs/domains/files/copying-and-renaming/"],"regression":["domains/files/tests/files_test.cpp"],"documentationStatus":"documented"},
-    {"id":"files-remove","component":"Files","change":"POSIX recursive traversal boundaries and enumeration errors","versions":["3.0.0","3.0.1"],"history":["/docs/reference/files/functions/remove_tree/"],"guides":["/docs/domains/files/removing/"],"regression":["domains/files/tests/files_test.cpp"],"documentationStatus":"documented"},
-    {"id":"files-open","component":"Files","change":"POSIX descriptor inheritance and non-regular file opening","versions":["3.0.0","3.0.1"],"history":["/docs/reference/files/functions/open/"],"guides":["/docs/domains/files/opening-files/"],"regression":["domains/files/tests/files_test.cpp"],"documentationStatus":"documented"},
-    {"id":"managed-runtime","component":"Toolchain and CLI","change":"Verified ELF SONAME based managed OpenSSL runtime publication for native and standalone builds","versions":["3.0.0","3.0.1"],"history":["/docs/toolchain/distributions/","/docs/toolchain/commands/build/","/docs/toolchain/commands/run/"],"guides":[],"regression":["modules/cli/tests/NativeStandaloneSdkWorkflowTest.py","modules/cli/tests/NativeInstalledSdkWorkflowTest.py","scripts/qualify_complete_host.py"],"documentationStatus":"documented"},
-    {"id":"persistent-https","component":"HTTP and TLS","change":"Authenticated client close notification handled before persistent transport retirement","versions":["3.0.0","3.0.1"],"history":["/docs/reference/http/types/persistentserversession/","/docs/reference/http/functions/https_handshake_persistent/","/docs/domains/http/shutdown-and-closure/","/docs/reference/tls/types/tlschannel/","/docs/domains/tls/shutdown-and-truncation/"],"guides":[],"regression":["domains/http/tests/https_public_api_test.cpp","domains/http/tests/private_tls_exchange_test.cpp","domains/http/tests/interop_test.py"],"documentationStatus":"documented"},
-    {"id":"listener-restart","component":"Network","change":"POSIX listener address reuse before bind, retaining live-listener exclusivity","versions":["3.0.0","3.0.1"],"history":["/docs/reference/network/types/provider/","/docs/reference/network/types/tcplistener/","/docs/domains/network/connections-and-listeners/"],"guides":[],"regression":["domains/network/tests/phase2d_test.cpp"],"documentationStatus":"documented"}
+  "version": 2,
+  "releases": [
+    {
+      "release": "v3.0.1",
+      "sourceRevision": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
+      "cliRevision": "484e4c92819ad6144dfcc9de8dbafb5b0845359a",
+      "changes": [
+        {
+          "id": "files-copy",
+          "component": "Files",
+          "change": "Same-object copy rejection and preservation of an existing destination after failed replacement",
+          "versions": [
+            "3.0.0",
+            "3.0.1"
+          ],
+          "history": [
+            "/docs/reference/files/functions/copy_file/"
+          ],
+          "guides": [
+            "/docs/domains/files/copying-and-renaming/"
+          ],
+          "regression": [
+            "domains/files/tests/files_test.cpp"
+          ],
+          "documentationStatus": "documented"
+        },
+        {
+          "id": "files-remove",
+          "component": "Files",
+          "change": "POSIX recursive traversal boundaries and enumeration errors",
+          "versions": [
+            "3.0.0",
+            "3.0.1"
+          ],
+          "history": [
+            "/docs/reference/files/functions/remove_tree/"
+          ],
+          "guides": [
+            "/docs/domains/files/removing/"
+          ],
+          "regression": [
+            "domains/files/tests/files_test.cpp"
+          ],
+          "documentationStatus": "documented"
+        },
+        {
+          "id": "files-open",
+          "component": "Files",
+          "change": "POSIX descriptor inheritance and non-regular file opening",
+          "versions": [
+            "3.0.0",
+            "3.0.1"
+          ],
+          "history": [
+            "/docs/reference/files/functions/open/"
+          ],
+          "guides": [
+            "/docs/domains/files/opening-files/"
+          ],
+          "regression": [
+            "domains/files/tests/files_test.cpp"
+          ],
+          "documentationStatus": "documented"
+        },
+        {
+          "id": "managed-runtime",
+          "component": "Toolchain and CLI",
+          "change": "Verified ELF SONAME based managed OpenSSL runtime publication for native and standalone builds",
+          "versions": [
+            "3.0.0",
+            "3.0.1"
+          ],
+          "history": [
+            "/docs/toolchain/distributions/",
+            "/docs/toolchain/commands/build/",
+            "/docs/toolchain/commands/run/"
+          ],
+          "guides": [],
+          "regression": [
+            "modules/cli/tests/NativeStandaloneSdkWorkflowTest.py",
+            "modules/cli/tests/NativeInstalledSdkWorkflowTest.py",
+            "scripts/qualify_complete_host.py"
+          ],
+          "documentationStatus": "documented"
+        },
+        {
+          "id": "persistent-https",
+          "component": "HTTP and TLS",
+          "change": "Authenticated client close notification handled before persistent transport retirement",
+          "versions": [
+            "3.0.0",
+            "3.0.1"
+          ],
+          "history": [
+            "/docs/reference/http/types/persistentserversession/",
+            "/docs/reference/http/functions/https_handshake_persistent/",
+            "/docs/domains/http/shutdown-and-closure/",
+            "/docs/reference/tls/types/tlschannel/",
+            "/docs/domains/tls/shutdown-and-truncation/"
+          ],
+          "guides": [],
+          "regression": [
+            "domains/http/tests/https_public_api_test.cpp",
+            "domains/http/tests/private_tls_exchange_test.cpp",
+            "domains/http/tests/interop_test.py"
+          ],
+          "documentationStatus": "documented"
+        },
+        {
+          "id": "listener-restart",
+          "component": "Network",
+          "change": "POSIX listener address reuse before bind, retaining live-listener exclusivity",
+          "versions": [
+            "3.0.0",
+            "3.0.1"
+          ],
+          "history": [
+            "/docs/reference/network/types/provider/",
+            "/docs/reference/network/types/tcplistener/",
+            "/docs/domains/network/connections-and-listeners/"
+          ],
+          "guides": [],
+          "regression": [
+            "domains/network/tests/phase2d_test.cpp"
+          ],
+          "documentationStatus": "documented"
+        }
+      ]
+    }
   ]
 }
