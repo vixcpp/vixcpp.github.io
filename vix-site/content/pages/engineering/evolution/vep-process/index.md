@@ -1,27 +1,35 @@
-# How a programming model should evolve
+# Vix Evolution Proposals
 
-A local implementation change can accidentally become a platform expectation. Once programs depend on an observed behavior, changing it later may be costly even if no specification ever promised it. Vix Evolution Proposals, or VEPs, are intended to put semantic changes through explicit review before they enter the Standard.
+A **Vix Evolution Proposal** (VEP) records a decision about public semantics that developers or conforming implementations may rely on. Research tests a question; a VEP resolves a proposed rule; a specification states applicable normative requirements; implementation and release qualification establish when software provides the behavior. These records have different authority.
 
-A VEP is appropriate when a change alters what programs or conforming implementations may rely on: ownership, completion, cancellation, deadlines, capability requirements or cross-Domain behavior. A refactor that preserves those contracts still needs engineering review, but it need not redefine the programming model.
+A VEP is normally required for a meaningful change to resource ownership, borrowing and lifetime rules, cancellation or deadlines, operation completion, error or fault semantics, cross-Domain behavior, Provider capabilities, Standard conformance or profiles, foundational abstractions, or deliberately breaking public semantics. Ordinary bug reports, compatible corrections, feature requests and internal refactors do not require one unless they expose a foundational contract decision.
 
-```text
-Observation → Research → Draft VEP → Review → Decision
-    → Standard integration → Implementation → Conformance tests → Release
-```
+## From observation to release
 
-Research may find that no change is needed. A prototype can supply evidence during review, but merging a prototype does not itself change the Standard. Acceptance approves a semantic direction; it does not certify that the code is complete or qualified. Normative behavior begins when the accepted change is incorporated into the applicable Standard revision. Conformance tests then check implementations against that revision. The release identifies when users may rely on the result.
+1. Report the observed problem or discuss an idea. State the current behavior and affected scope.
+2. Research the problem and alternatives. A prototype may provide evidence but does not establish a public contract.
+3. Write a Draft using the [canonical template](https://github.com/vixcpp/vix/blob/main/veps/TEMPLATE.md). Allocate the next permanent `VEP-NNNN` identifier in the [source index](https://github.com/vixcpp/vix/blob/main/veps/index.json) when the draft enters the repository. `VEP-0001` and `VEP-0002` illustrate the format; neither number denotes a published proposal until it appears in the index.
+4. Open a public [Ideas discussion](https://github.com/vixcpp/vix/discussions/categories/ideas) and link it from the proposal. When the problem, alternatives and compatibility effects are ready, mark it Under Review.
+5. Record objections, revisions and the maintainer decision. Acceptance approves a semantic direction, not a finished implementation.
+6. Where applicable, integrate accepted semantics into a separately published Standard revision. Implement them, add conformance tests, qualify the applicable platforms and identify the first stable release that provides them.
+
+The [public proposal index](/engineering/evolution/proposals/) shows numbered records and their states. The Vix source repository holds the canonical proposal files and index; the website index is a validated snapshot of those records, not another decision authority.
 
 ## Proposal states
 
 | State | Meaning |
 | --- | --- |
-| Draft | The problem and design are still being developed. |
-| Under Review | The proposal is ready for a semantic decision. |
-| Accepted | The direction is approved; integration and implementation may remain. |
-| Rejected | The direction was considered and not adopted. |
-| Withdrawn | The proposal is no longer being pursued. |
-| Superseded | A later proposal replaces it; the applicable Standard decides the current rule. |
+| Draft | The problem and design are being developed. No decision is implied. |
+| Under Review | The proposal is ready for a public semantic review and a maintainer decision. |
+| Accepted | The semantic direction was approved. Specification, implementation and qualification may remain. |
+| Rejected | The direction was considered and not adopted; the rationale remains public. |
+| Withdrawn | The author or maintainer ended the proposal without adoption. |
+| Superseded | A later numbered proposal replaces this record; the applicable specification determines the current rule. |
 
-Keeping a rejected proposal can be useful. It preserves the reasoning against an attractive but flawed approach. A proposal should distinguish motivation, alternatives, compatibility consequences, implementation experience and conformance consequences so a later review can understand the decision.
+Implementation progress is tracked separately as Not started, In progress, Implemented, Qualified or Released. A merged implementation does not change a VEP’s decision state by itself. A Draft is not a normative specification, and an Accepted VEP is not automatically a stable public feature.
 
-The permanent public proposal location, identifier allocation, review period and final decision authority have not yet been established as a complete governance policy. Until that governance is settled, this page explains the intended semantic review path, not a claim that every step is already operating as a formal public process. Current contracts remain in [Specifications](/docs/specifications/), [Standard](/docs/standard/) and the [API reference](/docs/reference/).
+## Review and decision
+
+Anyone may propose a VEP. The primary maintainer decides after considering the proposal, technical evidence, alternatives and public discussion. Reactions or vote counts do not decide semantics. An ordinary mature proposal normally receives about **14 days** of public review; a major semantic or compatibility change normally receives about **28 days**. These are review targets, not forced decision deadlines. A substantive revision restarts or extends review and records the revised date.
+
+The proposal retains objections, alternatives, decision rationale and date. Rejected and withdrawn records remain indexed; allocated identifiers are never reused. A superseded proposal links to its successor. The [compatibility policy](/docs/project/compatibility/) defines the dimensions a proposal must assess, and the [release page](/releases/) identifies actual publication. Private vulnerability details belong in the [security reporting process](https://github.com/vixcpp/vix/blob/main/SECURITY.md), not a public VEP discussion.
