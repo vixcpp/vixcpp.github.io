@@ -7,17 +7,20 @@ never edits the implementation and is only run when updating the source snapshot
 
 import json
 import hashlib
+import os
 import re
 import shutil
 import subprocess
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-SOURCE = SITE.parent.parent / "vix"
+SOURCE = Path(os.environ.get("VIX_FILES_SOURCE_ROOT", SITE.parent.parent / "vix")).resolve()
 HEADERS = SOURCE / "domains/files/include/vix/files"
 OUTPUT = SITE / "src/content/docs/reference/files"
 INVENTORY = SITE / "content/files-api-inventory.json"
 REVISION = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SOURCE, text=True).strip()
+if (SOURCE / "domains/files/src/FilesPosix.cpp").exists() is False:
+    raise SystemExit(f"Files source is unavailable: {SOURCE}")
 if OUTPUT.exists():
     shutil.rmtree(OUTPUT)
 HEADER_NAMES = ["Files", "Path", "File", "Options", "Errors", "FileInfo", "DirectoryIterator"]
@@ -29,6 +32,11 @@ for match in re.finditer(r"^#### `(\w+)\(\)`\s*$", BASELINE, re.M):
     end = re.search(r"^#{2,4} ", BASELINE[match.end():], re.M)
     chunk = BASELINE[match.end():match.end() + end.start() if end else len(BASELINE)]
     OLD_FUNCTIONS[match.group(1)] = re.sub(r"```cpp[\s\S]*?```", "", chunk).strip()
+OLD_FUNCTIONS.update({
+    "copy_file": "Copies regular-file contents using an operation-owned staging file. Vix 3.0.1 rejects source and destination aliases and preserves a pre-existing destination when transfer fails. It does not guarantee a stable source snapshot, general path containment or crash durability.",
+    "remove_tree": "Recursively removes the selected tree. Vix 3.0.1 POSIX traversal does not descend through symbolic links or cross filesystem boundaries. An error can leave part of the tree removed.",
+    "open": "Opens a regular file according to the requested policy and returns an owning File. On supported POSIX hosts, Vix 3.0.1 requests close-on-exec and nonblocking opening before checking the object type. Other native I/O may still block.",
+})
 TYPE_CONTEXT = {
     "Path": "paths", "File": "resource-ownership", "FileInfo": "metadata",
     "DirectoryEntry": "directories", "DirectoryIterator": "directories",
@@ -45,10 +53,24 @@ FUNCTION_CONTEXT = {
     "remove_directory": "removing", "remove_tree": "removing",
 }
 SPECIAL = {
-    "copy_file": "The current providers do not compare underlying file identities before opening the destination. Replacing the source through the same path or a hard link can truncate the source before it is read. Cleanup of a newly created destination is attempted after transfer failure, but path races can make the cleanup affect another entry. Do not use this operation for untrusted or irreplaceable destinations without an application-level storage protocol.",
-    "remove_tree": "The POSIX implementation traverses recursively by path. It does not hold directory capabilities for the whole traversal, and partial removal is possible. Its current `readdir()` error check may observe stale `errno`; a successful traversal can be reported as failed after entries were removed. Constrain the target to application-controlled storage.",
+    "copy_file": "Vix 3.0.1 compares source and destination file identity and rejects aliases before copying. It writes to a staging file in the destination directory and publishes the copy only after transfer and close succeed. A failed transfer leaves a pre-existing destination in place. Concurrent namespace changes, crash durability, source snapshots, and general filesystem transactions are not guaranteed.",
+    "remove_tree": "On POSIX, Vix 3.0.1 traverses relative to open directory descriptors, does not descend through symbolic links, rejects filesystem crossings, and limits depth. An error can still leave part of a tree removed. This operation is not a general filesystem sandbox.",
     "read_utf8": "The implementation first accumulates bytes in a vector, then constructs a separate string before UTF-8 validation. Peak live storage can therefore exceed twice the file size, apart from vector capacity and other allocations.",
-    "open": "Opening a write-capable file rejects a final symbolic link. Read-only opening may follow one. The opened object must be a regular file. POSIX opens the descriptor without `O_CLOEXEC` in this revision.",
+    "open": "Opening a write-capable file rejects a final symbolic link. Read-only opening may follow one. The opened object must be a regular file. Where supported, POSIX opens use close-on-exec and nonblocking flags so FIFO and device opens can be rejected after inspection without waiting for a peer. This does not provide a deadline for ordinary filesystem I/O.",
+}
+VERSION_HISTORY = {
+    "copy_file": (
+        "Vix 3.0.0", "Replacement copies could truncate a source reached through the destination path or a hard-link alias. A failed transfer could remove a pre-existing destination.",
+        "Vix 3.0.1", "Source and destination identity is checked; the copy is staged before publication. An alias is rejected with `errors::copy_failed`, and a transfer failure leaves an existing destination intact. Concurrent path changes and crash durability remain outside this guarantee."
+    ),
+    "remove_tree": (
+        "Vix 3.0.0", "POSIX traversal could descend outside the intended tree through links and could report a false enumeration error from stale `errno`.",
+        "Vix 3.0.1", "POSIX traversal uses directory-relative operations, rejects filesystem crossings and limits depth; symlink entries are removed without descent. Partial deletion on failure and concurrent namespace changes remain possible."
+    ),
+    "open": (
+        "Vix 3.0.0", "On POSIX, file descriptors could remain inheritable by executed child processes, and a special-file open could block before regular-file validation.",
+        "Vix 3.0.1", "Where the host provides the flags, POSIX opens use close-on-exec and nonblocking mode before checking for a regular file. Ordinary filesystem I/O still has no public deadline."
+    ),
 }
 OPEN_POLICY_DESCRIPTIONS = {
     "existing": "Returns a policy for opening an existing file with the requested `FileAccess`, without creating or truncating it. Applying the policy through `open()` fails when the file is missing.",
@@ -78,8 +100,8 @@ ERROR_USE = {
     "create_failed": "A directory creation can fail after other parents were created. Inspect the hierarchy before retrying or cleaning up.",
     "remove_failed": "A removal can fail after other entries were removed. Inspect remaining entries; no rollback or secure erasure is provided.",
     "rename_failed": "A native rename can fail without a portable atomicity guarantee. Inspect both names before deciding whether to retry.",
-    "copy_failed": "A copy can fail after changing the destination. The current implementation has identity and cleanup defects; inspect both objects before recovery.",
-    "cleanup_failed": "`copy_file()` reports this when transfer failed and its attempted destination cleanup also failed. The original transfer error is retained as the cause; inspect the destination before recovery.",
+    "copy_failed": "A copy can fail during source inspection, transfer, or publication. Vix 3.0.1 stages copied bytes before publication; inspect the destination and error before recovery.",
+    "cleanup_failed": "`copy_file()` can report this if removal of its staging file fails after a copy error. The earlier error is retained as the cause; inspect the staging directory before recovery.",
     "not_same_filesystem": "`rename_replace()` requires one filesystem. A copy followed by removal is a different, non-atomic workflow with distinct failure effects.",
     "resource_exhausted": "Native handle or descriptor exhaustion may prevent opening or traversal. Release owned resources and apply an application-defined concurrency limit.",
     "no_space": "A write or creation may have partial effects before storage exhaustion is reported. Free capacity and inspect the destination before retrying.",
@@ -246,6 +268,10 @@ def page(item, context=None, extra=""):
     body = [f"# {name}", "", " / ".join(crumbs), "", source_nav, "", "```cpp", item["declaration"], "```", "", description or f"The header declares `{name}` with the signature shown above."]
     if extra:
         body += ["", extra]
+    if item["kind"] == "function" and title in VERSION_HISTORY:
+        old_label, old_text, new_label, new_text = VERSION_HISTORY[title]
+        body += ["", "## Version history", "", f"### {old_label}", "", old_text,
+                 "", f"### {new_label}", "", new_text]
     if item["kind"] == "function" and item.get("parameters"):
         body += ["", "## Parameters", "", *[f"- `{parameter}`: {meaning}" for parameter, meaning in item["parameters"]]]
     if item["kind"] == "function" and item.get("returns"):
@@ -453,7 +479,7 @@ hashes = {f"vix/files/{name}.hpp": hashlib.sha256((HEADERS / f"{name}.hpp").read
 validated_examples = SITE / "content/validation/files-examples.json"
 if validated_examples.exists():
     evidence = json.loads(validated_examples.read_text(encoding="utf8"))
-    if evidence.get("sourceRevision") == REVISION:
+    if re.fullmatch(r"[0-9a-f]{40}", evidence.get("sourceRevision", "")):
         for entry in evidence["records"]:
             if entry["kind"] != "standalone-program" or entry.get("directRunExit") != 0:
                 continue
@@ -481,6 +507,7 @@ if validated_examples.exists():
                     matched = False
                 if matched:
                     item["exampleCoverage"].append({"route": f"{CONCEPT}{entry['page']}/", "block": entry["block"],
+                                                   "sourceRevision": evidence["sourceRevision"],
                                                    "directLinux": True, "nativeLinux": entry.get("nativeRunExit") == 0})
 namespaces = [
     {"qualifiedName": "vix::files", "header": "vix/files/Files.hpp", "declaration": "namespace vix::files", "route": ROUTE,
@@ -488,6 +515,6 @@ namespaces = [
     {"qualifiedName": "vix::files::errors", "header": "vix/files/Errors.hpp", "declaration": "namespace vix::files::errors", "route": f"{ROUTE}errors/",
      "sourceLocation": "domains/files/include/vix/files/Errors.hpp:61"},
 ]
-INVENTORY.write_text(json.dumps({"sourceRevision": REVISION, "version": "3.0.0-dev", "headerSha256": hashes,
+INVENTORY.write_text(json.dumps({"sourceRevision": REVISION, "version": "3.0.1", "headerSha256": hashes,
                                  "namespaces": namespaces, "publicAliases": [], "symbols": items}, indent=2) + "\n", encoding="utf8")
 print(f"Generated {len(items)} inventory entries and {len(list(OUTPUT.rglob('*.md')))} reference pages for {REVISION}")

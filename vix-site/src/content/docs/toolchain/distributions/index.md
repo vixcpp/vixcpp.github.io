@@ -1,8 +1,12 @@
 # Complete distributions and SDK discovery
 
-A Vix.cpp 3.0.0 host archive is a relocatable directory tree, not an installation program. It contains the host's `bin/vix` (or `bin/vix.exe`), public native headers in `include/`, native libraries and CMake exports in `lib/`, SDK metadata and trust configuration in `share/vix/`, licenses and documentation in `share/`, and three isolated target SDKs in `target-sdks/`. The native CLI and SDK report the same version. Their origin is recorded in `share/vix/release-build-info.toml` and `share/vix/distribution/source.toml`.
+A Vix.cpp 3.0 host archive is a relocatable directory tree, not an installation program. It contains the host's `bin/vix` (or `bin/vix.exe`), public native headers in `include/`, native libraries and CMake exports in `lib/`, SDK metadata and trust configuration in `share/vix/`, licenses and documentation in `share/`, and three isolated target SDKs in `target-sdks/`. The native CLI and SDK report the same version. Their origin is recorded in `share/vix/release-build-info.toml` and `share/vix/distribution/source.toml`.
 
-The published set has Linux x86-64 GNU and ARM64 GNU `.tar.gz` files, Windows x86-64 MSVC `.zip`, and macOS Intel and Apple Silicon `.tar.gz` files. The signed release manifest gives the authoritative filename, URL, size, digest, host identity, and sequence for each. The Linux x86-64 replacement archive uses a distinct `-r2` outer filename so old and new bytes do not share an indistinguishable cached URL. Every 3.0.0 archive has the same software version despite that filename suffix.
+The published set has Linux x86-64 GNU and ARM64 GNU `.tar.gz` files, Windows x86-64 MSVC `.zip`, and macOS Intel and Apple Silicon `.tar.gz` files. The signed release manifest gives the authoritative filename, URL, size, digest, host identity, and sequence for each. The final Vix 3.0.0 Linux x86-64 archive uses a distinct `-r2` outer filename so old and new bytes do not share an indistinguishable cached URL. Every 3.0.0 archive has the same software version despite that filename suffix.
+
+### Managed runtime libraries in Vix 3.0.1
+
+A Linux build that uses SDK-managed OpenSSL libraries needs the verified runtime libraries alongside its output. Vix 3.0.0 could omit the `.vix-runtime` bundle when SDK filenames and ELF runtime names differed. Vix 3.0.1 matches the verified SDK bytes to their runtime identities and publishes them for native project and standalone source builds. For example, distribute a Linux executable together with its generated `.vix-runtime` directory, then verify the libraries it loads after relocation. A system OpenSSL installation is not proof that the SDK-managed bundle was published. See [building a project](/docs/toolchain/commands/build/) and [release verification](/docs/installation/verification/).
 
 ## Native SDK
 

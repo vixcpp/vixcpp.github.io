@@ -18,7 +18,7 @@ These eleven public types represent paths, owning file and directory resources, 
 
 ## Source code
 
-- [Files public headers: Type declarations](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files)
+- [Files public headers: Type declarations](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files)
 
 ## Related documentation
 

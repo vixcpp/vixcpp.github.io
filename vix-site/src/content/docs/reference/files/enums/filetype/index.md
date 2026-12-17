@@ -19,9 +19,9 @@ Used by FileInfo to identify the general type of a filesystem object.
 
 ## Values
 
-- <a id="regular"></a>`FileType::regular`: A regular file. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L38)
-- <a id="directory"></a>`FileType::directory`: A directory. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L39)
-- <a id="other"></a>`FileType::other`: Another filesystem object type. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L40)
+- <a id="regular"></a>`FileType::regular`: A regular file. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L38)
+- <a id="directory"></a>`FileType::directory`: A directory. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L39)
+- <a id="other"></a>`FileType::other`: Another filesystem object type. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L40)
 
 ## Example
 
@@ -39,7 +39,7 @@ if (metadata.type() == vix::files::FileType::regular && metadata.size())
 
 ## Source code
 
-- [FileInfo.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/FileInfo.hpp#L36)
+- [FileInfo.hpp: Declaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L36)
 
 ## Related documentation
 

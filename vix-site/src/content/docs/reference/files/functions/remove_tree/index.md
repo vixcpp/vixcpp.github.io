@@ -10,9 +10,10 @@ Declared in `<vix/files/Files.hpp>`
     RemoveTreeOptions options);
 ```
 
-Recursively removes a tree, subject to the missing-root policy. Failure may leave partial removal. **Known defect:** the implementation does not reliably enforce its final-symbolic-link contract. Do not use it as a security boundary or for critical recursive deletion until corrected. See [Removing files and directories](/docs/domains/files/removing/).
 
-The POSIX implementation traverses recursively by path. It does not hold directory capabilities for the whole traversal, and partial removal is possible. Its current `readdir()` error check may observe stale `errno`; a successful traversal can be reported as failed after entries were removed. Constrain the target to application-controlled storage.
+Recursively removes a tree subject to the missing-root policy. Vix 3.0.1 POSIX traversal does not descend through symbolic links and rejects filesystem crossings. Removal is not atomic and an error can leave part of the tree removed.
+
+On POSIX, traversal is relative to open directory descriptors. Links are removed as entries without following their targets; a different filesystem and excessive depth are rejected. Windows uses its native filesystem implementation and separately handles a final reparse point. This is not a general path sandbox.
 
 ## Parameters
 
@@ -23,7 +24,9 @@ The POSIX implementation traverses recursively by path. It does not hold directo
 
 Success when removal completes, or an Error if removal fails.
 
-The call is synchronous and borrows `path` until it returns. `RemoveTreeOptions` is passed by value. `ignore_missing()` treats an absent root as success; it does not suppress errors encountered after traversal begins. Neither provider gives a transaction or rollback. The current Windows provider removes a final reparse point itself; the current POSIX provider uses path-based recursion and has the limitations described above. The return value must be checked before assuming all entries were removed.
+The call is synchronous and borrows `path` until it returns. `ignore_missing()` accepts an absent root, but does not suppress later failures. There is no rollback or portable guarantee against concurrent changes to names.
+
+The POSIX provider uses descriptor-relative traversal. It clears the native error state before each directory read so stale `errno` cannot manufacture a failed enumeration.
 
 ## Example
 
@@ -40,11 +43,25 @@ if (!removed)
 }
 ```
 
+## Behavior example
+
+A symbolic link inside a disposable tree that points outside the tree is removed as a link on POSIX; its target is not traversed. A failed recursive removal may still leave some entries removed.
+
+## Version history
+
+### Vix 3.0.0
+
+POSIX traversal could cross intended boundaries through links and could report a false enumeration failure.
+
+### Vix 3.0.1
+
+Descriptor-relative traversal rejects symlink descent and filesystem crossings. Partial deletion and concurrent namespace changes remain possible.
+
 ## Source code
 
-- [Files.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp#L613)
-- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp#L460)
-- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp#L504)
+- [Files.hpp: Declaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp#L613)
+- [FilesPosix.cpp: Posix implementation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp#L516)
+- [FilesWindows.cpp: Windows implementation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp#L505)
 
 ## Related documentation
 

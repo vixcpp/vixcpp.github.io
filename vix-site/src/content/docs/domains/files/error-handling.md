@@ -191,12 +191,12 @@ A failed result says that an operation did not complete successfully. It does no
 | `read_all()` / `read_utf8()` | No partial content is returned; reading or closing may already have taken place. |
 | `write_all()` / `write_utf8()` | The destination may have been created, truncated or partially written. Invalid UTF-8 supplied to `write_utf8()` is rejected before opening the destination. |
 | `create_directories()` | Some missing directories may already have been created. |
-| `copy_file()` | The destination may be changed; cleanup is attempted for a destination classified as newly created. |
+| `copy_file()` | A failed transfer removes its staging file where possible and preserves a pre-existing destination; publication or concurrent path changes still need inspection. |
 | `remove_tree()` | Part of the tree may already have been removed. |
 | `File::flush()` | Synchronization failed; the file remains open, but durability is not established. |
 | `File::close()` | The wrapper releases ownership even when native closing reports an error. |
 
-The current implementation has known integrity defects in copy and recursive removal, including possible loss of source data during a copy and incorrect destination cleanup. Do not assume that a successful copy or a reported failure is sufficient evidence of data preservation. See [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) before using these operations on important data.
+Vix 3.0.1 corrects the documented copy identity, destination cleanup and POSIX recursive-traversal defects. A copy or removal error can still leave partial effects, and concurrent path changes remain relevant. See [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the remaining boundaries.
 
 Retry policies must account for side effects. Repeating a failed creation may encounter the entry created during the first attempt. Repeating a replacement can truncate data again. A write that reports insufficient space may have transferred some data before the failure; the original contents are not restored. Files does not provide a transactional recovery or automatic retry policy.
 
@@ -214,8 +214,8 @@ The two complete programs on this page compiled and ran against the documented s
 
 ## Source code
 
-- [Errors.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Errors.hpp) defines the Files error identities.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) translate native failures.
+- [Errors.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Errors.hpp) defines the Files error identities.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) translate native failures.
 
 ## Related documentation
 

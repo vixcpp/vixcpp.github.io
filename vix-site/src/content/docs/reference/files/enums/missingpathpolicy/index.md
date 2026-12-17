@@ -16,8 +16,8 @@ Defines how removal handles a missing target path.
 
 ## Values
 
-- <a id="error"></a>`MissingPathPolicy::error`: Report an error when the target is missing. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L94)
-- <a id="ignore"></a>`MissingPathPolicy::ignore`: Treat a missing target as successful removal. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L95)
+- <a id="error"></a>`MissingPathPolicy::error`: Report an error when the target is missing. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L94)
+- <a id="ignore"></a>`MissingPathPolicy::ignore`: Treat a missing target as successful removal. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L95)
 
 ## Example
 
@@ -36,7 +36,7 @@ Other removal failures are still errors. See [RemoveTreeOptions](/docs/reference
 
 ## Source code
 
-- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L92)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L92)
 
 ## Related documentation
 

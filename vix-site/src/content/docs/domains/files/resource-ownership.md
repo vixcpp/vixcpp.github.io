@@ -254,15 +254,15 @@ Exclusive ownership of a descriptor is not exclusive ownership of the underlying
 
 The public Files API does not expose the owned native descriptor for arbitrary manipulation. It does not provide a file lock or synchronization for concurrent operations on the same `File` or `DirectoryIterator`. Coordinate access, ownership transfers and destruction when an object is shared between threads. Separate owners do not remove the need for application-level coordination if they access the same filesystem object.
 
-Resource ownership is also separate from descriptor inheritance. The current POSIX implementation opens files without `O_CLOEXEC`, so descriptors may be inherited across process execution. Applications requiring strict descriptor isolation should not assume that Files establishes it. The Windows provider uses `_O_NOINHERIT` when constructing its CRT descriptor. See [Security considerations](/docs/domains/files/security/) and [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) for these boundaries.
+Resource ownership is also separate from descriptor inheritance. Vix 3.0.1 requests `O_CLOEXEC` on POSIX file opens where the host supports it, preventing those descriptors from leaking into an executed child process. Applications should still review other inherited resources and platform-specific process-launch behavior. The Windows provider uses `_O_NOINHERIT` when constructing its CRT descriptor. See [Security considerations](/docs/domains/files/security/) and [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) for these boundaries.
 
 Both complete programs on this page compiled and ran on Linux x86-64 against the documented source revision. Windows-specific behavior is based on source inspection, not a native Windows test run.
 
 ## Source code
 
-- [File.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp) declares descriptor ownership, moves and closure.
-- [DirectoryIterator.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/DirectoryIterator.hpp) declares traversal ownership and closure.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native cleanup.
+- [File.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/File.hpp) declares descriptor ownership, moves and closure.
+- [DirectoryIterator.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/DirectoryIterator.hpp) declares traversal ownership and closure.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement native cleanup.
 
 ## Related documentation
 

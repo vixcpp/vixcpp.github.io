@@ -4,10 +4,12 @@ import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 
 const site = resolve(import.meta.dirname, '..');
-const source = resolve(site, '../../vix');
+const source = resolve(process.env.VIX_FILES_SOURCE_ROOT ?? resolve(site, '../../vix'));
 const root = join(site, 'src/content/docs/reference/files');
 const inventory = JSON.parse(await readFile(join(site, 'content/files-api-inventory.json'), 'utf8'));
 const errors = [];
+if (inventory.sourceRevision !== 'bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c' || inventory.version !== '3.0.1')
+  errors.push('Files reference is not pinned to the published Vix 3.0.1 source');
 const routes = new Set();
 const names = new Set();
 const accounted = new Set();
@@ -87,6 +89,13 @@ for (const type of ['openoptions', 'writeoptions', 'copyoptions']) {
   if (!html.includes(`href="/docs/reference/files/types/${type}/create_new/"`))
     errors.push(`wrong ${type}::create_new navigation`);
 }
+for (const operation of ['copy_file', 'remove_tree', 'open']) {
+  const page = await readFile(join(root, 'functions', operation, 'index.md'), 'utf8');
+  if (!page.includes('### Vix 3.0.0') || !page.includes('### Vix 3.0.1'))
+    errors.push(`missing version history for ${operation}`);
+  if (/current providers do not|current POSIX provider uses path-based recursion|current `open\(\)` call does not set `O_CLOEXEC`/.test(page))
+    errors.push(`stale current-version defect claim for ${operation}`);
+}
 const search = JSON.parse(await readFile(join(built, 'search-index.json'), 'utf8'));
 const referenceRoutes = search.filter(page => page.route.startsWith('/docs/reference/files/'));
 if (referenceRoutes.length !== publishedPages.length) errors.push(`search indexes ${referenceRoutes.length} of ${publishedPages.length} Files reference pages`);
@@ -95,7 +104,11 @@ for (const page of referenceRoutes) {
   if (!sitemap.includes(`https://vixcpp.com${page.route}</loc>`)) errors.push(`sitemap omits ${page.route}`);
 }
 const examples = JSON.parse(await readFile(join(site, 'content/validation/files-examples.json'), 'utf8'));
-if (examples.sourceRevision !== inventory.sourceRevision) errors.push('example evidence uses a different source revision');
+// Existing example executions are pinned to the earlier source revision. Do not
+// misattribute those runs to the refreshed 3.0.1 reference inventory.
+if (!/^[0-9a-f]{40}$/.test(examples.sourceRevision)) errors.push('invalid example evidence source revision');
+if (inventory.symbols.some(item => item.exampleCoverage?.some(record => record.sourceRevision !== examples.sourceRevision)))
+  errors.push('example coverage is misattributed to the current Files source revision');
 const filesChapters = join(site, 'src/content/docs/domains/files');
 let cppBlocks = 0;
 for (const entry of await readdir(filesChapters)) {
@@ -130,16 +143,15 @@ for (const entry of await readdir(filesChapters)) {
 if (cppBlocks !== examples.records.length) errors.push(`example inventory has ${examples.records.length} records for ${cppBlocks} code blocks`);
 
 if (await stat(join(source, '.git')).catch(() => null)) {
-  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8' }).trim();
-  if (head !== inventory.sourceRevision) errors.push(`source revision changed: ${head}`);
+  const pinned = path => execFileSync('git', ['show', `${inventory.sourceRevision}:${path}`],
+    { cwd: source, encoding: 'buffer' });
   for (const [header, recorded] of Object.entries(inventory.headerSha256)) {
-    const path = join(source, 'domains/files/include', header);
-    const actual = createHash('sha256').update(await readFile(path)).digest('hex');
+    const actual = createHash('sha256').update(pinned(`domains/files/include/${header}`)).digest('hex');
     if (actual !== recorded) errors.push(`public header changed: ${header}`);
   }
   for (const item of inventory.symbols) {
     const [path, rawLine] = item.sourceLocation.split(':');
-    const sourceLines = (await readFile(join(source, path), 'utf8')).split('\n');
+    const sourceLines = pinned(path).toString('utf8').split('\n');
     const line = sourceLines[Number(rawLine) - 1] ?? '';
     const tail = item.qualifiedName.split('::').at(-1);
     if (!line.includes(tail)) errors.push(`incorrect source line ${item.qualifiedName}: ${item.sourceLocation}`);

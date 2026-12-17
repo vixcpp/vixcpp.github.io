@@ -17,9 +17,9 @@ Defines the permitted operations on an opened file.
 
 ## Values
 
-- <a id="read"></a>`FileAccess::read`: Allow reading from the file. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L30)
-- <a id="write"></a>`FileAccess::write`: Allow writing to the file. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L31)
-- <a id="read_write"></a>`FileAccess::read_write`: Allow both reading and writing. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L32)
+- <a id="read"></a>`FileAccess::read`: Allow reading from the file. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L30)
+- <a id="write"></a>`FileAccess::write`: Allow writing to the file. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L31)
+- <a id="read_write"></a>`FileAccess::read_write`: Allow both reading and writing. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L32)
 
 ## Example
 
@@ -36,7 +36,7 @@ The [OpenOptions](/docs/reference/files/types/openoptions/) factory combines thi
 
 ## Source code
 
-- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L28)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L28)
 
 ## Related documentation
 

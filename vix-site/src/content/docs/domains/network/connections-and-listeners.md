@@ -2,6 +2,10 @@
 
 `Provider::listen(endpoint, ListenOptions)` synchronously creates, binds and starts a TCP listener. `ListenOptions::backlog` defaults to 128 and must be nonzero; the native platform may limit the effective queue. Port zero requests an OS-assigned port. Binding can fail because an address is in use, unavailable or inaccessible. The returned [`TcpListener`](/docs/reference/network/types/tcplistener/) owns the listening resource. `local_endpoint()` is a snapshot of the actual bound endpoint; its value remains usable after the listener closes.
 
+### Listener restart in Vix 3.0.1
+
+On supported POSIX hosts, a Vix 3.0.0 listener could fail to bind again immediately to its previous endpoint with `EADDRINUSE` after an accepted connection closed. For example, a server that sent the first TCP close and then stopped its listener could leave the endpoint temporarily unavailable. Vix 3.0.1 configures address reuse on listening sockets before `bind()`, allowing that restart when the prior listener is closed. A second live listener on the same endpoint still conflicts; Vix does not enable shared-port listening. Windows uses a separate socket policy. See the [`TcpListener` reference](/docs/reference/network/types/tcplistener/) for ownership and closure.
+
 For an existing `provider`, bind a loopback endpoint with port zero and inspect the port assigned by the operating system. This fragment assumes `requested` was constructed with a valid local address:
 
 ```cpp
@@ -38,10 +42,10 @@ The order in the [loopback example](/docs/domains/network/getting-started/) work
 
 ## Source code
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
+- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
+- [TCP connection declarations](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
+- [Network implementation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/Network.cpp): connection, listener and operation behavior.
+- [Engine implementation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
 
 ## Related documentation
 
