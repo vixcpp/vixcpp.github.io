@@ -28,11 +28,12 @@ const feed = await read('news/feed.xml');
 const search = JSON.parse(await read('search-index.json'));
 const sitemap = await read('sitemap.xml');
 assert.match(index, /Subscribe to the News RSS feed/);
-assert.match(feed, /<rss version="2\.0">/);
+assert.match(feed, /<rss version="2\.0" xmlns:dc=/);
 for (const item of news) {
   const html = await read(join(item.route.slice(1), 'index.html'));
   assert.ok(index.includes(`href="${item.route}"`));
   assert.ok(feed.includes(`<guid isPermaLink="true">https://vixcpp.com${item.route}</guid>`));
+  assert.ok(feed.includes(`<dc:date>${item.published}</dc:date>`));
   assert.ok(search.some((entry) => entry.route === item.route));
   assert.ok(sitemap.includes(`<loc>https://vixcpp.com${item.route}</loc><lastmod>${item.published}</lastmod>`));
   assert.ok(html.includes(`<meta property="article:published_time" content="${item.published}">`));

@@ -1042,9 +1042,9 @@ await writeFile(join(out, "engineering/feed.xml"),
   `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Vix Engineering</title><link>${origin}/engineering/</link><description>Research, decisions, evolution and qualification behind Vix.cpp.</description>${engineeringFeedItems.map(({ route, published, page }) => `<item><title>${esc(page.title)}</title><link>${origin}${route}</link><guid isPermaLink="true">${origin}${route}</guid><dc:date>${published}</dc:date><description>${esc(page.description)}</description></item>`).join("")}</channel></rss>`);
 await mkdir(join(out, "news"), { recursive: true });
 await writeFile(join(out, "news/feed.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Vix News</title><link>${origin}/news/</link><description>Vix release announcements and project updates.</description>${newsItems.map((item) => {
+  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Vix News</title><link>${origin}/news/</link><description>Vix release announcements and project updates.</description>${newsItems.map((item) => {
     const page = pages.find((entry) => entry.route === item.route);
-    return `<item><title>${esc(page.title)}</title><link>${origin}${item.route}</link><guid isPermaLink="true">${origin}${item.route}</guid><pubDate>${new Date(`${item.published}T00:00:00Z`).toUTCString()}</pubDate><description>${esc(item.summary)}</description></item>`;
+    return `<item><title>${esc(page.title)}</title><link>${origin}${item.route}</link><guid isPermaLink="true">${origin}${item.route}</guid><dc:date>${item.published}</dc:date><description>${esc(item.summary)}</description></item>`;
   }).join("")}</channel></rss>`);
 await writeFile(
   join(out, "sitemap.xml"),
