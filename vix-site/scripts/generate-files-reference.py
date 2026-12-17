@@ -58,6 +58,15 @@ SPECIAL = {
     "read_utf8": "The implementation first accumulates bytes in a vector, then constructs a separate string before UTF-8 validation. Peak live storage can therefore exceed twice the file size, apart from vector capacity and other allocations.",
     "open": "Opening a write-capable file rejects a final symbolic link. Read-only opening may follow one. The opened object must be a regular file. Where supported, POSIX opens use close-on-exec and nonblocking flags so FIFO and device opens can be rejected after inspection without waiting for a peer. This does not provide a deadline for ordinary filesystem I/O.",
 }
+# The published 3.0.1 implementation supersedes a few header comments that
+# still describe the 3.0.0 copy algorithm. Keep the inventory and regenerated
+# reference prose aligned without changing the pinned public declarations.
+DESCRIPTION_OVERRIDES = {
+    "vix::files::copy_file": "Copies regular-file contents through an operation-owned staging file. Vix 3.0.1 rejects source aliases and preserves a pre-existing destination when transfer fails. Concurrent namespace changes and crash durability remain outside the contract.",
+    "vix::files::CopyOptions": "Configures destination handling for copy_file(). This value does not perform filesystem work. In Vix 3.0.1, a failed staging transfer preserves a pre-existing destination; publication and concurrent namespace changes still require inspection.",
+    "vix::files::CopyOptions::replace_existing": "Returns a policy requiring an existing destination. copy_file() stages replacement bytes before publishing them; a failed transfer preserves the existing destination. This policy does not guarantee crash durability or isolation from concurrent path changes.",
+    "vix::files::errors::copy_failed": "A file copy failed. Vix 3.0.1 preserves a pre-existing destination on transfer failure, but publication and cleanup failures still require inspection. A more specific error identity may be returned instead.",
+}
 HISTORY_DATA = json.loads((SITE / "content/files-version-history.json").read_text(encoding="utf8"))
 STATUS_DATA = json.loads((SITE / "content/statuses.json").read_text(encoding="utf8"))
 if HISTORY_DATA.get("version") != 1 or STATUS_DATA.get("version") != 1:
@@ -139,8 +148,28 @@ if sys.argv[1:] == ["--history-only"]:
         path.write_text(updated, encoding="utf8")
     print(f"Updated {len(VERSION_HISTORY)} Files version-history tables")
     sys.exit(0)
+if sys.argv[1:] in (["--refresh-descriptions"], ["--check-descriptions"]):
+    inventory = json.loads(INVENTORY.read_text(encoding="utf8"))
+    if REVISION != inventory["sourceRevision"]:
+        raise SystemExit("Description review requires the inventory's pinned source revision")
+    found = set()
+    for item in inventory["symbols"]:
+        name = item["qualifiedName"]
+        if name in DESCRIPTION_OVERRIDES:
+            item["description"] = DESCRIPTION_OVERRIDES[name]
+            found.add(name)
+    if found != set(DESCRIPTION_OVERRIDES):
+        raise SystemExit(f"Missing reviewed Files identities: {set(DESCRIPTION_OVERRIDES) - found}")
+    rendered = json.dumps(inventory, indent=2, ensure_ascii=False) + "\n"
+    if sys.argv[1:] == ["--check-descriptions"]:
+        if INVENTORY.read_text(encoding="utf8") != rendered:
+            raise SystemExit("Files inventory descriptions differ from reviewed source")
+    else:
+        INVENTORY.write_text(rendered, encoding="utf8")
+    print("Checked reviewed Files descriptions" if sys.argv[1:] == ["--check-descriptions"] else "Updated reviewed Files descriptions")
+    sys.exit(0)
 if sys.argv[1:]:
-    raise SystemExit("Usage: generate-files-reference.py [--history-only]")
+    raise SystemExit("Usage: generate-files-reference.py [--history-only|--refresh-descriptions|--check-descriptions]")
 if OUTPUT.exists():
     shutil.rmtree(OUTPUT)
 OPEN_POLICY_DESCRIPTIONS = {
@@ -171,7 +200,7 @@ ERROR_USE = {
     "create_failed": "A directory creation can fail after other parents were created. Inspect the hierarchy before retrying or cleaning up.",
     "remove_failed": "A removal can fail after other entries were removed. Inspect remaining entries; no rollback or secure erasure is provided.",
     "rename_failed": "A native rename can fail without a portable atomicity guarantee. Inspect both names before deciding whether to retry.",
-    "copy_failed": "A copy can fail during source inspection, transfer, or publication. Vix 3.0.1 stages copied bytes before publication; inspect the destination and error before recovery.",
+    "copy_failed": "A copy can fail during source inspection, transfer, or publication. Vix 3.0.1 stages copied bytes before publication and preserves a pre-existing destination on transfer failure. Inspect publication and cleanup errors before recovery.",
     "cleanup_failed": "`copy_file()` can report this if removal of its staging file fails after a copy error. The earlier error is retained as the cause; inspect the staging directory before recovery.",
     "not_same_filesystem": "`rename_replace()` requires one filesystem. A copy followed by removal is a different, non-atomic workflow with distinct failure effects.",
     "resource_exhausted": "Native handle or descriptor exhaustion may prevent opening or traversal. Release owned resources and apply an application-defined concurrency limit.",
@@ -304,6 +333,7 @@ def reference_footer(content):
 
 
 def record(kind, name, header, declaration, line, route, description, parent=None, code=None):
+    description = DESCRIPTION_OVERRIDES.get(name, description)
     return {
         "qualifiedName": name, "kind": kind, "header": f"vix/files/{header}.hpp",
         "declaration": declaration, "parent": parent or "vix::files",

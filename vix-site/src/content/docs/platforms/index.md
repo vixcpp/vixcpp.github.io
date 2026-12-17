@@ -1,8 +1,8 @@
 # Platform support and limitations
 
-The Vix.cpp 3.0.0 release publishes five independently qualified **native host distributions**. Each contains a matching CLI and SDK plus the three target SDKs. The presence of a target SDK does not mean Vix can execute its host CLI on that target, and the presence of an archive does not establish support for every historical operating-system version.
+The current [Vix 3.0.1 release](/releases/v3.0.1/) publishes five **native host distributions**. Each archive was qualified on its designated CI runner and contains a matching CLI and SDK plus three target SDKs. This qualification does not establish operation on every operating-system version. An included target SDK is a compilation input, not a native host CLI for that target. [Vix 3.0.0](/releases/v3.0.0/) remains an accessible earlier release with its own archive identities and qualification record.
 
-| Host | Published 3.0.0 archive | Qualification boundary |
+| Host | Published 3.0.1 archive | Qualification boundary |
 | --- | --- | --- |
 | Linux x86-64 GNU | Complete `.tar.gz` | Native archive extraction, relocation, CLI and SDK consumers on the qualified Linux runner. |
 | Linux ARM64 GNU | Complete `.tar.gz` | Native ARM64 archive extraction, relocation, CLI and SDK consumers on the qualified Linux runner. |

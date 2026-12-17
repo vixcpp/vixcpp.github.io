@@ -211,7 +211,7 @@ An error does not imply that the filesystem was unchanged. Creation or truncatio
 
 When opening succeeds, the returned `File` owns the native descriptor. Move the value out of the result with `take()` when transferring ownership, or use `value()` to access it through the result. Destroying the owner releases the descriptor; call `close()` explicitly when its result matters.
 
-The disposition matrix follows the audited headers and provider branches. Both complete programs on this page compiled and ran on Linux x86-64 against the documented source revision. Windows behavior described here comes from source inspection, not native execution. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
+The disposition matrix follows the audited headers and provider branches. The complete programs were previously run on Linux x86-64 with the installed `vix 3.0.0-dev.127227c` build. Those executions are historical examples, not Vix 3.0.1 runtime tests. The current contract above follows the Vix 3.0.1 source; Windows behavior described here comes from source inspection, not native execution. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
 
 See also [Reading files](/docs/domains/files/reading-files/), [Streaming I/O](/docs/domains/files/streaming-io/), [File positioning](/docs/domains/files/file-positioning/) and [Error handling](/docs/domains/files/error-handling/).
 

@@ -628,7 +628,7 @@
       "route": "/docs/reference/files/functions/copy_file/",
       "sourceRevision": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
       "sourceLocation": "domains/files/include/vix/files/Files.hpp:667",
-      "description": "Copies the contents of a regular file.\n\n`source`: Source file path. `destination`: Destination file path. `options`: Destination creation or replacement policy.\n\nSuccess when copying completes, or an Error if copying fails.\n\nCopies file contents from source to destination.\n\nThe source must resolve to a regular file. A symbolic link may be followed at the source.\n\nA final symbolic link at the destination is rejected.\n\nCopyOptions determines whether the destination must be absent or may be replaced.\n\n**Failure handling.** When copying fails after creating a new destination, Vix attempts to remove it.\n\nIf cleanup also fails, errors::cleanup_failed preserves the original failure as its cause.\n\nCopying is not atomic.\n\nReplacing an existing destination may leave partially copied contents if the operation fails.",
+      "description": "Copies regular-file contents through an operation-owned staging file. Vix 3.0.1 rejects source aliases and preserves a pre-existing destination when transfer fails. Concurrent namespace changes and crash durability remain outside the contract.",
       "documentationStatus": "documented",
       "exampleCoverage": [
         {
@@ -1951,7 +1951,7 @@
       "route": "/docs/reference/files/types/copyoptions/",
       "sourceRevision": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
       "sourceLocation": "domains/files/include/vix/files/Options.hpp:398",
-      "description": "Configures destination handling for file copying.\n\nCopyOptions determines whether copy_file() must create a new destination or may replace an existing file.\n\nCopying is not guaranteed to be atomic. A failed copy may leave a partially written destination.",
+      "description": "Configures destination handling for copy_file(). This value does not perform filesystem work. In Vix 3.0.1, a failed staging transfer preserves a pre-existing destination; publication and concurrent namespace changes still require inspection.",
       "documentationStatus": "documented",
       "exampleCoverage": [
         {
@@ -2961,7 +2961,7 @@
       "route": "/docs/reference/files/types/copyoptions/replace_existing/",
       "sourceRevision": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
       "sourceLocation": "domains/files/include/vix/files/Options.hpp:417",
-      "description": "Copies over an existing destination.\n\nOptions requiring an existing destination.\n\nExisting destination contents are replaced.",
+      "description": "Returns a policy requiring an existing destination. copy_file() stages replacement bytes before publishing them; a failed transfer preserves the existing destination. This policy does not guarantee crash durability or isolation from concurrent path changes.",
       "documentationStatus": "documented",
       "exampleCoverage": [],
       "validationStatus": "source-inspected"
@@ -3445,7 +3445,7 @@
       "route": "/docs/reference/files/errors/copy_failed/",
       "sourceRevision": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
       "sourceLocation": "domains/files/include/vix/files/Errors.hpp:219",
-      "description": "Copying a file failed.\n\nA failed copy may leave a partially written destination.",
+      "description": "A file copy failed. Vix 3.0.1 preserves a pre-existing destination on transfer failure, but publication and cleanup failures still require inspection. A more specific error identity may be returned instead.",
       "documentationStatus": "documented",
       "exampleCoverage": [],
       "validationStatus": "source-inspected",

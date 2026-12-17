@@ -22,7 +22,7 @@ Ownership of a descriptor does not imply exclusive ownership of the underlying f
 
 Use explicit `close()` when a close-time error matters. A destructor cannot return a `Result` to the application. `File::close()` relinquishes ownership even if the native close operation reports a failure, and subsequent calls return the recorded close error rather than attempting to close the descriptor again. Directory iteration reaching its end does not close the iterator.
 
-The Windows directory iterator currently does not expose the same close-time diagnostics as the POSIX implementation. Ordinary POSIX file descriptors also have an outstanding inheritance defect. See [Resource ownership](/docs/domains/files/resource-ownership/).
+The Windows directory iterator currently does not expose the same close-time diagnostics as the POSIX implementation. Vix 3.0.1 requests close-on-exec for ordinary POSIX file descriptors where supported; it does not control unrelated descriptors owned by the application or other libraries. See [Resource ownership](/docs/domains/files/resource-ownership/).
 
 ## Reading and writing
 
@@ -42,7 +42,7 @@ See [Reading files](/docs/domains/files/reading-files/), [Writing files](/docs/d
 
 An error reports that the requested operation did not complete successfully. It is not a promise that nothing happened. Files does not automatically restore previous contents or reverse changes to a directory hierarchy.
 
-The destination policies express the caller's intent. They are not transaction or rollback policies. In particular, `replace_existing()` does not mean that the old contents will remain available until the replacement has been fully written.
+The destination policies express the caller's intent. They are not general transaction or rollback policies. `WriteOptions::replace_existing()` opens the existing file for writing and does not preserve its previous contents if a later write fails. In Vix 3.0.1, `copy_file()` stages replacement data before publishing it, so a failed transfer preserves a pre-existing destination. This does not make copying crash-durable or prevent concurrent path changes.
 
 | Operation | Successful completion | Possible state after failure |
 | --- | --- | --- |

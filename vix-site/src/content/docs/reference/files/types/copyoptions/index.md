@@ -34,7 +34,7 @@ Configures destination handling for file copying.
 
 `CopyOptions` determines whether [`copy_file()`](/docs/reference/files/functions/copy_file/) must create a new destination or may replace an existing file. The object stores only a policy value. Constructing, copying, moving, and querying it do not access the filesystem. `copy_file()` takes it by value.
 
-The policy is checked when `copy_file()` runs, so constructing `CopyOptions` does not reserve a destination. Copying is not atomic. A failed copy may leave a partially written destination, and the current implementation has additional [copy correctness limits](/docs/reference/files/functions/copy_file/).
+The policy is checked when `copy_file()` runs, so constructing `CopyOptions` does not reserve a destination. Vix 3.0.1 stages replacement bytes before publication; a failed transfer preserves a pre-existing destination. Concurrent path changes, publication failures and crash durability remain [separate limits](/docs/reference/files/functions/copy_file/).
 
 
 ## Public members

@@ -256,7 +256,7 @@ The public Files API does not expose the owned native descriptor for arbitrary m
 
 Resource ownership is also separate from descriptor inheritance. Vix 3.0.1 requests `O_CLOEXEC` on POSIX file opens where the host supports it, preventing those descriptors from leaking into an executed child process. Applications should still review other inherited resources and platform-specific process-launch behavior. The Windows provider uses `_O_NOINHERIT` when constructing its CRT descriptor. See [Security considerations](/docs/domains/files/security/) and [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) for these boundaries.
 
-Both complete programs on this page compiled and ran on Linux x86-64 against the documented source revision. Windows-specific behavior is based on source inspection, not a native Windows test run.
+The complete programs were previously run on Linux x86-64 with the installed `vix 3.0.0-dev.127227c` build. Those executions are historical examples, not Vix 3.0.1 runtime tests. The current contract above follows the Vix 3.0.1 source; Windows-specific behavior is based on source inspection, not a native Windows test run.
 
 ## Source code
 

@@ -13,7 +13,7 @@ Declared in `<vix/files/Options.hpp>`
 
 Copies over an existing destination.
 
-Returns a `CopyOptions` value whose `destination_policy()` is `DestinationPolicy::replace_existing`. This function does not access the filesystem. [`copy_file()`](/docs/reference/files/functions/copy_file/) applies the policy when called; the destination must exist and its content can be truncated before a later failure. No rollback is provided.
+Returns a `CopyOptions` value whose `destination_policy()` is `DestinationPolicy::replace_existing`. This function does not access the filesystem. [`copy_file()`](/docs/reference/files/functions/copy_file/) requires an existing destination and stages the new bytes before replacing it. A failed transfer preserves the existing destination. Concurrent namespace changes and crash durability are not covered.
 
 ## Example
 
