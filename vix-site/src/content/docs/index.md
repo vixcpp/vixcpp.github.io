@@ -12,6 +12,7 @@ The published material has different responsibilities. [Standard](/docs/standard
 - [Run a first program](/learn/first-program/) from one C++ source file, then [create a native project](/learn/first-project/).
 
 The [technical status terms](/docs/statuses/) explain behavior, qualification, and capability labels used in release and API tables.
+The [project policies](/docs/project/) define version numbering, compatibility and maintenance separately from release history.
 
 The [Downloads](/downloads/) page lists current release artifacts. The [Toolchain overview](/docs/toolchain/) explains how the installed CLI uses its SDK and an external C++ compiler.
 

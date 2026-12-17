@@ -67,7 +67,8 @@ function changeSections(detail) {
 function history(releases, details) {
   const stable = releases.find(item => !item.prerelease);
   let html = '<h1>Vix release history</h1><p>Publication dates and files come from the official GitHub release catalog. A release record does not establish a support period. ' +
-    'Use <a href="/downloads/">Downloads</a> to choose the latest complete distribution.</p>';
+    'Use <a href="/downloads/">Downloads</a> to choose the latest complete distribution. ' +
+    '<a href="/docs/project/maintenance/">Maintenance policy</a> is recorded separately.</p>';
   html += `<section class="release-latest"><p class="release-eyebrow">Latest stable release</p><h2>${link(route(stable.tag), `Vix ${stable.tag.slice(1)}`)}</h2>` +
     `<p class="release-meta">${kind(stable)} · <time datetime="${shortDate(stable.published_at)}">${longDate(stable.published_at)}</time></p>` +
     (details[stable.tag] ? `<p>${escape(details[stable.tag].summary)}</p>` : '') + '</section>';
@@ -133,7 +134,7 @@ function releasePage(release, latest, detail, notes, verifiedRows, statuses) {
       '<a href="/docs/reference/files/functions/remove_tree/">remove_tree() contract</a>, ' +
       '<a href="/docs/domains/http/shutdown-and-closure/">HTTP closure guide</a>, and ' +
       '<a href="/docs/reference/network/types/tcplistener/">TcpListener reference</a>.</p>' : '';
-    html += section('Related documentation', related + '<p><a href="/docs/installation/migration/">Migration guide</a> · <a href="/docs/">Documentation</a> · <a href="/downloads/">Choose an installation</a></p>');
+    html += section('Related documentation', related + '<p><a href="/docs/installation/migration/">Migration guide</a> · <a href="/docs/project/compatibility/">Compatibility policy</a> · <a href="/docs/">Documentation</a> · <a href="/downloads/">Choose an installation</a></p>');
     html += section('Complete host distributions', '<p>These filenames and byte sizes agree with the verified signed release manifest. Choose the host where Vix will run.</p>' +
       table(['Operating system', 'Architecture', 'Archive', 'Size'], hosts.map(row => [
         ...hostParts(row.target).map(escape), link(row.url, row.name), size(row.size)]), 'Complete host distributions'));
