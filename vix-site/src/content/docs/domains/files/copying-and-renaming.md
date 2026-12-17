@@ -16,7 +16,7 @@ Both functions are declared in `<vix/files/Files.hpp>` in the `vix::files` names
     RenameOptions options = RenameOptions::replace());
 ```
 
-> **Known limitations in the current implementation:** Copying onto the same underlying filesystem object can destroy its contents even when the operation reports success. The POSIX provider can also incorrectly remove a pre-existing destination during cleanup after a failed copy. Do not use replacement copies in data-critical workflows until these defects are corrected. The examples below use distinct files in an isolated working directory and an exclusive creation policy for copying.
+> **Vix 3.0.1:** `copy_file()` rejects source and destination aliases and stages transferred bytes before publishing the destination. A failed transfer leaves an existing destination in place. Concurrent namespace changes and crash durability still require an application policy.
 
 ## Copying a file
 
@@ -27,14 +27,14 @@ The source must resolve to a regular file. The destination's parent directory mu
 | Policy | Destination absent | Destination exists as a writable regular file |
 | --- | --- | --- |
 | `CopyOptions::create_new()` | Creates a file. | Fails without replacing it. |
-| `CopyOptions::replace_existing()` | Fails. | Opens with truncation and copies the contents. |
-| `CopyOptions::create_or_replace()` | Creates a file. | Opens with truncation and copies the contents. |
+| `CopyOptions::replace_existing()` | Fails. | Stages a copy, then replaces the destination. |
+| `CopyOptions::create_or_replace()` | Creates a file. | Stages a copy, then replaces the destination. |
 
-The table describes the requested policies for distinct source and destination objects under normal filesystem conditions. Permissions, filesystem restrictions and I/O failures may prevent the operation from completing. See the known defects described below before choosing a replacement policy.
+The table describes the requested policies for distinct source and destination objects under normal filesystem conditions. Permissions, filesystem restrictions and I/O failures may prevent the operation from completing. Check the identity and failure behavior below before choosing a replacement policy.
 
-The selected policy can be inspected through `CopyOptions::destination_policy()`, which returns a `DestinationPolicy`. Internally, the policies correspond to `OpenOptions::create_new(FileAccess::write)`, `OpenOptions::truncate_existing()` and `OpenOptions::create_or_truncate()`, respectively.
+The selected policy can be inspected through `CopyOptions::destination_policy()`, which returns a `DestinationPolicy`. These policies select whether the destination must be absent, present, or either; the provider stages a new file before publication.
 
-Prefer `create_new()` when the destination must not already exist. The exclusive creation requirement is passed to the native open operation. Checking `exists()` first and then using `create_or_replace()` is not equivalent: the destination may appear between the check and the copy.
+Prefer `create_new()` when the destination must not already exist. Exclusive publication is requested through native filesystem operations. Checking `exists()` first and then using `create_or_replace()` is not equivalent: the destination may appear between the check and the copy.
 
 The following program creates a binary file and copies it to a new destination. Run it in an empty working directory controlled by the application. Neither creation permits overwriting an existing file.
 
@@ -90,7 +90,7 @@ The source remains present after copying. Both files contain the same four bytes
 
 ### What is copied
 
-`copy_file()` is a content-copy operation, not a filesystem cloning or backup interface. It does not explicitly copy the source's ownership, permissions, timestamps, ACLs or extended attributes. A new destination receives its attributes according to the native creation rules. Replacing an existing regular file writes to that file rather than explicitly constructing a new filesystem object with the source's metadata.
+`copy_file()` is a content-copy operation, not a filesystem cloning or backup interface. It does not explicitly copy the source's ownership, permissions, timestamps, ACLs or extended attributes. A new destination receives its attributes according to the native creation rules. Replacing an existing regular file publishes a staged object; it does not preserve the original destination object or explicitly copy source metadata.
 
 The POSIX and Windows implementations currently transfer data using a 64 KiB buffer. Each block is written completely before another block is read. The implementation handles partial writes internally and does not need to allocate a buffer large enough to hold the entire source. The buffer size is an implementation detail, not a configurable option or a total memory budget.
 
@@ -104,17 +104,17 @@ A source path and a destination path are not necessarily names for different fil
 
 The source of a copy may be a symbolic link to a regular file. The public contract rejects a symbolic link at the final destination component; the Windows implementation also checks for reparse points there. This is not a guarantee that the entire path is free of links, nor does it establish a filesystem security boundary.
 
-The current providers do not reliably protect the source from a replacement copy onto the same object. This is a known implementation defect, not an intended consequence of the destination policy. Use distinct, application-controlled source and destination objects. Do not rely on lexical comparisons or separate metadata checks as a general remedy. See [Security considerations](/docs/domains/files/security/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/).
+Vix 3.0.1 compares the source and destination filesystem identities before transfer and again before publication. A same-object destination, including a hard-link alias, is rejected with `errors::copy_failed`. For example, if `original.txt` and `alias.txt` are hard links to one inode, `copy_file(original, alias, CopyOptions::replace_existing())` fails and the shared file remains intact. This behavior is covered by a test using disposable files. Separate checks cannot make concurrent namespace changes impossible; restrict operations to application-controlled paths. See [Security considerations](/docs/domains/files/security/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/).
 
 ## Copy failures and cleanup
 
 A successful copy means the transfer reached end-of-file, all read bytes were written, and both explicit closes succeeded. The implementation does not explicitly call `File::flush()` before closing the destination. Success does not imply power-loss durability or a consistent snapshot of a source that was being modified concurrently.
 
-Copying is not atomic. An existing destination opened under a replacement policy can be truncated before the first transfer completes. If a read, write or close fails, the old contents are not restored. The destination may contain partial data or even be empty.
+Vix 3.0.1 writes the copy to a new staging file in the destination directory. A read, write or close failure removes that staging file where possible and leaves a pre-existing destination unchanged. Publication changes the destination name only after transfer and close succeed. This is not a universal atomicity or crash-durability guarantee.
 
-For a newly created destination, the intended behavior after a transfer or close failure is to attempt removal of that destination. If cleanup succeeds, the original error is returned. If cleanup itself reports a failure, the operation returns `errors::cleanup_failed` with the original transfer or close error as its cause. Errors occurring during destination opening are returned directly; the transfer cleanup is not a general rollback for every possible failure.
+If staging cleanup fails, `errors::cleanup_failed` retains the earlier transfer or close error as its cause. The staging path may remain for the application to inspect. Errors before staging begins are returned directly.
 
-The POSIX provider currently has a defect in its classification of newly created destinations under `create_or_replace()`. Consequently, cleanup can remove a pre-existing file. Both providers also depend on path observations that can become outdated when the filesystem is modified concurrently. Do not assume that a failed copy leaves an existing destination intact or that cleanup is always confined to the object created by the operation.
+The operation removes only its own staging path during failure cleanup. Concurrent changes to source or destination names can still race with the operation, so applications handling untrusted paths need an independent containment policy.
 
 A copy can fail with an identity such as `errors::not_found`, `errors::already_exists`, `errors::permission_denied`, `errors::not_a_file`, `errors::no_space` or `errors::cleanup_failed`. These are examples, not an exhaustive list. Inspect the returned identity instead of assuming every failure is `errors::copy_failed`.
 
@@ -176,7 +176,7 @@ The program prints `Ready`. After a successful rename, `result.tmp` is absent an
 
 The source and destination must be on the same filesystem. The POSIX provider translates `EXDEV` to `errors::not_same_filesystem`; the Windows provider maps `ERROR_NOT_SAME_DEVICE` to the same identity. Neither provider requests a copy-based fallback.
 
-An application that needs to move content across filesystems must define a separate workflow. Copying and subsequently removing the source are two distinct operations: if removal fails, both names may remain, and if copying fails, the source must not be removed as if the copy had succeeded. Metadata preservation and durability require their own policies. The known copy defects also apply to any workflow built on `copy_file()`.
+An application that needs to move content across filesystems must define a separate workflow. Copying and subsequently removing the source are two distinct operations: if removal fails, both names may remain, and if copying fails, the source must not be removed as if the copy had succeeded. Metadata preservation and durability require their own policies. The copy operation still does not make the combined copy-and-remove workflow atomic.
 
 ### Renaming and open files
 
@@ -196,11 +196,11 @@ For the behavior of file synchronization, see [Writing files](/docs/domains/file
 
 ## Source code
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares `copy_file()` and `rename_replace()`.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) implements these operations on POSIX.
-- [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implements them on Windows.
+- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) declares `copy_file()` and `rename_replace()`.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) implements these operations on POSIX.
+- [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implements them on Windows.
 
 ## Related documentation
 
 - [Copy options](/docs/reference/files/types/copyoptions/) and [rename options](/docs/reference/files/types/renameoptions/) define the policies.
-- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records the current integrity defects.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records the remaining contract boundaries.

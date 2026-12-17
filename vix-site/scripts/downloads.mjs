@@ -184,7 +184,7 @@ export async function renderDownloads(root) {
       (currentNotes ? `<p class="release-lead">${escape(currentNotes.summary)}</p>` : '') +
       (currentNotes?.changes ? `<p>${escape(currentNotes.changes)}</p>` : '') +
       (currentNotes?.context ? `<p class="release-context">${escape(currentNotes.context)}</p>` : '') +
-      `<p class="release-links">${link(current.url, 'Release notes')}<a href="/docs/installation/">Installation guide</a>` +
+      `<p class="release-links">${link(`/releases/${current.tag}/`, 'Release details')}${link(current.url, 'Official notes')}<a href="/docs/installation/">Installation guide</a>` +
       `<a href="/docs/">Documentation</a><a href="/docs/platforms/">Platform support</a></p></section>`
     : '<section><h2>Latest stable release</h2><p>No current-generation stable distribution is published.</p></section>';
   if (current) {
@@ -219,7 +219,7 @@ export async function renderDownloads(root) {
       `<p class="release-meta">${escape(notes[release.tag]?.type || 'Stable release')} <span aria-hidden="true">·</span> ` +
       `<time datetime="${date(release.published_at)}">${longDate(release.published_at)}</time></p>` +
       (notes[release.tag] ? `<p>${escape(notes[release.tag].summary)}</p>` : '') +
-      `<p class="release-links">${link(release.url, 'Release notes')}${link(`${release.url}#assets`, 'Download files')}</p></article>`
+      `<p class="release-links">${link(`/releases/${release.tag}/`, 'Release details')}${link(release.url, 'Official notes')}${link(`${release.url}#assets`, 'Download files')}</p></article>`
     ).join('')}</div>`;
   } else html += '<p>No earlier Vix 3 stable release is listed.</p>';
   html += '</section>';
@@ -243,7 +243,8 @@ export async function renderDownloads(root) {
     html += '<section><h2>Development builds</h2><p>Published prerelease distributions for the current generation.</p>' +
       releaseList(development) + '</section>';
   }
-  html += '<section class="download-secondary"><h2>Complete release history</h2><p><a href="/downloads/archive/">Browse the release archive</a> for older distributions and their signing information. ' +
+  html += '<section class="download-secondary"><h2>Complete release history</h2><p><a href="/releases/">Read the release history</a> for version-specific information, or ' +
+    '<a href="/downloads/archive/">browse the artifact archive</a> for older distributions and signing information. ' +
     'Vix 2.x uses a different signing contract from Vix 3.x.</p>' +
     '<p><a href="/downloads/index.json">Machine-readable JSON catalog</a></p></section>';
 
@@ -267,5 +268,5 @@ export async function renderDownloads(root) {
   archiveHtml += '<section><h2>Historical prereleases</h2>' + releaseList(historicalPrereleases) + '</section>';
   archiveHtml += '<p>The <a href="/downloads/archive/index.json">archive JSON index</a> preserves published dates, release notes, exact asset names, sizes, and direct URLs from GitHub. ' +
     '<a href="/downloads/">Return to the current release</a>.</p>';
-  return { html, index, archiveHtml, archiveIndex };
+  return { html, index, archiveHtml, archiveIndex, catalog: { releases, trust, notes, verifiedCurrent } };
 }

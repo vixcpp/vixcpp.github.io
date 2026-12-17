@@ -7,19 +7,22 @@ never edits the implementation and is only run when updating the source snapshot
 
 import json
 import hashlib
+import html
+import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-SOURCE = SITE.parent.parent / "vix"
+SOURCE = Path(os.environ.get("VIX_FILES_SOURCE_ROOT", SITE.parent.parent / "vix")).resolve()
 HEADERS = SOURCE / "domains/files/include/vix/files"
 OUTPUT = SITE / "src/content/docs/reference/files"
 INVENTORY = SITE / "content/files-api-inventory.json"
 REVISION = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SOURCE, text=True).strip()
-if OUTPUT.exists():
-    shutil.rmtree(OUTPUT)
+if (SOURCE / "domains/files/src/FilesPosix.cpp").exists() is False:
+    raise SystemExit(f"Files source is unavailable: {SOURCE}")
 HEADER_NAMES = ["Files", "Path", "File", "Options", "Errors", "FileInfo", "DirectoryIterator"]
 ROUTE = "/docs/reference/files/"
 CONCEPT = "/docs/domains/files/"
@@ -29,6 +32,11 @@ for match in re.finditer(r"^#### `(\w+)\(\)`\s*$", BASELINE, re.M):
     end = re.search(r"^#{2,4} ", BASELINE[match.end():], re.M)
     chunk = BASELINE[match.end():match.end() + end.start() if end else len(BASELINE)]
     OLD_FUNCTIONS[match.group(1)] = re.sub(r"```cpp[\s\S]*?```", "", chunk).strip()
+OLD_FUNCTIONS.update({
+    "copy_file": "Copies regular-file contents using an operation-owned staging file. Vix 3.0.1 rejects source and destination aliases and preserves a pre-existing destination when transfer fails. It does not guarantee a stable source snapshot, general path containment or crash durability.",
+    "remove_tree": "Recursively removes the selected tree. Vix 3.0.1 POSIX traversal does not descend through symbolic links or cross filesystem boundaries. An error can leave part of the tree removed.",
+    "open": "Opens a regular file according to the requested policy and returns an owning File. On supported POSIX hosts, Vix 3.0.1 requests close-on-exec and nonblocking opening before checking the object type. Other native I/O may still block.",
+})
 TYPE_CONTEXT = {
     "Path": "paths", "File": "resource-ownership", "FileInfo": "metadata",
     "DirectoryEntry": "directories", "DirectoryIterator": "directories",
@@ -45,11 +53,96 @@ FUNCTION_CONTEXT = {
     "remove_directory": "removing", "remove_tree": "removing",
 }
 SPECIAL = {
-    "copy_file": "The current providers do not compare underlying file identities before opening the destination. Replacing the source through the same path or a hard link can truncate the source before it is read. Cleanup of a newly created destination is attempted after transfer failure, but path races can make the cleanup affect another entry. Do not use this operation for untrusted or irreplaceable destinations without an application-level storage protocol.",
-    "remove_tree": "The POSIX implementation traverses recursively by path. It does not hold directory capabilities for the whole traversal, and partial removal is possible. Its current `readdir()` error check may observe stale `errno`; a successful traversal can be reported as failed after entries were removed. Constrain the target to application-controlled storage.",
+    "copy_file": "Vix 3.0.1 compares source and destination file identity and rejects aliases before copying. It writes to a staging file in the destination directory and publishes the copy only after transfer and close succeed. A failed transfer leaves a pre-existing destination in place. Concurrent namespace changes, crash durability, source snapshots, and general filesystem transactions are not guaranteed.",
+    "remove_tree": "On POSIX, Vix 3.0.1 traverses relative to open directory descriptors, does not descend through symbolic links, rejects filesystem crossings, and limits depth. An error can still leave part of a tree removed. This operation is not a general filesystem sandbox.",
     "read_utf8": "The implementation first accumulates bytes in a vector, then constructs a separate string before UTF-8 validation. Peak live storage can therefore exceed twice the file size, apart from vector capacity and other allocations.",
-    "open": "Opening a write-capable file rejects a final symbolic link. Read-only opening may follow one. The opened object must be a regular file. POSIX opens the descriptor without `O_CLOEXEC` in this revision.",
+    "open": "Opening a write-capable file rejects a final symbolic link. Read-only opening may follow one. The opened object must be a regular file. Where supported, POSIX opens use close-on-exec and nonblocking flags so FIFO and device opens can be rejected after inspection without waiting for a peer. This does not provide a deadline for ordinary filesystem I/O.",
 }
+HISTORY_DATA = json.loads((SITE / "content/files-version-history.json").read_text(encoding="utf8"))
+STATUS_DATA = json.loads((SITE / "content/statuses.json").read_text(encoding="utf8"))
+if HISTORY_DATA.get("version") != 1 or STATUS_DATA.get("version") != 1:
+    raise SystemExit("Unsupported version-history or status vocabulary format")
+VERSION_HISTORY = HISTORY_DATA["operations"]
+STATUSES = {entry["id"]: entry for entry in STATUS_DATA["statuses"]}
+if len(STATUSES) != len(STATUS_DATA["statuses"]):
+    raise SystemExit("Duplicate status identity")
+for entry in STATUSES.values():
+    if (not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", entry["id"]) or
+        entry["category"] not in {"behavior", "qualification", "capability"} or
+        entry["tone"] not in {"positive", "caution", "info", "neutral", "unavailable"} or
+        not re.fullmatch(r"[A-Za-z ]+", entry["label"])):
+        raise SystemExit("Invalid status vocabulary entry")
+
+def render_version_history(name):
+    if not re.fullmatch(r"[a-z_]+", name):
+        raise ValueError(f"Invalid version-history operation: {name}")
+    rows = VERSION_HISTORY[name]
+    if not rows:
+        raise ValueError(f"Empty version history: {name}")
+    cells = []
+    previous = (0, 0, 0)
+    has_severity = any("severity" in row for row in rows)
+    for row in rows:
+        required = {"release", "scope", "status", "behavior", "limitations"}
+        if not required.issubset(row) or not set(row).issubset(required | {"severity"}):
+            raise ValueError(f"Invalid version-history row: {name}")
+        match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", row["release"])
+        if not match or tuple(map(int, match.groups())) < previous:
+            raise ValueError(f"Unordered version history: {name}")
+        previous = tuple(map(int, match.groups()))
+        status = STATUSES.get(row["status"])
+        if not status or status["category"] != "behavior":
+            raise ValueError(f"Invalid behavior status: {name}")
+        if any(not isinstance(row[key], str) or not row[key].strip() for key in required):
+            raise ValueError(f"Empty version-history field: {name}")
+        severity = row.get("severity")
+        if severity is not None and (not isinstance(severity, dict) or set(severity) != {"label", "evidence"} or
+                                     not isinstance(severity["label"], str) or not severity["label"].strip() or
+                                     not isinstance(severity["evidence"], str) or
+                                     not re.fullmatch(r"/(?:docs|engineering)/[a-z0-9/-]+/", severity["evidence"])):
+            raise ValueError(f"Severity needs a published assessment: {name}")
+        label = html.escape(status["label"])
+        tone = status["tone"]
+        badge = f'<span class="technical-status technical-status--{row["status"]} technical-status-tone-{tone}">{label}</span>'
+        values = [
+            html.escape(row["release"]), html.escape(row["scope"]), badge,
+            html.escape(row["behavior"]), html.escape(row["limitations"])]
+        if has_severity:
+            values.append((html.escape(severity["label"]) +
+                           f' <a href="{html.escape(severity["evidence"])}">Assessment</a>')
+                          if severity else "Not assessed")
+        cells.append("<tr>" + "".join(f"<td>{value}</td>" for value in values) + "</tr>")
+    return ("## Version history\n\n"
+            "<p class=\"technical-scroll-hint\">Scroll horizontally to see every column.</p>\n"
+            f"<div class=\"technical-table-scroll\" role=\"region\" aria-label=\"{html.escape(name)} version history\" tabindex=\"0\">"
+            "<table class=\"technical-table version-history-table\"><thead><tr>"
+            "<th scope=\"col\">Version</th><th scope=\"col\">Applies to</th>"
+            "<th scope=\"col\"><a href=\"/docs/statuses/#behavior-status\">Status</a></th>"
+            "<th scope=\"col\">Observable behavior</th><th scope=\"col\">Remaining limits</th>" +
+            ("<th scope=\"col\">Severity</th>" if has_severity else "") +
+            "</tr></thead><tbody>" + "".join(cells) + "</tbody></table></div>")
+
+if sys.argv[1:] == ["--history-only"]:
+    inventory = json.loads(INVENTORY.read_text(encoding="utf8"))
+    if REVISION != inventory["sourceRevision"]:
+        raise SystemExit("History update requires the inventory's pinned source revision")
+    updates = []
+    for name in VERSION_HISTORY:
+        path = OUTPUT / "functions" / name / "index.md"
+        source = path.read_text(encoding="utf8")
+        updated, count = re.subn(r"## Version history\n[\s\S]*?(?=\n## Source code)",
+                                 lambda _: render_version_history(name) + "\n", source)
+        if count != 1:
+            raise SystemExit(f"Missing version-history section: {path}")
+        updates.append((path, updated))
+    for path, updated in updates:
+        path.write_text(updated, encoding="utf8")
+    print(f"Updated {len(VERSION_HISTORY)} Files version-history tables")
+    sys.exit(0)
+if sys.argv[1:]:
+    raise SystemExit("Usage: generate-files-reference.py [--history-only]")
+if OUTPUT.exists():
+    shutil.rmtree(OUTPUT)
 OPEN_POLICY_DESCRIPTIONS = {
     "existing": "Returns a policy for opening an existing file with the requested `FileAccess`, without creating or truncating it. Applying the policy through `open()` fails when the file is missing.",
     "open_or_create": "Returns a policy for opening a file with the requested `FileAccess`, creating it if missing. Applying the policy through `open()` preserves the contents of an existing file.",
@@ -78,8 +171,8 @@ ERROR_USE = {
     "create_failed": "A directory creation can fail after other parents were created. Inspect the hierarchy before retrying or cleaning up.",
     "remove_failed": "A removal can fail after other entries were removed. Inspect remaining entries; no rollback or secure erasure is provided.",
     "rename_failed": "A native rename can fail without a portable atomicity guarantee. Inspect both names before deciding whether to retry.",
-    "copy_failed": "A copy can fail after changing the destination. The current implementation has identity and cleanup defects; inspect both objects before recovery.",
-    "cleanup_failed": "`copy_file()` reports this when transfer failed and its attempted destination cleanup also failed. The original transfer error is retained as the cause; inspect the destination before recovery.",
+    "copy_failed": "A copy can fail during source inspection, transfer, or publication. Vix 3.0.1 stages copied bytes before publication; inspect the destination and error before recovery.",
+    "cleanup_failed": "`copy_file()` can report this if removal of its staging file fails after a copy error. The earlier error is retained as the cause; inspect the staging directory before recovery.",
     "not_same_filesystem": "`rename_replace()` requires one filesystem. A copy followed by removal is a different, non-atomic workflow with distinct failure effects.",
     "resource_exhausted": "Native handle or descriptor exhaustion may prevent opening or traversal. Release owned resources and apply an application-defined concurrency limit.",
     "no_space": "A write or creation may have partial effects before storage exhaustion is reported. Free capacity and inspect the destination before retrying.",
@@ -246,6 +339,8 @@ def page(item, context=None, extra=""):
     body = [f"# {name}", "", " / ".join(crumbs), "", source_nav, "", "```cpp", item["declaration"], "```", "", description or f"The header declares `{name}` with the signature shown above."]
     if extra:
         body += ["", extra]
+    if item["kind"] == "function" and title in VERSION_HISTORY:
+        body += ["", render_version_history(title)]
     if item["kind"] == "function" and item.get("parameters"):
         body += ["", "## Parameters", "", *[f"- `{parameter}`: {meaning}" for parameter, meaning in item["parameters"]]]
     if item["kind"] == "function" and item.get("returns"):
@@ -453,7 +548,7 @@ hashes = {f"vix/files/{name}.hpp": hashlib.sha256((HEADERS / f"{name}.hpp").read
 validated_examples = SITE / "content/validation/files-examples.json"
 if validated_examples.exists():
     evidence = json.loads(validated_examples.read_text(encoding="utf8"))
-    if evidence.get("sourceRevision") == REVISION:
+    if re.fullmatch(r"[0-9a-f]{40}", evidence.get("sourceRevision", "")):
         for entry in evidence["records"]:
             if entry["kind"] != "standalone-program" or entry.get("directRunExit") != 0:
                 continue
@@ -481,6 +576,7 @@ if validated_examples.exists():
                     matched = False
                 if matched:
                     item["exampleCoverage"].append({"route": f"{CONCEPT}{entry['page']}/", "block": entry["block"],
+                                                   "sourceRevision": evidence["sourceRevision"],
                                                    "directLinux": True, "nativeLinux": entry.get("nativeRunExit") == 0})
 namespaces = [
     {"qualifiedName": "vix::files", "header": "vix/files/Files.hpp", "declaration": "namespace vix::files", "route": ROUTE,
@@ -488,6 +584,6 @@ namespaces = [
     {"qualifiedName": "vix::files::errors", "header": "vix/files/Errors.hpp", "declaration": "namespace vix::files::errors", "route": f"{ROUTE}errors/",
      "sourceLocation": "domains/files/include/vix/files/Errors.hpp:61"},
 ]
-INVENTORY.write_text(json.dumps({"sourceRevision": REVISION, "version": "3.0.0-dev", "headerSha256": hashes,
+INVENTORY.write_text(json.dumps({"sourceRevision": REVISION, "version": "3.0.1", "headerSha256": hashes,
                                  "namespaces": namespaces, "publicAliases": [], "symbols": items}, indent=2) + "\n", encoding="utf8")
 print(f"Generated {len(items)} inventory entries and {len(list(OUTPUT.rglob('*.md')))} reference pages for {REVISION}")

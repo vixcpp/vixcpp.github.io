@@ -233,7 +233,7 @@ The word *atomic* needs a specific scope. An exclusive creation decision, an ind
 | --- | --- |
 | Exclusive creation | Native create-if-absent decision; subsequent writes are separate. |
 | `write_all()` / `write_utf8()` | Transfers the requested bytes on success; readers may observe intermediate states. |
-| `copy_file()` | Transfers content; does not capture an immutable source or publish an atomic replacement. |
+| `copy_file()` | Stages content before publication, but does not capture an immutable source or guarantee crash-durable replacement. |
 | `rename_replace()` | Requests a native same-filesystem rename; no universal cross-platform atomic replacement guarantee. |
 | `remove_tree()` | Multiple destructive operations; may leave partial changes on failure. |
 | `flush()` | Requests native synchronization of a writable file, not isolation from other writers or a complete commit protocol. |
@@ -244,7 +244,7 @@ A sequence of successful Files calls is not a transaction. Applications with cra
 
 ## Known implementation restrictions
 
-The current copy and recursive removal implementations have known correctness defects. In particular, replacement copies can damage the source when the paths identify the same object, and failure cleanup can incorrectly remove an existing destination on POSIX. Recursive removal does not reliably satisfy its symbolic-link contract. The destructive operations also lack a general guarantee of safety against concurrent changes to paths.
+Vix 3.0.1 corrects the documented same-object copy, failed-copy cleanup and POSIX recursive-traversal defects. These operations still lack a general guarantee against concurrent namespace changes or crash recovery.
 
 Do not rely on these operations for critical data or security-sensitive directory trees until the relevant defects have been corrected and validated. Application-level serialization may reduce some races among cooperating participants, but it does not correct the underlying implementation defects or protect against independent actors.
 
@@ -252,9 +252,9 @@ See [Copying and renaming](/docs/domains/files/copying-and-renaming/), [Removing
 
 ## Source code
 
-- [File.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/File.hpp) declares the owning file handle and its mutable operations.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) implements native operations on POSIX.
-- [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implements native operations on Windows.
+- [File.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/File.hpp) declares the owning file handle and its mutable operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) implements native operations on POSIX.
+- [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implements native operations on Windows.
 
 ## Related documentation
 

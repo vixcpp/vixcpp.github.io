@@ -13,7 +13,7 @@ The three functions are declared in `<vix/files/Files.hpp>` in the `vix::files` 
 
 None of these operations provides an undo mechanism. Removed entries are not moved to a recycle bin or trash directory. A failure during recursive removal can leave only part of the original tree in place.
 
-> **Known defects:** The current POSIX implementation of `remove_tree()` can report an error after successful directory enumeration and does not reliably enforce its symbolic-link contract. Recursive removal should not be used for data-critical or security-sensitive workflows until these defects are corrected. The path-based removal functions are not filesystem isolation mechanisms.
+> **Vix 3.0.1:** POSIX recursive traversal uses directory-relative operations, does not descend through symbolic links and rejects filesystem crossings. Removal can still be partial on failure. The path-based API is not a general filesystem sandbox.
 
 ## Removing a file
 
@@ -23,7 +23,7 @@ A directory is rejected rather than recursively removed. A final symbolic link i
 
 The operation returns `Result<void>`. An absent file is an operational error, not a successful removal. If absence is acceptable to the application, handle the `errors::not_found` identity explicitly. Do not treat all errors as equivalent to absence: a permission failure or an I/O failure may mean that the entry still exists.
 
-On POSIX, removal uses `unlink()` after inspecting the entry with `lstat()`. On Windows, it uses `std::filesystem::symlink_status()` and `std::filesystem::remove()`. The Windows implementation has not been validated on a native Windows host during this audit.
+On POSIX, removal uses `unlink()` after inspecting the entry with `lstat()`. On Windows, it uses `std::filesystem::symlink_status()` and `std::filesystem::remove()`. Windows behavior depends on the native filesystem and sharing rules.
 
 ## Removing an empty directory
 
@@ -98,7 +98,7 @@ The selected policy is available through `missing_path_policy()`, which returns 
 
 The POSIX provider traverses directories recursively and removes their contents before removing the directory itself. The Windows provider delegates ordinary tree removal to `std::filesystem::remove_all()` after inspecting the root. It also has a separate branch for a final symbolic link or reparse point.
 
-The public contract requires that a final symbolic link be removed without traversing its target. The current POSIX implementation fails to enforce this property in all cases. The Windows handling of reparse points within a tree has not been validated natively. Do not rely on recursive removal to confine filesystem access to a designated directory.
+The public contract requires that a final symbolic link be removed without traversing its target. The Vix 3.0.1 POSIX provider uses `openat()` and `unlinkat()` relative to open directory descriptors, removes link entries without descending through them, and rejects filesystem crossings. Windows handles a final reparse point separately; nested Windows reparse behavior and concurrent changes require platform-specific review. This is not a general path-containment boundary.
 
 ### An absent root
 
@@ -135,7 +135,7 @@ $ vix main.cpp
 No removal required
 ```
 
-This example does not establish that recursive removal of an existing tree is correct. The known defects described on this page still apply.
+This example establishes only the missing-root policy. Use the stated traversal and partial-removal limits when removing an existing tree.
 
 ## Failure and partial removal
 
@@ -143,7 +143,7 @@ A recursive removal is a sequence of filesystem changes, not a single transactio
 
 Typical failures include missing paths, insufficient permissions, read-only filesystems, non-empty directories, exhaustion of native resources and I/O errors. Use the identities from `<vix/files/Errors.hpp>` when distinguishing cases matters. The precise identity depends on the provider and the native error. For example, on POSIX, a non-empty directory reported by `rmdir()` as `ENOTEMPTY` falls back to `errors::remove_failed`; there is no dedicated directory-not-empty identity in the current Files error vocabulary.
 
-The current POSIX recursive implementation also has a defect in its handling of native directory-enumeration errors: a stale error state can be interpreted as an enumeration failure. Consequently, an error from `remove_tree()` does not establish that the directory contents remain intact, or even that a particular native operation actually failed. This is an implementation defect, not an intended failure policy.
+Vix 3.0.1 clears the native error state before each POSIX enumeration step. A real traversal or removal failure is returned, but previously removed entries are not restored. Inspect the remaining tree before deciding whether to retry.
 
 If recovery is required, inspect the remaining workspace independently after an error and use an application-defined recovery policy. Do not repeat a destructive operation automatically on a path whose identity or contents may have changed. See [Error handling](/docs/domains/files/error-handling/) for the distinction between an operational failure and a contract violation.
 
@@ -159,22 +159,22 @@ An existing `File` retains its own ownership and closure obligations. Calling a 
 
 Removal is synchronous. It may block while the operating system resolves paths, enumerates directories or updates filesystem metadata. No cancellation, deadline, progress callback or maximum number of removed entries is provided by the API.
 
-On POSIX, recursive removal keeps native directory streams open along the active traversal and uses recursive calls and temporary path storage. The implementation exposes no depth or resource limit; deep trees can exhaust descriptors, memory or stack space. The corresponding resource behavior of the Windows standard library implementation is platform-dependent. Neither provider guarantees bounded execution time or constant total memory consumption for arbitrary trees.
+On POSIX, recursive removal keeps native directory streams open along the active traversal and uses recursive calls and temporary path storage. The POSIX implementation rejects traversal beyond its internal depth limit of 256; descriptors, memory and execution time still require application-level budgeting. The corresponding resource behavior of the Windows standard library implementation is platform-dependent. Neither provider guarantees bounded execution time or constant total memory consumption for arbitrary trees.
 
 ## Safety boundaries
 
 A path is a name, not an authorization to remove a resource. Neither lexical normalization nor a preceding `info()` or `exists()` call establishes that the object will still be the same when removal occurs. Intermediate links, platform-specific path resolution and changes made by other processes must be accounted for separately. Do not pass untrusted paths directly to destructive operations or use these operations as a sandbox boundary.
 
-Files provides no secure erasure, recycle-bin integration, rollback, mount-boundary policy or crash-recovery mechanism. A successful removal indicates completion of the requested native operation under its contract; it does not guarantee physical erasure of the data, removal of every other reference or persistence of the metadata change after power loss.
+Files provides no secure erasure, recycle-bin integration, rollback or crash-recovery mechanism. Vix 3.0.1 enforces a mount-boundary check on POSIX recursive traversal, but the public API does not expose a configurable filesystem policy. A successful removal indicates completion of the requested native operation under its contract; it does not guarantee physical erasure of the data, removal of every other reference or persistence of the metadata change after power loss.
 
 For applications that manage important data, prefer the narrowest applicable removal operation, restrict authority at the operating-system level and maintain an independent recovery policy. See [Security considerations](/docs/domains/files/security/), [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/).
 
 ## Source code
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares the three removal operations.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement their native behavior.
+- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) declares the three removal operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement their native behavior.
 
 ## Related documentation
 
 - [RemoveTreeOptions](/docs/reference/files/types/removetreeoptions/) defines the missing-root policy.
-- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records the recursive-removal defects.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records the remaining limits.

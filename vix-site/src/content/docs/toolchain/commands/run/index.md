@@ -19,6 +19,15 @@ The commands below were executed on Linux x86-64 with installed `vix 3.0.0-dev.1
 
 Native `vix.toml` projects use the Vix build engine on the qualified Linux x86-64 path tested here. A C++ compiler, linker, compatible SDK, and system libraries remain necessary. External CMake projects are a separate integration path.
 
+<!-- version-history:managed-runtime:start -->
+## Version history
+
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="managed-runtime version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>Linux native project and standalone C++ builds using SDK-managed OpenSSL</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>A build could omit .vix-runtime when SDK filenames differed from ELF SONAMEs. The executable could fail to load or use an available system library instead.</td><td>The issue required a managed dynamic dependency; it did not affect every build or static library.</td></tr><tr><td>3.0.1</td><td>Linux ELF native and standalone runtime publication</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>The Toolchain reads the verified SDK library SONAME, publishes the matching bytes under that runtime name, and checks SHA-256 identities and runtime receipts, including on cached builds.</td><td>The bundle must travel with the executable when relocated. The correction does not qualify arbitrary system libraries or change non-Linux runtime rules.</td></tr></tbody></table></div>
+
+The Vix 3.0.1 entry was checked against the [published implementation](https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/project/native/SdkUsage.cpp). Other source links and execution records on this page retain their stated revisions.
+<!-- version-history:managed-runtime:end -->
+
 ## Command help
 
 `vix help run` and `vix run --help` returned identical text. This is the installed CLI's complete help:
@@ -745,6 +754,8 @@ The public normalizer rejects historical or internal parser flags absent from he
 <a id="source-at-the-documented-revision"></a>
 
 ## Source code
+
+The links below identify the earlier command-guide source snapshot. The version history above links to the published Vix 3.0.1 managed-runtime implementation.
 
 - [RunCommand.cpp: Public normalization, dispatch, and help](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/RunCommand.cpp)
 - [RunFlow.cpp: Option parsing and exit presentation](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/commands/run/RunFlow.cpp)

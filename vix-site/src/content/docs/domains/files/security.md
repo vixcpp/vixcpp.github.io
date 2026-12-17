@@ -102,7 +102,7 @@ The public Files interface distinguishes operations that follow symbolic links f
 | `iterate()` | Requires a directory rather than a final symbolic link. |
 | `copy_file()` | May follow a source link; rejects a final destination link. |
 | `remove_file()` | Removes a final link as an entry rather than removing its target. |
-| `remove_tree()` | Intended not to traverse the target of a final link; current implementation has known defects. |
+| `remove_tree()` | POSIX traversal does not descend through links and rejects filesystem crossings; this is not a general sandbox. |
 
 The POSIX provider uses a native no-follow opening flag for write-capable opens. The Windows provider uses native reparse-point handling and checks the opened resource. These mechanisms do not establish that all components of a path remain within an authorized directory. Windows reparse points also encompass more than symbolic links, and their behavior must not be inferred from POSIX rules alone.
 
@@ -116,13 +116,7 @@ Prefer the narrowest destination policy that satisfies the application. `OpenOpt
 
 A replacement policy permits modification of an existing destination. A subsequent write failure may leave incomplete contents. Files does not provide a transaction or automatically restore previous data. An error is not evidence that a destructive operation had no effect.
 
-The audited implementation contains known integrity defects in `copy_file()` and `remove_tree()`:
-
-- A copy using a replacement policy can destroy the contents when source and destination refer to the same underlying file, including aliases.
-- POSIX copy cleanup may incorrectly remove a pre-existing destination after a transfer failure.
-- POSIX recursive removal does not reliably enforce its symbolic-link contract and may report failure after partial removal.
-
-These defects must be corrected before relying on the affected operations in data-critical or security-sensitive workflows. Do not treat application-side lexical checks as a correction for defects in the underlying operations. See [Copying and renaming](/docs/domains/files/copying-and-renaming/) and [Removing files and directories](/docs/domains/files/removing/) for the operation contracts and restrictions.
+Vix 3.0.1 corrects the documented same-object copy, destination cleanup and POSIX recursive-traversal defects. These operations are still path-based and do not provide a general containment boundary against concurrent changes. Use application-controlled directories and an independent recovery policy where needed. See [Copying and renaming](/docs/domains/files/copying-and-renaming/) and [Removing files and directories](/docs/domains/files/removing/) for the operation contracts and restrictions.
 
 Removal does not provide secure erasure. Storage devices, filesystem snapshots, backups and other references to an object may retain its contents after a directory entry has been removed.
 
@@ -134,7 +128,7 @@ A read limit constrains the accepted content, not total allocation, native I/O v
 
 For large files, incremental reading lets the application control its buffer size. The application must still establish any total input limit, concurrency limit or processing budget it requires. UTF-8 validation is not validation of a document format. A valid UTF-8 file may contain data that is invalid or inappropriate for the parser or application consuming it.
 
-Files operations are synchronous and do not expose cancellation or deadlines. In the POSIX provider, validation that an opened resource is a regular file occurs after the native open call. An attempt to open certain special resources may block before that validation completes. Do not assume that the regular-file contract establishes a bounded opening time. For workloads that require hard resource or execution limits, use an appropriate external enforcement mechanism.
+Files operations are synchronous and do not expose cancellation or deadlines. The POSIX provider requests nonblocking opening where supported, then rejects non-regular resources. Other filesystem operations can still block. Do not assume that the regular-file contract establishes a bounded opening time. For workloads that require hard resource or execution limits, use an appropriate external enforcement mechanism.
 
 Directory traversal also consumes resources. An application walking a hierarchy must set its own work and depth limits where necessary. The current recursive removal API does not expose such limits.
 
@@ -142,9 +136,9 @@ Directory traversal also consumes resources. An application walking a hierarchy 
 
 `File` and `DirectoryIterator` manage native resource lifetime through RAII. They do not make the underlying objects exclusive to the application, and they do not themselves establish isolation between processes.
 
-The audited POSIX provider does not set close-on-exec on ordinary file descriptors at creation. Consequently, descriptor inheritance across process execution is a concern in applications that launch child processes. The internal Process bridge uses a close-on-exec duplication mechanism, but this does not change the flags of the original descriptor. The Windows provider requests non-inheritable handles and CRT descriptors for ordinary file opening.
+Vix 3.0.1 requests close-on-exec on ordinary POSIX file descriptors where supported. Applications launching child processes must still account for other inherited resources and native process rules. The Windows provider requests non-inheritable handles and CRT descriptors for ordinary file opening.
 
-Do not assume that resources opened by Files are automatically excluded from every child process on every platform. Review the process-launch policy and restrict the authority and inherited resources of child processes. The POSIX descriptor-inheritance defect needs correction and integration validation with the [Process domain](/docs/domains/process/). No general cross-domain inheritance guarantee is established here.
+Do not assume that resources opened by Files are automatically excluded from every child process on every platform. Review the process-launch policy and restrict the authority and inherited resources of child processes. No general cross-domain inheritance guarantee is established here. See the [Process domain](/docs/domains/process/).
 
 ## Diagnostics
 
@@ -164,10 +158,10 @@ The security observations on this page are based on the audited Files and Standa
 
 ## Source code
 
-- [Path.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Path.hpp) declares lexical path operations.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement opening and destructive operations.
+- [Path.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Path.hpp) declares lexical path operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement opening and destructive operations.
 
 ## Related documentation
 
 - [Process domain](/docs/domains/process/) covers child process resource ownership.
-- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records known integrity and containment defects.
+- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records remaining integrity and containment limits.

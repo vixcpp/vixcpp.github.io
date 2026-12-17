@@ -21,9 +21,9 @@ Replacement does not imply atomic file updates.
 
 ## Values
 
-- <a id="create_new"></a>`DestinationPolicy::create_new`: Require the destination not to exist. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L82)
-- <a id="replace_existing"></a>`DestinationPolicy::replace_existing`: Require and replace an existing destination. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L83)
-- <a id="create_or_replace"></a>`DestinationPolicy::create_or_replace`: Create if missing or replace if present. [Source](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L84)
+- <a id="create_new"></a>`DestinationPolicy::create_new`: Require the destination not to exist. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L82)
+- <a id="replace_existing"></a>`DestinationPolicy::replace_existing`: Require and replace an existing destination. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L83)
+- <a id="create_or_replace"></a>`DestinationPolicy::create_or_replace`: Create if missing or replace if present. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L84)
 
 ## Example
 
@@ -42,7 +42,7 @@ if (options.destination_policy() == vix::files::DestinationPolicy::create_new)
 
 ## Source code
 
-- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp#L80)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L80)
 
 ## Related documentation
 

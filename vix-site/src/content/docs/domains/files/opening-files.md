@@ -197,11 +197,11 @@ The POSIX provider uses native access and creation flags, including exclusive cr
 
 The Windows provider uses `CreateFileW()` and converts the resulting handle to a binary-mode CRT descriptor. It requests sharing for reading, writing and deletion. Files does not expose an exclusive-sharing policy or an interface for configuring Windows security descriptors.
 
-Files is intended to open regular files. On both providers, native opening precedes the final type check. In particular, the POSIX provider may block when attempting to open certain special files before it can determine that they are unsupported. There is no public timeout or cancellation parameter for `open()`.
+Files is intended to open regular files. On both providers, native opening precedes the final type check. Where available, the POSIX provider uses `O_NONBLOCK` before checking that the opened object is a regular file. It rejects FIFOs and devices after that check without waiting for a peer. There is no public timeout or cancellation parameter for `open()`.
 
 Write-capable opening is intended to reject a final symbolic link; read-only opening may follow links. This is not a general path containment guarantee. Intermediate components, platform-specific link behavior and concurrent changes to the filesystem remain relevant. In the Windows implementation, the final reparse-point and regular-file checks occur after the native opening call. The effects of destructive dispositions in these cases have not been fully validated on Windows. See [Security considerations](/docs/domains/files/security/).
 
-The POSIX provider currently does not set close-on-exec on the original file descriptor. Programs launching child processes should account for the possibility of unintended descriptor inheritance. See [Resource ownership](/docs/domains/files/resource-ownership/) for the lifetime and inheritance limitations.
+Where `O_CLOEXEC` is available, Vix 3.0.1 sets close-on-exec at POSIX file opening. Programs launching child processes should still define their process-inheritance policy across platforms. See [Resource ownership](/docs/domains/files/resource-ownership/) for the lifetime and inheritance limitations.
 
 ## Opening failures
 
@@ -217,9 +217,9 @@ See also [Reading files](/docs/domains/files/reading-files/), [Streaming I/O](/d
 
 ## Source code
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares `open()`.
-- [Options.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Options.hpp) defines access and disposition policies.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native opening.
+- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) declares `open()`.
+- [Options.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp) defines access and disposition policies.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement native opening.
 
 ## Related documentation
 

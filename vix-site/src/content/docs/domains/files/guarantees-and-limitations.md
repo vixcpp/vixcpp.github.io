@@ -2,7 +2,7 @@
 
 Files provides synchronous access to the native filesystem. Its contracts describe how resources are acquired and released, what an operation returns on success, and how operational failures are reported. They do not imply that the filesystem is exclusively controlled by the caller or that a failed operation leaves it unchanged.
 
-This page describes the public contracts and the limitations of the audited implementation. Where the implementation does not meet a contract, the discrepancy is identified under [Known defects](#known-defects). These defects must not be interpreted as supported behavior.
+This page describes the Vix 3.0.1 Files contracts and their limits. The corrected 3.0.0 behaviors are recorded in [Version history](#version-history). Neither release provides general filesystem transactions or crash recovery.
 
 ## Paths and filesystem identity
 
@@ -51,12 +51,12 @@ The destination policies express the caller's intent. They are not transaction o
 | `write_all()`, `write_utf8()` | All supplied bytes are written and close succeeds | A destination may be empty, partially written or newly created. Invalid UTF-8 is rejected before opening. |
 | `create_directory()` | Creates the requested directory | Reports a native creation failure; it does not reserve the path. |
 | `create_directories()` | The requested hierarchy exists | Some missing parents may already have been created. |
-| `copy_file()` | Transfers the source contents | An existing destination may contain partial data. Cleanup of a new destination is attempted, subject to the known defects below. |
+| `copy_file()` | Transfers source contents through an operation-owned staging file, then publishes the result | A failed transfer preserves a pre-existing destination, but concurrent namespace changes and crash durability are not covered. |
 | `rename_replace()` | Completes a native rename with replacement requested | Reports a native failure; no portable transactional recovery protocol is provided. |
 | `remove_file()`, `remove_directory()` | Removes the requested entry or empty directory | Reports removal failure; no rollback or guarantee of continued existence is provided. |
 | `remove_tree()` | Removes the requested tree, subject to the missing-root policy | Some entries may have been removed before an error is returned. |
 
-For copying, the intended cleanup contract is that a newly created destination is removed on failure when possible. If cleanup fails, `errors::cleanup_failed` preserves the original failure as its cause. The audited POSIX implementation does not reliably distinguish newly created destinations from preexisting ones; do not rely on this cleanup contract for critical data until that defect is corrected.
+On a failed copy, the provider removes only its own staging path where possible. If cleanup fails, `errors::cleanup_failed` preserves the earlier failure as its cause. A publication failure or concurrent path change still requires inspection before retrying.
 
 A failed operation is not necessarily safe to repeat. A second creation attempt may encounter a file left by the first attempt, and repeating a destructive operation can modify an object that was not present during the first attempt. Recovery depends on the application's policy and the state of the filesystem at that time.
 
@@ -98,35 +98,17 @@ The public contracts define how final symbolic links are intended to be handled 
 
 Applications requiring isolation must establish it outside Files using appropriate native or host controls. On WASI Preview 2, access depends on the capabilities supplied by the host. See [Security considerations](/docs/domains/files/security/).
 
-## Known defects
+## Version history
 
-The following issues remain in the source snapshot used for this documentation. They are distinct from intentional limitations such as synchronous I/O or the absence of transactions. The passing functional tests do not establish that these issues have been resolved.
+### Vix 3.0.0
 
-### Data integrity and destructive operations
+The initial release had confirmed defects in replacement copies, POSIX recursive traversal and POSIX file opening. A same-object copy could truncate source data, and a failed copy could remove an existing destination. Recursive deletion could cross a symbolic-link boundary or report a false enumeration failure. Ordinary POSIX file descriptors could remain inheritable, while special-file opens could block before validation. See the [Vix 3.0.0 release record](/releases/v3.0.0/) and the corrected behavior in [Vix 3.0.1](/releases/v3.0.1/).
 
-| Affected operation | Known problem | Evidence |
-| --- | --- | --- |
-| `copy_file()` | A source and destination referring to the same underlying file can lead to data loss while the operation reports success. | Reproduced through the public API on Linux; the Windows implementation also needs correction and validation. |
-| `copy_file()` | POSIX cleanup can incorrectly remove a preexisting destination after a transfer failure. | Reproduced on Linux. |
-| `remove_tree()` | The POSIX implementation does not reliably enforce the symbolic-link traversal contract and can remove unintended contents. | Reproduced on Linux. |
-| `remove_tree()` | A previous native error can be mistaken for a failure of directory enumeration, resulting in an incorrect failure and possibly incomplete removal. | Reproduced on Linux. |
-| Destructive path-based operations | Separate inspection and mutation steps do not provide a reliable identity or containment guarantee under concurrent namespace changes. | Source inspection; not exhaustively tested. |
+### Vix 3.0.1
 
-Do not use the affected copy and recursive-removal operations for data-critical or security-sensitive workflows until the integrity defects are corrected and the relevant contracts have been validated. A successful `Result` alone is not evidence that these outstanding defects did not affect an operation. Avoid relying on path equality or a preliminary existence check as a substitute for a native identity guarantee.
+The Files provider checks copy identities and stages replacement data. POSIX recursive deletion uses descriptor-relative traversal, rejects link descent and filesystem crossings, and clears enumeration error state. Supported POSIX file opens request close-on-exec and nonblocking behavior before regular-file validation. See the individual [`copy_file()`](/docs/reference/files/functions/copy_file/), [`remove_tree()`](/docs/reference/files/functions/remove_tree/) and [`open()`](/docs/reference/files/functions/open/) references.
 
-### Native behavior and resource handling
-
-| Area | Known issue | Evidence |
-| --- | --- | --- |
-| POSIX file opening | Ordinary descriptors are not opened with close-on-exec protection. | Source inspection and Linux descriptor check. |
-| POSIX file opening | Some special resources can block during native opening before regular-file validation completes. | Reproduced on Linux. |
-| POSIX metadata | Modification-time conversion has an arithmetic edge case near the limits of signed 64-bit nanoseconds. | Source inspection; extreme values not validated. |
-| Windows metadata | Filesystem-clock conversion is approximate and extreme values require further validation. | Source inspection. |
-| Windows directory iteration | Explicit close does not expose an equivalent native close error to the POSIX provider. | Source inspection. |
-| Windows file opening | The type checks for some resources occur after native opening; side effects require further validation. | Source inspection. |
-| Allocation handling | The implementation does not apply allocation protection uniformly to every potentially allocating path. | Source inspection. |
-
-There are also lexical edge cases in `Path`, including normalization of an empty representation to `.` and the POSIX extension result for `..`. These are current implementation details rather than portable conventions to build new application policies around. See [Paths](/docs/domains/files/paths/).
+These corrections do not establish a general filesystem sandbox, transaction, crash-durability guarantee or protection against every concurrent namespace change. Windows reparse behavior, platform-specific error translation and extreme metadata values require their own qualification.
 
 ## Functionality outside the current interface
 
@@ -157,14 +139,14 @@ See [Platform support](/docs/domains/files/platform-support/) for the configured
 
 ## Validation scope
 
-For source commit `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`, the POSIX library compiled and ordinary Files operations ran on Linux x86-64. The installed native CLI reports a different development revision. Native Windows, macOS, Android and WASI execution, crash durability and exhaustive concurrent behavior remain unverified. The known defects above remain relevant despite successful ordinary operations.
+The current reference inventory is pinned to Vix 3.0.1 source commit `bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`. The historical Files documentation examples were executed against an earlier source revision; those results are not attributed to the 3.0.1 source. The 3.0.1 release qualification covers the official host distributions, while physical-device Android execution, crash durability and exhaustive concurrent behavior are not established here.
 
-The public headers are the source of the API contracts; the known-defect notes describe where the current implementation falls short. For signatures and type definitions, see the [API reference](/docs/domains/files/api-reference/).
+The public headers are the source of the API contracts; the version-history notes distinguish corrected defects from remaining limits. For signatures and type definitions, see the [API reference](/docs/domains/files/api-reference/).
 
 ## Source code
 
-- [Public Files headers](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files) declare the interfaces and policies.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement the native providers whose limitations are described here.
+- [Public Files headers](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files) declare the interfaces and policies.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement the native providers whose limitations are described here.
 
 ## Related documentation
 

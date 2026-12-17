@@ -2,7 +2,7 @@
 
 The Files domain provides synchronous operations for working with files and directories. It covers path manipulation, binary and UTF-8 I/O, file positioning, metadata inspection, directory creation and traversal, copying, renaming, and removal.
 
-This chapter documents the `3.0.0-dev` source at commit [`1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files). The website's release inventory describes Vix 3.0.0 from an earlier source commit. Check the installed SDK revision when using these declarations with a release archive.
+This chapter documents the `3.0.0-dev` source at commit [`bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files). The website's release inventory describes Vix 3.0.0 from an earlier source commit. Check the installed SDK revision when using these declarations with a release archive.
 
 The public interface is available in the `vix::files` namespace through `<vix/files/Files.hpp>`. Files requires C++20 and depends on Vix Standard. It does not require the other Vix domains.
 
@@ -44,7 +44,7 @@ Files has native providers for Linux, macOS and Windows. The POSIX provider is a
 
 Files does not provide asynchronous I/O, cancellation, deadlines, file locking, transactional updates or filesystem isolation. Lexical path manipulation must not be used as an authorization mechanism.
 
-The current implementation has known defects in `copy_file()` and `remove_tree()`. Copying a file onto the same underlying filesystem object can destroy its contents, and the POSIX copy cleanup may incorrectly remove an existing destination after a failure. Recursive removal does not reliably enforce its symbolic-link contract. Do not rely on these operations for data-critical or security-sensitive workflows until the defects are corrected. See [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the scope of these restrictions.
+Vix 3.0.1 corrects the documented same-file copy, destination cleanup and POSIX recursive-traversal defects from Vix 3.0.0. Copying and removal still require application-level handling of concurrent path changes, partial deletion and durability. See [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the scope of these restrictions.
 
 ## Further reading
 
@@ -54,8 +54,8 @@ For resource-sensitive applications, see [Streaming I/O](/docs/domains/files/str
 
 ## Source code
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) is the public umbrella header.
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) contains shared logic; [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native operations.
+- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) is the public umbrella header.
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesCommon.cpp) contains shared logic; [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement native operations.
 
 ## Related documentation
 

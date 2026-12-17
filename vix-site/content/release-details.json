@@ -1,0 +1,246 @@
+{
+  "v3.0.0": {
+    "source_commit": "53e3ca96b8f89355fa272e1c937568025de93f05",
+    "cli_commit": "076a8be52e91219d7ed5425770acf73f28750440",
+    "engine_commit": "53812205c13c51bdc787ba9642f3338f6a210737",
+    "summary": "The first complete Vix 3 release brings Vix Standard, six Domains, the native Toolchain, and matching SDKs into a versioned host distribution.",
+    "sections": [
+      {
+        "title": "What Vix 3.0 introduced",
+        "paragraphs": [
+          "Vix 3.0.0 established the Vix 3 public programming model. Its complete host archives combine Vix Standard with Files, Process, Network, Concurrency, TLS, and HTTP, plus a matching native Toolchain and SDK. Each archive also includes Android ARM64 API 21, Android x86-64 API 21, and WASI Preview 2 target SDKs. Target toolchains remain necessary where applicable."
+        ]
+      },
+      {
+        "title": "Publication history",
+        "paragraphs": [
+          "The initial Linux-only publication was replaced on December 14, 2026 by the complete five-host distribution under the same version. The final signed publication has sequence 193, and its Linux x86-64 archive ends in -r2. The artifact table below comes from that signed publication, not the superseded files."
+        ]
+      },
+      {
+        "title": "Behavior corrected in Vix 3.0.1",
+        "paragraphs": [
+          "Applications copying or replacing files could encounter source truncation when two paths named the same object, or loss of an existing destination after a failed transfer. Recursive removal had traversal-boundary defects, and some POSIX file opens could expose descriptors to executed child processes or wait on special files.",
+          "Linux native and standalone builds using SDK-managed OpenSSL could omit their runtime libraries. A persistent HTTPS client could receive responses yet report an unexpected EOF while closing TLS. A POSIX listener could fail to restart immediately after accepted connections closed. These conditions do not affect every Vix 3.0.0 application. See the Vix 3.0.1 release page and the linked API contracts for details."
+        ]
+      },
+      {
+        "title": "Compatibility and limits",
+        "paragraphs": [
+          "Vix 3.0.0 remains a published version. Vix 3.0.1 keeps the public Vix 3.0 programming model and is recommended for applications using the affected operations. This record does not establish universal source or binary compatibility, filesystem durability, or support for every host and target combination."
+        ]
+      }
+    ],
+    "qualification": [
+      {
+        "area": "Complete host archives",
+        "status": "tested",
+        "scope": "Each of the five archives on its designated CI runner."
+      },
+      {
+        "area": "Android target cross-compilation",
+        "status": "tested",
+        "scope": "From the Linux x86-64 complete archive."
+      },
+      {
+        "area": "WASI target",
+        "status": "partially-tested",
+        "scope": "Cross-compilation and the documented limited runtime checks."
+      },
+      {
+        "area": "Other host to target combinations",
+        "status": "not-verified",
+        "scope": "Equivalent target compilation from the other four host archives was not established."
+      },
+      {
+        "area": "Android physical devices and macOS notarization",
+        "status": "not-verified",
+        "scope": "Outside the recorded release qualification."
+      }
+    ]
+  },
+  "v3.0.1": {
+    "source_commit": "bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c",
+    "cli_commit": "484e4c92819ad6144dfcc9de8dbafb5b0845359a",
+    "engine_commit": "53812205c13c51bdc787ba9642f3338f6a210737",
+    "summary": "A corrective Vix 3.0 release addressing file preservation, Linux managed runtime packaging, persistent HTTPS closure, and POSIX listener restart. It adds no new public features.",
+    "sections": [
+      {
+        "title": "Why this release matters",
+        "paragraphs": [
+          "Vix 3.0.1 followed Vix 3.0.0 three days later because confirmed behavior in file operations, managed runtime deployment, and network closure needed correction. Applications that exercise those paths should evaluate the update. Applications built with Vix 3.0.0 should be rebuilt with the 3.0.1 Toolchain and SDK to receive these corrections."
+        ]
+      },
+      {
+        "title": "Observable changes and compatibility",
+        "paragraphs": [
+          "The public Vix 3.0 programming model is preserved. A copy that identifies its own source through the destination now fails instead of proceeding. Linux builds with managed OpenSSL dependencies now publish verified runtime libraries. A persistent HTTPS peer can complete reciprocal TLS shutdown after an authenticated client close, and supported POSIX listeners can restart after closed connections. No new public API is required for these changes.",
+          "This release does not claim a universal source or binary ABI guarantee. Files operations are not general transactions or universally crash-durable. Automatic vix upgrade remains experimental."
+        ]
+      }
+    ],
+    "qualification": [
+      {
+        "area": "Complete host archives",
+        "status": "tested",
+        "scope": "Each of the five archives on its designated CI runner."
+      },
+      {
+        "area": "Android target cross-compilation",
+        "status": "tested",
+        "scope": "From the Linux x86-64 complete archive; physical-device execution was not established."
+      },
+      {
+        "area": "WASI target",
+        "status": "partially-tested",
+        "scope": "Cross-compilation and the documented limited runtime checks."
+      },
+      {
+        "area": "Other host to target combinations",
+        "status": "not-verified",
+        "scope": "Equivalent target compilation from the other four host archives was not established."
+      },
+      {
+        "area": "macOS Developer ID signing and notarization",
+        "status": "not-verified",
+        "scope": "Outside this release qualification."
+      }
+    ],
+    "changes": [
+      {
+        "id": "files-copy",
+        "title": "Copying and replacing files",
+        "component": "Files Domain",
+        "paragraphs": [
+          "In Vix 3.0.0, a replacement copy could truncate its source when the destination was the same file, including a different name created as a hard link. A separate failure path could remove a destination that existed before the copy. This matters to applications that copy over existing paths or use aliases.",
+          "Vix 3.0.1 checks the underlying file identity, rejects an alias with a copy error, and stages transferred bytes before publishing the destination. A failed transfer leaves an existing destination in place. Source changes during copying, concurrent path replacement, and crash durability still require application-level handling."
+        ],
+        "links": [
+          {
+            "label": "copy_file() reference",
+            "url": "/docs/reference/files/functions/copy_file/"
+          },
+          {
+            "label": "Copying and renaming",
+            "url": "/docs/domains/files/copying-and-renaming/"
+          }
+        ]
+      },
+      {
+        "id": "files-remove",
+        "title": "Removing directory trees",
+        "component": "Files Domain",
+        "paragraphs": [
+          "Vix 3.0.0 POSIX traversal could cross intended boundaries through symbolic links, and a stale error state could report a failure after successful enumeration. These problems matter when deleting trees that contain links or mount points.",
+          "Vix 3.0.1 traverses relative to open directory descriptors on POSIX, removes symbolic-link entries without descending into their targets, and refuses filesystem crossings. It also limits traversal depth and reports native failures. Removal can still be partial after an error; this is not a general filesystem sandbox or atomic deletion."
+        ],
+        "links": [
+          {
+            "label": "remove_tree() reference",
+            "url": "/docs/reference/files/functions/remove_tree/"
+          },
+          {
+            "label": "Removing files and directories",
+            "url": "/docs/domains/files/removing/"
+          }
+        ]
+      },
+      {
+        "id": "files-open",
+        "title": "Opening regular files on POSIX",
+        "component": "Files Domain",
+        "paragraphs": [
+          "In Vix 3.0.0, an ordinary file descriptor could be inherited by an executed child process. Opening a path that named a FIFO or device could also wait before Vix could reject the object as a non-regular file.",
+          "Where supported by the POSIX host, Vix 3.0.1 requests close-on-exec and nonblocking opening, then checks that the object is a regular file. This matters to applications that launch processes or accept filesystem paths from other actors. The API still has no general I/O deadline or path sandbox."
+        ],
+        "links": [
+          {
+            "label": "open() reference",
+            "url": "/docs/reference/files/functions/open/"
+          },
+          {
+            "label": "Opening files",
+            "url": "/docs/domains/files/opening-files/"
+          },
+          {
+            "label": "Resource ownership",
+            "url": "/docs/domains/files/resource-ownership/"
+          }
+        ]
+      },
+      {
+        "id": "managed-runtime",
+        "title": "Publishing managed OpenSSL libraries",
+        "component": "Vix Toolchain",
+        "paragraphs": [
+          "A Vix 3.0.0 Linux native project or standalone source build could finish without placing the expected SDK-managed OpenSSL libraries in .vix-runtime. The SDK filenames and ELF runtime identities differed, so an executable might fail to load or resolve a system library instead.",
+          "Vix 3.0.1 identifies the verified SDK libraries by their ELF runtime names and publishes the matching bytes for both workflows. Applications that distribute Linux executables with managed OpenSSL dependencies should rebuild and check the runtime bundle alongside the executable. This does not replace external target toolchains or validate arbitrary system libraries."
+        ],
+        "links": [
+          {
+            "label": "Native builds",
+            "url": "/docs/toolchain/commands/build/"
+          },
+          {
+            "label": "Standalone source execution",
+            "url": "/docs/toolchain/commands/run/"
+          },
+          {
+            "label": "Complete distributions",
+            "url": "/docs/toolchain/distributions/"
+          }
+        ]
+      },
+      {
+        "id": "persistent-https",
+        "title": "Closing persistent HTTPS sessions",
+        "component": "HTTP and TLS Domains",
+        "paragraphs": [
+          "After keep-alive responses, a Vix 3.0.0 client could send an authenticated TLS close notification and still observe an unexpected EOF while finishing shutdown. The HTTP responses could be complete even though the reciprocal TLS close was not.",
+          "Vix 3.0.1 recognizes authenticated peer closure before retiring the persistent transport and attempts the bounded reciprocal shutdown sequence. A truncated or incomplete HTTP message still fails, and a bare TCP EOF is not treated as an authenticated TLS close. Applications using persistent HTTPS with orderly client shutdown are affected; the public API is unchanged."
+        ],
+        "links": [
+          {
+            "label": "HTTP shutdown and closure",
+            "url": "/docs/domains/http/shutdown-and-closure/"
+          },
+          {
+            "label": "TLS shutdown and truncation",
+            "url": "/docs/domains/tls/shutdown-and-truncation/"
+          },
+          {
+            "label": "Persistent server session",
+            "url": "/docs/reference/http/types/persistentserversession/"
+          },
+          {
+            "label": "TLS channel shutdown",
+            "url": "/docs/reference/tls/types/tlschannel/#shutdown"
+          }
+        ]
+      },
+      {
+        "id": "listener-restart",
+        "title": "Restarting TCP listeners",
+        "component": "Network Domain",
+        "paragraphs": [
+          "On supported POSIX hosts, a Vix 3.0.0 listener could fail with EADDRINUSE when reopened immediately on the same endpoint after an accepted connection closed and left TCP state behind.",
+          "Vix 3.0.1 configures listener-specific address reuse before binding on POSIX. A stopped listener can restart under those conditions; a conflicting live listener is still rejected. Shared-port listening was not introduced. Windows retains its separate socket policy."
+        ],
+        "links": [
+          {
+            "label": "TcpListener reference",
+            "url": "/docs/reference/network/types/tcplistener/"
+          },
+          {
+            "label": "Provider::listen() reference",
+            "url": "/docs/reference/network/types/provider/#listen"
+          },
+          {
+            "label": "Connections and listeners",
+            "url": "/docs/domains/network/connections-and-listeners/"
+          }
+        ]
+      }
+    ]
+  }
+}

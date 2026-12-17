@@ -147,6 +147,15 @@ void close() noexcept;
 
 Requests an abortive close, cancels active operations, and invalidates the channel. It does not exchange TLS `close_notify`. Started operations remain retained until their Network children reach terminal completion.
 
+<!-- version-history:tls-http-integration:start -->
+## Version history
+
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="tls-http-integration version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>TlsChannel owned by a persistent HTTPS server session</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>After an authenticated client close_notify, HTTP transport retirement could prevent the reciprocal alert from completing; the client could report unexpected EOF.</td><td>The public TlsChannel::shutdown() contract itself was unchanged.</td></tr><tr><td>3.0.1</td><td>Persistent HTTPS integration with TlsChannel</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>The HTTP session handles peer close_notify before retiring its TLS transport and attempts reciprocal shutdown.</td><td>TlsChannel::shutdown() still requires both notifications for success. Abortive close, transport EOF, cancellation and incomplete HTTP messages do not become graceful completion.</td></tr></tbody></table></div>
+
+The Vix 3.0.1 entry was checked against the [published implementation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/http/src/PersistentSession.cpp). Other source links and execution records on this page retain their stated revisions.
+<!-- version-history:tls-http-integration:end -->
+
 ## Contract
 
 The channel owns the claimed transport exclusively. Once a `TcpConnection` is moved into a successful channel creation, do not use the original connection. A moved-from channel supports destruction, assignment, and `close()` only. Configuration objects may be released after creation because the session retains the provider context it needs.
@@ -175,6 +184,8 @@ if (created)
 The handshake is an operation requiring Network progress. See the [complete authenticated exchange](/docs/domains/tls/getting-started/) for operation completion and cleanup.
 
 ## Source code
+
+The links below identify the earlier reference inventory snapshot. The version history above links to the published Vix 3.0.1 HTTP integration; it does not describe a change to the public TLS channel contract.
 
 - [TlsChannel.hpp, lines 23–65](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp#L23-L65) declares the channel and buffer lifetime requirements.
 - [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsChannel.cpp) creates channels and forwards public operations.

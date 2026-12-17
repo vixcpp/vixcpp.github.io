@@ -48,9 +48,9 @@ This comparison describes allocation behavior, not measured speed. No benchmark 
 
 `write_all()` writes from the caller's span and advances through it until all bytes have been transferred or an error occurs. It does not create a second container holding the entire input. The caller still needs to account for the memory occupied by the input itself. `write_utf8()` validates its input before invoking the binary write operation; it does not transcode the contents into a different encoding.
 
-Both native implementations of `copy_file()` allocate a 64 KiB transfer buffer and open the source and destination concurrently. The current implementation transfers the bytes through that buffer rather than requesting a native filesystem clone or preserving sparse extents. A copy of a sparse file may therefore occupy considerably more storage than its source.
+Both native implementations of `copy_file()` allocate a 64 KiB transfer buffer and open the source and a staging file concurrently. The current implementation transfers the bytes through that buffer rather than requesting a native filesystem clone or preserving sparse extents. A copy of a sparse file may therefore occupy considerably more storage than its source.
 
-The bounded transfer buffer does not establish a bound on total process memory or storage consumption. It also does not change the known integrity defects in the copy implementation. Refer to [Copying and renaming](/docs/domains/files/copying-and-renaming/) before using the operation with existing destinations or important data.
+The bounded transfer buffer does not establish a bound on total process memory or storage consumption. Staging requires additional space until the copy is published. See [Copying and renaming](/docs/domains/files/copying-and-renaming/) for failure and preservation behavior.
 
 High-level write and copy operations do not explicitly flush the contents to durable storage. Timing a successful `write_all()` or `copy_file()` is not equivalent to timing a write followed by native storage synchronization. Applications should measure the complete update sequence required by their durability policy. See [Writing files](/docs/domains/files/writing-files/).
 
@@ -64,7 +64,7 @@ Retaining entries in an application container, sorting all names or querying met
 
 Open files and directory iterators also consume resources other than memory. On POSIX, a process can exhaust its available file descriptors even when substantial heap memory remains. The number of concurrently open resources should be limited according to the deployment, and applications should release them when their work is complete.
 
-Recursive removal has a different resource model from non-recursive iteration. The POSIX implementation descends recursively while retaining directory resources on its active recursion path. It does not expose a maximum depth, entry count or descriptor budget. Deep hierarchies may exhaust native resources or the call stack. Its known correctness defects are an additional reason not to use it for critical deletion workflows in the audited version. See [Removing files and directories](/docs/domains/files/removing/).
+Recursive removal has a different resource model from non-recursive iteration. The POSIX implementation descends recursively while retaining directory resources on its active recursion path. It enforces an internal depth limit of 256 but does not expose a configurable entry count or descriptor budget. Deep hierarchies may exhaust native resources or the call stack before that limit. See [Removing files and directories](/docs/domains/files/removing/).
 
 ## Allocation failures
 
@@ -96,8 +96,8 @@ See [Platform support](/docs/domains/files/platform-support/) for target-specifi
 
 ## Source code
 
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) implements whole-file reads, writes and text validation.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesWindows.cpp) implement native transfers and copying.
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesCommon.cpp) implements whole-file reads, writes and text validation.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement native transfers and copying.
 
 ## Related documentation
 

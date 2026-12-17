@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "operations": {
+    "copy_file": [
+      {
+        "release": "3.0.0",
+        "scope": "POSIX and Windows; same-object copies",
+        "status": "known-issue",
+        "behavior": "A replacement copy could truncate the source when both paths identified one file, including hard-link aliases.",
+        "limitations": "The outcome depended on the destination policy and file identity."
+      },
+      {
+        "release": "3.0.0",
+        "scope": "POSIX; failed replacement transfer",
+        "status": "known-issue",
+        "behavior": "Failure cleanup could remove a destination that existed before the copy.",
+        "limitations": "This was a separate failure path from a same-object copy."
+      },
+      {
+        "release": "3.0.1",
+        "scope": "POSIX and Windows",
+        "status": "addressed",
+        "behavior": "File-identity checks reject source aliases. An operation-owned staging file protects a pre-existing destination when transfer fails.",
+        "limitations": "Concurrent namespace changes, a changing source, and crash durability remain outside this guarantee."
+      }
+    ],
+    "remove_tree": [
+      {
+        "release": "3.0.0",
+        "scope": "POSIX",
+        "status": "known-issue",
+        "behavior": "Recursive traversal could descend through symbolic links outside the selected tree. Stale errno could also produce a false enumeration failure.",
+        "limitations": "An error could follow partial deletion."
+      },
+      {
+        "release": "3.0.1",
+        "scope": "POSIX",
+        "status": "addressed",
+        "behavior": "Descriptor-relative traversal removes link entries without descent, refuses filesystem crossings, and clears the enumeration error state.",
+        "limitations": "Deletion is still partial on failure, has a depth limit, and is not a general filesystem sandbox."
+      }
+    ],
+    "open": [
+      {
+        "release": "3.0.0",
+        "scope": "POSIX",
+        "status": "known-issue",
+        "behavior": "An opened descriptor could be inherited after process execution. Opening a FIFO or device could block before regular-file validation.",
+        "limitations": "These observations do not describe the Windows opening policy."
+      },
+      {
+        "release": "3.0.1",
+        "scope": "POSIX hosts providing O_CLOEXEC and O_NONBLOCK",
+        "status": "addressed",
+        "behavior": "Opening requests close-on-exec and nonblocking flags before rejecting non-regular files.",
+        "limitations": "The flags are conditional on host support. Ordinary filesystem I/O still has no public deadline."
+      }
+    ]
+  }
+}
