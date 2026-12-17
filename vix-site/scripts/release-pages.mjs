@@ -37,6 +37,11 @@ function validateDetails(details, releases) {
           (!Array.isArray(entry.items) && !Array.isArray(entry.paragraphs)) ||
           (entry.items && (!Array.isArray(entry.items) || entry.items.some(text => typeof text !== 'string' || !text.trim()))) ||
           (entry.paragraphs && (!Array.isArray(entry.paragraphs) || entry.paragraphs.some(text => typeof text !== 'string' || !text.trim())))) ||
+        (item.changes && (!Array.isArray(item.changes) || item.changes.some(change =>
+          typeof change.title !== 'string' || !change.title.trim() || typeof change.component !== 'string' ||
+          !Array.isArray(change.paragraphs) || change.paragraphs.some(text => typeof text !== 'string' || !text.trim()) ||
+          !Array.isArray(change.links) || change.links.some(item => typeof item.label !== 'string' ||
+            !/^\/docs\/[a-z0-9_/-]+\/$/.test(item.url))))) ||
         !Array.isArray(item.qualification) || item.qualification.some(row =>
           !['area', 'status', 'scope'].every(key => typeof row[key] === 'string' && row[key].trim()) ||
           !['Tested', 'Partially tested', 'Not verified'].includes(row.status)))
@@ -48,6 +53,13 @@ function detailSections(detail) {
   return detail.sections.map(entry => section(entry.title,
     (entry.paragraphs || []).map(text => `<p>${escape(text)}</p>`).join('') +
     (entry.items?.length ? `<ul>${entry.items.map(text => `<li>${escape(text)}</li>`).join('')}</ul>` : ''))).join('');
+}
+function changeSections(detail) {
+  if (!detail.changes?.length) return '';
+  return section('Corrections', detail.changes.map(change =>
+    `<article class="release-change"><h3>${escape(change.title)}</h3><p class="release-component">${escape(change.component)}</p>` +
+    change.paragraphs.map(text => `<p>${escape(text)}</p>`).join('') +
+    `<p class="release-doc-links">${change.links.map(item => link(item.url, item.label)).join(' · ')}</p></article>`).join(''));
 }
 
 function history(releases, details) {
@@ -92,35 +104,38 @@ function releasePage(release, latest, detail, notes, verifiedRows) {
   let html = `<nav class="release-breadcrumb" aria-label="Release navigation"><a href="/releases/">Release history</a> / Vix ${escape(tag.slice(1))}</nav>` +
     `<header class="release-heading"><h1>Vix ${escape(tag.slice(1))}</h1>` +
     `<p class="release-meta">${escape(kind(release))} · <time datetime="${shortDate(release.published_at)}">${longDate(release.published_at)}</time> · ${escape(position)}</p>` +
-    `<p class="release-intro">${escape(summary)}</p>` +
-    `<p class="release-actions">${link(release.url, 'Official release notes')}<a href="/downloads/">Downloads</a><a href="/docs/">Documentation</a></p></header>`;
+    `<p class="release-intro">${escape(summary)}</p></header>`;
   if (detail) {
-    const identities = [['Source commit', `${repo}/vix/commit/${detail.source_commit}`, detail.source_commit],
-      ['CLI revision', `${repo}/cli/commit/${detail.cli_commit}`, detail.cli_commit],
-      ['Engine revision', `${repo}/engine/commit/${detail.engine_commit}`, detail.engine_commit]];
-    html += section('Release identity', `<dl class="release-identity">${identities.map(([label, url, value]) =>
-      `<div><dt>${escape(label)}</dt><dd><code>${link(url, value)}</code></dd></div>`).join('')}` +
-      `<div><dt>Signed release sequence</dt><dd>${sequence}</dd></div></dl>`);
-    html += detailSections(detail);
-    if (tag === 'v3.0.0') html += '<p>Read the <a href="/releases/v3.0.1/">Vix 3.0.1 corrections</a> for the affected operations.</p>';
-    if (tag === 'v3.0.1') html += '<p>Vix 3.0.1 followed <a href="/releases/v3.0.0/">Vix 3.0.0</a> three days later after corrective qualification.</p>';
+    if (detail.changes?.length) {
+      html += detailSections({ sections: detail.sections.slice(0, 1) });
+      html += changeSections(detail);
+      html += detailSections({ sections: detail.sections.slice(1) });
+    } else html += detailSections(detail);
+    if (tag === 'v3.0.0') html += '<p>Read the <a href="/releases/v3.0.1/">Vix 3.0.1 corrections</a> and the linked API contracts for the affected operations.</p>';
+    if (tag === 'v3.0.1') html += '<p>Compare this release with <a href="/releases/v3.0.0/">Vix 3.0.0</a>.</p>';
   }
   if (current) {
     const hosts = verifiedRows.filter(row => row.kind === 'host');
-    html += section('Complete host distributions', '<p>These filenames, byte sizes, and SHA-256 digests agree with the verified signed release manifest. Choose the host where Vix will run.</p>' +
-      table(['Operating system', 'Architecture', 'Archive', 'Size'], hosts.map(row => [
-        ...hostParts(row.target).map(escape), link(row.url, row.name), size(row.size)]), 'Complete host distributions'));
-    const targets = verifiedRows.filter(row => row.kind === 'target-sdk');
-    if (targets.length) html += section('Target SDK downloads', table(['Target', 'Archive', 'Size'], targets.map(row =>
-      [escape(row.target), link(row.url, row.name), size(row.size)]), 'Target SDK downloads'));
-    else if (notes?.bundled_targets?.length) html += section('Included target SDKs',
-      '<p>These SDKs are bundled in each complete host archive. They are not separate release assets.</p>' +
-      `<ul class="release-targets">${notes.bundled_targets.map(item => `<li><strong>${escape(item.name)}</strong><span>${escape(item.detail)}</span></li>`).join('')}</ul>`);
     if (detail?.qualification?.length) html += section('Platform qualification',
       '<p>A published archive and an included SDK do not imply every host and target combination was tested. ' +
       '<a href="/docs/platforms/">Read the platform requirements</a>.</p>' +
       table(['Area', 'Status', 'Recorded scope'], detail.qualification.map(row =>
         [escape(row.area), `<span class="release-status release-status-${row.status.toLowerCase().replaceAll(' ', '-')}">${escape(row.status)}</span>`, escape(row.scope)]), 'Platform qualification'));
+    const targets = verifiedRows.filter(row => row.kind === 'target-sdk');
+    if (!targets.length && notes?.bundled_targets?.length) html += section('Included target SDKs',
+      '<p>These SDKs are bundled in each complete host archive. They are not separate release assets.</p>' +
+      `<ul class="release-targets">${notes.bundled_targets.map(item => `<li><strong>${escape(item.name)}</strong><span>${escape(item.detail)}</span></li>`).join('')}</ul>`);
+    const related = tag === 'v3.0.0' ?
+      '<p>For affected behavior, read the <a href="/docs/reference/files/functions/copy_file/">copy_file() contract</a>, ' +
+      '<a href="/docs/reference/files/functions/remove_tree/">remove_tree() contract</a>, ' +
+      '<a href="/docs/domains/http/shutdown-and-closure/">HTTP closure guide</a>, and ' +
+      '<a href="/docs/reference/network/types/tcplistener/">TcpListener reference</a>.</p>' : '';
+    html += section('Related documentation', related + '<p><a href="/docs/installation/migration/">Migration guide</a> · <a href="/docs/">Documentation</a> · <a href="/downloads/">Choose an installation</a></p>');
+    html += section('Complete host distributions', '<p>These filenames and byte sizes agree with the verified signed release manifest. Choose the host where Vix will run.</p>' +
+      table(['Operating system', 'Architecture', 'Archive', 'Size'], hosts.map(row => [
+        ...hostParts(row.target).map(escape), link(row.url, row.name), size(row.size)]), 'Complete host distributions'));
+    if (targets.length) html += section('Target SDK downloads', table(['Target', 'Archive', 'Size'], targets.map(row =>
+      [escape(row.target), link(row.url, row.name), size(row.size)]), 'Target SDK downloads'));
     const manifest = release.assets.find(asset => asset.name === 'release-manifest.toml');
     const signature = release.assets.find(asset => asset.name === 'release-signature.toml');
     const sums = release.assets.find(asset => asset.name === 'SHA256SUMS');
@@ -143,11 +158,20 @@ function releasePage(release, latest, detail, notes, verifiedRows) {
     release.source_zipball_url ? link(release.source_zipball_url, 'GitHub source (.zip)') : ''].filter(Boolean);
   if (sourceLinks.length) html += section('Source archives', `<p class="release-actions">${sourceLinks.join('')}</p>` +
     '<p>GitHub generates these archives from the tag. They are separate from Vix-signed binary distributions.</p>');
+  if (detail) {
+    const identities = [['Source commit', `${repo}/vix/commit/${detail.source_commit}`, detail.source_commit],
+      ['CLI revision', `${repo}/cli/commit/${detail.cli_commit}`, detail.cli_commit],
+      ['Engine revision', `${repo}/engine/commit/${detail.engine_commit}`, detail.engine_commit]];
+    html += section('Technical release identity', `<dl class="release-identity">${identities.map(([label, url, value]) =>
+      `<div><dt>${escape(label)}</dt><dd><code>${link(url, value)}</code></dd></div>`).join('')}` +
+      `<div><dt>Signed release sequence</dt><dd>${sequence}</dd></div></dl><p>${link(release.url, 'GitHub release record')}</p>`);
+  }
   html += '<p class="release-end"><a href="/releases/">All releases</a> · <a href="/docs/installation/migration/">Migration guide</a></p>';
   return { route: route(tag), title: `Vix ${tag.slice(1)} release`,
     description: `${kind(release)} published ${longDate(release.published_at)}. ${summary}`,
     html, text: `Vix ${tag.slice(1)} ${longDate(release.published_at)} ${summary} ` +
-      (detail?.sections || []).flatMap(entry => [entry.title, ...(entry.paragraphs || []), ...(entry.items || [])]).join(' ').slice(0, 18000) };
+      [...(detail?.sections || []).flatMap(entry => [entry.title, ...(entry.paragraphs || []), ...(entry.items || [])]),
+        ...(detail?.changes || []).flatMap(entry => [entry.title, ...entry.paragraphs])].join(' ').slice(0, 18000) };
 }
 
 export async function renderReleasePages(root, catalog) {

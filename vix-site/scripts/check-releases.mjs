@@ -54,10 +54,23 @@ assert.match(html300, /vix-x86_64-linux-gnu-3\.0\.0-r2\.tar\.gz/);
 assert.match(html300, /076a8be52e91219d7ed5425770acf73f28750440/);
 assert.match(html300, /53812205c13c51bdc787ba9642f3338f6a210737/);
 assert.doesNotMatch(html300, /href="[^"]*vix-x86_64-linux-gnu-3\.0\.0\.tar\.gz/);
-assert.match(html300, /initial publication has been superseded|first publication contained only a Linux x86-64 archive/i);
-assert.match(html300, /Known behavior corrected in Vix 3\.0\.1/);
-assert.match(html301, /without adding new public features/);
-assert.match(html301, /CLI: Linux native and standalone builds/);
+assert.match(html300, /initial Linux-only publication was replaced/i);
+assert.match(html300, /Behavior corrected in Vix 3\.0\.1/);
+for (const url of ['/docs/reference/files/functions/copy_file/', '/docs/reference/files/functions/remove_tree/',
+  '/docs/domains/http/shutdown-and-closure/', '/docs/reference/network/types/tcplistener/'])
+  assert.ok(html300.includes(`href="${url}"`), `3.0.0 record lacks affected contract: ${url}`);
+assert.match(html301, /adds no new public features/);
+for (const text of ['Copying and replacing files', 'Removing directory trees', 'Opening regular files on POSIX',
+  'Publishing managed OpenSSL libraries', 'Closing persistent HTTPS sessions', 'Restarting TCP listeners'])
+  assert.ok(html301.includes(text), `Missing 3.0.1 change: ${text}`);
+for (const url of ['/docs/reference/files/functions/copy_file/', '/docs/reference/files/functions/remove_tree/',
+  '/docs/reference/files/functions/open/', '/docs/toolchain/distributions/',
+  '/docs/domains/http/shutdown-and-closure/', '/docs/reference/network/types/tcplistener/'])
+  assert.ok(html301.includes(`href="${url}"`), `Missing internal release documentation: ${url}`);
+assert.ok(html301.indexOf('Platform qualification') < html301.indexOf('Complete host distributions'));
+assert.ok(html301.indexOf('Complete host distributions') < html301.indexOf('Technical release identity'));
+assert.ok(html301.indexOf('Copying and replacing files') < html301.indexOf('Platform qualification'));
+assert.ok(html300.indexOf('Platform qualification') < html300.indexOf('Complete host distributions'));
 assert.match(html301, /484e4c92819ad6144dfcc9de8dbafb5b0845359a/);
 assert.match(html301, /53812205c13c51bdc787ba9642f3338f6a210737/);
 assert.notEqual(html300, html301);
