@@ -4,4 +4,4 @@ This index lists numbered VEP records from the canonical [Vix source repository]
 
 <!-- VEP_INDEX -->
 
-The [compatibility policy](/docs/project/compatibility/) applies to changes that affect public behavior. Current contracts remain in [Documentation](/docs/) and [Specifications](/docs/specifications/).
+The [compatibility policy](/docs/project/compatibility/) applies to changes that affect public behavior. The [release schedule](/releases/schedule/) shows target windows, not commitments for individual proposals. Current contracts remain in [Documentation](/docs/) and [Specifications](/docs/specifications/).

@@ -16,6 +16,7 @@ import { renderDownloads } from "./downloads.mjs";
 import { renderReleasePages } from "./release-pages.mjs";
 import { loadVepSnapshot, renderVepIndex } from "./vep-index.mjs";
 import { loadNews, renderNewsIndex } from "./news.mjs";
+import { loadSchedule, renderSchedule } from "./release-schedule.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const pagesRoot = join(root, "content/pages");
@@ -734,6 +735,8 @@ const pageFiles = await collectPages();
 const vepIndexHtml = renderVepIndex(await loadVepSnapshot(root));
 const downloadPages = await renderDownloads(root);
 const newsItems = await loadNews(root, downloadPages.catalog, pageFiles);
+const scheduleEntries = await loadSchedule(root, downloadPages.catalog);
+const scheduleHtml = renderSchedule(scheduleEntries);
 const newsPublications = new Map(newsItems.map((item) => [item.route, item]));
 const newsIndexHtml = renderNewsIndex(newsItems, pageFiles);
 const engineeringRecentHtml = `<div class="engineering-publication-list">${[...engineeringPublications.values()]
@@ -783,6 +786,7 @@ for (const { route, source: pageSource, title } of pageFiles) {
     "/engineering/evolution/proposals/": ["<!-- VEP_INDEX -->", vepIndexHtml],
     "/engineering/": ["<!-- ENGINEERING_RECENT -->", engineeringRecentHtml],
     "/news/": ["<!-- NEWS_INDEX -->", newsIndexHtml],
+    "/releases/schedule/": ["<!-- RELEASE_SCHEDULE -->", scheduleHtml],
   };
   const insertion = insertions[route];
   const source = insertion ? pageSource.replace(...insertion) : pageSource;
