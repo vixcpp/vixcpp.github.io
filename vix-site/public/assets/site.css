@@ -132,6 +132,21 @@ button, input { font: inherit; }
 .prose .lead { color: var(--muted); font-size: 1.12rem; }
 .engineering { width: 100%; }
 .engineering .prose { width: min(100%, 790px); max-width: none; margin-inline: auto; font-size: 1.035rem; line-height: 1.78; }
+.engineering-landing .prose { width: 100%; max-width: 1080px; margin-inline: 0; }
+.engineering-publication-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.2rem; border-top: 1px solid var(--line); }
+.engineering-publication-entry { min-width: 0; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.engineering-publication-entry .publication-meta { margin-bottom: .25rem; }
+.engineering-publication-entry h3 { margin: .1rem 0 .35rem; font-size: 1.08rem; }
+.engineering-publication-entry p:last-child { margin: .3rem 0 0; color: var(--muted); font-size: .94rem; line-height: 1.55; }
+.news-list { max-width: 850px; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.news-entry { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.news-entry .publication-meta { margin: 0 0 .2rem; }
+.news-entry .publication-meta span + span::before { content: "·"; margin-inline: .65rem; color: var(--muted); }
+.news-entry h2 { margin: .2rem 0 .45rem; font-size: 1.2rem; }
+.news-entry p { margin: .45rem 0; }
+.discussion-invite { max-width: 790px; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.discussion-invite h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.discussion-invite p { margin: .2rem 0; color: var(--muted); font-size: .91rem; }
 .engineering .prose h1 { margin-bottom: .8rem; max-width: 24ch; font-size: clamp(2rem, 3.2vw, 2.85rem); }
 .engineering .prose h2 { margin-top: 3rem; padding-top: 0; border: 0; }
 .engineering .prose h3 { margin-top: 2rem; }
@@ -349,6 +364,7 @@ button, input { font: inherit; }
   .download-scroll-hint { display: block; margin: .4rem 0; color: var(--muted); font-size: .82rem; }
 }
 @media (max-width: 640px) {
+  .engineering-publication-list { grid-template-columns: 1fr; }
   .release-identity div { grid-template-columns: 1fr; gap: .15rem; }
   .releases .release-identity code { font-size: .82em; }
   .wrap { width: min(calc(100% - 36px), 1440px); }
