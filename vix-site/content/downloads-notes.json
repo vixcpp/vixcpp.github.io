@@ -1,0 +1,24 @@
+{
+  "v3.0.1": {
+    "type": "Maintenance release",
+    "summary": "Preserves the Vix 3.0 programming model while correcting filesystem safety and network reliability defects.",
+    "changes": "The corrections cover file copying and recursive removal, POSIX file opening, managed OpenSSL runtime packaging on Linux, persistent HTTPS shutdown, and TCP listener restart.",
+    "context": "Vix 3.0.1 followed Vix 3.0.0 three days later. The corrective release completed its technical qualification.",
+    "host_qualification": "These five archives were tested on their designated CI runners. The tests do not establish compatibility with every version of each operating system.",
+    "target_qualification": "Cross-compilation with these targets was exercised from the Linux x86-64 complete archive. Android builds still need an external Android NDK; WASI builds need a compatible wasi-sdk. WASI runtime tests have a narrower scope, and Android execution on physical devices was not established. Equivalent cross-compilation from the other four host archives was not established.",
+    "bundled_targets": [
+      { "name": "Android ARM64", "detail": "API 21" },
+      { "name": "Android x86-64", "detail": "API 21" },
+      { "name": "WASI", "detail": "Preview 2" }
+    ]
+  },
+  "v3.0.0": {
+    "type": "Initial Vix 3 release",
+    "summary": "The first complete Vix 3.0 distribution remains available. Vix 3.0.1 is recommended when using the affected Files, HTTPS, TCP listener, or managed OpenSSL runtime paths.",
+    "bundled_targets": [
+      { "name": "Android ARM64", "detail": "API 21" },
+      { "name": "Android x86-64", "detail": "API 21" },
+      { "name": "WASI", "detail": "Preview 2" }
+    ]
+  }
+}

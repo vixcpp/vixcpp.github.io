@@ -1,0 +1,47 @@
+name: Check Downloads page
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/check-downloads.yml'
+      - 'vix-site/content/downloads-notes.json'
+      - 'vix-site/content/pages/downloads/**'
+      - 'vix-site/content/releases.json'
+      - 'vix-site/content/release-trust.json'
+      - 'vix-site/public/assets/site.css'
+      - 'vix-site/scripts/downloads.mjs'
+      - 'vix-site/scripts/check-downloads.mjs'
+      - 'vix-site/scripts/verify-current-release.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vix-site/package-lock.json
+      - name: Install dependencies
+        working-directory: vix-site
+        run: npm ci
+      - name: Check out the pinned Vix documentation source
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_revision="$(node -p "require('./vix-site/content/standard-api-inventory.json').sourceRevision")"
+          [[ "$source_revision" =~ ^[0-9a-f]{40}$ ]]
+          source_directory="$GITHUB_WORKSPACE/../vix"
+          git clone --filter=blob:none --no-checkout https://github.com/vixcpp/vix.git "$source_directory"
+          git -C "$source_directory" checkout --detach "$source_revision"
+          test "$(git -C "$source_directory" rev-parse HEAD)" = "$source_revision"
+      - name: Build and check site
+        working-directory: vix-site
+        run: |
+          npm run build
+          npm run check
