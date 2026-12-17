@@ -56,8 +56,7 @@
 html { background: var(--bg); scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 a { color: var(--link); text-underline-offset: .18em; }
-.with-sidebar .prose a:visited { color: var(--link-visited); }
-.engineering .prose a:visited { color: var(--link-visited); }
+.prose a:visited { color: var(--link-visited); }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 button, input { font: inherit; }
@@ -226,7 +225,7 @@ button, input { font: inherit; }
 .download-table .download-size { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .download-table th:nth-child(4) { text-align: right; }
 .download-table code { font-size: .82rem; white-space: nowrap; }
-.downloads .bundled-targets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; max-width: 920px; margin: 1rem 0 1.2rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.downloads .bundled-targets { display: grid; grid-template-columns: 1fr; max-width: 620px; margin: 1rem 0 1.2rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .downloads .bundled-targets li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .7rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
 .downloads .bundled-targets span { color: var(--muted); }
 .downloads .prior-releases { max-width: 900px; }
@@ -272,7 +271,7 @@ button, input { font: inherit; }
 .release-identity dd { min-width: 0; margin: 0; }
 .releases .release-identity code { display: inline; overflow-x: visible; overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
 .release-identity dd a { overflow-wrap: anywhere; word-break: break-all; }
-.release-targets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; max-width: 900px; margin: .7rem 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.release-targets { display: grid; grid-template-columns: 1fr; max-width: 620px; margin: .7rem 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .release-targets li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
 .release-targets span { color: var(--muted); }
 .release-status { font-weight: 650; }
@@ -288,20 +287,19 @@ button, input { font: inherit; }
 .site-footer p { max-width: 48ch; margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 .site-footer a { color: var(--muted); }
+.site-footer a:visited { color: var(--link-visited); }
 
 @media (max-width: 1100px) {
   .with-sidebar { grid-template-columns: 242px minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 800px) {
   .release-scroll-hint { display: block; margin: .3rem 0; color: var(--muted); font-size: .82rem; }
-  .release-targets { grid-template-columns: 1fr; }
   .with-sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
   .sidebar-inner { position: static; max-height: min(60vh, 540px); overflow-y: auto; }
   .sidebar.mobile-nav-collapsed .sidebar-inner { display: none; }
   .sidebar { width: 100%; }
   .home-hero { grid-template-columns: 1fr; }
   .home-hero img { width: 180px; grid-row: 1; }
-  .downloads .bundled-targets { grid-template-columns: 1fr; }
   .download-scroll-hint { display: block; margin: .4rem 0; color: var(--muted); font-size: .82rem; }
 }
 @media (max-width: 640px) {
