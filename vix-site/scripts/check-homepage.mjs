@@ -19,10 +19,13 @@ assert.equal(latest.tag, releases.releases.find((item) => !item.prerelease &&
 assert.match(html, /A C\+\+ programming platform for native software development\./);
 assert.match(html, /class="home-hero"/);
 assert.match(html, /class="home-example"/);
-assert.ok(heroSource.includes('return vix::print("Hello, Vix!") ? 0 : 1;'));
-assert.equal(heroTerminal, '$ vix main.cpp\nHello, Vix!');
+assert.ok(heroSource.includes('vix::Result<int> half(int n)\n{'));
+assert.ok(heroSource.includes('vix::ErrorIdentity::define<"number">(1)'));
+assert.ok(heroSource.includes('return vix::print(result.take()) ? 0 : 1;'));
+assert.equal(heroTerminal, '$ vix main.cpp\n21');
 assert.match(html, /vix::[\s\S]*?print/);
-assert.ok(html.includes('Hello, Vix!'));
+assert.ok(html.includes('odd number'));
+assert.ok(html.includes('21'));
 assert.ok(html.includes('Illustrative output. The first run may also show build progress.'));
 assert.ok(html.includes('Scroll the source code horizontally to read the full line.'));
 assert.match(html, /<pre class="code-block" tabindex="0" aria-label="C\+\+ source; scroll horizontally on narrow screens">/);
@@ -46,6 +49,24 @@ assert.ok(future.includes('Vix 3.1.0') && future.includes('/releases/v3.1.0/') &
 assert.throws(() => renderLatestRelease({ tag: 'v3.2.0-rc.1', published_at: '2027-08-01T00:00:00Z' }));
 assert.doesNotMatch(html, /Registry (?:is live|is operational|is available to all users)/i);
 assert.match(css, /\.home-hero \{ display: grid; grid-template-columns:/);
+assert.match(css, /\.home-hero \{[^}]*align-items: start;/);
+assert.match(css, /\.prose \.home-action-primary:link, \.prose \.home-action-primary:visited \{ color: var\(--home-button-ink\); \}/);
+assert.match(css, /\.prose \.home-action-secondary:link, \.prose \.home-action-secondary:visited \{ color: var\(--ink\); \}/);
+assert.match(css, /\.home-action-primary:active \{/);
+const buttonContrast = (theme) => {
+  const block = theme ? css.match(/:root\[data-theme="light"\] \{([\s\S]*?)\n\}/)?.[1] : css.match(/:root \{([\s\S]*?)\n\}/)?.[1];
+  const color = (name) => block.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))?.[1];
+  const luminance = (hex) => {
+    const channel = [1, 3, 5].map((position) => parseInt(hex.slice(position, position + 2), 16) / 255)
+      .map((value) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+    return channel[0] * .2126 + channel[1] * .7152 + channel[2] * .0722;
+  };
+  const a = luminance(color('home-button-bg'));
+  const b = luminance(color('home-button-ink'));
+  return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+};
+assert.ok(buttonContrast(false) >= 4.5, 'dark primary button contrast must meet WCAG AA');
+assert.ok(buttonContrast(true) >= 4.5, 'light primary button contrast must meet WCAG AA');
 assert.match(css, /\.home-use-grid \{ display: grid; grid-template-columns: repeat\(2,/);
 assert.match(css, /\.home-foundations, \.home-use-grid, \.home-workflow-grid, \.home-community-links \{ grid-template-columns: 1fr;/);
 assert.ok(search.some((entry) => entry.route === '/releases/' && entry.text.includes(latest.tag.slice(1))));

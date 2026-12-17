@@ -2,14 +2,26 @@ const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<',
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 export const heroSource = `#include <vix/Print.hpp>
+#include <vix/Result.hpp>
+
+vix::Result<int> half(int n)
+{
+    if (n % 2 != 0)
+        return vix::Error(
+            vix::ErrorIdentity::define<"number">(1), "odd number");
+    return n / 2;
+}
 
 int main()
 {
-    return vix::print("Hello, Vix!") ? 0 : 1;
+    auto result = half(42);
+    if (!result)
+        return 1;
+    return vix::print(result.take()) ? 0 : 1;
 }`;
 
 export const heroTerminal = `$ vix main.cpp
-Hello, Vix!`;
+21`;
 
 export function renderLatestRelease(latest, notes = {}) {
   if (!latest || !/^v\d+\.\d+\.\d+$/.test(latest.tag) ||
