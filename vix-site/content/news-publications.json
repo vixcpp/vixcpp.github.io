@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "publications": [
+    {
+      "route": "/news/vix-3-0-1/",
+      "published": "2026-12-17",
+      "category": "Release",
+      "summary": "Vix 3.0.1 corrects filesystem data preservation, managed Linux runtime packaging, persistent HTTPS closure and TCP listener restart behavior.",
+      "release": "v3.0.1"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import { readFile, stat } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { loadNews, validateNews } from './news.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const out = join(root, 'dist');
+const read = (path) => readFile(join(out, path), 'utf8');
+const releases = JSON.parse(await readFile(join(root, 'content/releases.json'), 'utf8'));
+const sourcePages = (await readFile(join(root, 'content/news-publications.json'), 'utf8'));
+const manifest = JSON.parse(sourcePages);
+const pages = manifest.publications.map((item) => ({ route: item.route }));
+const news = await loadNews(root, { releases: releases.releases }, pages);
+const fixture = () => structuredClone(manifest);
+for (const change of [
+  (data) => { data.publications[0].route = '/news/../unsafe/'; },
+  (data) => { data.publications[0].published = '2026-02-30'; },
+  (data) => { data.publications[0].release = 'v9.9.9'; },
+  (data) => { data.publications.push(structuredClone(data.publications[0])); },
+]) {
+  const data = fixture();
+  change(data);
+  assert.throws(() => validateNews(data, { releases: releases.releases }, pages));
+}
+assert.ok(news.length, 'News must have at least one verified publication');
+const index = await read('news/index.html');
+const feed = await read('news/feed.xml');
+const search = JSON.parse(await read('search-index.json'));
+const sitemap = await read('sitemap.xml');
+assert.match(index, /Subscribe to the News RSS feed/);
+assert.match(feed, /<rss version="2\.0" xmlns:dc=/);
+for (const item of news) {
+  const html = await read(join(item.route.slice(1), 'index.html'));
+  assert.ok(index.includes(`href="${item.route}"`));
+  assert.ok(feed.includes(`<guid isPermaLink="true">https://vixcpp.com${item.route}</guid>`));
+  assert.ok(feed.includes(`<dc:date>${item.published}</dc:date>`));
+  assert.ok(search.some((entry) => entry.route === item.route));
+  assert.ok(sitemap.includes(`<loc>https://vixcpp.com${item.route}</loc><lastmod>${item.published}</lastmod>`));
+  assert.ok(html.includes(`<meta property="article:published_time" content="${item.published}">`));
+  assert.ok(html.includes(`"@type":"NewsArticle"`));
+  assert.ok(html.includes('discussion-invite'));
+  if (item.release) {
+    assert.ok(html.includes(`href="/releases/${item.release}/"`));
+    assert.ok(releases.releases.some((release) => release.tag === item.release && !release.prerelease));
+  }
+}
+assert.equal((feed.match(/<item>/g) || []).length, news.length);
+const engineering = await read('engineering/index.html');
+assert.ok(engineering.includes('engineering-landing'));
+assert.ok(engineering.includes('engineering-publication-list'));
+assert.ok(engineering.includes('publication-meta'));
+const css = await read('assets/site.css');
+assert.match(css, /\.engineering-landing \.prose \{ width: 100%;/);
+assert.match(css, /\.engineering-publication-list \{ display: grid;/);
+const community = await read('community/index.html');
+const guidelines = await read('community/guidelines/index.html');
+for (const category of ['general', 'q-a', 'ideas', 'announcements', 'show-and-tell'])
+  assert.ok(community.includes(`https://github.com/vixcpp/vix/discussions/categories/${category}`));
+assert.ok(guidelines.includes('https://github.com/vixcpp/vix/blob/main/SECURITY.md'));
+assert.ok(await stat(join(out, 'community/guidelines/index.html')));
+assert.doesNotMatch(community + guidelines + engineering, /giscus\.app|data-repo-id=|data-category-id=/);
+console.log(`News and Community: ${news.length} dated News article, RSS, search, sitemap, discussion fallback and Engineering layout verified`);

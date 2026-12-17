@@ -6,11 +6,7 @@ The [documentation](/docs/) explains how to use Vix. The [API reference](/docs/r
 
 ## Recent publications
 
-- [Designing a predictable output interface for C++](/engineering/research/print/) examines formatting, buffering, concurrency and what a successful `print()` call means.
-- [Input is a sequence of outcomes, not just text](/engineering/research/input/) explains line and token boundaries, conversion errors and interactive progress.
-- [Borrowing process arguments without hiding their lifetime](/engineering/research/args/) compares a view with direct `argv`, span and owning storage.
-- [Building from a native project model](/engineering/evolution/native-build-engine/) separates a project's meaning from its build scheduler.
-- [Keeping transport, security and protocol boundaries separate](/engineering/qualification/tls-http/) examines the composition of Network, TLS and HTTP.
+<!-- ENGINEERING_RECENT -->
 
 [Subscribe to the Engineering RSS feed](/engineering/feed.xml).
 
