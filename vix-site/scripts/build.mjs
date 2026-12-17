@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, readdir, cp, rm } from "node:fs/promises";
 import { resolve, relative, dirname, join, extname } from "node:path";
 import { Marked } from "marked";
 import highlight from "highlight.js/lib/core";
+import { renderHomepage } from "./homepage.mjs";
 import c from "highlight.js/lib/languages/c";
 import cpp from "highlight.js/lib/languages/cpp";
 import bash from "highlight.js/lib/languages/bash";
@@ -791,7 +792,9 @@ for (const { route, source: pageSource, title } of pageFiles) {
   const insertion = insertions[route];
   const source = insertion ? pageSource.replace(...insertion) : pageSource;
   if (insertion && source === pageSource) throw new Error(`Missing insertion point: ${route}`);
-  const description = descriptionOf(source);
+  const description = route === "/"
+    ? "A C++ programming platform for native software development."
+    : descriptionOf(source);
   const isDocs = route.startsWith("/docs/") || route.startsWith("/learn/");
   const engineeringPublication = engineeringPublications.get(route);
   const newsPublication = newsPublications.get(route);
@@ -863,8 +866,7 @@ for (const { route, source: pageSource, title } of pageFiles) {
       },
     },
   });
-  // The home page is rendered in two parts below. Do not render it twice,
-  // otherwise heading IDs are allocated twice and the generated anchors drift.
+  // Render home once so heading IDs and the search index stay in sync.
   let body = route === "/" ? "" : markdown.parse(source);
   if (engineeringPublication) {
     const summary = `<p class="publication-meta"><span>${esc(engineeringPublication.topic)}</span><span>Published <time datetime="${engineeringPublication.published}">${engineeringPublication.published}</time></span>${engineeringPublication.updated ? `<span>Updated <time datetime="${engineeringPublication.updated}">${engineeringPublication.updated}</time></span>` : ""}</p>`;
@@ -950,8 +952,7 @@ for (const { route, source: pageSource, title } of pageFiles) {
     );
   }
   if (route === "/") {
-    const [intro, ...following] = source.split("<!-- home-split -->");
-    body = `<div class="home-hero"><div class="hero-copy">${markdown.parse(intro)}</div><img src="/assets/vix-logo.svg" alt="Official Vix fox" width="300" height="215"></div>${markdown.parse(following.join(""))}`;
+    body = renderHomepage(source, markdown, downloadPages.index.latest_stable, downloadPages.catalog.notes);
   }
   if (route === "/downloads/" || route === "/downloads/archive/") {
     const downloads = downloadPages;
@@ -1017,7 +1018,9 @@ for (const { route, source: pageSource, title } of pageFiles) {
     title,
     description,
     headings,
-    text: plain(source).slice(0, 20000),
+    text: (route === "/"
+      ? plainHtml(body.replace(/<svg\b[\s\S]*?<\/svg>/g, "")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+      : plain(source)).slice(0, 20000),
   });
 }
 for (const page of releasePages) {
