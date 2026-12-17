@@ -14,16 +14,19 @@ const archive = JSON.parse(await readFile(join(root, 'dist/downloads/archive/ind
 const archiveHtml = await readFile(join(root, 'dist/downloads/archive/index.html'), 'utf8');
 
 assert.equal(index.format, 2);
-assert.match(html, /Official Vix\.cpp releases and SDK distributions/);
-assert.match(html, /Upgrading from an earlier version\?/);
-assert.ok(html.indexOf('Upgrading from an earlier version?') < html.indexOf('Host distributions'));
-assert.ok(html.indexOf('Host distributions') < html.indexOf('Target SDKs'));
-assert.ok(html.indexOf('Target SDKs') < html.indexOf('Source code'));
+assert.match(html, /Download a complete Vix distribution for your computer/);
+assert.ok(html.indexOf('Latest stable release') < html.indexOf('Host distributions'));
+assert.ok(html.indexOf('Host distributions') < html.indexOf('Included target SDKs'));
+assert.ok(html.indexOf('Included target SDKs') < html.indexOf('Previous stable releases'));
+assert.ok(html.indexOf('Previous stable releases') < html.indexOf('Install or upgrade'));
+assert.ok(html.indexOf('Install or upgrade') < html.indexOf('Verify your download'));
 assert.doesNotMatch(html, /curl -fL|mkdir -p|sha256sum -c|node verify\.mjs|type -a vix/);
 assert.doesNotMatch(html, />Theme<\/button>/);
-assert.doesNotMatch(html, /Legacy signing key|Obsolete SDK profile archives|Historical prereleases|Full release history/);
+assert.doesNotMatch(html, /Legacy signing key|Previous-generation SDK profile archives|Historical prereleases/);
 assert.match(archiveHtml, /Legacy signing key/);
 assert.match(archiveHtml, /minisign -Vm/);
+assert.match(archiveHtml, /v2\.9\.0/);
+assert.match(archiveHtml, /Vix 2\.x uses a different distribution and signing contract/);
 assert.equal(archive.previous_generation.length + archive.earlier_current_releases.length +
   archive.historical_prereleases.length + (index.latest_stable ? 1 : 0) + index.development_builds.length,
   source.releases.length);
@@ -42,9 +45,11 @@ if (index.latest_stable) {
     assert.equal(index.latest_stable.installer, null);
   }
   assert.match(html, /Source code/);
-  assert.match(html, /Release verification/);
-  assert.match(html, /Previous releases/);
+  assert.match(html, /Verify your download/);
+  assert.match(html, /Previous stable releases/);
   assert.match(html, /Platform support/);
+  assert.match(html, /role="region" aria-label="Host distributions" tabindex="0"/);
+  assert.match(html, /Scroll horizontally to see every column/);
   assert.equal(index.latest_stable.source_tarball_url, stableSource.source_tarball_url);
   assert.equal(index.latest_stable.source_zipball_url, stableSource.source_zipball_url);
   if (stableSource.source_tarball_url) assert.ok(html.includes(stableSource.source_tarball_url));
@@ -53,6 +58,31 @@ if (index.latest_stable) {
   for (const row of [...index.latest_stable.host_distributions, ...index.latest_stable.target_sdks]) {
     assert.ok(html.includes(row.name));
     assert.ok(source.releases.find(release => release.tag === index.latest_stable.tag).assets.some(asset => asset.url === row.url && asset.size === row.size));
+  }
+  if (index.latest_stable.tag === 'v3.0.1') {
+    assert.equal(index.latest_stable.host_distributions.length, 5);
+    assert.equal(index.latest_stable.target_sdks.length, 0);
+    assert.match(html, /Maintenance release/);
+    assert.match(html, /December 17, 2026/);
+    assert.match(html, /followed Vix 3\.0\.0 three days later/);
+    assert.match(html, /Vix 3\.0\.0.*Initial Vix 3 release/s);
+    assert.match(html, /December 14, 2026/);
+    assert.ok(html.includes('https://github.com/vixcpp/vix/releases/tag/v3.0.1'));
+    assert.ok(html.includes('https://github.com/vixcpp/vix/releases/tag/v3.0.0'));
+    assert.ok(html.includes('https://github.com/vixcpp/vix/releases/tag/v3.0.0#assets'));
+    for (const label of ['Android ARM64', 'Android x86-64', 'WASI', 'API 21', 'Preview 2'])
+      assert.ok(html.includes(label));
+    assert.match(html, /bundled in every complete host archive/);
+    assert.match(html, /They are not separate downloads/);
+    assert.match(html, /Android execution on physical devices was not established/);
+    assert.doesNotMatch(html, /No distribution is published in this category/);
+    assert.doesNotMatch(html, /href="[^"]*vix-sdk-(?:android|wasm32)/);
+    assert.ok(archive.earlier_current_releases.find(release => release.tag === 'v3.0.0')?.assets
+      .some(asset => asset.name === 'vix-x86_64-linux-gnu-3.0.0-r2.tar.gz'));
+    assert.match(archiveHtml, /v3\.0\.0/);
+    assert.doesNotMatch(html, /vix uninstall<\/code> if supported/);
+    assert.match(html, /3\.0\.0 CLI does not provide <code>vix uninstall<\/code>/);
+    assert.doesNotMatch(html, /end.of.life|fully secure|binary compatible|supported through/i);
   }
 } else {
   assert.match(html, /No current-generation stable distribution is published/);
@@ -65,6 +95,7 @@ try {
   await mkdir(join(fixture, 'content'));
   await cp(join(root, 'public/install.sh'), join(fixture, 'public/install.sh'));
   await cp(join(root, 'public/install.ps1'), join(fixture, 'public/install.ps1'));
+  await cp(join(root, 'content/downloads-notes.json'), join(fixture, 'content/downloads-notes.json'));
   const { publicKey, privateKey } = generateKeyPairSync('ed25519');
   const key = publicKey.export({ format: 'der', type: 'spki' }).subarray(-32).toString('hex');
   const trust = { format: 1, key_id: 'fixture-key', algorithm: 'ed25519', public_key_hex: key };

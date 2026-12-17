@@ -1,3 +1,3 @@
 # Release archive
 
-This archive preserves previous-generation releases, older current-generation releases, historical prereleases, obsolete SDK profiles, and the legacy signing key. Begin with the [current Downloads page](/downloads/) for the stable Vix.cpp distribution.
+Browse earlier Vix releases and their original download files. Vix 2.x uses a different distribution and signing contract from Vix 3.x. Start with [Downloads](/downloads/) for the latest stable release.
