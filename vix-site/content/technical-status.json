@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "issues": [
+    {
+      "id": "VIX-3-F001",
+      "coverage": "files-copy",
+      "title": "Copying onto the same file",
+      "component": "Files",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows",
+        "android",
+        "wasi"
+      ],
+      "platformScope": "Files providers on POSIX and Windows. Android and WASI runtime impact was not qualified.",
+      "conditions": "The destination is the source path or another name for the same file, including a hard link, and replacement is requested.",
+      "limits": "The correction does not make copying transactional or crash-durable.",
+      "documents": [
+        "/docs/reference/files/functions/copy_file/",
+        "/docs/domains/files/copying-and-renaming/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "files",
+        "copy_file",
+        0,
+        2
+      ],
+      "correction": "v3.0.1",
+      "impact": "A replacement copy could destroy source content when two names identify one file.",
+      "observedSummary": "A replacement copy could truncate the source when both paths identified one file, including a hard-link alias.",
+      "addressedSummary": "File-identity checks reject the alias before changing the source."
+    },
+    {
+      "id": "VIX-3-F002",
+      "coverage": "files-copy",
+      "title": "Existing destination after a failed copy",
+      "component": "Files",
+      "platforms": [
+        "linux",
+        "macos",
+        "android",
+        "wasi"
+      ],
+      "platformScope": "POSIX Files provider. Android and WASI runtime impact was not qualified.",
+      "conditions": "A replacement transfer fails after the destination already exists.",
+      "limits": "Concurrent namespace changes and crash durability remain outside the copy contract.",
+      "documents": [
+        "/docs/reference/files/functions/copy_file/",
+        "/docs/domains/files/copying-and-renaming/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "files",
+        "copy_file",
+        1,
+        2
+      ],
+      "correction": "v3.0.1",
+      "impact": "A failed replacement could remove a destination that existed before the operation.",
+      "observedSummary": "After a failed replacement transfer, cleanup could remove an existing destination.",
+      "addressedSummary": "Replacement data is staged privately, so a failed transfer preserves the existing destination."
+    },
+    {
+      "id": "VIX-3-F003",
+      "coverage": "files-remove",
+      "title": "Recursive removal traversal boundaries",
+      "component": "Files",
+      "platforms": [
+        "linux",
+        "macos",
+        "android",
+        "wasi"
+      ],
+      "platformScope": "POSIX Files provider. Android and WASI runtime impact was not qualified.",
+      "conditions": "A removal tree contains a symbolic link outside the selected tree or crosses a filesystem boundary.",
+      "limits": "Removal can remain partial after an error and has a depth limit. It is not a general filesystem sandbox.",
+      "documents": [
+        "/docs/reference/files/functions/remove_tree/",
+        "/docs/domains/files/removing/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "files",
+        "remove_tree",
+        0,
+        1
+      ],
+      "correction": "v3.0.1",
+      "impact": "Removal could reach entries outside the selected tree when traversal followed a symbolic link.",
+      "observedSummary": "Recursive removal could follow a symbolic link beyond the selected tree.",
+      "addressedSummary": "Descriptor-relative traversal removes the link entry without descent and refuses filesystem crossings."
+    },
+    {
+      "id": "VIX-3-F006",
+      "coverage": "files-remove",
+      "title": "False recursive-removal enumeration error",
+      "component": "Files",
+      "platforms": [
+        "linux",
+        "macos",
+        "android",
+        "wasi"
+      ],
+      "platformScope": "POSIX Files provider. Android and WASI runtime impact was not qualified.",
+      "conditions": "Directory enumeration completes successfully while errno still contains a value from an earlier operation.",
+      "limits": "Removal can still be partial when a real native operation fails.",
+      "documents": [
+        "/docs/reference/files/functions/remove_tree/",
+        "/docs/domains/files/removing/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "files",
+        "remove_tree",
+        0,
+        1
+      ],
+      "correction": "v3.0.1",
+      "impact": "The removal could report failure after a successful enumeration because the old errno value was read.",
+      "observedSummary": "A stale errno value could make completed directory enumeration appear to have failed.",
+      "addressedSummary": "Enumeration clears and checks the error state around directory reads."
+    },
+    {
+      "id": "VIX-3-F004",
+      "coverage": "files-open",
+      "title": "File descriptor inheritance",
+      "component": "Files",
+      "platforms": [
+        "linux",
+        "macos",
+        "android",
+        "wasi"
+      ],
+      "platformScope": "POSIX Files provider where close-on-exec is available. Android and WASI runtime impact was not qualified.",
+      "conditions": "An application opens a file and later executes a child process.",
+      "limits": "The flag depends on host support and does not replace a process sandbox.",
+      "documents": [
+        "/docs/reference/files/functions/open/",
+        "/docs/domains/files/opening-files/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "files",
+        "open",
+        0,
+        1
+      ],
+      "correction": "v3.0.1",
+      "impact": "A child process could inherit an open file descriptor after execution.",
+      "observedSummary": "An opened file descriptor could remain inherited after child process execution.",
+      "addressedSummary": "File opening requests close-on-exec where the host provides it.",
+      "evidence": {
+        "kind": "implementation-source",
+        "path": "domains/files/src/FilesPosix.cpp"
+      }
+    },
+    {
+      "id": "VIX-3-F005",
+      "coverage": "files-open",
+      "title": "Blocking special-file opening",
+      "component": "Files",
+      "platforms": [
+        "linux",
+        "macos",
+        "android",
+        "wasi"
+      ],
+      "platformScope": "POSIX Files provider where nonblocking open is available. Android and WASI runtime impact was not qualified.",
+      "conditions": "A path identifies a FIFO or another non-regular file that can block during open.",
+      "limits": "Ordinary filesystem I/O still has no public deadline; host flag support varies.",
+      "documents": [
+        "/docs/reference/files/functions/open/",
+        "/docs/domains/files/opening-files/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "files",
+        "open",
+        0,
+        1
+      ],
+      "correction": "v3.0.1",
+      "impact": "Opening a FIFO or device could block before the file type was rejected.",
+      "observedSummary": "Opening a FIFO or device could block before the file type was rejected.",
+      "addressedSummary": "File opening requests a nonblocking flag before checking that the file is regular, where supported.",
+      "evidence": {
+        "kind": "implementation-source",
+        "path": "domains/files/src/FilesPosix.cpp"
+      }
+    },
+    {
+      "id": "VIX-3-N001",
+      "coverage": "listener-restart",
+      "title": "Immediate TCP listener restart",
+      "component": "Network",
+      "platforms": [
+        "linux",
+        "macos",
+        "android"
+      ],
+      "platformScope": "POSIX listeners. The reproduced TIME_WAIT failure was on Linux; Android runtime behavior was not qualified.",
+      "conditions": "A listener closes after accepted connections and immediately binds the same endpoint.",
+      "limits": "A conflicting live listener remains rejected. This does not enable shared-port listening or change Windows socket policy.",
+      "documents": [
+        "/docs/reference/network/types/provider/#listen",
+        "/docs/domains/network/connections-and-listeners/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "public",
+        "listener-restart",
+        0,
+        1
+      ],
+      "correction": "v3.0.1",
+      "impact": "Immediate restart could fail with EADDRINUSE after earlier accepted connections closed.",
+      "observedSummary": "Immediate rebinding after accepted connections closed could fail with EADDRINUSE.",
+      "addressedSummary": "Supported POSIX listeners request address reuse before binding; live listener conflicts remain rejected."
+    },
+    {
+      "id": "VIX-3-H001",
+      "coverage": "persistent-https",
+      "title": "Persistent HTTPS peer shutdown",
+      "component": "HTTP",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "platformScope": "Persistent HTTPS integration on native hosts. The reproduced client shutdown was on Linux.",
+      "conditions": "A client sends authenticated TLS close_notify after completed keep-alive responses.",
+      "limits": "Incomplete HTTP requests still fail. Bare transport EOF is not authenticated TLS closure; cancellation and deadlines can interrupt shutdown.",
+      "documents": [
+        "/docs/reference/http/types/persistentserversession/",
+        "/docs/domains/http/shutdown-and-closure/",
+        "/docs/domains/tls/shutdown-and-truncation/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "public",
+        "persistent-https",
+        0,
+        1
+      ],
+      "correction": "v3.0.1",
+      "impact": "A client could receive completed responses but see unexpected EOF during reciprocal TLS closure.",
+      "observedSummary": "A client could receive completed responses but observe unexpected EOF while completing TLS shutdown.",
+      "addressedSummary": "The HTTP session handles authenticated peer closure before retiring its TLS transport."
+    },
+    {
+      "id": "VIX-3-T001",
+      "coverage": "managed-runtime",
+      "title": "Managed OpenSSL runtime publication",
+      "component": "Toolchain",
+      "platforms": [
+        "linux"
+      ],
+      "platformScope": "Linux ELF native project and standalone builds using SDK-managed dynamic OpenSSL libraries.",
+      "conditions": "The SDK library filename differs from its ELF SONAME and a built executable needs the managed runtime library.",
+      "limits": "The runtime bundle must accompany a relocated executable. The correction does not establish another host's runtime policy.",
+      "documents": [
+        "/docs/toolchain/distributions/",
+        "/docs/toolchain/commands/build/",
+        "/docs/toolchain/commands/run/"
+      ],
+      "states": [
+        {
+          "version": "v3.0.0",
+          "status": "known-issue"
+        },
+        {
+          "version": "v3.0.1",
+          "status": "addressed"
+        }
+      ],
+      "history": [
+        "public",
+        "managed-runtime",
+        0,
+        1
+      ],
+      "correction": "v3.0.1",
+      "impact": "A relocated executable could lack the intended SDK libraries or load available system libraries instead.",
+      "observedSummary": "A managed dynamic dependency could be omitted from .vix-runtime when its SDK name differed from its ELF SONAME.",
+      "addressedSummary": "The Toolchain publishes verified SDK libraries under their runtime identities for native and standalone builds."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "VIX-3-L001",
+      "title": "Files operations are not transactions",
+      "component": "Files",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows",
+        "android",
+        "wasi"
+      ],
+      "versions": [
+        "v3.0.0",
+        "v3.0.1"
+      ],
+      "impact": "A failed recursive removal can leave partial deletion. Copying does not establish universal crash durability.",
+      "documents": [
+        "/docs/domains/files/removing/",
+        "/docs/domains/files/copying-and-renaming/"
+      ],
+      "status": "limitation"
+    },
+    {
+      "id": "VIX-3-L003",
+      "title": "Network exposes TCP, not UDP",
+      "component": "Network",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows",
+        "android",
+        "wasi"
+      ],
+      "versions": [
+        "v3.0.0",
+        "v3.0.1"
+      ],
+      "impact": "The public Network API does not provide UDP datagrams or hostname resolution.",
+      "documents": [
+        "/docs/domains/network/"
+      ],
+      "status": "limitation"
+    },
+    {
+      "id": "VIX-3-L004",
+      "title": "HTTP is bounded HTTP/1.1",
+      "component": "HTTP",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "versions": [
+        "v3.0.0",
+        "v3.0.1"
+      ],
+      "impact": "HTTP/2, HTTP/3, routing, and middleware are outside the public HTTP Domain.",
+      "documents": [
+        "/docs/domains/http/",
+        "/docs/domains/http/interoperability-and-platform/"
+      ],
+      "status": "limitation"
+    },
+    {
+      "id": "VIX-3-L005",
+      "title": "WASI worker execution is unavailable",
+      "component": "Concurrency",
+      "platforms": [
+        "wasi"
+      ],
+      "versions": [
+        "v3.0.0",
+        "v3.0.1"
+      ],
+      "impact": "The WASI execution resource is a stub that reports execution_unavailable.",
+      "documents": [
+        "/docs/domains/concurrency/platform-support/"
+      ],
+      "status": "limitation"
+    }
+  ]
+}

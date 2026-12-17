@@ -1,4 +1,10 @@
-# Technical status terms
+# Vix Technical Status
+
+Published issues and limitations for Vix releases. Select a version to see its records.
+
+<!-- TECHNICAL_STATUS_REGISTRY -->
+
+## Status definitions
 
 Vix uses separate terms for observed behavior, test qualification, and capability support. A status applies only to the version, platform, configuration, and behavior named beside it. Read the scope and evidence before applying a table entry to an application.
 
