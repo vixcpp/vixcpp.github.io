@@ -353,6 +353,11 @@ const docGroups = [
     [
       ["Overview", "/docs/"],
       ["Technical status terms", "/docs/statuses/"],
+      ["Project policies", "/docs/project/", [
+        ["Versioning", "/docs/project/versioning/"],
+        ["Compatibility", "/docs/project/compatibility/"],
+        ["Maintenance", "/docs/project/maintenance/"],
+      ]],
       [
         "Installation",
         "/docs/installation/",
