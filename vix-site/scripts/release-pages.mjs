@@ -68,7 +68,8 @@ function history(releases, details) {
   const stable = releases.find(item => !item.prerelease);
   let html = '<h1>Vix release history</h1><p>Publication dates and files come from the official GitHub release catalog. A release record does not establish a support period. ' +
     'Use <a href="/downloads/">Downloads</a> to choose the latest complete distribution. ' +
-    '<a href="/docs/project/maintenance/">Maintenance policy</a> is recorded separately.</p>';
+    '<a href="/docs/project/maintenance/">Maintenance policy</a> is recorded separately. ' +
+    '<a href="/releases/schedule/">Release schedule</a> shows planned windows without treating them as published releases.</p>';
   html += `<section class="release-latest"><p class="release-eyebrow">Latest stable release</p><h2>${link(route(stable.tag), `Vix ${stable.tag.slice(1)}`)}</h2>` +
     `<p class="release-meta">${kind(stable)} · <time datetime="${shortDate(stable.published_at)}">${longDate(stable.published_at)}</time></p>` +
     (details[stable.tag] ? `<p>${escape(details[stable.tag].summary)}</p>` : '') + '</section>';

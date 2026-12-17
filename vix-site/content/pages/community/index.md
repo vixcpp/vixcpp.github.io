@@ -18,6 +18,6 @@ Foundational semantic changes use the [Vix Evolution Proposal process](/engineer
 
 ## Releases and packages
 
-[News](/news/) announces published versions. [Release pages](/releases/) explain version-specific changes, and [Downloads](/downloads/) identifies the signed distributions. The [project policies](/docs/project/) explain versioning, compatibility and maintenance.
+[News](/news/) announces published versions. [Release pages](/releases/) explain version-specific changes, the [release schedule](/releases/schedule/) records target windows, and [Downloads](/downloads/) identifies the signed distributions. The [project policies](/docs/project/) explain versioning, compatibility and maintenance.
 
 Packages are discovered through the [Vix Registry](https://registry.vixcpp.com). Its package model is described in the [Registry guide](/docs/toolchain/registry/).
