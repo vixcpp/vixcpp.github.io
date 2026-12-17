@@ -38,7 +38,7 @@ export function validateSchedule(data, catalog) {
         !Array.isArray(item.events) || !item.events.length ||
         item.events[0].phase !== 'Planned' || !date(item.events[0].date) ||
         (item.note !== null && (typeof item.note !== 'string' || !item.note.trim())) ||
-        (item.phase === 'Postponed' && !item.note))
+        (item.events.some((event) => event?.phase === 'Postponed') && !item.note))
       throw new Error(`Invalid release schedule entry: ${item?.version}`);
     const [major, minor, patch] = order(item.version);
     if ((item.type === 'Major' && (minor !== 0 || patch !== 0)) ||
@@ -82,7 +82,8 @@ export function validateSchedule(data, catalog) {
     previousMonth = item.targetWindow;
     previousVersion = [major, minor, patch];
   }
-  return data.entries;
+  return data.entries.map((item) => ({ ...item,
+    publishedAt: published.get(`v${item.version}`)?.published_at.slice(0, 10) || null }));
 }
 
 export async function loadSchedule(root, catalog) {
@@ -91,5 +92,5 @@ export async function loadSchedule(root, catalog) {
 }
 
 export function renderSchedule(entries) {
-  return `<p class="release-scroll-hint">Scroll horizontally to see every column.</p><div class="release-table-wrap" role="region" aria-label="Planned release windows" tabindex="0"><table class="release-table release-schedule"><thead><tr><th scope="col">Version</th><th scope="col">Type</th><th scope="col">Target window</th><th scope="col">Phase</th><th scope="col">Beta target</th><th scope="col">Candidate target</th><th scope="col">Qualification</th></tr></thead><tbody>${entries.map((item) => `<tr><td>${item.phase === 'Released' ? `<a href="/releases/v${escape(item.version)}/">Vix ${escape(item.version)}</a>` : `Vix ${escape(item.version)}`}</td><td>${escape(item.type)}</td><td>${monthName(item.targetWindow)}</td><td>${escape(item.phase)}</td><td>${item.betaTarget || 'Not set'}</td><td>${item.candidateTarget || 'Not set'}</td><td>${item.qualificationUrl ? `<a href="${escape(item.qualificationUrl)}">${escape(item.qualification)}</a>` : 'Not yet recorded'}</td></tr>`).join('')}</tbody></table></div>${entries.filter((item) => item.note).map((item) => `<p><strong>Vix ${escape(item.version)}:</strong> ${escape(item.note)}</p>`).join('')}`;
+  return `<p class="release-scroll-hint">Scroll horizontally to see every column.</p><div class="release-table-wrap" role="region" aria-label="Release windows and publication status" tabindex="0"><table class="release-table release-schedule"><thead><tr><th scope="col">Version</th><th scope="col">Type</th><th scope="col">Target window</th><th scope="col">Phase</th><th scope="col">Published</th><th scope="col">Beta target</th><th scope="col">Candidate target</th><th scope="col">Qualification</th></tr></thead><tbody>${entries.map((item) => `<tr><td>${item.phase === 'Released' ? `<a href="/releases/v${escape(item.version)}/">Vix ${escape(item.version)}</a>` : `Vix ${escape(item.version)}`}</td><td>${escape(item.type)}</td><td>${monthName(item.targetWindow)}</td><td>${escape(item.phase)}</td><td>${item.publishedAt ? `<time datetime="${item.publishedAt}">${item.publishedAt}</time>` : 'Not published'}</td><td>${item.betaTarget || 'Not set'}</td><td>${item.candidateTarget || 'Not set'}</td><td>${item.qualificationUrl ? `<a href="${escape(item.qualificationUrl)}">${escape(item.qualification)}</a>` : 'Not yet recorded'}</td></tr>`).join('')}</tbody></table></div>${entries.filter((item) => item.note).map((item) => `<p><strong>Vix ${escape(item.version)}:</strong> ${escape(item.note)}</p>`).join('')}`;
 }

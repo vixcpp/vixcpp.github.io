@@ -8,6 +8,24 @@ const read = (path) => readFile(join(root, path), 'utf8');
 const data = JSON.parse(await read('content/release-schedule.json'));
 const catalog = JSON.parse(await read('content/releases.json'));
 const entries = validateSchedule(data, catalog);
+const future = structuredClone(data);
+future.entries = [future.entries[0]];
+future.entries[0].phase = 'Released';
+future.entries[0].events.push(
+  { date: '2027-01-10', phase: 'In development' },
+  { date: '2027-03-01', phase: 'Feature freeze' },
+  { date: '2027-03-20', phase: 'Beta' },
+  { date: '2027-04-05', phase: 'Release Candidate' },
+  { date: '2027-04-20', phase: 'Released' },
+);
+future.entries[0].betaTarget = '2027-03-20';
+future.entries[0].candidateTarget = '2027-04-05';
+future.entries[0].qualification = 'Tested';
+future.entries[0].qualificationUrl = 'https://github.com/vixcpp/vix/actions/runs/50000000000';
+const futureCatalog = { releases: [...catalog.releases,
+  { tag: 'v3.1.0', published_at: '2027-04-20T12:00:00Z', prerelease: false }] };
+assert.equal(validateSchedule(future, futureCatalog)[0].publishedAt, '2027-04-20');
+assert.throws(() => validateSchedule(future, catalog));
 const fixture = () => structuredClone(data);
 for (const change of [
   (copy) => { copy.entries.push(structuredClone(copy.entries[0])); },
