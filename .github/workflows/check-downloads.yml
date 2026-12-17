@@ -38,6 +38,9 @@ jobs:
           git -C "$source_directory" fetch --no-tags origin "refs/tags/$stable_tag"
           test "$(git -C "$source_directory" rev-parse FETCH_HEAD^{commit})" = "$release_revision"
           git -C "$source_directory" worktree add --detach "$GITHUB_WORKSPACE/../vix-current" "$release_revision"
+          vep_revision="$(node -p "require('./vix-site/content/vep-index.json').sourceRevision")"
+          git -C "$source_directory" fetch --no-tags origin main
+          git -C "$source_directory" cat-file -e "$vep_revision^{commit}"
       - name: Build and check site
         working-directory: vix-site
         env:

@@ -18,7 +18,7 @@ The [documentation](/docs/) explains how to use Vix. The [API reference](/docs/r
 
 | Subject | Engineering questions |
 | --- | --- |
-| Standard and API design | [Shared work model](/engineering/research/standard-model/), [Print](/engineering/research/print/), [Input](/engineering/research/input/), [Args](/engineering/research/args/), [evolution process](/engineering/evolution/vep-process/) |
+| Standard and API design | [Shared work model](/engineering/research/standard-model/), [Print](/engineering/research/print/), [Input](/engineering/research/input/), [Args](/engineering/research/args/), [VEP process](/engineering/evolution/vep-process/) and [proposal index](/engineering/evolution/proposals/) |
 | Toolchain and build systems | [Command language](/engineering/decisions/cli-language/), [build state](/engineering/decisions/build-state/), [native build planning](/engineering/evolution/native-build-engine/), [development latency](/engineering/research/development-latency/) |
 | Diagnostics | [From tool output to a diagnostic](/engineering/research/diagnostics/) |
 | Packages and distribution | [Package identity and trust](/engineering/research/registry-identity-and-trust/), [host tools and target SDKs](/engineering/decisions/distribution/) |

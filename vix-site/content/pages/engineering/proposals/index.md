@@ -1,3 +1,3 @@
 # Proposals
 
-No numbered Vix Evolution Proposal is currently published. [How a programming model should evolve](/engineering/evolution/vep-process/) explains the intended review path and the governance questions still open. A proposal becomes normative only through integration into an applicable [Standard specification](/docs/specifications/); its existence alone does not change a public interface.
+[Vix Evolution Proposals](/engineering/evolution/proposals/) are the numbered records for foundational semantic decisions. Their [public process](/engineering/evolution/vep-process/) distinguishes review, acceptance, specification, implementation and release. Ordinary feature ideas belong in [Vix Discussions](https://github.com/vixcpp/vix/discussions/categories/ideas).

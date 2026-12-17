@@ -14,6 +14,7 @@ import lua from "highlight.js/lib/languages/lua";
 import javascript from "highlight.js/lib/languages/javascript";
 import { renderDownloads } from "./downloads.mjs";
 import { renderReleasePages } from "./release-pages.mjs";
+import { loadVepSnapshot, renderVepIndex } from "./vep-index.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const pagesRoot = join(root, "content/pages");
@@ -724,6 +725,7 @@ function shell({
 }
 
 const pageFiles = await collectPages();
+const vepIndexHtml = renderVepIndex(await loadVepSnapshot(root));
 const downloadPages = await renderDownloads(root);
 const releasePages = await renderReleasePages(root, downloadPages.catalog);
 for (const page of releasePages)
@@ -761,7 +763,11 @@ for (const { route: path, title } of diagnosticFiles) {
     .push({ code, path, title: title.replace(/^\w{5}(?::|\s+[—-])\s+/, "") });
 }
 const pages = [];
-for (const { route, source, title } of pageFiles) {
+for (const { route, source: pageSource, title } of pageFiles) {
+  const source = route === "/engineering/evolution/proposals/"
+    ? pageSource.replace("<!-- VEP_INDEX -->", vepIndexHtml) : pageSource;
+  if (route === "/engineering/evolution/proposals/" && source === pageSource)
+    throw new Error("Missing VEP index insertion point");
   const description = descriptionOf(source);
   const isDocs = route.startsWith("/docs/") || route.startsWith("/learn/");
   const engineeringPublication = engineeringPublications.get(route);

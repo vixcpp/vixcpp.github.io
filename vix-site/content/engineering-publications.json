@@ -65,7 +65,14 @@
       "route": "/engineering/evolution/vep-process/",
       "type": "Process",
       "topic": "Vix Standard",
-      "published": "2026-12-16"
+      "published": "2026-12-16",
+      "updated": "2026-12-17"
+    },
+    {
+      "route": "/engineering/evolution/proposals/",
+      "type": "Process",
+      "topic": "Vix Standard",
+      "published": "2026-12-17"
     },
     {
       "route": "/engineering/evolution/native-build-engine/",
