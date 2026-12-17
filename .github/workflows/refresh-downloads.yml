@@ -32,6 +32,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run sync:releases
+      - name: Check out the audited Vix documentation source
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_revision="$(node -p "require('./vix-site/content/standard-api-inventory.json').sourceRevision")"
+          [[ "$source_revision" =~ ^[0-9a-f]{40}$ ]]
+          source_directory="$GITHUB_WORKSPACE/../vix"
+          git clone --filter=blob:none --no-checkout https://github.com/vixcpp/vix.git "$source_directory"
+          git -C "$source_directory" checkout --detach "$source_revision"
+          test "$(git -C "$source_directory" rev-parse HEAD)" = "$source_revision"
       - name: Build and validate catalog
         working-directory: vix-site
         run: |
