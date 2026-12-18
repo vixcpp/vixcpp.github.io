@@ -867,7 +867,7 @@ for (const { route, source: pageSource, title } of pageFiles) {
         const title = (lang || "").match(/(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|([^\s]+))/)?.slice(1).find(Boolean);
         const label = title || codeLabels[requestedLanguage] || requestedLanguage || "Text";
         const codeClass = isConsole ? "console" : requestedLanguage || "text";
-        return `<div class="code-panel"${terminal?.commandCount ? ' data-has-commands="true"' : ""}><div class="code-header"><span class="code-label">${esc(label)}</span><span class="code-actions"></span></div><pre class="code-block"><code class="language-${esc(codeClass)}">${linked}</code></pre></div>`;
+        return `<div class="code-panel ${isConsole ? "code-panel--terminal" : "code-panel--source"}"${terminal?.commandCount ? ' data-has-commands="true"' : ""}><div class="code-header"><span class="code-label">${esc(label)}</span><span class="code-actions"></span></div><pre class="code-block"><code class="language-${esc(codeClass)}">${linked}</code></pre></div>`;
       },
     },
   });

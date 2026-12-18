@@ -5,7 +5,7 @@ import { verifyCurrentRelease } from './verify-current-release.mjs';
 const repository = 'https://github.com/vixcpp/vix';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const codePanel = (value, label, language) =>
-  `<div class="code-panel"><div class="code-header"><span class="code-label">${escape(label)}</span><span class="code-actions"></span></div>` +
+  `<div class="code-panel code-panel--source"><div class="code-header"><span class="code-label">${escape(label)}</span><span class="code-actions"></span></div>` +
   `<pre class="code-block"><code class="language-${language}">${escape(value)}</code></pre></div>`;
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`;
 const size = bytes => `${(bytes / 1048576).toFixed(2)} MiB`;

@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+
+const root = resolve(import.meta.dirname, '..');
+const read = (path) => readFile(join(root, path), 'utf8');
+const [home, standard, tls, archive, css, js] = await Promise.all([
+  read('dist/index.html'),
+  read('dist/docs/standard/results-errors/index.html'),
+  read('dist/docs/domains/tls/getting-started/index.html'),
+  read('dist/downloads/archive/index.html'),
+  read('dist/assets/site.css'),
+  read('dist/assets/site.js'),
+]);
+
+assert.match(home, /class="code-panel code-panel--source"[\s\S]*?<span class="code-label">main\.cpp<\/span>/);
+assert.match(home, /class="code-panel code-panel--terminal" data-has-commands="true"[\s\S]*?<span class="code-label">Terminal<\/span>/);
+assert.match(home, /<span class="terminal-prompt">\$ <\/span><span class="terminal-command">vix main\.cpp<\/span>/);
+assert.match(standard, /class="code-panel code-panel--source"[\s\S]*?<span class="code-label">C\+\+<\/span>/);
+assert.match(standard, /class="code-panel code-panel--terminal"/);
+assert.match(tls, /class="code-panel code-panel--source"[\s\S]*?<span class="code-label">Bash<\/span>/);
+assert.match(tls, /class="code-panel code-panel--terminal"/);
+assert.match(archive, /class="code-panel code-panel--source"/);
+assert.match(css, /--source-header-bg: #[0-9a-f]{6};/);
+assert.match(css, /--source-body-bg: #[0-9a-f]{6};/);
+assert.match(css, /--terminal-body-bg: #[0-9a-f]{6};/);
+assert.match(css, /\.code-panel--source \{[^}]*--syntax-comment:/);
+assert.match(css, /\.code-panel--terminal \.code-header \{/);
+assert.match(js, /addCopy\('Copy commands', 'copy-commands'/);
+assert.match(js, /addCopy\(terminal \? 'Copy transcript' : 'Copy'/);
+const color = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))?.[1];
+const luminance = (hex) => {
+  assert.ok(hex, 'Missing example color token');
+  const channels = [1, 3, 5].map((position) => parseInt(hex.slice(position, position + 2), 16) / 255)
+    .map((value) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+  return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+};
+const contrast = (a, b) => {
+  const values = [luminance(color(a)), luminance(color(b))].sort((x, y) => x - y);
+  return (values[1] + .05) / (values[0] + .05);
+};
+for (const [foreground, background] of [
+  ['source-header-ink', 'source-header-bg'], ['example-ink', 'source-body-bg'],
+  ['example-ink', 'terminal-header-bg'], ['example-ink', 'terminal-body-bg'],
+  ['terminal-prompt-ink', 'terminal-body-bg'], ['terminal-command-ink', 'terminal-body-bg'],
+]) assert.ok(contrast(foreground, background) >= 4.5, `${foreground} lacks normal-text contrast`);
+console.log('Source and terminal panels: labels, themes, Bash distinction and copy controls verified');
