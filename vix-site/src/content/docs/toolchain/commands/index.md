@@ -4,13 +4,13 @@
 
 The CLI's help output is authoritative for available options in the installed version. `vix new path` creates a native project; `vix init` adopts the current directory. `vix build` produces project artifacts or an accessible executable for one source file. `vix run` builds if needed and executes. `vix dev` watches for development changes, `vix test` runs registered tests, and `vix fmt` formats supported sources or checks layout.
 
-```sh
-vix main.cpp
-vix build main.cpp -r
-./main
-vix new app
-cd app
-vix run
+```console
+$ vix main.cpp
+$ vix build main.cpp -r
+$ ./main
+$ vix new app
+$ cd app
+$ vix run
 ```
 
 `vix add`, `remove`, `install`, and `update` manage package requirements and locked selections. `vix publish` publishes an authorized Registry package. `vix plugin` manages explicitly installed executable plugins; `vix upgrade` is an experimental managed-update command. A manually extracted complete distribution needs no installer and is replaced through its owner's chosen installation method.

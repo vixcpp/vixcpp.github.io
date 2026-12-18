@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { consoleMarkup, isTerminalFence } from './terminal-markup.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');
-const [home, standard, tls, archive, css, js] = await Promise.all([
+const [home, standard, tls, archive, css, js, installation, firstProject] = await Promise.all([
   read('dist/index.html'),
   read('dist/docs/standard/results-errors/index.html'),
   read('dist/docs/domains/tls/getting-started/index.html'),
   read('dist/downloads/archive/index.html'),
   read('dist/assets/site.css'),
   read('dist/assets/site.js'),
+  read('dist/docs/installation/index.html'),
+  read('dist/learn/first-project/index.html'),
 ]);
 
 assert.match(home, /class="code-panel code-panel--source"[\s\S]*?<span class="code-label">main\.cpp<\/span>/);
@@ -21,6 +24,27 @@ assert.match(standard, /class="code-panel code-panel--terminal"/);
 assert.match(tls, /class="code-panel code-panel--source"[\s\S]*?<span class="code-label">Bash<\/span>/);
 assert.match(tls, /class="code-panel code-panel--terminal"/);
 assert.match(archive, /class="code-panel code-panel--source"/);
+assert.match(installation, /class="code-panel code-panel--terminal"/);
+assert.match(firstProject, /class="code-panel code-panel--terminal" data-has-commands="true"/);
+assert.match(firstProject, /class="language-terminal"/);
+assert.match(firstProject, /class="language-console"/);
+assert.equal(isTerminalFence('console'), true);
+assert.equal(isTerminalFence('terminal'), true);
+assert.equal(isTerminalFence('bash'), false);
+const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const sample = '$ vix --version\nvix 3.0.2\n$ vix install\nInstalled 1 package\n$ vix run\nHello from Vix Registry!';
+const marked = consoleMarkup(sample, escapeHtml);
+assert.equal(marked.commandCount, 3);
+assert.equal((marked.html.match(/class="terminal-prompt"/g) || []).length, 3);
+assert.match(marked.html, /vix 3\.0\.2\n<span class="terminal-prompt">/);
+assert.equal([...marked.html.matchAll(/class="terminal-command">([^<]*)<\/span>/g)].map((match) => match[1]).join('\n'), 'vix --version\nvix install\nvix run');
+const literal = consoleMarkup('\\$ price < 2 & more\n$ echo "ok"', escapeHtml);
+assert.equal(literal.commandCount, 1);
+assert.match(literal.html, /^\$ price &lt; 2 &amp; more\n/);
+assert.match(literal.html, /echo "ok"/);
+const continued = consoleMarkup('$ node verify.mjs KEY \\\n  manifest.toml signature.toml', escapeHtml);
+assert.equal(continued.commandCount, 1);
+assert.equal([...continued.html.matchAll(/class="terminal-command">([^<]*)<\/span>/g)].map((match) => match[1]).join('\n'), 'node verify.mjs KEY \\\n  manifest.toml signature.toml');
 assert.match(css, /--source-header-bg: #[0-9a-f]{6};/);
 assert.match(css, /--source-body-bg: #[0-9a-f]{6};/);
 assert.match(css, /--terminal-body-bg: #[0-9a-f]{6};/);
@@ -28,6 +52,7 @@ assert.match(css, /\.code-panel--source \{[^}]*--syntax-comment:/);
 assert.match(css, /\.code-panel--terminal \.code-header \{/);
 assert.match(js, /addCopy\('Copy commands', 'copy-commands'/);
 assert.match(js, /addCopy\(terminal \? 'Copy transcript' : 'Copy'/);
+assert.match(js, /panel\.classList\.contains\('code-panel--terminal'\)/);
 const color = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))?.[1];
 const luminance = (hex) => {
   assert.ok(hex, 'Missing example color token');

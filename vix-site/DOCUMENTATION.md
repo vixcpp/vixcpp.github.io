@@ -35,6 +35,8 @@ Choose the smallest example that teaches the behavior:
 
 1. A **fragment** shows a field, call, or ownership consequence without unrelated setup. State the required context and compile it in a suitable harness.
 2. A **complete program** demonstrates an observable outcome. Build and run it with the installed Vix CLI, and show only genuine terminal output.
+
+Use `console` or `terminal` fences for commands and their output. Prefix each command with `$ `, including commands after output. Continuation lines belong to a command when the preceding line ends with `\`. Write `\$ ` for output that literally starts with `$ ` so it is not copied as a command. Use `bash`, `sh`, or `shell` fences for script source, including multi-line recipes that are meant to be saved or adapted as scripts.
 3. An **integration example** demonstrates interaction among several concepts. Keep it in a suitable learning or integration chapter rather than repeating it on every API page.
 
 An API reference's Example section should contain a useful illustration of that API when one is meaningful, not only a link to a large example. Prefer Vix Standard I/O, arguments, results, errors, cancellation, and time facilities when they fit the subject. Use the C++ Standard Library normally where it is the appropriate tool. Never hide trust configuration, ownership, cleanup, or failure handling merely to shorten an example.

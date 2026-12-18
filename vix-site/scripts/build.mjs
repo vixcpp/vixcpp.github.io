@@ -3,6 +3,7 @@ import { resolve, relative, dirname, join, extname } from "node:path";
 import { Marked } from "marked";
 import highlight from "highlight.js/lib/core";
 import { renderHomepage } from "./homepage.mjs";
+import { consoleMarkup, isTerminalFence } from "./terminal-markup.mjs";
 import c from "highlight.js/lib/languages/c";
 import cpp from "highlight.js/lib/languages/cpp";
 import bash from "highlight.js/lib/languages/bash";
@@ -174,20 +175,6 @@ const codeLabels = {
   yml: "YAML", cmake: "CMake", python: "Python", py: "Python",
   javascript: "JavaScript", js: "JavaScript", lua: "Lua", ini: "INI",
 };
-function consoleMarkup(source) {
-  let atStart = true;
-  let commandCount = 0;
-  const html = source.split("\n").map((line) => {
-    if (atStart && line.startsWith("$ ")) {
-      commandCount++;
-      return `<span class="terminal-prompt">$ </span><span class="terminal-command">${esc(line.slice(2))}</span>`;
-    }
-    atStart = false;
-    return esc(line);
-  }).join("\n");
-  return { html, commandCount };
-}
-
 const sections = [
   ["Learn", "/learn/"],
   ["Documentation", "/docs/"],
@@ -856,8 +843,8 @@ for (const { route, source: pageSource, title } of pageFiles) {
       code({ text, lang }) {
         const requestedLanguage = (lang || "").split(/\s+/)[0].toLowerCase();
         const language = codeLanguages[requestedLanguage];
-        const isConsole = requestedLanguage === "console" || requestedLanguage === "terminal";
-        const terminal = isConsole ? consoleMarkup(text) : null;
+        const isConsole = isTerminalFence(requestedLanguage);
+        const terminal = isConsole ? consoleMarkup(text, esc) : null;
         const html = terminal ? terminal.html : language
           ? highlight.highlight(text, { language, ignoreIllegals: true }).value
           : esc(text);
@@ -866,7 +853,7 @@ for (const { route, source: pageSource, title } of pageFiles) {
           ? linkSignatureTypes(html, signatureLinks.get(reference.routePrefix)) : html;
         const title = (lang || "").match(/(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|([^\s]+))/)?.slice(1).find(Boolean);
         const label = title || codeLabels[requestedLanguage] || requestedLanguage || "Text";
-        const codeClass = isConsole ? "console" : requestedLanguage || "text";
+        const codeClass = requestedLanguage || "text";
         return `<div class="code-panel ${isConsole ? "code-panel--terminal" : "code-panel--source"}"${terminal?.commandCount ? ' data-has-commands="true"' : ""}><div class="code-header"><span class="code-label">${esc(label)}</span><span class="code-actions"></span></div><pre class="code-block"><code class="language-${esc(codeClass)}">${linked}</code></pre></div>`;
       },
     },

@@ -2,9 +2,9 @@
 
 Earlier Vix releases can leave a different CLI or SDK ahead of the current distribution on `PATH`. Identify the executable that your shell will use before installing a current Vix.cpp release:
 
-```sh
-type -a vix
-vix --version
+```console
+$ type -a vix
+$ vix --version
 ```
 
 The signed Vix 2.9.0 CLI provides `vix uninstall`. If that is the installed executable, first inspect any separately installed SDK profiles with `vix uninstall --sdk-list`. Remove obsolete profiles with `vix uninstall --sdk-all` only if you no longer need them. Then inspect the CLI removal with `vix uninstall --dry-run` before running `vix uninstall`. The profile operation and CLI removal are separate.
