@@ -127,6 +127,33 @@
           "documentationStatus": "documented"
         }
       ]
+    },
+    {
+      "release": "v3.0.2",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+      "cliRevision": "15c38163654edce4d7616e5342d67db317cc3a9a",
+      "changes": [
+        {
+          "id": "linux-ca-discovery",
+          "component": "Toolchain and CLI",
+          "change": "Linux system CA discovery for Registry HTTPS with bundled OpenSSL",
+          "versions": ["3.0.1", "3.0.2"],
+          "history": ["/docs/toolchain/registry/"],
+          "guides": ["/docs/installation/"],
+          "regression": ["modules/cli/tests/RegistryReferenceAuthority.py"],
+          "documentationStatus": "documented"
+        },
+        {
+          "id": "official-registry-trust",
+          "component": "Toolchain and CLI",
+          "change": "Authenticated public recovery trust anchor in the implicit official Registry configuration",
+          "versions": ["3.0.1", "3.0.2"],
+          "history": ["/docs/toolchain/manifests/registries-toml/"],
+          "guides": ["/docs/toolchain/registry/", "/docs/toolchain/dependencies/"],
+          "regression": ["modules/cli/tests/NativePackageCommandRuntimeTests.cpp", "modules/cli/tests/RegistryReferenceAuthority.py"],
+          "documentationStatus": "documented"
+        }
+      ]
     }
   ]
 }

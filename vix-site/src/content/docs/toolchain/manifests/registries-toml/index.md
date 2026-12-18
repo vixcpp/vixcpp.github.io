@@ -6,11 +6,11 @@ Each `[[registry]]` entry requires a logical `id`, an `authority-id`, and a none
 
 Each `[[trusted-key]]` entry requires `authority-id`, `key-id`, `algorithm = "ed25519"`, and a 64-character lowercase hexadecimal `public-key`. Each `[[recovery-key]]` entry requires `authority-id`, `algorithm = "ed25519"`, and its own public key in the same encoding. A recovery key is independently pinned authority for authorized signing-key transitions; the currently active signing key cannot authorize its own replacement. Configure real keys obtained through an authenticated operator channel. Never copy example or test keys into production trust.
 
-An absent file can leave built-in routing available, but no endpoint is entitled to bypass signature verification. A malformed file fails rather than silently dropping a trust anchor. The CLI also persists authenticated lifecycle and trust state; removing a local object or switching offline does not erase a previously authenticated terminal revocation. See the [Registry guide](/docs/toolchain/registry/) for the trust and freshness policy.
+In Vix 3.0.2, an absent file leaves the built-in official route and its verified public recovery trust anchor available. No endpoint may bypass signature verification. A malformed file fails rather than silently dropping a trust anchor or reverting to the implicit authority. The CLI also persists authenticated lifecycle and trust state; removing a local object or switching offline does not erase a previously authenticated terminal revocation. See the [Registry guide](/docs/toolchain/registry/) for the trust and freshness policy.
 
-For the official Registry, obtain the Ed25519 public key or recovery public key and its identity through an independently authenticated operator channel. Verify that identity before placing it in this user-level file. The Registry endpoint itself cannot establish the trustworthiness of a key that has not yet been pinned. The website does not publish a key value or fingerprint here because an unverified value would create a false trust anchor. The built-in official route still requires explicit verified trust material.
+The official Vix 3.0.2 distribution already contains the public recovery anchor for the `vix` Registry and `vix-authority` authority. A user file is not required for that route. An explicit user configuration remains authoritative and can select a different trusted authority or private Registry. Verify custom keys independently before installing them; a Registry endpoint cannot establish the trustworthiness of a key it returns unauthenticated. Vix 3.0.1 did not include the official recovery anchor and required manual trust configuration.
 
-TLS certificate verification is a separate connection check against the host's CA trust configuration. A valid certificate does not replace signed metadata verification, and an Ed25519 key does not repair a broken TLS certificate chain. On OpenSSL-backed systems, `SSL_CERT_FILE` may change the default CA bundle used by the transport; it is neither a field of this manifest nor a general requirement for official Registry use. Do not disable either verification layer to resolve a configuration error.
+TLS certificate verification is a separate connection check against the host's CA trust configuration. A valid certificate does not replace signed metadata verification, and an Ed25519 key does not repair a broken TLS certificate chain. On Linux, Vix 3.0.2 discovers a usable system CA bundle when neither `SSL_CERT_FILE` nor `SSL_CERT_DIR` is set; explicit settings retain precedence. These variables are not fields of this manifest. Do not disable either verification layer to resolve a configuration error.
 
 | Table | Required fields | Purpose |
 | --- | --- | --- |
@@ -20,6 +20,15 @@ TLS certificate verification is a separate connection check against the host's C
 | `[[recovery-key]]` | `authority-id`, `algorithm`, `public-key` | Pins an independent Ed25519 recovery authority. |
 
 All table names and fields above are literal. The key values are public keys; private signing or recovery material must never be placed in this client file. A route is not a trust anchor by itself.
+
+<!-- version-history:official-registry-bootstrap:start -->
+## Version history
+
+<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
+<div class="technical-table-scroll" role="region" aria-label="official-registry-bootstrap version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.1</td><td>Implicit official Registry route with no user trust configuration</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>The CLI knew the official endpoint but could not authenticate package metadata until a verified public trust key was configured manually.</td><td>Explicit private Registry configuration already supported its own keys.</td></tr><tr><td>3.0.2</td><td>Implicit official Registry route on published host CLIs</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>The CLI includes the official public recovery anchor and authenticates operational keys through its recovery-signed trust manifest.</td><td>Explicit user configuration remains authoritative. Private Registries still need independently verified keys.</td></tr></tbody></table></div>
+
+Source for the behavior above: [Vix 3.0.1](https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/project/native/PackageCommandRuntime.cpp) · [Vix 3.0.2](https://github.com/vixcpp/cli/blob/15c38163654edce4d7616e5342d67db317cc3a9a/src/project/native/PackageCommandRuntime.cpp). Execution examples elsewhere on this page retain their stated versions.
+<!-- version-history:official-registry-bootstrap:end -->
 
 ## Field path lookup
 

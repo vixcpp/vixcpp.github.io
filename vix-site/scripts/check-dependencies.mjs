@@ -49,7 +49,8 @@ for (const phrase of [
   'cannot discover a new remote revocation',
   'not a claim that the package exists',
   'published 3.0.1 CLI constructs a verified package build graph',
-  'does not establish that any particular public Registry endpoint is currently available',
+  'An endpoint that cannot be reached or authenticated prevents online resolution',
+  'Vix 3.0.2 includes the public recovery trust anchor for the official Registry',
   '484e4c92819ad6144dfcc9de8dbafb5b0845359a',
 ]) assert.ok(source.includes(phrase), `Missing contract boundary: ${phrase}`);
 for (const path of ['manifests/vix-toml', 'commands/build', 'commands/run']) {

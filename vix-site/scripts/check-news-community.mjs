@@ -45,6 +45,11 @@ for (const item of news) {
   }
 }
 assert.equal((feed.match(/<item>/g) || []).length, news.length);
+assert.ok(index.includes('href="/news/vix-3-0-2/"'));
+assert.ok(feed.includes('https://vixcpp.com/news/vix-3-0-2/'));
+const releaseNews = await read('news/vix-3-0-2/index.html');
+assert.ok(releaseNews.includes('href="/releases/v3.0.2/"'));
+assert.ok(releaseNews.includes('href="/downloads/"'));
 const engineering = await read('engineering/index.html');
 assert.ok(engineering.includes('engineering-landing'));
 assert.ok(engineering.includes('engineering-publication-list'));

@@ -373,7 +373,8 @@
       ],
       "versions": [
         "v3.0.0",
-        "v3.0.1"
+        "v3.0.1",
+        "v3.0.2"
       ],
       "impact": "A failed recursive removal can leave partial deletion. Copying does not establish universal crash durability.",
       "documents": [
@@ -395,7 +396,8 @@
       ],
       "versions": [
         "v3.0.0",
-        "v3.0.1"
+        "v3.0.1",
+        "v3.0.2"
       ],
       "impact": "The public Network API does not provide UDP datagrams or hostname resolution.",
       "documents": [
@@ -414,7 +416,8 @@
       ],
       "versions": [
         "v3.0.0",
-        "v3.0.1"
+        "v3.0.1",
+        "v3.0.2"
       ],
       "impact": "HTTP/2, HTTP/3, routing, and middleware are outside the public HTTP Domain.",
       "documents": [
@@ -432,7 +435,8 @@
       ],
       "versions": [
         "v3.0.0",
-        "v3.0.1"
+        "v3.0.1",
+        "v3.0.2"
       ],
       "impact": "The WASI execution resource is a stub that reports execution_unavailable.",
       "documents": [

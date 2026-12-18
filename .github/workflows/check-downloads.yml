@@ -38,13 +38,18 @@ jobs:
           git -C "$source_directory" fetch --no-tags origin "refs/tags/$stable_tag"
           test "$(git -C "$source_directory" rev-parse FETCH_HEAD^{commit})" = "$release_revision"
           git -C "$source_directory" worktree add --detach "$GITHUB_WORKSPACE/../vix-current" "$release_revision"
+          files_revision="$(node -p "require('./vix-site/content/files-api-inventory.json').sourceRevision")"
+          files_tag="v$(node -p "require('./vix-site/content/files-api-inventory.json').version")"
+          git -C "$source_directory" fetch --no-tags origin "refs/tags/$files_tag"
+          test "$(git -C "$source_directory" rev-parse FETCH_HEAD^{commit})" = "$files_revision"
+          git -C "$source_directory" worktree add --detach "$GITHUB_WORKSPACE/../vix-files" "$files_revision"
           vep_revision="$(node -p "require('./vix-site/content/vep-index.json').sourceRevision")"
           git -C "$source_directory" fetch --no-tags origin main
           git -C "$source_directory" cat-file -e "$vep_revision^{commit}"
       - name: Build and check site
         working-directory: vix-site
         env:
-          VIX_FILES_SOURCE_ROOT: ${{ github.workspace }}/../vix-current
+          VIX_FILES_SOURCE_ROOT: ${{ github.workspace }}/../vix-files
         run: |
           python3 scripts/generate-files-reference.py --check-descriptions
           npm run build

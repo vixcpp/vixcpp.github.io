@@ -1,6 +1,6 @@
 # Maintenance and support
 
-Vix maintains the **current stable minor series**. As of December 17, 2026, that is Vix 3.0, with [Vix 3.0.1](/releases/v3.0.1/) as its latest patch. Vix 3.0.0 remains an official published patch in that series. The [release history](/releases/) and historical downloads remain accessible independently of maintenance status.
+Vix maintains the **current stable minor series**. As of December 18, 2026, that is Vix 3.0, with [Vix 3.0.2](/releases/v3.0.2/) as its latest patch. Vix 3.0.0 remains an official published patch in that series. The [release history](/releases/) and historical downloads remain accessible independently of maintenance status.
 
 When a successor minor series is published, the immediately preceding minor series may receive qualifying corrections for up to four months. This overlap is a target for serious security, data-integrity or similarly consequential defects, subject to evidence, engineering capacity and successful qualification. Vix does not promise that every report will receive a backport or that two series will always receive simultaneous patches. No more than two minor series are considered for active maintenance at once. There is no long-term-support designation or response-time service agreement.
 

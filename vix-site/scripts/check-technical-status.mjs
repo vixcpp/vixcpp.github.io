@@ -18,10 +18,10 @@ assert.ok(data.limitations.length >= 1);
 for (const change of coverage.releases.find(item => item.release === 'v3.0.1').changes)
   assert.ok(data.issues.some(item => item.coverage === change.id && item.correction === 'v3.0.1'),
     `Missing technical status record for ${change.id}`);
-assert.equal(catalog.releases.find(item => !item.prerelease).tag, 'v3.0.1');
-assert.ok(catalog.verifiedCurrent.has('v3.0.0') && catalog.verifiedCurrent.has('v3.0.1'));
-assert.match(html, /data-default-version="v3\.0\.1"/);
-assert.match(html, /<option value="v3\.0\.1">Vix 3\.0\.1<\/option><option value="v3\.0\.0">Vix 3\.0\.0<\/option>/);
+assert.equal(catalog.releases.find(item => !item.prerelease).tag, 'v3.0.2');
+assert.ok(['v3.0.0', 'v3.0.1', 'v3.0.2'].every(tag => catalog.verifiedCurrent.has(tag)));
+assert.match(html, /data-default-version="v3\.0\.2"/);
+assert.match(html, /<option value="v3\.0\.2">Vix 3\.0\.2<\/option><option value="v3\.0\.1">Vix 3\.0\.1<\/option><option value="v3\.0\.0">Vix 3\.0\.0<\/option>/);
 for (const id of ids) {
   assert.match(html, new RegExp(`id="${id.toLowerCase()}"`));
   assert.match(html, new RegExp(`href="#${id.toLowerCase()}"`));
@@ -37,7 +37,10 @@ for (const id of ['VIX-3-F004', 'VIX-3-F005']) {
   assert.equal(data.issues.find(item => item.id === id).evidence?.kind, 'implementation-source');
   assert.match(html, new RegExp(`id="${id.toLowerCase()}"[\\s\\S]*?Implementation source`));
 }
-for (const item of data.limitations) assert.ok(item.versions.every(v => catalog.verifiedCurrent.has(v)));
+for (const item of data.limitations) {
+  assert.ok(item.versions.every(v => catalog.verifiedCurrent.has(v)));
+  assert.ok(item.versions.includes('v3.0.2'), `${item.id} must remain visible for the current release`);
+}
 for (const status of ['known-issue', 'under-investigation', 'addressed', 'limitation'])
   assert.ok(html.includes(`data-status-group="${status}"`));
 for (const filter of ['status-version', 'status-component', 'status-platform', 'status-state', 'status-query'])

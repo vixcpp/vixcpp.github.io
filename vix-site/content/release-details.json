@@ -1,4 +1,63 @@
 {
+  "v3.0.2": {
+    "source_commit": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+    "cli_commit": "15c38163654edce4d7616e5342d67db317cc3a9a",
+    "engine_commit": "53812205c13c51bdc787ba9642f3338f6a210737",
+    "summary": "A CLI maintenance release that improves HTTPS access to the official Vix Registry and includes its authenticated recovery trust anchor. The Vix 3.0 programming model is unchanged.",
+    "sections": [
+      {
+        "title": "Who should update",
+        "paragraphs": [
+          "Vix 3.0.1 users acquiring packages from the official Registry on any host, or using Registry HTTPS on Linux, should consider this update. On a qualified Ubuntu 24.04 installation, the CLI no longer needs a manual certificate-path override or a user-created Registry trust file for the official service. Custom certificate settings and explicitly configured Registries remain available."
+        ]
+      },
+      {
+        "title": "Compatibility and limits",
+        "paragraphs": [
+          "This patch adds no public C++ API, Registry protocol, dependency manifest format, or SDK architecture change. Vix Standard, the Domains, and Vix Engine retain their 3.0.1 revisions. Existing Vix 3.0.1 archives and signed metadata remain unchanged.",
+          "Automatic CA discovery applies to the Linux CLI when neither SSL_CERT_FILE nor SSL_CERT_DIR is set and a usable system trust store is available. It does not qualify every Linux distribution or replace certificate-chain and hostname verification. The official Registry trust anchor authenticates a recovery-signed trust manifest; the initial operational signing key is not a permanent trust anchor."
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "id": "linux-ca-discovery",
+        "title": "Finding Linux system CA certificates",
+        "component": "Vix CLI and Registry HTTPS",
+        "paragraphs": [
+          "The Vix 3.0.1 Linux CLI could fail Registry authorization or package acquisition because its bundled OpenSSL libraries retained certificate paths from the build environment. Setting SSL_CERT_FILE to a usable system CA bundle could allow the same request to proceed.",
+          "Vix 3.0.2 locates a readable Linux system CA bundle before Registry HTTPS requests when neither SSL_CERT_FILE nor SSL_CERT_DIR is configured. An explicit setting retains precedence. A missing or unusable trust store still causes verification to fail; untrusted chains and mismatched hostnames are rejected. Linux users who previously needed a certificate environment override should retry without it on a qualified host."
+        ],
+        "links": [
+          { "label": "Registry transport and trust", "url": "/docs/toolchain/registry/" },
+          { "label": "Installation requirements", "url": "/docs/installation/" },
+          { "label": "Platform qualification", "url": "/docs/platforms/" }
+        ]
+      },
+      {
+        "id": "official-registry-trust",
+        "title": "Authenticating the official Registry from a new installation",
+        "component": "Vix CLI and package trust",
+        "paragraphs": [
+          "Vix 3.0.1 knew the official Registry endpoint but required a manually configured public trust anchor before it could authenticate package metadata. A new user could therefore reach the service yet be unable to add a package.",
+          "Vix 3.0.2 includes the verified public recovery anchor for the official Registry. The existing verifier uses it to authenticate a recovery-signed trust manifest and the operational signing keys authorized by that manifest. Key rotation, trust-generation checks, rollback detection, explicit user configuration, and private Registries remain in place. A key returned by an unauthenticated endpoint is never accepted as its own authority."
+        ],
+        "links": [
+          { "label": "Registry guide", "url": "/docs/toolchain/registry/" },
+          { "label": "Registry configuration", "url": "/docs/toolchain/manifests/registries-toml/" },
+          { "label": "Add a package", "url": "/docs/toolchain/commands/add/" }
+        ]
+      }
+    ],
+    "qualification": [
+      { "area": "Complete host archives", "status": "tested", "scope": "Each of the five archives was built and independently qualified on its designated CI runner." },
+      { "area": "Official Registry acquisition on Ubuntu 24.04", "status": "tested", "scope": "A clean installation acquired, built, and ran a published package without a certificate override or user Registry trust file." },
+      { "area": "Android target cross-compilation", "status": "tested", "scope": "From the Linux x86-64 complete archive; physical-device execution was not established." },
+      { "area": "WASI target", "status": "partially-tested", "scope": "Cross-compilation and the documented limited runtime checks." },
+      { "area": "Other host to target combinations", "status": "not-verified", "scope": "Equivalent target compilation from the other four host archives was not established." },
+      { "area": "macOS Developer ID signing and notarization", "status": "not-verified", "scope": "Outside this release qualification." }
+    ]
+  },
   "v3.0.0": {
     "source_commit": "53e3ca96b8f89355fa272e1c937568025de93f05",
     "cli_commit": "076a8be52e91219d7ed5425770acf73f28750440",
