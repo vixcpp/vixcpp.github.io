@@ -163,7 +163,7 @@ button, input { font: inherit; }
 .news-entry .publication-meta { margin: 0 0 .2rem; }
 .news-entry h2 { margin: .2rem 0 .45rem; font-size: 1.2rem; }
 .news-entry p { margin: .45rem 0; }
-.release-schedule td { white-space: nowrap; }
+.release-schedule td, .release-schedule th { min-width: 9rem; white-space: normal; }
 .discussion-invite { max-width: var(--editorial-copy-width); margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .discussion-invite h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
 .discussion-invite p { margin: .2rem 0; color: var(--muted); font-size: .91rem; }
