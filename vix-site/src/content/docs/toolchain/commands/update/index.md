@@ -20,11 +20,11 @@ There are no update-specific options or package selectors in the public parser. 
 
 A Registry requirement in `vix.toml` can use an exact or compatible version selector. `vix update` queries authenticated metadata, resolves all direct and transitive requirements again, and writes the resulting selection to `vix.lock`. It does **not** change the requirement in `vix.toml`, acquire the selected content, or build a target. The usual sequence after reviewing a lock change is:
 
-```bash
-vix update
-vix install
-vix build
-vix test
+```console
+$ vix update
+$ vix install
+$ vix build
+$ vix test
 ```
 
 For example, an exact requirement remains on that version if it is still eligible; a compatible requirement may select a newer eligible release in its allowed family. A shared transitive package is represented by one selected node when all its consumers' requirements agree. The updated lock records the new version, digest, and graph edges. Inspect that diff before installing and testing it. If no candidate satisfies all paths, update fails rather than silently choosing incompatible versions.

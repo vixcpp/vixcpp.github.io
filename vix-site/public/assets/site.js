@@ -68,7 +68,7 @@
     const code = panel.querySelector('pre code');
     const actions = panel.querySelector('.code-actions');
     if (!code || !actions) continue;
-    const terminal = code.classList.contains('language-console');
+    const terminal = panel.classList.contains('code-panel--terminal');
     const addCopy = (label, className, content) => {
       const button = document.createElement('button');
       button.className = `code-copy ${className}`;

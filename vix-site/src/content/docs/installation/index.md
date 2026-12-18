@@ -14,9 +14,9 @@ On Linux and macOS, a verified `.tar.gz` may be extracted with the system `tar` 
 
 After extraction, run the executable **by its path** before changing `PATH`:
 
-```sh
-/path/to/extracted/bin/vix --version
-/path/to/extracted/bin/vix help
+```console
+$ /path/to/extracted/bin/vix --version
+$ /path/to/extracted/bin/vix help
 ```
 
 On Windows, use `bin\\vix.exe` in the extracted directory. The verified Vix 3.0.2 archive reports `vix 3.0.2`; an older archive reports its own version. Keep the executable and SDK from that same archive together. A manually extracted copy does not become a managed installation merely because it is on `PATH`.
@@ -37,9 +37,9 @@ Vix 3.0.2 includes the public recovery trust anchor for the [official Registry](
 
 From a configured native project with an executable target, you can add a published package and run the project:
 
-```sh
-vix add gaspardkirira/hello-lib --version exact=1.0.0
-vix run
+```console
+$ vix add gaspardkirira/hello-lib --version exact=1.0.0
+$ vix run
 ```
 
 The [dependency guide](/docs/toolchain/dependencies/) explains how to use a package export in your target. Adding a package alone does not link its exports automatically in every project.

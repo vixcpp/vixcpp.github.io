@@ -21,10 +21,10 @@ Run it in a native project directory. `--offline` is the only install-specific o
 
 In an existing native project, `vix.toml` declares direct requirements, target export uses, and project targets. Its generated `vix.lock` records the exact resolved Registry versions or Git commits, graph edges, and content digests. Keep both files when sharing the project. From its root, run:
 
-```bash
-vix install
-vix build
-vix run
+```console
+$ vix install
+$ vix build
+$ vix run
 ```
 
 Install checks the manifest and lock, obtains missing package content, verifies it, and materializes the locked graph for the native build engine. It does not compile targets; the subsequent build does. A second install can reuse verified content. If the project has package declarations but no current lock, resolve them with [`vix update`](/docs/toolchain/commands/update/) rather than expecting install to choose versions. Inspect the [manifest](/docs/toolchain/manifests/vix-toml/) and [lockfile](/docs/toolchain/manifests/vix-lock/) references for the complete formats.

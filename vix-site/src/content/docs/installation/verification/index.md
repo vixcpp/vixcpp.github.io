@@ -8,17 +8,17 @@ Download the archive, `release-manifest.toml`, and `release-signature.toml` from
 
 The files can be downloaded through a browser or with a command-line client. If using `curl`, copy the exact direct URLs from the same release record:
 
-```sh
-curl -fL -o verify.mjs https://vixcpp.com/downloads/verify.mjs
-curl -fL -o release-manifest.toml "$MANIFEST_URL"
-curl -fL -o release-signature.toml "$SIGNATURE_URL"
-curl -fL -o "$ARCHIVE_FILENAME" "$ARCHIVE_URL"
+```console
+$ curl -fL -o verify.mjs https://vixcpp.com/downloads/verify.mjs
+$ curl -fL -o release-manifest.toml "$MANIFEST_URL"
+$ curl -fL -o release-signature.toml "$SIGNATURE_URL"
+$ curl -fL -o "$ARCHIVE_FILENAME" "$ARCHIVE_URL"
 ```
 
 Inspect the verifier before running it. Its source is public, but downloading it from the same site as the key does not establish an independent trust anchor. Supply a public key whose identity you have checked separately:
 
-```sh
-node verify.mjs KEY_ID PUBLIC_KEY_HEX VERSION \
+```console
+$ node verify.mjs KEY_ID PUBLIC_KEY_HEX VERSION \
   release-manifest.toml release-signature.toml ARCHIVE_FILENAME
 ```
 

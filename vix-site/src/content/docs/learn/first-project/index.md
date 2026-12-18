@@ -2,10 +2,10 @@
 
 Use the native Toolchain to create and run a C++20 executable project:
 
-```sh
-vix new hello
-cd hello
-vix run
+```terminal
+$ vix new hello
+$ cd hello
+$ vix run
 ```
 
 `vix new` writes a `vix.toml` that declares the project and its executable target. The [manifest reference](/docs/toolchain/manifests/vix-toml/) explains the target's source files and relationships. `vix build` produces project artifacts, `vix run` builds when necessary and executes a selected executable, and `vix test` runs declared tests. Building a project does not create the standalone source command's `./main` output contract.
