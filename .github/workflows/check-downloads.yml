@@ -44,7 +44,7 @@ jobs:
       - name: Build and check site
         working-directory: vix-site
         env:
-          VIX_FILES_SOURCE_ROOT: ${{ github.workspace }}/../vix-current
+          VIX_FILES_SOURCE_ROOT: ${{ github.workspace }}/../vix
         run: |
           python3 scripts/generate-files-reference.py --check-descriptions
           npm run build
