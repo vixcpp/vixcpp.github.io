@@ -62,4 +62,26 @@ const specifications = await readFile(join(root, 'src/content/docs/specification
 assert.doesNotMatch(specifications, /The released 3\.0\.0 headers and verified behavior are authoritative/);
 const copying = await readFile(join(root, 'dist/docs/reference/files/functions/copy_file/index.html'), 'utf8');
 assert.ok(copying.includes('3.0.0') && copying.includes('3.0.1'));
+const platforms = await readRoute('/docs/platforms/');
+const platformsHtml = await readFile(join(root, 'dist/docs/platforms/index.html'), 'utf8');
+assert.doesNotMatch(platforms, /—/, 'Platform support prose must not use em dashes');
+assert.ok(platforms.includes(version), 'Platform support must identify the reviewed stable release');
+for (const heading of ['Can I use Vix on my operating system?', 'What do I need to install?',
+  'Can I develop for Android or WebAssembly?', 'Which Vix components are available on my platform?',
+  'Does Vix require CMake or Ninja?', 'Can I use Vix in production?']) {
+  assert.ok(platformsHtml.includes(heading), `Platform support is missing ${heading}`);
+}
+for (const component of ['Vix Standard', 'Files', 'Process', 'Network', 'Concurrency', 'TLS', 'HTTP']) {
+  assert.match(platforms, new RegExp(`\\| \\[${component}\\]\\(/docs/`), `Missing ${component} matrix row`);
+}
+assert.ok((platformsHtml.match(/<table\b/g) || []).length >= 3, 'Missing platform comparison tables');
+for (const label of ['Native host platforms', 'Host build requirements',
+  'Cross-compilation targets', 'Component availability']) {
+  assert.ok(platformsHtml.includes(`aria-label="${label}"`), `Missing scrollable ${label} table`);
+}
+assert.match(platformsHtml, /class="platform-table platform-table--components"/);
+assert.match(platformsHtml, /<th scope="col">Component<\/th>/);
+assert.match(platforms, /physical-device execution not verified/i);
+assert.match(platforms, /Process creation unsupported/);
+assert.match(platforms, /Unsupported by the current build gate/);
 console.log(`Documentation reviewed for ${latest.tag}: ${review.currentGuides.length} current guides, ${headers} public headers compared with published source, historical examples retained`);
