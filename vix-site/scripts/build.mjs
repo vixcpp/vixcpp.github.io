@@ -873,6 +873,20 @@ for (const { route, source: pageSource, title } of pageFiles) {
   });
   // Render home once so heading IDs and the search index stay in sync.
   let body = route === "/" ? "" : markdown.parse(source);
+  if (route === "/docs/platforms/") {
+    const tableLabels = new Map([
+      ["Operating system", "Native host platforms"],
+      ["Host", "Host build requirements"],
+      ["Target", "Cross-compilation targets"],
+      ["Component", "Component availability"],
+    ]);
+    body = body.replace(/<table>[\s\S]*?<\/table>/g, (table) => {
+      const label = tableLabels.get(table.match(/<th>([^<]+)<\/th>/)?.[1]);
+      if (!label) return table;
+      const className = `platform-table${label === "Component availability" ? " platform-table--components" : ""}`;
+      return `<div class="technical-table-scroll" role="region" aria-label="${label}" tabindex="0">${table.replace("<table>", `<table class="${className}">`).replaceAll("<th>", '<th scope="col">')}</div>`;
+    });
+  }
   if (engineeringPublication) {
     const summary = `<p class="publication-meta"><span>${esc(engineeringPublication.topic)}</span><span>Published <time datetime="${engineeringPublication.published}">${engineeringPublication.published}</time></span>${engineeringPublication.updated ? `<span>Updated <time datetime="${engineeringPublication.updated}">${engineeringPublication.updated}</time></span>` : ""}</p>`;
     body = body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${summary}`);
