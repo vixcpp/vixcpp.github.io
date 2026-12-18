@@ -26,7 +26,7 @@ vix add <publisher>/<package> --version compatible=<version>
 
 The identity is the logical Registry plus `publisher/package`. Use `--registry <id>` when the package belongs to a configured Registry other than the default `vix`. Without `--version`, Vix selects an eligible stable release and records a compatible minimum. `exact=` requests one version; `compatible=` permits eligible stable versions within Vix's compatibility bounds. An exact prerelease may be named explicitly. See the [version selection rules](/docs/toolchain/commands/add/#version-selection-and-dependency-resolution).
 
-Registry selection requires reachable metadata and an independently verified signing key in [`registries.toml`](/docs/toolchain/manifests/registries-toml/). A configured endpoint that cannot be reached or authenticated prevents online resolution; it is not evidence that the package is missing. The [Registry guide](/docs/toolchain/registry/) explains routing, trust, lifecycle states, and publication. This guide does not establish that any particular public Registry endpoint is currently available.
+Registry selection requires reachable metadata and an authenticated signing authority. Vix 3.0.2 includes the public recovery trust anchor for the official Registry; a newly installed CLI does not need a user-created [`registries.toml`](/docs/toolchain/manifests/registries-toml/) for that service. Private Registries still need independently verified trust configuration. An endpoint that cannot be reached or authenticated prevents online resolution; it is not evidence that the package is missing. The [Registry guide](/docs/toolchain/registry/) explains routing, trust, lifecycle states, and publication.
 
 ## Use a package in your project
 
@@ -137,7 +137,7 @@ It requires the exact verified package content in the local store. Registry node
 | No native `vix.toml` | Run the command from a native project root or create a project first. Check [`vix.toml`](/docs/toolchain/manifests/vix-toml/) and argument diagnostic [`A0000`](/docs/diagnostics/A0000/). |
 | Lockfile missing or stale | Run [`vix update`](/docs/toolchain/commands/update/), review its selections, then [`vix install`](/docs/toolchain/commands/install/). Install will not reselect for you. |
 | Invalid Git URL, ref, or package contract | Check the exact URL, full commit ID or named ref, and the source's [`vix.package.toml`](/docs/toolchain/manifests/vix-package-toml/). |
-| Registry config or trust key missing | Verify the logical route and obtain the signing key independently. Configure [`registries.toml`](/docs/toolchain/manifests/registries-toml/); do not disable signature checks. |
+| Private Registry config or trust key missing | Verify the logical route and obtain its signing key independently. Configure [`registries.toml`](/docs/toolchain/manifests/registries-toml/); do not disable signature checks. The official Vix 3.0.2 route already has a recovery trust anchor. |
 | Package missing or no eligible Registry version | Check the publisher, package, logical Registry, and constraint. [`P0000`](/docs/diagnostics/P0000/) is a broad package diagnostic; read its message and notes. |
 | Conflicting requirements or dependency cycle | Inspect the direct and transitive constraints. Change a root requirement or choose compatible package versions, then run `vix update`. |
 | Export unavailable | Check the package's actual `[[exports]]` names and the target's `package-uses` alias. A requirement alone does not link an export. |

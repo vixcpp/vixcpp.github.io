@@ -31,6 +31,8 @@ assert.equal(archive.previous_generation.length + archive.earlier_current_releas
   archive.historical_prereleases.length + (index.latest_stable ? 1 : 0) + index.development_builds.length,
   source.releases.length);
 if (index.latest_stable) {
+  assert.equal(index.latest_stable.tag, 'v3.0.2');
+  assert.equal(index.latest_stable.published_at.slice(0, 10), '2026-12-18');
   const stableSource = source.releases.find(release => !release.prerelease && Number(release.tag.match(/^v(\d+)/)?.[1]) >= 3);
   assert.equal(index.latest_stable.tag, stableSource.tag);
   assert.equal(index.latest_stable.notes, source.releases.find(release => release.tag === index.latest_stable.tag).notes);
@@ -59,14 +61,24 @@ if (index.latest_stable) {
     assert.ok(html.includes(row.name));
     assert.ok(source.releases.find(release => release.tag === index.latest_stable.tag).assets.some(asset => asset.url === row.url && asset.size === row.size));
   }
-  if (index.latest_stable.tag === 'v3.0.1') {
+  if (index.latest_stable.tag === 'v3.0.2') {
     assert.equal(index.latest_stable.host_distributions.length, 5);
     assert.equal(index.latest_stable.target_sdks.length, 0);
+    assert.deepEqual(index.latest_stable.host_distributions.map(row => row.name).sort(), [
+      'vix-aarch64-linux-gnu-3.0.2.tar.gz', 'vix-aarch64-macos-3.0.2.tar.gz',
+      'vix-x86_64-linux-gnu-3.0.2.tar.gz', 'vix-x86_64-macos-3.0.2.tar.gz',
+      'vix-x86_64-windows-msvc-3.0.2.zip',
+    ]);
+    assert.match(stableSource.manifest_text, /^sequence = 195$/m);
     assert.match(html, /Maintenance release/);
+    assert.match(html, /December 18, 2026/);
+    assert.match(html, /system CA bundle/);
+    assert.match(html, /recovery key/);
+    assert.match(html, /Vix 3\.0\.1.*Maintenance release/s);
     assert.match(html, /December 17, 2026/);
-    assert.match(html, /followed Vix 3\.0\.0 three days later/);
     assert.match(html, /Vix 3\.0\.0.*Initial Vix 3 release/s);
     assert.match(html, /December 14, 2026/);
+    assert.ok(html.includes('https://github.com/vixcpp/vix/releases/tag/v3.0.2'));
     assert.ok(html.includes('https://github.com/vixcpp/vix/releases/tag/v3.0.1'));
     assert.ok(html.includes('https://github.com/vixcpp/vix/releases/tag/v3.0.0'));
     assert.ok(html.includes('https://github.com/vixcpp/vix/releases/tag/v3.0.0#assets'));
@@ -74,9 +86,10 @@ if (index.latest_stable) {
       assert.ok(html.includes(label));
     assert.match(html, /bundled in every complete host archive/);
     assert.match(html, /They are not separate downloads/);
-    assert.match(html, /Android execution on physical devices was not established/);
+    assert.match(html, /Android physical-device execution and equivalent cross-compilation from the other four host archives were not established/);
     assert.doesNotMatch(html, /No distribution is published in this category/);
     assert.doesNotMatch(html, /href="[^"]*vix-sdk-(?:android|wasm32)/);
+    assert.ok(archive.earlier_current_releases.find(release => release.tag === 'v3.0.1'));
     assert.ok(archive.earlier_current_releases.find(release => release.tag === 'v3.0.0')?.assets
       .some(asset => asset.name === 'vix-x86_64-linux-gnu-3.0.0-r2.tar.gz'));
     assert.match(archiveHtml, /v3\.0\.0/);

@@ -2,6 +2,13 @@
   "version": 1,
   "publications": [
     {
+      "route": "/news/vix-3-0-2/",
+      "published": "2026-12-18",
+      "category": "Release",
+      "summary": "Vix 3.0.2 improves Linux Registry HTTPS certificate discovery and includes the official Registry recovery trust anchor.",
+      "release": "v3.0.2"
+    },
+    {
       "route": "/news/vix-3-0-1/",
       "published": "2026-12-17",
       "category": "Release",

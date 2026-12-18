@@ -23,7 +23,7 @@ for (const page of pages) {
   assert.ok(sitemap.includes(`<loc>https://vixcpp.com${page.route}</loc>`), `Sitemap omits ${page.route}`);
 }
 const index = await readFile(join(out, 'releases/index.html'), 'utf8');
-assert.match(index, /Latest stable release[\s\S]*Vix 3\.0\.1/);
+assert.match(index, /Latest stable release[\s\S]*Vix 3\.0\.2/);
 assert.match(index, /Vix 3 series/);
 assert.match(index, /Earlier Vix 2 releases/);
 assert.match(index, /Earlier Vix 1 releases/);
@@ -31,9 +31,11 @@ for (const release of releases)
   assert.ok(index.includes(`/releases/${release.tag}/`), `History omits ${release.tag}`);
 const html300 = await readFile(join(out, 'releases/v3.0.0/index.html'), 'utf8');
 const html301 = await readFile(join(out, 'releases/v3.0.1/index.html'), 'utf8');
+const html302 = await readFile(join(out, 'releases/v3.0.2/index.html'), 'utf8');
 for (const [release, html, expectedDate, sequence, sourceCommit] of [
   [releases.find(item => item.tag === 'v3.0.0'), html300, 'December 14, 2026', 193, '53e3ca96b8f89355fa272e1c937568025de93f05'],
   [releases.find(item => item.tag === 'v3.0.1'), html301, 'December 17, 2026', 194, 'bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c'],
+  [releases.find(item => item.tag === 'v3.0.2'), html302, 'December 18, 2026', 195, 'aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0'],
 ]) {
   assert.ok(html.includes(expectedDate));
   assert.ok(html.includes(sourceCommit));
@@ -80,6 +82,16 @@ for (const html of [html300, html301]) {
 }
 assert.match(html301, /484e4c92819ad6144dfcc9de8dbafb5b0845359a/);
 assert.match(html301, /53812205c13c51bdc787ba9642f3338f6a210737/);
+assert.match(html302, /15c38163654edce4d7616e5342d67db317cc3a9a/);
+assert.match(html302, /Finding Linux system CA certificates/);
+assert.match(html302, /Authenticating the official Registry from a new installation/);
+assert.match(html302, /certificate-chain and hostname verification/);
+assert.match(html302, /recovery-signed trust manifest/);
+for (const url of ['/docs/toolchain/registry/', '/docs/toolchain/manifests/registries-toml/', '/docs/installation/'])
+  assert.ok(html302.includes(`href="${url}"`), `3.0.2 record lacks affected guide: ${url}`);
+assert.ok(html302.indexOf('Platform qualification') < html302.indexOf('Complete host distributions'));
+assert.ok(html302.indexOf('Complete host distributions') < html302.indexOf('Technical release identity'));
+assert.match(html302, /No new public|adds no public C\+\+ API/i);
 assert.notEqual(html300, html301);
 const historical = await readFile(join(out, 'releases/v2.9.0/index.html'), 'utf8');
 assert.match(historical, /Minisign signature/);

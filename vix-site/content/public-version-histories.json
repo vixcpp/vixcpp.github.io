@@ -144,6 +144,58 @@
         "3.0.0": "https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/SdkUsage.cpp",
         "3.0.1": "https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/project/native/SdkUsage.cpp"
       }
+    },
+    {
+      "id": "linux-registry-ca",
+      "routes": [
+        { "route": "/docs/toolchain/registry/", "before": "## Version lifecycle" }
+      ],
+      "rows": [
+        {
+          "release": "3.0.1",
+          "scope": "Linux CLI with bundled OpenSSL, no certificate override, and build-time CA paths unavailable",
+          "status": "known-issue",
+          "behavior": "Registry HTTPS authorization or acquisition could fail until the user selected a usable CA bundle with SSL_CERT_FILE.",
+          "limitations": "The failure depended on the host trust-store layout; it did not disable TLS verification."
+        },
+        {
+          "release": "3.0.2",
+          "scope": "Linux CLI when neither SSL_CERT_FILE nor SSL_CERT_DIR is configured",
+          "status": "addressed",
+          "behavior": "The CLI locates a readable system CA bundle before outbound HTTPS. Explicit certificate settings retain precedence.",
+          "limitations": "A usable trusted store is still required. Untrusted chains and mismatched hostnames fail, and not every Linux distribution was qualified."
+        }
+      ],
+      "sources": {
+        "3.0.1": "https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/main.cpp",
+        "3.0.2": "https://github.com/vixcpp/cli/blob/15c38163654edce4d7616e5342d67db317cc3a9a/src/main.cpp"
+      }
+    },
+    {
+      "id": "official-registry-bootstrap",
+      "routes": [
+        { "route": "/docs/toolchain/manifests/registries-toml/", "before": "## Field path lookup" }
+      ],
+      "rows": [
+        {
+          "release": "3.0.1",
+          "scope": "Implicit official Registry route with no user trust configuration",
+          "status": "known-issue",
+          "behavior": "The CLI knew the official endpoint but could not authenticate package metadata until a verified public trust key was configured manually.",
+          "limitations": "Explicit private Registry configuration already supported its own keys."
+        },
+        {
+          "release": "3.0.2",
+          "scope": "Implicit official Registry route on published host CLIs",
+          "status": "addressed",
+          "behavior": "The CLI includes the official public recovery anchor and authenticates operational keys through its recovery-signed trust manifest.",
+          "limitations": "Explicit user configuration remains authoritative. Private Registries still need independently verified keys."
+        }
+      ],
+      "sources": {
+        "3.0.1": "https://github.com/vixcpp/cli/blob/484e4c92819ad6144dfcc9de8dbafb5b0845359a/src/project/native/PackageCommandRuntime.cpp",
+        "3.0.2": "https://github.com/vixcpp/cli/blob/15c38163654edce4d7616e5342d67db317cc3a9a/src/project/native/PackageCommandRuntime.cpp"
+      }
     }
   ]
 }

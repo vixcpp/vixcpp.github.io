@@ -1,10 +1,71 @@
 {
   "source": "https://api.github.com/repos/vixcpp/vix/releases",
   "latest_links": {
-    "release_notes": "https://github.com/vixcpp/vix/blob/v3.0.1/CHANGELOG.md",
+    "release_notes": "https://github.com/vixcpp/vix/blob/v3.0.2/CHANGELOG.md",
     "documentation": null
   },
   "releases": [
+    {
+      "tag": "v3.0.2",
+      "published_at": "2026-12-18T03:37:17Z",
+      "url": "https://github.com/vixcpp/vix/releases/tag/v3.0.2",
+      "prerelease": false,
+      "notes": "Vix 3.0.2 is a CLI maintenance release for Registry HTTPS access and official Registry trust. It preserves the Vix 3.0 public programming model. The complete host distributions retain the Vix SDK and bundled Android and WASI target SDKs from Vix 3.0.1.\n\nOn Linux, the CLI now selects a readable system CA bundle when neither `SSL_CERT_FILE` nor `SSL_CERT_DIR` is configured. This addresses Registry authorization and package acquisition failures caused by the bundled OpenSSL libraries' build-time certificate paths. Explicit certificate settings retain precedence. TLS certificate-chain and hostname verification remain required. Availability of a system CA bundle and its trusted contents depend on the host.\n\nThe implicit official Registry configuration now includes the verified `vix-authority` recovery public key. A new installation can authenticate the recovery-signed trust manifest and the operational signing keys it authorizes without creating `registries.toml`. Existing key-rotation and rollback checks remain in place. Explicit Registry configuration and private Registries remain supported. The initial operational key is not pinned as a permanent trust anchor.\n\nThe five complete host archives target Linux x86-64 GNU, Linux ARM64 GNU, Windows x86-64 MSVC, macOS Intel and macOS Apple Silicon. This patch does not change Vix Standard, the Domains, Vix Engine, Requests, package formats or the Registry protocol. See [Downloads](https://vixcpp.com/downloads/) for distribution and verification guidance.\n",
+      "source_tarball_url": "https://api.github.com/repos/vixcpp/vix/tarball/v3.0.2",
+      "source_zipball_url": "https://api.github.com/repos/vixcpp/vix/zipball/v3.0.2",
+      "assets": [
+        {
+          "name": "release-manifest.toml",
+          "size": 1516,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/release-manifest.toml",
+          "digest": "sha256:61fa611ab069eaa40a67be9a6617a01d3548a4370d98fdeadd511e08ea931499"
+        },
+        {
+          "name": "release-signature.toml",
+          "size": 207,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/release-signature.toml",
+          "digest": "sha256:9ef4bbb2c23b153c51a12eedbf3e86da562d5fc2a6f078aa10c7041b758eb510"
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 671,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/SHA256SUMS",
+          "digest": "sha256:47a2889d5045149590571ae0221633fa4ce7fcffa85eefc3ac764a0e2d66b017"
+        },
+        {
+          "name": "vix-aarch64-linux-gnu-3.0.2.tar.gz",
+          "size": 18752884,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-aarch64-linux-gnu-3.0.2.tar.gz",
+          "digest": "sha256:0c2b1dda2c3dad649d3c6ab6b4a19d99ef7eb19c280f1b70352762d08fc0391a"
+        },
+        {
+          "name": "vix-aarch64-macos-3.0.2.tar.gz",
+          "size": 15702257,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-aarch64-macos-3.0.2.tar.gz",
+          "digest": "sha256:c0229ff15f852d2a639379c5123c1a1a1eb21e9f54d47a5bea6b21e358f39d85"
+        },
+        {
+          "name": "vix-x86_64-linux-gnu-3.0.2.tar.gz",
+          "size": 18588912,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-x86_64-linux-gnu-3.0.2.tar.gz",
+          "digest": "sha256:baf3fcb97caba37ee2e983e34b7d9d64265109ad88ed06c67fa18d10e9277412"
+        },
+        {
+          "name": "vix-x86_64-macos-3.0.2.tar.gz",
+          "size": 15292088,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-x86_64-macos-3.0.2.tar.gz",
+          "digest": "sha256:97949025a973acf6b1ff297eee7631d148c360c228b4b1ad97299d0eb8435b30"
+        },
+        {
+          "name": "vix-x86_64-windows-msvc-3.0.2.zip",
+          "size": 33658206,
+          "url": "https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-x86_64-windows-msvc-3.0.2.zip",
+          "digest": "sha256:cb463d7483509798b407f549ac454a6063da80c80095fb0c22558a9d98bc84bc"
+        }
+      ],
+      "manifest_text": "format = 1\ngeneration = \"current\"\nversion = \"3.0.2\"\nchannel = \"stable\"\nsequence = 195\n\n[[artifact]]\nid = \"host-aarch64-linux-gnu\"\nhost = \"aarch64-linux-gnu\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-aarch64-linux-gnu-3.0.2.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:0c2b1dda2c3dad649d3c6ab6b4a19d99ef7eb19c280f1b70352762d08fc0391a\"\nsize = 18752884\n\n[[artifact]]\nid = \"host-aarch64-macos\"\nhost = \"aarch64-macos\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-aarch64-macos-3.0.2.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:c0229ff15f852d2a639379c5123c1a1a1eb21e9f54d47a5bea6b21e358f39d85\"\nsize = 15702257\n\n[[artifact]]\nid = \"host-x86_64-linux-gnu\"\nhost = \"x86_64-linux-gnu\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-x86_64-linux-gnu-3.0.2.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:baf3fcb97caba37ee2e983e34b7d9d64265109ad88ed06c67fa18d10e9277412\"\nsize = 18588912\n\n[[artifact]]\nid = \"host-x86_64-macos\"\nhost = \"x86_64-macos\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-x86_64-macos-3.0.2.tar.gz\"\narchive = \"tar.gz\"\ndigest = \"sha256:97949025a973acf6b1ff297eee7631d148c360c228b4b1ad97299d0eb8435b30\"\nsize = 15292088\n\n[[artifact]]\nid = \"host-x86_64-windows-msvc\"\nhost = \"x86_64-windows-msvc\"\nlocation = \"https://github.com/vixcpp/vix/releases/download/v3.0.2/vix-x86_64-windows-msvc-3.0.2.zip\"\narchive = \"zip\"\ndigest = \"sha256:cb463d7483509798b407f549ac454a6063da80c80095fb0c22558a9d98bc84bc\"\nsize = 33658206\n",
+      "signature_text": "format = 1\nalgorithm = \"ed25519\"\nkey-id = \"vix-release-2026-01\"\nsignature = \"2a339745bc13bce219b8ecf2688be24bbf8e4daf6b31c84aaa63ac66fb45f70e947359f872f1c883b125314b21712baf15c0a9c86feecf3d000f1bfada21a607\"\n"
+    },
     {
       "tag": "v3.0.1",
       "published_at": "2026-12-17T04:19:31Z",
@@ -10626,5 +10687,5 @@
       "assets": []
     }
   ],
-  "synced_at": "2026-12-17T04:25:20.159Z"
+  "synced_at": "2026-12-18T03:44:17.755Z"
 }

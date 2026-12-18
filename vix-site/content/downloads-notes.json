@@ -1,4 +1,16 @@
 {
+  "v3.0.2": {
+    "type": "Maintenance release",
+    "summary": "Improves official Registry access on Linux and includes the authenticated recovery trust anchor for new installations.",
+    "changes": "The Linux CLI locates a usable system CA bundle when no certificate path is configured. The official Registry recovery key now ships with the CLI; certificate and package-signature verification remain required.",
+    "host_qualification": "The five complete archives were independently qualified on their designated CI runners. This does not establish compatibility with every version of each operating system.",
+    "target_qualification": "Android and WASI cross-compilation was exercised from the Linux x86-64 complete archive. External target toolchains remain necessary. Android physical-device execution and equivalent cross-compilation from the other four host archives were not established; WASI runtime checks have a narrower scope.",
+    "bundled_targets": [
+      { "name": "Android ARM64", "detail": "API 21" },
+      { "name": "Android x86-64", "detail": "API 21" },
+      { "name": "WASI", "detail": "Preview 2" }
+    ]
+  },
   "v3.0.1": {
     "type": "Maintenance release",
     "summary": "Preserves the Vix 3.0 programming model while correcting filesystem safety and network reliability defects.",
