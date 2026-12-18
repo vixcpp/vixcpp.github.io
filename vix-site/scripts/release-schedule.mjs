@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const date = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+const date = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) &&
   new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const phases = new Set(['Planned', 'In development', 'Alpha', 'Feature freeze',
@@ -20,31 +20,30 @@ const next = {
 };
 const monthName = (value) => new Date(`${value}-01T00:00:00Z`).toLocaleDateString('en-US',
   { timeZone: 'UTC', year: 'numeric', month: 'long' });
-const validMonth = (value) => /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+const validMonth = (value) => typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 const order = (value) => value.split('.').map(Number);
+const nonemptyOrNull = (value) => value === null || (typeof value === 'string' && value.trim() !== '');
 
 export function validateSchedule(data, catalog) {
-  if (!data || data.version !== 1 || !Array.isArray(data.entries))
+  if (!data || data.version !== 2 || !Array.isArray(data.entries) || !Array.isArray(catalog?.releases))
     throw new Error('Invalid release schedule');
   const published = new Map(catalog.releases.map((release) => [release.tag, release]));
   const seen = new Set();
-  let previousMonth = '';
   let previousVersion = null;
   for (const item of data.entries) {
-    if (!item || Object.keys(item).sort().join() !== 'betaTarget,candidateTarget,events,note,phase,qualification,qualificationUrl,targetWindow,type,version' ||
+    if (!item || Object.keys(item).sort().join() !== 'betaTarget,candidateTarget,events,note,phase,qualification,qualificationUrl,scope,targetWindow,type,version' ||
         !/^\d+\.\d+\.\d+$/.test(item.version) || seen.has(item.version) ||
-        !['Major', 'Minor', 'Maintenance'].includes(item.type) || !validMonth(item.targetWindow) ||
-        item.targetWindow <= previousMonth || !phases.has(item.phase) ||
+        !['Major', 'Minor', 'Maintenance'].includes(item.type) ||
+        (item.targetWindow !== null && !validMonth(item.targetWindow)) || !phases.has(item.phase) ||
+        typeof item.scope !== 'string' || !item.scope.trim() || !nonemptyOrNull(item.note) ||
         !Array.isArray(item.events) || !item.events.length ||
         item.events[0].phase !== 'Planned' || !date(item.events[0].date) ||
-        (item.note !== null && (typeof item.note !== 'string' || !item.note.trim())) ||
         (item.events.some((event) => event?.phase === 'Postponed') && !item.note))
       throw new Error(`Invalid release schedule entry: ${item?.version}`);
     const [major, minor, patch] = order(item.version);
     if ((item.type === 'Major' && (minor !== 0 || patch !== 0)) ||
         (item.type === 'Minor' && (minor === 0 || patch !== 0)) ||
         (item.type === 'Maintenance' && patch === 0) ||
-        (previousVersion && order(item.version).every((part, i) => part === previousVersion[i])) ||
         (previousVersion && (major < previousVersion[0] ||
           (major === previousVersion[0] && minor < previousVersion[1]) ||
           (major === previousVersion[0] && minor === previousVersion[1] && patch <= previousVersion[2]))))
@@ -53,17 +52,16 @@ export function validateSchedule(data, catalog) {
       const event = item.events[i];
       if (!event || Object.keys(event).sort().join() !== 'date,phase' || !date(event.date) ||
           !phases.has(event.phase) ||
-          (i && (event.date <= item.events[i - 1].date ||
+          (i && (event.date < item.events[i - 1].date ||
             !next[item.events[i - 1].phase].includes(event.phase))))
         throw new Error(`Invalid phase transition: ${item.version}`);
     }
     if (item.phase !== item.events.at(-1).phase) throw new Error(`Stale phase: ${item.version}`);
     for (const target of [item.betaTarget, item.candidateTarget])
       if (target !== null && !date(target)) throw new Error(`Invalid milestone: ${item.version}`);
-    if ((item.candidateTarget && !item.betaTarget) ||
-        (item.betaTarget && item.candidateTarget && item.betaTarget >= item.candidateTarget) ||
-        (item.betaTarget && item.betaTarget.slice(0, 7) > item.targetWindow) ||
-        (item.candidateTarget && item.candidateTarget.slice(0, 7) > item.targetWindow))
+    if ((item.betaTarget && item.candidateTarget && item.betaTarget >= item.candidateTarget) ||
+        (item.targetWindow && item.betaTarget && item.betaTarget.slice(0, 7) > item.targetWindow) ||
+        (item.targetWindow && item.candidateTarget && item.candidateTarget.slice(0, 7) > item.targetWindow))
       throw new Error(`Contradictory milestones: ${item.version}`);
     if (item.qualification !== null && !['Tested', 'Partially tested', 'Not verified'].includes(item.qualification))
       throw new Error(`Invalid qualification: ${item.version}`);
@@ -79,7 +77,6 @@ export function validateSchedule(data, catalog) {
       throw new Error(`Published stable release still marked ${item.phase}: ${item.version}`);
     }
     seen.add(item.version);
-    previousMonth = item.targetWindow;
     previousVersion = [major, minor, patch];
   }
   return data.entries.map((item) => ({ ...item,
@@ -91,6 +88,26 @@ export async function loadSchedule(root, catalog) {
   return validateSchedule(data, catalog);
 }
 
+export function renderCurrentStable(catalog) {
+  const release = catalog.releases.find((item) => !item.prerelease &&
+    /^v\d+\.\d+\.\d+$/.test(item.tag) && Number(item.tag.slice(1).split('.')[0]) >= 3);
+  if (!release) return '<p>No current-generation stable release is published.</p>';
+  const published = release.published_at.slice(0, 10);
+  const displayDate = new Date(`${published}T00:00:00Z`).toLocaleDateString('en-US',
+    { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+  return `<p><strong><a href="/releases/${escape(release.tag)}/">Vix ${escape(release.tag.slice(1))}</a></strong> was published on <time datetime="${published}">${displayDate}</time>.</p>`;
+}
+
 export function renderSchedule(entries) {
-  return `<p class="release-scroll-hint">Scroll horizontally to see every column.</p><div class="release-table-wrap" role="region" aria-label="Release windows and publication status" tabindex="0"><table class="release-table release-schedule"><thead><tr><th scope="col">Version</th><th scope="col">Type</th><th scope="col">Target window</th><th scope="col">Phase</th><th scope="col">Published</th><th scope="col">Beta target</th><th scope="col">Candidate target</th><th scope="col">Qualification</th></tr></thead><tbody>${entries.map((item) => `<tr><td>${item.phase === 'Released' ? `<a href="/releases/v${escape(item.version)}/">Vix ${escape(item.version)}</a>` : `Vix ${escape(item.version)}`}</td><td>${escape(item.type)}</td><td>${monthName(item.targetWindow)}</td><td>${escape(item.phase)}</td><td>${item.publishedAt ? `<time datetime="${item.publishedAt}">${item.publishedAt}</time>` : 'Not published'}</td><td>${item.betaTarget || 'Not set'}</td><td>${item.candidateTarget || 'Not set'}</td><td>${item.qualificationUrl ? `<a href="${escape(item.qualificationUrl)}">${escape(item.qualification)}</a>` : 'Not yet recorded'}</td></tr>`).join('')}</tbody></table></div>${entries.filter((item) => item.note).map((item) => `<p><strong>Vix ${escape(item.version)}:</strong> ${escape(item.note)}</p>`).join('')}`;
+  if (!entries.length) return '<p>No future version or target date has been announced.</p>';
+  const rows = entries.map((item) => {
+    const dates = [item.targetWindow ? `Stable target: ${monthName(item.targetWindow)}` : null,
+      item.betaTarget ? `Beta: ${item.betaTarget}` : null,
+      item.candidateTarget ? `Release Candidate: ${item.candidateTarget}` : null].filter(Boolean);
+    const publication = item.publishedAt
+      ? `<a href="/releases/v${escape(item.version)}/">Published <time datetime="${item.publishedAt}">${item.publishedAt}</time></a>${item.qualificationUrl ? `<br><a href="${escape(item.qualificationUrl)}">${escape(item.qualification)} qualification</a>` : ''}`
+      : 'Not published';
+    return `<tr><th scope="row">Vix ${escape(item.version)}<br><small>${escape(item.type)}</small></th><td>${escape(item.phase)}</td><td>${escape(item.scope)}</td><td>${dates.length ? dates.map(escape).join('<br>') : 'Not announced'}</td><td>${publication}</td></tr>`;
+  });
+  return `<p class="release-scroll-hint">Scroll horizontally to see every column.</p><div class="release-table-wrap" role="region" aria-label="Release plans and publication status" tabindex="0"><table class="release-table release-schedule"><thead><tr><th scope="col">Version</th><th scope="col">Phase</th><th scope="col">Planned scope</th><th scope="col">Announced dates</th><th scope="col">Publication</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${entries.filter((item) => item.note).map((item) => `<p><strong>Vix ${escape(item.version)}:</strong> ${escape(item.note)}</p>`).join('')}`;
 }

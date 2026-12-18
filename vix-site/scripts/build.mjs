@@ -19,7 +19,7 @@ import { loadTechnicalStatus, renderTechnicalStatus } from "./technical-status.m
 import { renderReleasePages } from "./release-pages.mjs";
 import { loadVepSnapshot, renderVepIndex } from "./vep-index.mjs";
 import { loadNews, renderNewsIndex } from "./news.mjs";
-import { loadSchedule, renderSchedule } from "./release-schedule.mjs";
+import { loadSchedule, renderCurrentStable, renderSchedule } from "./release-schedule.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const pagesRoot = join(root, "content/pages");
@@ -726,6 +726,7 @@ const downloadPages = await renderDownloads(root);
 const newsItems = await loadNews(root, downloadPages.catalog, pageFiles);
 const scheduleEntries = await loadSchedule(root, downloadPages.catalog);
 const scheduleHtml = renderSchedule(scheduleEntries);
+const currentStableHtml = renderCurrentStable(downloadPages.catalog);
 const newsPublications = new Map(newsItems.map((item) => [item.route, item]));
 const newsIndexHtml = renderNewsIndex(newsItems, pageFiles);
 const engineeringRecentHtml = `<div class="engineering-publication-list">${[...engineeringPublications.values()]
@@ -780,8 +781,12 @@ for (const { route, source: pageSource, title } of pageFiles) {
     "/releases/schedule/": ["<!-- RELEASE_SCHEDULE -->", scheduleHtml],
   };
   const insertion = insertions[route];
-  const source = insertion ? pageSource.replace(...insertion) : pageSource;
+  let source = insertion ? pageSource.replace(...insertion) : pageSource;
   if (insertion && source === pageSource) throw new Error(`Missing insertion point: ${route}`);
+  if (route === "/releases/schedule/") {
+    if (!source.includes("<!-- CURRENT_STABLE_RELEASE -->")) throw new Error("Missing current stable release insertion point");
+    source = source.replace("<!-- CURRENT_STABLE_RELEASE -->", currentStableHtml);
+  }
   const description = route === "/"
     ? "A C++ programming platform for native software development."
     : route === "/docs/statuses/"

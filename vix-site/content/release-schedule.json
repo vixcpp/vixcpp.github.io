@@ -1,41 +1,4 @@
 {
-  "version": 1,
-  "entries": [
-    {
-      "version": "3.1.0",
-      "type": "Minor",
-      "targetWindow": "2027-04",
-      "betaTarget": null,
-      "candidateTarget": null,
-      "phase": "Planned",
-      "events": [{ "date": "2026-12-17", "phase": "Planned" }],
-      "qualification": null,
-      "qualificationUrl": null,
-      "note": null
-    },
-    {
-      "version": "3.2.0",
-      "type": "Minor",
-      "targetWindow": "2027-08",
-      "betaTarget": null,
-      "candidateTarget": null,
-      "phase": "Planned",
-      "events": [{ "date": "2026-12-17", "phase": "Planned" }],
-      "qualification": null,
-      "qualificationUrl": null,
-      "note": null
-    },
-    {
-      "version": "3.3.0",
-      "type": "Minor",
-      "targetWindow": "2027-12",
-      "betaTarget": null,
-      "candidateTarget": null,
-      "phase": "Planned",
-      "events": [{ "date": "2026-12-17", "phase": "Planned" }],
-      "qualification": null,
-      "qualificationUrl": null,
-      "note": null
-    }
-  ]
+  "version": 2,
+  "entries": []
 }
