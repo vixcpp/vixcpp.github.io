@@ -4,6 +4,18 @@ import { join } from 'node:path';
 const categories = new Set(['behavior', 'qualification', 'capability']);
 const tones = new Set(['positive', 'caution', 'info', 'neutral', 'unavailable']);
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const frenchLabels = {
+  'known-issue': 'Problème connu',
+  addressed: 'Corrigé',
+  limitation: 'Limite',
+  'under-investigation': 'En cours d’examen',
+  tested: 'Testé',
+  'partially-tested': 'Partiellement testé',
+  'not-verified': 'Non vérifié',
+  supported: 'Pris en charge',
+  experimental: 'Expérimental',
+  unsupported: 'Non pris en charge',
+};
 
 export async function loadStatuses(root) {
   const data = JSON.parse(await readFile(join(root, 'content/statuses.json'), 'utf8'));
@@ -19,8 +31,8 @@ export async function loadStatuses(root) {
   return entries;
 }
 
-export function statusLabel(statuses, id, category) {
+export function statusLabel(statuses, id, category, locale = 'en') {
   const item = statuses.get(id);
   if (!item || item.category !== category) throw new Error(`Wrong ${category} status: ${id}`);
-  return `<span class="technical-status technical-status--${item.id} technical-status-tone-${item.tone}">${escape(item.label)}</span>`;
+  return `<span class="technical-status technical-status--${item.id} technical-status-tone-${item.tone}">${escape(locale === 'fr' ? frenchLabels[id] : item.label)}</span>`;
 }

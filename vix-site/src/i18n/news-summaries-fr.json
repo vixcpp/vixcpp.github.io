@@ -1,0 +1,4 @@
+{
+  "/news/vix-3-0-2/": "Vix 3.0.2 améliore la découverte des certificats HTTPS pour le Registry sous Linux et inclut l’ancre de confiance de récupération du Registry officiel.",
+  "/news/vix-3-0-1/": "Vix 3.0.1 corrige la préservation des données des fichiers, la publication des bibliothèques d’exécution gérées sous Linux, la fermeture HTTPS persistante et le redémarrage des sockets d’écoute TCP."
+}

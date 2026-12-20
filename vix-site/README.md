@@ -11,6 +11,8 @@ npm run build
 npm run check
 ```
 
+English pages retain their established routes; French equivalents use `/fr/`. The website shares templates, assets, technical release data and validation across both languages. See [`I18N.md`](I18N.md) for translation sources, generated release prose, synchronization fingerprints and the strict `npm run check:i18n` publication gate.
+
 Serve `vix-site/dist` with any static HTTP server to inspect the output. The build creates permanent `index.html` paths, a documentation and Engineering search index, an Engineering RSS feed, a sitemap, and a 404 page. Vercel configuration is in `vix-site/vercel.json`. Deployment follows the repository's configured Vercel integration when `main` is published; a local build does not deploy the site.
 
 `install.sh` and `install.ps1` at the repository root remain compatibility endpoints. The site build copies them into the static output. Release artifacts and verification data must be published separately; the website does not advertise development-stage builds as official distributions.

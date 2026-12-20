@@ -13,6 +13,8 @@ Vix is a C++ programming platform for native software development. Document the 
 
 Keep technical sources under `src/content/docs/`. Publication is controlled by `content/docs-publication.json`; `_drafts` is not published. Place engineering evidence under `content/validation/`, outside the published documentation. Preserve canonical public routes unless a redirect is provided and verified.
 
+English is the technical source for both published languages. Follow [I18N.md](I18N.md) when adding or revising a French equivalent: preserve the public declaration and verified code, translate the surrounding contract, refresh its source fingerprint, and inspect the localized route before marking it reviewed. A French route is not complete merely because a Markdown file renders.
+
 Publish Engineering articles under `content/pages/engineering/` and record their verified public date, type and topic in `content/engineering-publications.json`. The build derives the visible metadata, JSON-LD, search entry, sitemap entry, and RSS feed from that record. Keep original research dates distinct from publication and revision dates. Show only reader-facing metadata in the article layout: publication date, verified author when available, relevant topic and meaningful update date. The 135-document historical archive remains outside published content; its per-file inventory under `content/validation/` records provenance and editorial disposition. Extract technical knowledge from that archive only after checking the current implementation and removing private fixtures, paths, secrets, raw security investigations, internal filenames and meta-commentary about document processing.
 
 ## Write Engineering publications

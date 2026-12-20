@@ -17,11 +17,48 @@ import javascript from "highlight.js/lib/languages/javascript";
 import { renderDownloads } from "./downloads.mjs";
 import { loadTechnicalStatus, renderTechnicalStatus } from "./technical-status.mjs";
 import { renderReleasePages } from "./release-pages.mjs";
+import { addLocalizedSearchTerms, localizeGenerated } from "./localize-generated.mjs";
 import { loadVepSnapshot, renderVepIndex } from "./vep-index.mjs";
 import { loadNews, renderNewsIndex } from "./news.mjs";
 import { loadSchedule, renderCurrentStable, renderSchedule } from "./release-schedule.mjs";
 
 const root = resolve(import.meta.dirname, "..");
+const localeConfig = JSON.parse(await readFile(join(root, "src/i18n/locales.json"), "utf8"));
+if (localeConfig.default !== "en" || Object.keys(localeConfig.locales).join() !== "en,fr" ||
+    localeConfig.locales.en.prefix !== "" || localeConfig.locales.fr.prefix !== "/fr")
+  throw new Error("Invalid website locale configuration");
+const localeData = Object.fromEntries(await Promise.all(Object.keys(localeConfig.locales).map(async (locale) => [
+  locale, JSON.parse(await readFile(join(root, `src/i18n/${locale}.json`), "utf8")),
+])));
+const frenchRoutes = new Set();
+const publicationLabel = (value, locale) => locale === "fr" ? ({
+  Decision: "Décision", Research: "Recherche", Evolution: "Évolution", Qualification: "Qualification",
+  Process: "Processus", Report: "Rapport", Release: "Version", Project: "Projet",
+  "Toolchain performance": "Performances de la chaîne d’outils", Packages: "Paquets",
+  "Network, TLS and HTTP": "Network, TLS et HTTP", Network: "Réseau", Toolchain: "Chaîne d’outils",
+  Registry: "Registre", Files: "Fichiers",
+})[value] || value : value;
+const publicationDate = (value, locale) => locale === "fr"
+  ? new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" }).format(new Date(`${value}T00:00:00Z`))
+  : value;
+function localizedRoute(route, locale) {
+  const prefix = localeConfig.locales[locale].prefix;
+  return prefix ? (route === "/" ? `${prefix}/` : `${prefix}${route}`) : route;
+}
+function localizedHref(href, locale) {
+  if (locale !== "fr" || !href.startsWith("/") || href.startsWith("//")) return href;
+  const match = href.match(/^([^?#]*)(.*)$/);
+  return frenchRoutes.has(match[1]) ? `${localizedRoute(match[1], locale)}${match[2]}` : href;
+}
+function englishFallback(href, locale) {
+  return locale === "fr" && href.startsWith("/") && !href.startsWith("/fr/") &&
+    !frenchRoutes.has(href.split(/[?#]/, 1)[0])
+    ? ` hreflang="en" title="${esc(localeData.fr.ui.englishPage)}"` : "";
+}
+function localizeContentLinks(html, locale) {
+  return locale === "fr" ? html.replace(/(<a\b[^>]*\bhref=")(\/[^\"]*)(")/g,
+    (_, before, href, after) => `${before}${localizedHref(href, locale)}${after}${englishFallback(href, locale)}`) : html;
+}
 const pagesRoot = join(root, "content/pages");
 const docsRoot = join(root, "src/content/docs");
 const engineeringManifest = JSON.parse(await readFile(join(root, "content/engineering-publications.json"), "utf8"));
@@ -596,11 +633,11 @@ async function collectPages() {
   return pages;
 }
 
-function links(current) {
+function links(current, locale = "en") {
   return sections
     .map(
       ([label, href]) =>
-        `<a href="${href}"${current === href || (href !== "/" && current.startsWith(href)) ? ' aria-current="page"' : ""}>${label}</a>`,
+        `<a href="${localizedHref(href, locale)}"${englishFallback(href, locale)}${current === href || (href !== "/" && current.startsWith(href)) ? ' aria-current="page"' : ""}>${esc(localeData[locale].navigation[label] || label)}</a>`,
     )
     .join("");
 }
@@ -650,19 +687,21 @@ function navigationSequence(groups) {
   return sequence;
 }
 
-function sidebar(current, available) {
+function sidebar(current, available, locale = "en") {
   const groups = docItems(available);
+  const ui = localeData[locale].ui;
+  const labelFor = (label) => localeData[locale].sidebar[label] || label;
   const item = (node, parentKey) => {
     const [label, href, children] = node;
     if (!children.length)
-      return `<a href="${esc(href)}"${current === href ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
+      return `<a href="${esc(localizedHref(href, locale))}"${englishFallback(href, locale)}${current === href ? ' aria-current="page"' : ""}>${esc(labelFor(label))}</a>`;
     const open = containsRoute(node, current) ? " open" : "";
     const key = `${parentKey}/${href || label}`;
     const overview = href && !children.some((child) => child[1] === href)
-      ? `<a class="sidebar-overview" href="${esc(href)}"${current === href ? ' aria-current="page"' : ""}>Overview</a>` : "";
-    return `<details class="sidebar-section" data-nav-key="${esc(key)}"${open}><summary>${esc(label)}</summary><div class="sidebar-children">${overview}${children.map((child) => item(child, key)).join("")}</div></details>`;
+      ? `<a class="sidebar-overview" href="${esc(localizedHref(href, locale))}"${englishFallback(href, locale)}${current === href ? ' aria-current="page"' : ""}>${esc(ui.overview)}</a>` : "";
+    return `<details class="sidebar-section" data-nav-key="${esc(key)}"${open}><summary>${esc(labelFor(label))}</summary><div class="sidebar-children">${overview}${children.map((child) => item(child, key)).join("")}</div></details>`;
   };
-  return `<aside class="sidebar" aria-label="Documentation sections"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>Browse documentation</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">Search docs, releases and engineering</label><input id="docs-search" type="search" placeholder="Search docs, releases and engineering" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${group === "Toolchain" || items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(group)}</summary><nav aria-label="${esc(group)}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
+  return `<aside class="sidebar" aria-label="${esc(ui.documentationSections)}"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>${esc(ui.browseDocs)}</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">${esc(ui.search)}</label><input id="docs-search" type="search" placeholder="${esc(ui.search)}" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${group === "Toolchain" || items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(labelFor(group))}</summary><nav aria-label="${esc(labelFor(group))}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
 }
 const externalIcon =
   '<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M6 3h7v7M13 3 5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -674,6 +713,8 @@ const moonIcon =
   '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.6A8.5 8.5 0 0 1 8.4 3.5 8.5 8.5 0 1 0 20.5 15.6Z"/></svg>';
 function shell({
   route,
+  sourceRoute = route,
+  locale = "en",
   title,
   description,
   body,
@@ -686,58 +727,106 @@ function shell({
   engineeringPublication = null,
   newsPublication = null,
 }) {
+  const ui = localeData[locale].ui;
+  const domainMatch = /^\/docs\/domains\/([^/]+)\/([^/]+)\/$/.exec(sourceRoute);
+  const ambiguousDomainSlugs = new Set(['api-reference', 'cancellation-deadlines', 'cancellation-and-deadlines', 'getting-started', 'platform-support', 'troubleshooting']);
+  const context = domainMatch && ambiguousDomainSlugs.has(domainMatch[2])
+    ? ` | ${domainMatch[1][0].toUpperCase()}${domainMatch[1].slice(1)}`
+    : sourceRoute === '/engineering/evolution/vep-process/'
+      ? locale === 'fr' ? ' : processus' : ': process'
+      : '';
   const fullTitle =
     title === "Vix.cpp"
-      ? "Vix.cpp: C++ programming platform"
-      : `${title} | Vix.cpp`;
+      ? locale === "fr" ? "Vix.cpp : plateforme de programmation C++" : "Vix.cpp: C++ programming platform"
+      : `${title}${context} | Vix.cpp`;
   const canonical = `${origin}${route}`;
+  const alternates = frenchRoutes.has(sourceRoute)
+    ? `<link rel="alternate" hreflang="en" href="${origin}${sourceRoute}"><link rel="alternate" hreflang="fr" href="${origin}${localizedRoute(sourceRoute, "fr")}"><link rel="alternate" hreflang="x-default" href="${origin}${sourceRoute}">`
+    : "";
+  const languageLinks = sourceRoute === "/404/" ? "" : `<details class="language-selector"><summary aria-label="${esc(ui.language)}">${esc(localeData[locale].languageName)}</summary><div class="language-options" role="group" aria-label="${esc(ui.language)}"><a href="${esc(sourceRoute)}" lang="en"${locale === "en" ? ' aria-current="true"' : ""}>English</a>${frenchRoutes.has(sourceRoute) ? `<a href="${esc(localizedRoute(sourceRoute, "fr"))}" lang="fr"${locale === "fr" ? ' aria-current="true"' : ""}>Français</a>` : `<span lang="fr" aria-disabled="true" title="${esc(ui.translationUnavailable)}">Français</span>`}</div></details>`;
+  const uiData = JSON.stringify(ui).replaceAll("<", "\\u003c");
+  const engineeringFeed = locale === "fr" && frenchRoutes.has("/engineering/") ? "/fr/engineering/feed.xml" : "/engineering/feed.xml";
+  const newsFeed = locale === "fr" && frenchRoutes.has("/news/") ? "/fr/news/feed.xml" : "/news/feed.xml";
   const articlePublication = engineeringPublication || newsPublication;
   const structuredData = articlePublication ? `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": newsPublication ? "NewsArticle" : "TechArticle",
     headline: title,
     description,
+    inLanguage: locale,
     datePublished: articlePublication.published,
     ...(engineeringPublication?.updated ? { dateModified: engineeringPublication.updated } : {}),
-    articleSection: engineeringPublication?.topic || newsPublication.category,
+    articleSection: publicationLabel(engineeringPublication?.topic || newsPublication.category, locale),
     mainEntityOfPage: canonical,
   }).replaceAll("<", "\\u003c")}</script>` : "";
   const tocHtml = isDocs && toc.length
-    ? `<details class="inline-toc"><summary>On this page</summary><nav aria-label="On this page">${toc.map(({ id, label, depth }) => `<a class="toc-depth-${depth}" href="#${esc(id)}">${esc(label)}</a>`).join("")}</nav></details>`
+    ? `<details class="inline-toc"><summary>${esc(ui.onThisPage)}</summary><nav aria-label="${esc(ui.onThisPage)}">${toc.map(({ id, label, depth }) => `<a class="toc-depth-${depth}" href="#${esc(id)}">${esc(label)}</a>`).join("")}</nav></details>`
     : "";
   const articleBody = tocHtml ? body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${tocHtml}`) : body;
   const neighborsHtml =
     isDocs && neighbors.length
-      ? `<nav class="page-neighbors" aria-label="Documentation navigation">${neighbors.map(([label, target, direction]) => `<a href="${target}"><small>${direction}</small>${esc(label).replaceAll("::", "::<wbr>")}</a>`).join("")}</nav>`
+      ? `<nav class="page-neighbors" aria-label="${esc(ui.documentationNavigation)}">${neighbors.map(([label, target, direction]) => `<a href="${esc(localizedHref(target, locale))}"><small>${esc(ui[direction.toLowerCase()] || direction)}</small>${esc(locale === "fr" ? frenchSources.get(target)?.title || label : label).replaceAll("::", "::<wbr>")}</a>`).join("")}</nav>`
       : "";
   const discussHref = engineeringPublication || newsPublication
     ? "https://github.com/vixcpp/vix/discussions/categories/general" : null;
-  const discussHtml = discussHref ? `<aside class="discussion-invite"><h2>Discuss this publication</h2><p>Comments and questions use <a href="${discussHref}">Vix GitHub Discussions</a>. A GitHub account is required to post. Read the <a href="/community/guidelines/">community guidelines</a> before participating.</p></aside>` : "";
+  const discussHtml = discussHref ? `<aside class="discussion-invite"><h2>${esc(ui.discuss)}</h2><p>${esc(ui.discussTextBefore)} <a href="${discussHref}">Vix GitHub Discussions</a>. ${esc(ui.discussTextAfter)} <a href="${esc(localizedHref("/community/guidelines/", locale))}">${esc(ui.communityGuidelines)}</a> ${esc(ui.discussTextEnd)}</p></aside>` : "";
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="/engineering/feed.xml"><link rel="alternate" type="application/rss+xml" title="Vix News" href="/news/feed.xml">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="/" aria-label="Vix.cpp home"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="Vix ecosystem"><a href="https://registry.vixcpp.com/" class="ecosystem-link">Registry${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="Main navigation"><div class="wrap nav-inner">${links(route)}</div></nav></header>
-<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(route, available) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${route.startsWith("/releases/") ? " releases" : ""}${route.startsWith("/engineering/") ? " engineering" : ""}${route === "/engineering/" ? " engineering-landing" : ""}${route.startsWith("/news/") ? " news" : ""}"><article class="prose">${articleBody}</article>${discussHtml}${neighborsHtml}</main></div>
-<footer class="site-footer"><div class="wrap"><p>Vix.cpp is a C++ programming platform. Documentation describes the supported contract and its limits.</p><nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/downloads/">Downloads</a><a href="/releases/">Releases</a><a href="/community/">Community</a><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/main/LICENSE">License</a></nav></div></footer></body></html>`;
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alternates}<meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_US"}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="${engineeringFeed}"><link rel="alternate" type="application/rss+xml" title="Vix News" href="${newsFeed}">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script id="ui-messages" type="application/json">${uiData}</script><script defer src="/assets/site.js"></script></head>
+<body><a class="skip" href="#main">${esc(ui.skip)}</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="${esc(localizedHref("/", locale))}" aria-label="${esc(ui.home)}"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="${esc(ui.ecosystem)}"><a href="https://registry.vixcpp.com/" class="ecosystem-link">${esc(localeData[locale].navigation.Registry)}${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a>${languageLinks}<button id="theme-toggle" type="button" aria-label="${esc(ui.themeLight)}" title="${esc(ui.themeLight)}">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="${esc(ui.mainNavigation)}"><div class="wrap nav-inner">${links(sourceRoute, locale)}</div></nav></header>
+<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(sourceRoute, available, locale) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${sourceRoute.startsWith("/releases/") ? " releases" : ""}${sourceRoute.startsWith("/engineering/") ? " engineering" : ""}${sourceRoute === "/engineering/" ? " engineering-landing" : ""}${sourceRoute.startsWith("/news/") ? " news" : ""}"><article class="prose">${localizeContentLinks(articleBody, locale)}</article>${discussHtml}${neighborsHtml}</main></div>
+<aside id="analytics-notice" class="analytics-notice" aria-label="${esc(ui.analyticsSettings)}" hidden><p>${esc(ui.analyticsNotice)} <a href="${esc(localizedHref("/privacy/", locale))}">${esc(ui.privacy)}</a>.</p><div><button id="analytics-allow" type="button">${esc(ui.analyticsAllow)}</button><button id="analytics-decline" type="button">${esc(ui.analyticsDecline)}</button></div></aside>
+<footer class="site-footer"><div class="wrap"><p>${esc(ui.footerDescription)}</p><nav aria-label="${esc(ui.footer)}"><a href="${esc(localizedHref("/docs/", locale))}">${esc(localeData[locale].navigation.Documentation)}</a><a href="${esc(localizedHref("/downloads/", locale))}">${esc(localeData[locale].navigation.Downloads)}</a><a href="${esc(localizedHref("/releases/", locale))}">${esc(localeData[locale].navigation.Releases)}</a><a href="${esc(localizedHref("/community/", locale))}">${esc(localeData[locale].navigation.Community)}</a><a href="${esc(localizedHref("/privacy/", locale))}">${esc(ui.privacy)}</a><button id="analytics-settings" type="button">${esc(ui.analyticsSettings)}</button><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/main/LICENSE">${esc(localeData[locale].navigation.License)}</a></nav></div></footer></body></html>`;
 }
 
 const pageFiles = await collectPages();
+const frenchSources = new Map();
+const frenchReleaseNotes = JSON.parse(await readFile(join(root, "src/i18n/release-notes-fr.json"), "utf8"));
+const frenchDownloads = JSON.parse(await readFile(join(root, "src/i18n/downloads-fr.json"), "utf8"));
+const frenchTechnicalStatus = JSON.parse(await readFile(join(root, "src/i18n/technical-status-fr.json"), "utf8"));
+const frenchCoverage = JSON.parse(await readFile(join(root, "src/i18n/coverage-fr.json"), "utf8"));
+const frenchScheduleEntries = JSON.parse(await readFile(join(root, "src/i18n/release-schedule-fr.json"), "utf8"));
+const frenchNewsSummaries = JSON.parse(await readFile(join(root, "src/i18n/news-summaries-fr.json"), "utf8"));
+const frenchVepTitles = JSON.parse(await readFile(join(root, "src/i18n/vep-titles-fr.json"), "utf8"));
+for (const page of pageFiles) {
+  const file = join(root, "src/translations/fr", page.route.slice(1), "index.md");
+  try {
+    const source = await readFile(file, "utf8");
+    const heading = source.match(/^#\s+(.+)$/m)?.[1]?.trim();
+    if (!heading || !source.replace(/^#\s+.+$/m, "").trim())
+      throw new Error(`Empty French translation: ${file}`);
+    if (source === page.source) throw new Error(`Untranslated French page: ${file}`);
+    frenchSources.set(page.route, { source, title: plainInline(heading), file });
+    frenchRoutes.add(page.route);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+}
 const vepIndexHtml = renderVepIndex(await loadVepSnapshot(root));
+const frenchVepIndexHtml = renderVepIndex(await loadVepSnapshot(root), "fr", frenchVepTitles);
 const downloadPages = await renderDownloads(root);
 const newsItems = await loadNews(root, downloadPages.catalog, pageFiles);
 const scheduleEntries = await loadSchedule(root, downloadPages.catalog);
 const scheduleHtml = renderSchedule(scheduleEntries);
+const frenchScheduleHtml = renderSchedule(scheduleEntries, "fr", frenchScheduleEntries);
 const currentStableHtml = renderCurrentStable(downloadPages.catalog);
+const frenchCurrentStableHtml = renderCurrentStable(downloadPages.catalog, "fr");
 const newsPublications = new Map(newsItems.map((item) => [item.route, item]));
 const newsIndexHtml = renderNewsIndex(newsItems, pageFiles);
-const engineeringRecentHtml = `<div class="engineering-publication-list">${[...engineeringPublications.values()]
+const frenchNewsIndexHtml = renderNewsIndex(newsItems, pageFiles, "fr", frenchSources, frenchNewsSummaries);
+const renderEngineeringRecent = (locale) => `<div class="engineering-publication-list">${[...engineeringPublications.values()]
   .sort((a, b) => b.published.localeCompare(a.published) || a.route.localeCompare(b.route))
   .slice(0, 6).map((item) => {
     const page = pageFiles.find((entry) => entry.route === item.route);
-    return `<article class="engineering-publication-entry"><p class="publication-meta"><span>${esc(item.type)}</span><span><time datetime="${item.published}">${esc(item.published)}</time></span><span>${esc(item.topic)}</span></p><h3><a href="${item.route}">${esc(page.title)}</a></h3><p>${esc(descriptionOf(page.source))}</p></article>`;
+    const french = locale === "fr" ? frenchSources.get(item.route) : null;
+    return `<article class="engineering-publication-entry"><p class="publication-meta"><span>${esc(locale === "fr" ? ({ Decision: "Décision", Research: "Recherche", Evolution: "Évolution", Qualification: "Qualification", Process: "Processus", Report: "Rapport" }[item.type] || item.type) : item.type)}</span><span><time datetime="${item.published}">${esc(item.published)}</time></span><span>${esc(locale === "fr" ? ({ "Vix Standard": "Vix Standard", "Toolchain performance": "Performances de la chaîne d’outils", Packages: "Paquets", Distribution: "Distribution", "Network, TLS and HTTP": "Network, TLS et HTTP", Standard: "Standard", Process: "Processus", Files: "Fichiers", Network: "Réseau", Toolchain: "Chaîne d’outils", Diagnostics: "Diagnostics", Registry: "Registre" }[item.topic] || item.topic) : item.topic)}</span></p><h3><a href="${item.route}">${esc(french?.title || page.title)}</a></h3><p>${esc(descriptionOf(french?.source || page.source))}</p></article>`;
   }).join("")}</div>`;
+const engineeringRecentHtml = renderEngineeringRecent("en");
+const frenchEngineeringRecentHtml = renderEngineeringRecent("fr");
 const releasePages = await renderReleasePages(root, downloadPages.catalog);
+const frenchReleasePages = await renderReleasePages(root, downloadPages.catalog, "fr");
 for (const page of releasePages)
   if (pageFiles.some(existing => existing.route === page.route)) throw new Error(`Duplicate release route: ${page.route}`);
+for (const page of frenchReleasePages) frenchRoutes.add(page.route);
 const referenceSequences = new Map(references.map((reference) => [
   reference.routePrefix,
   reference.routePrefix === filesReferenceRoute
@@ -772,31 +861,41 @@ for (const { route: path, title } of diagnosticFiles) {
     .push({ code, path, title: title.replace(/^\w{5}(?::|\s+[—-])\s+/, "") });
 }
 const pages = [];
-for (const { route, source: pageSource, title } of pageFiles) {
+const headingIdsByRoute = new Map();
+for (const locale of Object.keys(localeConfig.locales)) {
+for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
+  const translation = frenchSources.get(route);
+  if (locale === "fr" && !translation) continue;
+  const pageSource = locale === "fr" ? translation.source : englishSource;
+  const title = locale === "fr" ? translation.title : englishTitle;
+  const outputRoute = localizedRoute(route, locale);
   const insertions = {
-    "/docs/statuses/": ["<!-- TECHNICAL_STATUS_REGISTRY -->", technicalStatusHtml],
-    "/engineering/evolution/proposals/": ["<!-- VEP_INDEX -->", vepIndexHtml],
-    "/engineering/": ["<!-- ENGINEERING_RECENT -->", engineeringRecentHtml],
-    "/news/": ["<!-- NEWS_INDEX -->", newsIndexHtml],
-    "/releases/schedule/": ["<!-- RELEASE_SCHEDULE -->", scheduleHtml],
+    "/docs/statuses/": ["<!-- TECHNICAL_STATUS_REGISTRY -->", locale === "fr" ? addLocalizedSearchTerms(localizeGenerated(technicalStatusHtml, frenchTechnicalStatus), frenchTechnicalStatus)
+      .replaceAll('aria-label="Filter technical records"', 'aria-label="Filtrer les entrées techniques"')
+      .replaceAll('placeholder="ID, API, or title"', 'placeholder="Identifiant, API ou titre"') : technicalStatusHtml],
+    "/engineering/evolution/proposals/": ["<!-- VEP_INDEX -->", locale === "fr" ? frenchVepIndexHtml : vepIndexHtml],
+    "/engineering/": ["<!-- ENGINEERING_RECENT -->", locale === "fr" ? frenchEngineeringRecentHtml : engineeringRecentHtml],
+    "/news/": ["<!-- NEWS_INDEX -->", locale === "fr" ? frenchNewsIndexHtml : newsIndexHtml],
+    "/releases/schedule/": ["<!-- RELEASE_SCHEDULE -->", locale === "fr" ? frenchScheduleHtml : scheduleHtml],
   };
   const insertion = insertions[route];
   let source = insertion ? pageSource.replace(...insertion) : pageSource;
   if (insertion && source === pageSource) throw new Error(`Missing insertion point: ${route}`);
   if (route === "/releases/schedule/") {
     if (!source.includes("<!-- CURRENT_STABLE_RELEASE -->")) throw new Error("Missing current stable release insertion point");
-    source = source.replace("<!-- CURRENT_STABLE_RELEASE -->", currentStableHtml);
+    source = source.replace("<!-- CURRENT_STABLE_RELEASE -->", locale === "fr" ? frenchCurrentStableHtml : currentStableHtml);
   }
   const description = route === "/"
-    ? "A C++ programming platform for native software development."
+    ? locale === "fr" ? "Une plateforme de programmation C++ pour le développement de logiciels natifs." : "A C++ programming platform for native software development."
     : route === "/docs/statuses/"
-      ? "Published technical issues and limitations for Vix releases, with version and platform scope."
+      ? locale === "fr" ? "Problèmes et limites techniques publiés pour les versions de Vix, avec leur périmètre de version et de plateforme." : "Published technical issues and limitations for Vix releases, with version and platform scope."
       : descriptionOf(source);
   const isDocs = route.startsWith("/docs/") || route.startsWith("/learn/");
   const engineeringPublication = engineeringPublications.get(route);
   const newsPublication = newsPublications.get(route);
   const headings = [];
   const usedIds = new Set();
+  let headingIndex = 0;
   const reference = references.find((entry) => route.startsWith(entry.routePrefix));
   const referenceDeclaration = reference?.inventory.symbols.find((item) => item.route === route)?.declaration;
   let insideLink = false;
@@ -837,6 +936,15 @@ for (const { route, source: pageSource, title } of pageFiles) {
         let id = base;
         let suffix = 2;
         while (usedIds.has(id)) id = `${base}-${suffix++}`;
+        if (locale === "fr") {
+          const englishId = headingIdsByRoute.get(route)?.[headingIndex];
+          if (!englishId) throw new Error(`French heading count exceeds English page: ${route}`);
+          id = englishId;
+        } else {
+          if (!headingIdsByRoute.has(route)) headingIdsByRoute.set(route, []);
+          headingIdsByRoute.get(route).push(id);
+        }
+        headingIndex++;
         usedIds.add(id);
         if (depth === 2 || depth === 3) headings.push({ id, label, depth });
         const symbolHeading = depth === 1 && reference;
@@ -857,7 +965,8 @@ for (const { route, source: pageSource, title } of pageFiles) {
           text.replace(/\s+/g, " ").trim() === referenceDeclaration.replace(/\s+/g, " ").trim()
           ? linkSignatureTypes(html, signatureLinks.get(reference.routePrefix)) : html;
         const title = (lang || "").match(/(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|([^\s]+))/)?.slice(1).find(Boolean);
-        const label = title || codeLabels[requestedLanguage] || requestedLanguage || "Text";
+        const label = title || (locale === "fr" && ["text", "plaintext", "txt", ""].includes(requestedLanguage)
+          ? "Texte" : codeLabels[requestedLanguage] || requestedLanguage || "Text");
         const codeClass = requestedLanguage || "text";
         return `<div class="code-panel ${isConsole ? "code-panel--terminal" : "code-panel--source"}"${terminal?.commandCount ? ' data-has-commands="true"' : ""}><div class="code-header"><span class="code-label">${esc(label)}</span><span class="code-actions"></span></div><pre class="code-block"><code class="language-${esc(codeClass)}">${linked}</code></pre></div>`;
       },
@@ -866,7 +975,12 @@ for (const { route, source: pageSource, title } of pageFiles) {
   // Render home once so heading IDs and the search index stay in sync.
   let body = route === "/" ? "" : markdown.parse(source);
   if (route === "/docs/platforms/") {
-    const tableLabels = new Map([
+    const tableLabels = new Map(locale === "fr" ? [
+      ["Système d’exploitation", "Plateformes hôtes natives"],
+      ["Hôte", "Prérequis de construction sur l’hôte"],
+      ["Cible", "Cibles de compilation croisée"],
+      ["Composant", "Disponibilité des composants"],
+    ] : [
       ["Operating system", "Native host platforms"],
       ["Host", "Host build requirements"],
       ["Target", "Cross-compilation targets"],
@@ -875,16 +989,16 @@ for (const { route, source: pageSource, title } of pageFiles) {
     body = body.replace(/<table>[\s\S]*?<\/table>/g, (table) => {
       const label = tableLabels.get(table.match(/<th>([^<]+)<\/th>/)?.[1]);
       if (!label) return table;
-      const className = `platform-table${label === "Component availability" ? " platform-table--components" : ""}`;
+      const className = `platform-table${label === "Component availability" || label === "Disponibilité des composants" ? " platform-table--components" : ""}`;
       return `<div class="technical-table-scroll" role="region" aria-label="${label}" tabindex="0">${table.replace("<table>", `<table class="${className}">`).replaceAll("<th>", '<th scope="col">')}</div>`;
     });
   }
   if (engineeringPublication) {
-    const summary = `<p class="publication-meta"><span>${esc(engineeringPublication.topic)}</span><span>Published <time datetime="${engineeringPublication.published}">${engineeringPublication.published}</time></span>${engineeringPublication.updated ? `<span>Updated <time datetime="${engineeringPublication.updated}">${engineeringPublication.updated}</time></span>` : ""}</p>`;
+    const summary = `<p class="publication-meta"><span>${esc(publicationLabel(engineeringPublication.topic, locale))}</span><span>${locale === "fr" ? "Publié le" : "Published"} <time datetime="${engineeringPublication.published}">${publicationDate(engineeringPublication.published, locale)}</time></span>${engineeringPublication.updated ? `<span>${locale === "fr" ? "Mis à jour le" : "Updated"} <time datetime="${engineeringPublication.updated}">${publicationDate(engineeringPublication.updated, locale)}</time></span>` : ""}</p>`;
     body = body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${summary}`);
   }
   if (newsPublication) {
-    const summary = `<p class="publication-meta"><span>${esc(newsPublication.category)}</span><span>Published <time datetime="${newsPublication.published}">${esc(newsPublication.published)}</time></span></p>`;
+    const summary = `<p class="publication-meta"><span>${esc(publicationLabel(newsPublication.category, locale))}</span><span>${locale === "fr" ? "Publié le" : "Published"} <time datetime="${newsPublication.published}">${publicationDate(newsPublication.published, locale)}</time></span></p>`;
     body = body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${summary}`);
   }
   if (route === "/docs/diagnostics/") {
@@ -899,11 +1013,12 @@ for (const { route, source: pageSource, title } of pageFiles) {
       T: "Toolchain",
       A: "Arguments",
     };
+    const frenchCategoryNames = { C: "Compilation", L: "Édition de liens", R: "Exécution", B: "Construction", M: "Manifeste", P: "Paquets", G: "Acquisition et Registry", T: "Chaîne d’outils", A: "Arguments" };
     body += [...diagnosticGroups]
       .sort(([a], [b]) => "CLRBMPGTA".indexOf(a) - "CLRBMPGTA".indexOf(b))
       .map(
         ([category, entries]) =>
-          `<section><h2>${categoryNames[category]}</h2><ul>${entries
+          `<section><h2>${locale === "fr" ? frenchCategoryNames[category] : categoryNames[category]}</h2><ul>${entries
             .sort((a, b) => a.code.localeCompare(b.code))
             .map(
               (entry) =>
@@ -961,13 +1076,22 @@ for (const { route, source: pageSource, title } of pageFiles) {
       ),
       `Diagnostic identities (${coverage.diagnostics.length})`,
     );
+    if (locale === "fr") body = localizeGenerated(body, frenchCoverage);
   }
   if (route === "/") {
-    body = renderHomepage(source, markdown, downloadPages.index.latest_stable, downloadPages.catalog.notes);
+    body = renderHomepage(source, markdown, downloadPages.index.latest_stable,
+      locale === "fr" ? frenchReleaseNotes : downloadPages.catalog.notes, locale);
   }
+  if (locale === "fr" && headingIndex !== headingIdsByRoute.get(route)?.length)
+    throw new Error(`French heading count differs from English page: ${route}`);
   if (route === "/downloads/" || route === "/downloads/archive/") {
     const downloads = downloadPages;
-    body += route === "/downloads/" ? downloads.html : downloads.archiveHtml;
+    body += locale === "fr"
+      ? localizeGenerated(route === "/downloads/" ? downloads.html : downloads.archiveHtml, frenchDownloads)
+        .replaceAll('aria-label="Verify ', 'aria-label="Vérifier ')
+        .replaceAll('aria-label="Download ', 'aria-label="Télécharger ')
+        .replaceAll('aria-label="Host distributions"', 'aria-label="Distributions hôtes"')
+      : route === "/downloads/" ? downloads.html : downloads.archiveHtml;
     await mkdir(join(out, "downloads"), { recursive: true });
     if (route === "/downloads/")
       await writeFile(
@@ -1008,7 +1132,9 @@ for (const { route, source: pageSource, title } of pageFiles) {
             : []),
         ];
   const html = shell({
-    route,
+    route: outputRoute,
+    sourceRoute: route,
+    locale,
     title,
     description,
     body,
@@ -1021,11 +1147,11 @@ for (const { route, source: pageSource, title } of pageFiles) {
     engineeringPublication,
     newsPublication,
   });
-  const target = join(out, route.slice(1), "index.html");
+  const target = join(out, outputRoute.slice(1), "index.html");
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);
   pages.push({
-    route,
+    route: outputRoute,
     title,
     description,
     headings,
@@ -1033,6 +1159,7 @@ for (const { route, source: pageSource, title } of pageFiles) {
       ? plainHtml(body.replace(/<svg\b[\s\S]*?<\/svg>/g, "")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       : plain(source)).slice(0, 20000),
   });
+}
 }
 for (const page of releasePages) {
   const target = join(out, page.route.slice(1), "index.html");
@@ -1044,26 +1171,61 @@ for (const page of releasePages) {
   pages.push({ route: page.route, title: page.title, description: page.description,
     headings: [], text: page.text });
 }
+for (const page of frenchReleasePages) {
+  const outputRoute = localizedRoute(page.route, "fr");
+  const target = join(out, outputRoute.slice(1), "index.html");
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, shell({
+    route: outputRoute, sourceRoute: page.route, locale: "fr",
+    title: page.title, description: page.description,
+    body: page.html, available,
+  }));
+  pages.push({ route: outputRoute, title: page.title, description: page.description,
+    headings: [], text: page.text });
+}
 await writeFile(
   join(out, "search-index.json"),
   JSON.stringify(
     pages.filter(
-      (p) => p.route.startsWith("/docs/") || p.route.startsWith("/learn/") || p.route.startsWith("/engineering/") || p.route.startsWith("/releases/") || p.route.startsWith("/news/"),
+      (p) => !p.route.startsWith("/fr/") && (p.route.startsWith("/docs/") || p.route.startsWith("/learn/") || p.route.startsWith("/engineering/") || p.route.startsWith("/releases/") || p.route.startsWith("/news/")),
     ),
   ),
 );
+await mkdir(join(out, "fr"), { recursive: true });
+await writeFile(join(out, "fr/search-index.json"), JSON.stringify(pages.filter((page) =>
+  page.route.startsWith("/fr/docs/") || page.route.startsWith("/fr/learn/") ||
+  page.route.startsWith("/fr/engineering/") || page.route.startsWith("/fr/releases/") ||
+  page.route.startsWith("/fr/news/"))));
 await mkdir(join(out, "engineering"), { recursive: true });
 const engineeringFeedItems = [...engineeringPublications.values()]
   .map((item) => ({ ...item, page: pages.find((page) => page.route === item.route) }))
   .sort((a, b) => b.published.localeCompare(a.published) || a.route.localeCompare(b.route));
 await writeFile(join(out, "engineering/feed.xml"),
   `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Vix Engineering</title><link>${origin}/engineering/</link><description>Research, decisions, evolution and qualification behind Vix.cpp.</description>${engineeringFeedItems.map(({ route, published, page }) => `<item><title>${esc(page.title)}</title><link>${origin}${route}</link><guid isPermaLink="true">${origin}${route}</guid><dc:date>${published}</dc:date><description>${esc(page.description)}</description></item>`).join("")}</channel></rss>`);
+if (frenchRoutes.has("/engineering/")) {
+  const items = engineeringFeedItems.filter((item) => frenchRoutes.has(item.route));
+  await mkdir(join(out, "fr/engineering"), { recursive: true });
+  await writeFile(join(out, "fr/engineering/feed.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xml:lang="fr" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Ingénierie Vix</title><link>${origin}/fr/engineering/</link><description>Recherches, décisions et résultats d’ingénierie de Vix.cpp.</description>${items.map(({ route, published }) => {
+      const page = pages.find((entry) => entry.route === localizedRoute(route, "fr"));
+      return `<item><title>${esc(page.title)}</title><link>${origin}${page.route}</link><guid isPermaLink="true">${origin}${page.route}</guid><dc:date>${published}</dc:date><description>${esc(page.description)}</description></item>`;
+    }).join("")}</channel></rss>`);
+}
 await mkdir(join(out, "news"), { recursive: true });
 await writeFile(join(out, "news/feed.xml"),
   `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Vix News</title><link>${origin}/news/</link><description>Vix release announcements and project updates.</description>${newsItems.map((item) => {
     const page = pages.find((entry) => entry.route === item.route);
     return `<item><title>${esc(page.title)}</title><link>${origin}${item.route}</link><guid isPermaLink="true">${origin}${item.route}</guid><dc:date>${item.published}</dc:date><description>${esc(item.summary)}</description></item>`;
   }).join("")}</channel></rss>`);
+if (frenchRoutes.has("/news/")) {
+  const items = newsItems.filter((item) => frenchRoutes.has(item.route));
+  await mkdir(join(out, "fr/news"), { recursive: true });
+  await writeFile(join(out, "fr/news/feed.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xml:lang="fr" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Actualités Vix</title><link>${origin}/fr/news/</link><description>Annonces de versions et nouvelles du projet Vix.</description>${items.map((item) => {
+      const page = pages.find((entry) => entry.route === localizedRoute(item.route, "fr"));
+      return `<item><title>${esc(page.title)}</title><link>${origin}${page.route}</link><guid isPermaLink="true">${origin}${page.route}</guid><dc:date>${item.published}</dc:date><description>${esc(page.description)}</description></item>`;
+    }).join("")}</channel></rss>`);
+}
 await writeFile(
   join(out, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${origin}${p.route}</loc>${engineeringPublications.has(p.route) ? `<lastmod>${engineeringPublications.get(p.route).updated || engineeringPublications.get(p.route).published}</lastmod>` : newsPublications.has(p.route) ? `<lastmod>${newsPublications.get(p.route).published}</lastmod>` : ""}</url>`).join("")}</urlset>`,
@@ -1082,4 +1244,13 @@ await writeFile(
     available,
   }),
 );
+await writeFile(join(out, "fr/404.html"), shell({
+  route: "/fr/404/",
+  sourceRoute: "/404/",
+  locale: "fr",
+  title: localeData.fr.ui.notFoundTitle,
+  description: localeData.fr.ui.notFoundDescription,
+  body: '<h1>Page introuvable</h1><p>Cette adresse a peut-être changé. Consultez la <a href="/fr/docs/">documentation</a> ou la <a href="/fr/">page d’accueil</a>.</p>',
+  available,
+}));
 console.log(`Built ${pages.length} pages (${pageFiles.filter((page) => page.route.startsWith(filesRoute)).length} Files documentation pages)`);

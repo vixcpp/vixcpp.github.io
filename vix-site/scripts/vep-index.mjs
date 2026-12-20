@@ -29,16 +29,20 @@ export function validateVepSnapshot(snapshot) {
 export async function loadVepSnapshot(root) {
   return validateVepSnapshot(JSON.parse(await readFile(join(root, 'content/vep-index.json'), 'utf8')));
 }
-export function renderVepIndex(snapshot) {
+export function renderVepIndex(snapshot, locale = 'en', frenchTitles = {}) {
   validateVepSnapshot(snapshot);
   if (!snapshot.index.proposals.length)
-    return '<p>No numbered VEPs have been published. Start with the <a href="https://github.com/vixcpp/vix/discussions/categories/ideas">Ideas discussion category</a> and the <a href="https://github.com/vixcpp/vix/blob/main/veps/TEMPLATE.md">proposal template</a>.</p>';
-  const rows = snapshot.index.proposals.map(item => `<tr><td><a href="https://github.com/vixcpp/vix/blob/main/${item.path}">${escape(item.id)}</a></td>` +
-    `<td>${escape(item.title)}</td><td>${escape(item.status)}</td><td><time datetime="${escape(item.created)}">${escape(item.created)}</time></td>` +
-    `<td><a href="${escape(item.discussion)}">Discussion</a></td></tr>`).join('');
-  return '<p class="technical-scroll-hint">Scroll horizontally to see every column.</p>' +
-    '<div class="technical-table-scroll" role="region" aria-label="Vix Evolution Proposals" tabindex="0">' +
-    '<table class="technical-table"><thead><tr><th scope="col">Identifier</th><th scope="col">Title</th>' +
-    '<th scope="col">Proposal state</th><th scope="col">Created</th><th scope="col">Public review</th>' +
+    return locale === 'fr' ? '<p>Aucune VEP numérotée n’a été publiée. Commencez par la <a href="https://github.com/vixcpp/vix/discussions/categories/ideas">catégorie de discussion des idées</a> et le <a href="https://github.com/vixcpp/vix/blob/main/veps/TEMPLATE.md">modèle de proposition</a>.</p>' : '<p>No numbered VEPs have been published. Start with the <a href="https://github.com/vixcpp/vix/discussions/categories/ideas">Ideas discussion category</a> and the <a href="https://github.com/vixcpp/vix/blob/main/veps/TEMPLATE.md">proposal template</a>.</p>';
+  const statusFr = { Draft: 'Brouillon', 'Under Review': 'En cours d’examen', Accepted: 'Acceptée', Rejected: 'Rejetée', Withdrawn: 'Retirée', Superseded: 'Remplacée' };
+  const rows = snapshot.index.proposals.map(item => {
+    if (locale === 'fr' && !frenchTitles[item.id]) throw new Error(`Missing French VEP title: ${item.id}`);
+    return `<tr><td><a href="https://github.com/vixcpp/vix/blob/main/${item.path}">${escape(item.id)}</a></td>` +
+    `<td>${escape(locale === 'fr' ? frenchTitles[item.id] : item.title)}</td><td>${escape(locale === 'fr' ? statusFr[item.status] : item.status)}</td><td><time datetime="${escape(item.created)}">${escape(item.created)}</time></td>` +
+    `<td><a href="${escape(item.discussion)}">${locale === 'fr' ? 'Discussion' : 'Discussion'}</a></td></tr>`;
+  }).join('');
+  return `<p class="technical-scroll-hint">${locale === 'fr' ? 'Faites défiler horizontalement pour voir toutes les colonnes.' : 'Scroll horizontally to see every column.'}</p>` +
+    `<div class="technical-table-scroll" role="region" aria-label="${locale === 'fr' ? 'Propositions d’évolution de Vix' : 'Vix Evolution Proposals'}" tabindex="0">` +
+    `<table class="technical-table"><thead><tr><th scope="col">${locale === 'fr' ? 'Identifiant' : 'Identifier'}</th><th scope="col">${locale === 'fr' ? 'Titre' : 'Title'}</th>` +
+    `<th scope="col">${locale === 'fr' ? 'État de la proposition' : 'Proposal state'}</th><th scope="col">${locale === 'fr' ? 'Créée le' : 'Created'}</th><th scope="col">${locale === 'fr' ? 'Examen public' : 'Public review'}</th>` +
     `</tr></thead><tbody>${rows}</tbody></table></div>`;
 }

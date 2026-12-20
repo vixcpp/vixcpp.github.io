@@ -1,0 +1,7 @@
+{
+  "default": "en",
+  "locales": {
+    "en": { "prefix": "" },
+    "fr": { "prefix": "/fr" }
+  }
+}

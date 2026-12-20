@@ -1,0 +1,56 @@
+# Système de construction natif
+
+Un manifeste natif `vix.toml` décrit les cibles, les fichiers sources, les utilisations internes, les exigences du SDK, les paquets utilisés et les tests. La chaîne d’outils résout la cible sélectionnée et le graphe transitif nécessaire, puis le planificateur natif confie au moteur Vix.cpp les tâches du compilateur et de l’éditeur de liens. Sous Linux x86-64, ce chemin natif constitue le choix par défaut et ne génère pas de projet CMake temporaire ni n’invoque Ninja. Sous Linux ARM64, Windows x86-64 et macOS Intel/ARM64, le flux de travail publié des manifestes natifs utilise actuellement le moteur de compatibilité CMake par défaut. Un format de projet natif n’implique pas le même moteur d’exécution sur tous les hôtes. Sur le chemin du moteur Vix, celui-ci gère l’ordonnancement, l’exécution des processus, la validation incrémentale, l’annulation et les résultats des artefacts ; la politique de la CLI détermine la cible et la configuration demandées. Le chemin CMake généré délègue la compilation et l’édition de liens à son moteur externe.
+
+## Sélection des cibles et limites des dépendances
+
+La construction d’une application sélectionne les exports des dépendances qu’elle utilise réellement. Les tests, exemples et exécutables sans rapport appartenant à un paquet ne sont pas construits pour un utilisateur ordinaire. Dans le propre projet de ce paquet, la sélection normale des cibles demeure applicable. Les cibles statiques, partagées, exécutables et d’interface peuvent former un graphe ; leurs relations publiques et privées déterminent ce qui se propage aux utilisateurs. Une exigence de paquet sans utilisation de cible ne lie pas implicitement tous ses exports à toutes les cibles.
+
+Le SDK fournit au planificateur natif Linux des métadonnées d’utilisation de composants versionnées ; le chemin de compatibilité emploie les exports CMake installés. Cela permet de résoudre les chemins d’inclusion, définitions de compilation, entrées d’édition de liens et exigences transitives du SDK installé correspondant à la CLI. Un fichier source autonome bénéficie d’un plan automatique de disponibilité du SDK, tandis que les exigences explicites des cibles natives conservent leur frontière publique ou privée déclarée. La [référence du manifeste](/docs/toolchain/manifests/vix-toml/) décrit ces déclarations.
+
+## Construction incrémentale et intégrité des artefacts
+
+Sur le chemin pris en charge, le moteur enregistre les dépendances générées par le compilateur au lieu de déduire le graphe d’une analyse manuelle des directives `#include`. Avant toute réutilisation, il valide les modifications des sources et en-têtes, les identités du compilateur et du SDK, les entrées du cache et les artefacts. Une construction dont les entrées n’ont pas changé peut afficher `Up to date` ; un Run déjà construit peut s’exécuter sans messages de la chaîne d’outils. Modifier une source, un en-tête transitif, le mode du compilateur ou une entrée pertinente du SDK exige une reconstruction appropriée. Le travail parallèle reste soumis aux vérifications des modifications concurrentes et de publication sûre.
+
+Pour un fichier source autonome, Run peut conserver un artefact interne, tandis que Build publie un exécutable vérifié à la destination demandée. Une compilation échouée ou annulée ne détruit pas un ancien exécutable valide. Les utilisateurs de bibliothèques partagées peuvent nécessiter les bibliothèques d’exécution du SDK à côté de l’exécutable ou sur un chemin configuré pour le chargeur. Un binaire construit n’a besoin ni de la CLI Vix.cpp ni d’un compilateur simplement pour démarrer, mais dépend toujours de ses environnements d’exécution C++ et système légitimes.
+
+## Compatibilité CMake
+
+Un projet CMake externe reste un projet externe et utilise l’adaptateur CMake. Un projet Vix.cpp natif dont le graphe de dépendances résolu requiert explicitement une cible CMake-config externe sélectionne le chemin de compatibilité CMake temporaire avant la compilation. Cette exigence provient de métadonnées de paquet vérifiées ; sous Linux x86-64, CMake n’est ni un repli silencieux après un échec du moteur Vix ni une conséquence de la simple utilisation du SDK ou d’un paquet Git natif. Sur les autres hôtes publiés, les manifestes natifs utilisent par défaut le moteur de compatibilité généré. `-m, --cmake` transmet les paramètres de configuration à un projet CMake externe explicite ; la commande Build publiée le rejette pour un manifeste natif.
+
+Vix 3.0.2 publie cinq archives complètes pour les hôtes natifs. La qualification de ces archives ne signifie pas que le planificateur du moteur natif est le moteur par défaut sur chaque hôte. Elle couvre Linux x86-64 GNU, Linux ARM64 GNU, Windows x86-64 MSVC, macOS Intel et macOS Apple Silicon sur leurs exécutants CI désignés. Les SDK cibles Android et WASI inclus restent isolés des entrées d’édition de liens natives. La compilation croisée nécessite le SDK cible choisi ainsi qu’un compilateur externe, une ABI et un environnement d’exécution compatibles avec la cible ; l’exécution de la compilation croisée pour cette version a été établie à partir de l’archive hôte Linux x86-64. Consultez les [plateformes prises en charge](/docs/platforms/) pour les limites des preuves disponibles.
+
+## Découverte du projet et autorité
+
+À partir du répertoire sélectionné, ou du parent d’un fichier ordinaire sélectionné, Vix remonte les répertoires jusqu’à trouver un fichier ordinaire `vix.toml` ou `CMakeLists.txt`. Un répertoire contenant les deux marqueurs est ambigu et provoque un échec ; aucun moteur n’est choisi silencieusement. Un fichier source C++ autonome suit un chemin d’invocation distinct et ne nécessite pas de manifeste. Cette règle compte dans les dépôts imbriqués : le premier marqueur de projet rencontré en remontant détermine l’invocation.
+
+Un manifeste natif nomme explicitement ses unités de traduction dans `[[targets]].sources` ; Vix n’ajoute pas récursivement tous les fichiers sources situés sous le projet. Une cible exécutable, bibliothèque statique ou bibliothèque partagée sélectionnée entraîne les utilisations de cibles et les exports de paquets dont elle dépend. Une cible d’interface porte des exigences d’utilisation sans source compilée propre. Les relations de cibles invalides ou cycliques échouent avant la compilation. Les chemins des sources sont vérifiés par rapport à la racine du projet, y compris après résolution des liens symboliques, afin qu’un manifeste ne puisse pas désigner silencieusement un fichier extérieur arbitraire comme entrée du projet.
+
+## Contextes de construction et invalidation
+
+Sur le chemin du moteur Linux x86-64, un contexte de construction se trouve dans le répertoire `.vix/build/` du projet. Son identité comprend la configuration, la plateforme hôte, l’exécutable du compilateur et ses propriétés déclarées, la bibliothèque standard C++ et les informations d’ABI, l’identité du moteur et le mode d’assainissement. Un contexte différent n’hérite pas de la validité d’un ancien fichier objet au seul motif que son nom est identique. Le planificateur enregistre les commandes exactes du compilateur, les chemins des sources, les fichiers de dépendances générés et les sorties des cibles. Un fichier de dépendances généré par le compilateur contribue les en-têtes transitifs à la validation des fichiers objets ; la modification d’un en-tête, d’une commande, de l’identité du compilateur, d’une entrée du SDK ou d’un fichier objet invalide la réutilisation.
+
+Le moteur ne réutilise un fichier objet ou une cible achevée que lorsque les preuves enregistrées pour ses entrées et sa commande correspondent et que l’artefact reste valide. Ses tâches peuvent s’exécuter simultanément si les arêtes de dépendance le permettent. L’ordre des activités affichées suit le démarrage réel des tâches, tandis que leurs durées peuvent se chevaucher. Une construction sans modification peut afficher `Up to date` et un Run déjà construit peut s’exécuter sans nouvelle compilation. Ces observations ne promettent pas des binaires identiques octet par octet entre différents compilateurs, environnements ou hôtes.
+
+`vix build --clean` supprime le contexte de construction Vix sélectionné et reconstruit. Sur le chemin du moteur Vix, le code de nettoyage vérifie que le contexte attendu se trouve sous `.vix/build` et refuse de traverser les liens symboliques avant la suppression. Ce n’est pas une demande d’effacement d’un répertoire arbitraire de l’utilisateur, du cache de paquets ou d’une installation externe. Une tâche échouée ou annulée ne publie pas un fichier objet temporaire incomplet comme artefact final valide. L’interruption de la construction et les invocations concurrentes restent soumises au comportement du système de fichiers et des processus hôtes.
+
+## Sélection des outils et limites des moteurs
+
+Le chemin du moteur natif Linux exige un compilateur GCC ou Clang ciblant l’architecture de l’hôte Linux. Il rejette les valeurs non vides de `CXXFLAGS` et `CPPFLAGS` au lieu d’ignorer des entrées dont il ne peut pas intégrer les effets dans son plan. Utilisez les déclarations du manifeste ou les options prises en charge de la chaîne d’outils pour les entrées que le planificateur peut valider. Les métadonnées d’utilisation du SDK sélectionné fournissent les chemins des composants et les exigences transitives d’édition de liens ; son identité de compilateur et d’ABI doit être compatible avec la chaîne d’outils choisie.
+
+Le moteur de compatibilité généré possède des mécanismes de configuration et de cache différents, car CMake et Ninja prennent en charge une partie de l’opération. Il est actuellement le moteur par défaut des manifestes natifs sur les quatre autres hôtes publiés et il est sélectionné sur l’hôte Linux du moteur Vix lorsqu’un paquet CMake-config est explicitement requis. Un projet externe `CMakeLists.txt` constitue encore une autre autorité : Vix adapte ce projet existant au lieu de le traiter comme un manifeste natif. La réussite d’une construction avec un moteur ne prouve pas que tous les moteurs acceptent des options de compilation identiques ou émettent les mêmes diagnostics.
+
+## Code source
+
+- [ProjectDiscovery.cpp: découverte des projets](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/ProjectDiscovery.cpp)
+- [NativeDevelopmentRuntime.cpp: choix du moteur](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeDevelopmentRuntime.cpp)
+- [NativeBuildPlanner.cpp: Planification de la construction native](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildPlanner.cpp)
+- [NativeBuildState.cpp: état de construction](https://github.com/vixcpp/cli/blob/076a8be52e91219d7ed5425770acf73f28750440/src/project/native/NativeBuildState.cpp)
+
+## Documentation associée
+
+- [`vix build`](/docs/toolchain/commands/build/)
+- [`vix.toml`](/docs/toolchain/manifests/vix-toml/)
+- [Plateformes prises en charge](/docs/platforms/)
+- [Décision technique sur la propriété de l’état de construction](/engineering/decisions/build-state/)
+- [Planification de la construction native](/engineering/evolution/native-build-engine/)

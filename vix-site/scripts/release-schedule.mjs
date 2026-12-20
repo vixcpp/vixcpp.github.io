@@ -18,7 +18,7 @@ const next = {
   Postponed: ['Planned', 'In development'],
   Released: [],
 };
-const monthName = (value) => new Date(`${value}-01T00:00:00Z`).toLocaleDateString('en-US',
+const monthName = (value, locale = 'en') => new Date(`${value}-01T00:00:00Z`).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US',
   { timeZone: 'UTC', year: 'numeric', month: 'long' });
 const validMonth = (value) => typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 const order = (value) => value.split('.').map(Number);
@@ -88,26 +88,33 @@ export async function loadSchedule(root, catalog) {
   return validateSchedule(data, catalog);
 }
 
-export function renderCurrentStable(catalog) {
+export function renderCurrentStable(catalog, locale = 'en') {
   const release = catalog.releases.find((item) => !item.prerelease &&
     /^v\d+\.\d+\.\d+$/.test(item.tag) && Number(item.tag.slice(1).split('.')[0]) >= 3);
-  if (!release) return '<p>No current-generation stable release is published.</p>';
+  if (!release) return locale === 'fr' ? '<p>Aucune version stable de la génération actuelle n’est publiée.</p>' : '<p>No current-generation stable release is published.</p>';
   const published = release.published_at.slice(0, 10);
-  const displayDate = new Date(`${published}T00:00:00Z`).toLocaleDateString('en-US',
+  const displayDate = new Date(`${published}T00:00:00Z`).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US',
     { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
-  return `<p><strong><a href="/releases/${escape(release.tag)}/">Vix ${escape(release.tag.slice(1))}</a></strong> was published on <time datetime="${published}">${displayDate}</time>.</p>`;
+  return locale === 'fr' ? `<p><strong><a href="/releases/${escape(release.tag)}/">Vix ${escape(release.tag.slice(1))}</a></strong> a été publié le <time datetime="${published}">${displayDate}</time>.</p>` : `<p><strong><a href="/releases/${escape(release.tag)}/">Vix ${escape(release.tag.slice(1))}</a></strong> was published on <time datetime="${published}">${displayDate}</time>.</p>`;
 }
 
-export function renderSchedule(entries) {
-  if (!entries.length) return '<p>No future version or target date has been announced.</p>';
+export function renderSchedule(entries, locale = 'en', frenchEntries = {}) {
+  if (!entries.length) return locale === 'fr' ? '<p>Aucune version future ni date cible n’a été annoncée.</p>' : '<p>No future version or target date has been announced.</p>';
+  const t = (english, french) => locale === 'fr' ? french : english;
+  const phasesFr = { Planned: 'Prévue', 'In development': 'En développement', Alpha: 'Alpha', 'Feature freeze': 'Gel des fonctionnalités', Beta: 'Bêta', 'Release Candidate': 'Version candidate', Released: 'Publiée', Postponed: 'Reportée' };
+  const typesFr = { Major: 'Majeure', Minor: 'Mineure', Maintenance: 'Maintenance' };
+  const qualificationsFr = { Tested: 'Testée', 'Partially tested': 'Partiellement testée', 'Not verified': 'Non vérifiée' };
   const rows = entries.map((item) => {
-    const dates = [item.targetWindow ? `Stable target: ${monthName(item.targetWindow)}` : null,
-      item.betaTarget ? `Beta: ${item.betaTarget}` : null,
-      item.candidateTarget ? `Release Candidate: ${item.candidateTarget}` : null].filter(Boolean);
+    const translated = frenchEntries[item.version];
+    if (locale === 'fr' && (!translated?.scope || Boolean(translated.note) !== Boolean(item.note)))
+      throw new Error(`Missing French release schedule text: ${item.version}`);
+    const dates = [item.targetWindow ? `${t('Stable target:', 'Objectif de version stable :')} ${monthName(item.targetWindow, locale)}` : null,
+      item.betaTarget ? `${t('Beta:', 'Bêta :')} ${item.betaTarget}` : null,
+      item.candidateTarget ? `${t('Release Candidate:', 'Version candidate :')} ${item.candidateTarget}` : null].filter(Boolean);
     const publication = item.publishedAt
-      ? `<a href="/releases/v${escape(item.version)}/">Published <time datetime="${item.publishedAt}">${item.publishedAt}</time></a>${item.qualificationUrl ? `<br><a href="${escape(item.qualificationUrl)}">${escape(item.qualification)} qualification</a>` : ''}`
-      : 'Not published';
-    return `<tr><th scope="row">Vix ${escape(item.version)}<br><small>${escape(item.type)}</small></th><td>${escape(item.phase)}</td><td>${escape(item.scope)}</td><td>${dates.length ? dates.map(escape).join('<br>') : 'Not announced'}</td><td>${publication}</td></tr>`;
+      ? `<a href="/releases/v${escape(item.version)}/">${t('Published', 'Publiée')} <time datetime="${item.publishedAt}">${item.publishedAt}</time></a>${item.qualificationUrl ? `<br><a href="${escape(item.qualificationUrl)}">${escape(locale === 'fr' ? qualificationsFr[item.qualification] : item.qualification)} ${t('qualification', 'qualification')}</a>` : ''}`
+      : t('Not published', 'Non publiée');
+    return `<tr><th scope="row">Vix ${escape(item.version)}<br><small>${escape(locale === 'fr' ? typesFr[item.type] : item.type)}</small></th><td>${escape(locale === 'fr' ? phasesFr[item.phase] : item.phase)}</td><td>${escape(locale === 'fr' ? translated.scope : item.scope)}</td><td>${dates.length ? dates.map(escape).join('<br>') : t('Not announced', 'Non annoncées')}</td><td>${publication}</td></tr>`;
   });
-  return `<p class="release-scroll-hint">Scroll horizontally to see every column.</p><div class="release-table-wrap" role="region" aria-label="Release plans and publication status" tabindex="0"><table class="release-table release-schedule"><thead><tr><th scope="col">Version</th><th scope="col">Phase</th><th scope="col">Planned scope</th><th scope="col">Announced dates</th><th scope="col">Publication</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${entries.filter((item) => item.note).map((item) => `<p><strong>Vix ${escape(item.version)}:</strong> ${escape(item.note)}</p>`).join('')}`;
+  return `<p class="release-scroll-hint">${t('Scroll horizontally to see every column.', 'Faites défiler horizontalement pour voir toutes les colonnes.')}</p><div class="release-table-wrap" role="region" aria-label="${t('Release plans and publication status', 'Planification et publication des versions')}" tabindex="0"><table class="release-table release-schedule"><thead><tr><th scope="col">Version</th><th scope="col">Phase</th><th scope="col">${t('Planned scope', 'Périmètre prévu')}</th><th scope="col">${t('Announced dates', 'Dates annoncées')}</th><th scope="col">Publication</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${entries.filter((item) => item.note).map((item) => `<p><strong>Vix ${escape(item.version)}:</strong> ${escape(locale === 'fr' ? frenchEntries[item.version].note : item.note)}</p>`).join('')}`;
 }

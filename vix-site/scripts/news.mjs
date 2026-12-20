@@ -36,9 +36,14 @@ export function validateNews(data, catalog, pages) {
   return data.publications.sort((a, b) => b.published.localeCompare(a.published) || a.route.localeCompare(b.route));
 }
 
-export function renderNewsIndex(publications, pages) {
+export function renderNewsIndex(publications, pages, locale = 'en', frenchPages = new Map(), frenchSummaries = {}) {
   return `<div class="news-list">${publications.map((item) => {
     const page = pages.find((entry) => entry.route === item.route);
-    return `<article class="news-entry"><p class="publication-meta"><span>${escape(item.category)}</span><span><time datetime="${item.published}">${new Date(`${item.published}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}</time></span></p><h2><a href="${item.route}">${escape(page.title)}</a></h2><p>${escape(item.summary)}</p>${item.release ? `<p><a href="/releases/${escape(item.release)}/">Technical release details</a></p>` : ''}</article>`;
+    const french = frenchPages.get(item.route);
+    const localized = locale === 'fr';
+    if (localized && !french) throw new Error(`Missing French News page: ${item.route}`);
+    if (localized && !frenchSummaries[item.route]) throw new Error(`Missing French News summary: ${item.route}`);
+    const description = localized ? frenchSummaries[item.route] : item.summary;
+    return `<article class="news-entry"><p class="publication-meta"><span>${localized ? item.category === 'Release' ? 'Version' : 'Projet' : escape(item.category)}</span><span><time datetime="${item.published}">${new Date(`${item.published}T00:00:00Z`).toLocaleDateString(localized ? 'fr-FR' : 'en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}</time></span></p><h2><a href="${item.route}">${escape(localized ? french.title : page.title)}</a></h2><p>${escape(description)}</p>${item.release ? `<p><a href="/releases/${escape(item.release)}/">${localized ? 'Détails techniques de la version' : 'Technical release details'}</a></p>` : ''}</article>`;
   }).join('')}</div>`;
 }

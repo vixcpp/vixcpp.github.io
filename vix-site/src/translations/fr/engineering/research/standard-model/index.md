@@ -1,0 +1,19 @@
+# Un modèle commun pour le travail sur différentes ressources
+
+Un fichier, un processus et une connexion réseau accomplissent des tâches différentes. Leurs interfaces doivent refléter ces différences. Pourtant, un programme qui utilise les trois a besoin de réponses cohérentes à des questions familières : à qui appartient la ressource, quand une opération est-elle achevée, que reste-t-il après une annulation et quels échecs peuvent suivre une progression partielle ? Vix Standard établit un vocabulaire commun pour ces questions sans imposer une même hiérarchie de classes à tous les domaines.
+
+Une **ressource** possède une durée de vie et peut prendre en charge de nombreuses opérations. Une **opération** tente un travail fini et atteint un résultat terminal. Une **activité** continue peut produire plusieurs observations au fil du temps. Les confondre crée des erreurs de durée de vie : détruire l’objet utilisé pour soumettre une opération n’équivaut pas nécessairement à observer que cette opération s’est arrêtée. Le vocabulaire [Completion](/docs/reference/standard/types/completion/) donne au travail fini un moyen de signaler son résultat, tandis que chaque domaine continue de définir la réussite et la progression de sa propre ressource.
+
+## L’autorité diffère de l’accès
+
+Un composant peut détenir un pointeur partagé ou une référence empruntée vers une ressource d’exécution pour planifier du travail. Cette relation ne lui donne pas automatiquement le droit d’arrêter l’ordonnanceur. De même, l’accès d’une session TLS à un transport Network n’autorise pas un autre code à lire simultanément des octets en clair depuis ce transport. La propriété, l’emprunt, l’usage exclusif et le contrôle du cycle de vie sont des contrats différents, qui doivent être nommés séparément.
+
+L’annulation rend la distinction particulièrement nette. Demander une annulation est l’action d’un participant ; son achèvement est un résultat observé de l’opération. Entre les deux, le travail peut terminer au même moment ou transférer des données. Une échéance ajoute une condition temporelle à ce raisonnement, sans pouvoir arrêter instantanément le système d’exploitation ou un pair distant. [Annulation et achèvement](/docs/standard/completion-cancellation/) définissent les termes communs ; le domaine concerné détermine quelles opérations observent la demande et quelles ressources subsistent ensuite.
+
+## Des sémantiques portables exigent des frontières de capacité explicites
+
+Une capacité décrit ce qu’une implémentation peut faire ; le fournisseur et la plateforme déterminent comment elle le fait. Deux systèmes d’exploitation peuvent exposer des opérations similaires sur des ressources au moyen de mécanismes natifs différents. Un nom de type portable ne suffit pas à établir une progression, un calendrier ou des échecs identiques. La [documentation des plateformes](/docs/platforms/) recense les environnements testés, tandis que chaque domaine précise ses propres exigences plus étroites.
+
+Certains concepts communs possèdent des interfaces publiques concrètes : [Result](/docs/reference/standard/types/result/), [Error](/docs/reference/standard/types/error/), [Completion](/docs/reference/standard/types/completion/), l’annulation et le temps. Des idées plus ambitieuses, comme un système complet de profils et de conformité entre plateformes, restent des travaux de conception tant qu’elles ne sont pas intégrées à une révision publiée de Standard. Le [processus de proposition d’évolution de Vix](/engineering/evolution/vep-process/) explique comment examiner un changement sémantique sans rendre normative par accident une expérience d’implémentation.
+
+L’[en-tête Completion](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp) est une expression concrète de ce modèle. Il n’affirme pas que toutes les opérations de tous les domaines partagent le même mécanisme d’exécution.

@@ -1,0 +1,166 @@
+{
+  "v3.0.2": {
+    "summary": "Une version de maintenance de la CLI qui améliore l’accès HTTPS au Vix Registry officiel et inclut son ancre de confiance de récupération authentifiée. Le modèle de programmation de Vix 3.0 reste inchangé.",
+    "sections": [
+      {
+        "title": "Qui devrait effectuer la mise à jour ?",
+        "paragraphs": [
+          "Les utilisateurs de Vix 3.0.1 qui acquièrent des paquets depuis le Registry officiel sur tout hôte, ou qui utilisent le HTTPS du Registry sous Linux, devraient envisager cette mise à jour. Sur une installation Ubuntu 24.04 qualifiée, la CLI n’a plus besoin d’un chemin de certificat remplacé manuellement ni d’un fichier de confiance du Registry créé par l’utilisateur pour le service officiel. Les paramètres de certificat personnalisés et les registres configurés explicitement restent disponibles."
+        ]
+      },
+      {
+        "title": "Compatibilité et limites",
+        "paragraphs": [
+          "Ce correctif n’ajoute ni API C++ publique, ni changement du protocole Registry, du format des manifestes de dépendances ou de l’architecture des SDK. Vix Standard, les domaines et Vix Engine conservent leurs révisions 3.0.1. Les archives et métadonnées signées existantes de Vix 3.0.1 restent inchangées.",
+          "La découverte automatique des autorités de certification s’applique à la CLI Linux lorsque ni SSL_CERT_FILE ni SSL_CERT_DIR n’est défini et qu’un magasin de confiance système utilisable existe. Elle ne qualifie pas toutes les distributions Linux et ne remplace pas la vérification de la chaîne de certificats et du nom d’hôte. L’ancre de confiance du Registry officiel authentifie un manifeste de confiance signé par la clé de récupération ; la première clé de signature opérationnelle n’est pas une ancre de confiance permanente."
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "title": "Trouver les certificats d’autorité système sous Linux",
+        "component": "CLI Vix et HTTPS du Registry",
+        "paragraphs": [
+          "La CLI Linux de Vix 3.0.1 pouvait échouer lors de l’autorisation auprès du Registry ou de l’acquisition de paquets, car les bibliothèques OpenSSL fournies conservaient des chemins de certificats issus de l’environnement de construction. Définir SSL_CERT_FILE vers un ensemble d’autorités de certification système utilisable pouvait permettre à la même requête d’aboutir.",
+          "Vix 3.0.2 recherche un ensemble d’autorités de certification système Linux lisible avant les requêtes HTTPS vers le Registry lorsque ni SSL_CERT_FILE ni SSL_CERT_DIR n’est configuré. Un réglage explicite garde la priorité. Si le magasin de confiance est absent ou inutilisable, la vérification échoue toujours ; les chaînes non fiables et les noms d’hôte incompatibles sont rejetés. Les utilisateurs Linux qui devaient auparavant remplacer le chemin des certificats dans leur environnement devraient réessayer sans ce réglage sur un hôte qualifié."
+        ],
+        "links": ["Transport et confiance du Registry", "Exigences d’installation", "Qualification des plateformes"]
+      },
+      {
+        "title": "Authentifier le Registry officiel depuis une nouvelle installation",
+        "component": "CLI Vix et confiance des paquets",
+        "paragraphs": [
+          "Vix 3.0.1 connaissait le point de service du Registry officiel, mais exigeait une ancre de confiance publique configurée manuellement avant de pouvoir authentifier les métadonnées des paquets. Un nouvel utilisateur pouvait donc joindre le service sans pouvoir ajouter de paquet.",
+          "Vix 3.0.2 inclut l’ancre publique de récupération vérifiée du Registry officiel. Le vérificateur existant l’utilise pour authentifier un manifeste de confiance signé par la clé de récupération et les clés de signature opérationnelles autorisées par ce manifeste. La rotation des clés, les contrôles de génération de confiance, la détection des retours en arrière, la configuration explicite de l’utilisateur et les registres privés restent en place. Une clé retournée par un point de service non authentifié n’est jamais acceptée comme sa propre autorité."
+        ],
+        "links": ["Guide du Registry", "Configuration du Registry", "Ajouter un paquet"]
+      }
+    ],
+    "qualification": [
+      { "area": "Archives hôtes complètes", "scope": "Chacune des cinq archives a été construite et qualifiée indépendamment sur son exécuteur CI désigné." },
+      { "area": "Acquisition depuis le Registry officiel sur Ubuntu 24.04", "scope": "Une installation neuve a acquis, construit et exécuté un paquet publié sans remplacer le chemin des certificats ni créer de fichier de confiance du Registry." },
+      { "area": "Compilation croisée pour Android", "scope": "Depuis l’archive complète Linux x86-64 ; l’exécution sur appareil physique n’a pas été établie." },
+      { "area": "Cible WASI", "scope": "Compilation croisée et contrôles limités à l’exécution documentés." },
+      { "area": "Autres combinaisons hôte et cible", "scope": "La compilation équivalente pour les cibles depuis les quatre autres archives hôtes n’a pas été établie." },
+      { "area": "Signature Apple Developer ID et notarisation macOS", "scope": "Hors du périmètre de qualification de cette version." }
+    ]
+  },
+  "v3.0.0": {
+    "summary": "La première version complète de Vix 3 réunit Vix Standard, six domaines, la chaîne d’outils native et les SDK correspondants dans une distribution hôte versionnée.",
+    "sections": [
+      {
+        "title": "Ce que Vix 3.0 a introduit",
+        "paragraphs": [
+          "Vix 3.0.0 a établi le modèle de programmation public de Vix 3. Ses archives hôtes complètes associent Vix Standard à Files, Process, Network, Concurrency, TLS et HTTP, avec une chaîne d’outils native et un SDK correspondants. Chaque archive inclut aussi les SDK cibles Android ARM64 API 21, Android x86-64 API 21 et WASI Preview 2. Les chaînes d’outils des cibles restent nécessaires lorsqu’elles s’appliquent."
+        ]
+      },
+      {
+        "title": "Historique de publication",
+        "paragraphs": [
+          "La publication initiale limitée à Linux a été remplacée le 14 décembre 2026 par la distribution complète pour cinq hôtes sous la même version. La publication signée finale porte la séquence 193 et son archive Linux x86-64 se termine par -r2. Le tableau des artefacts ci-dessous provient de cette publication signée, pas des fichiers remplacés."
+        ]
+      },
+      {
+        "title": "Comportements corrigés dans Vix 3.0.1",
+        "paragraphs": [
+          "Les applications qui copiaient ou remplaçaient des fichiers pouvaient rencontrer une troncature de la source lorsque deux chemins désignaient le même objet, ou perdre une destination existante après un échec de transfert. La suppression récursive présentait des défauts de frontière de parcours, et certaines ouvertures de fichiers POSIX pouvaient transmettre des descripteurs à des processus exécutés ou attendre sur des fichiers spéciaux.",
+          "Les constructions natives et autonomes Linux utilisant OpenSSL géré par le SDK pouvaient omettre leurs bibliothèques d’exécution. Un client HTTPS persistant pouvait recevoir des réponses, puis signaler une fin de fichier inattendue lors de la fermeture TLS. Une socket d’écoute POSIX pouvait ne pas redémarrer immédiatement après la fermeture de connexions acceptées. Ces conditions ne touchent pas toutes les applications Vix 3.0.0. Consultez la page de Vix 3.0.1 et les contrats API associés pour plus de détails."
+        ]
+      },
+      {
+        "title": "Compatibilité et limites",
+        "paragraphs": [
+          "Vix 3.0.0 reste une version publiée. Vix 3.0.1 conserve le modèle de programmation public de Vix 3.0 et est recommandé aux applications qui utilisent les opérations concernées. Ce relevé n’établit ni compatibilité universelle du code source ou de l’ABI binaire, ni durabilité du système de fichiers, ni prise en charge de toutes les combinaisons hôte et cible."
+        ]
+      }
+    ],
+    "qualification": [
+      { "area": "Archives hôtes complètes", "scope": "Chacune des cinq archives sur son exécuteur CI désigné." },
+      { "area": "Compilation croisée pour Android", "scope": "Depuis l’archive complète Linux x86-64." },
+      { "area": "Cible WASI", "scope": "Compilation croisée et contrôles limités à l’exécution documentés." },
+      { "area": "Autres combinaisons hôte et cible", "scope": "La compilation équivalente pour les cibles depuis les quatre autres archives hôtes n’a pas été établie." },
+      { "area": "Appareils physiques Android et notarisation macOS", "scope": "Hors du périmètre de qualification consigné pour la version." }
+    ]
+  },
+  "v3.0.1": {
+    "summary": "Une version corrective de Vix 3.0 qui traite la préservation des fichiers, l’empaquetage de l’environnement d’exécution géré sous Linux, la fermeture HTTPS persistante et le redémarrage des sockets d’écoute POSIX. Elle n’ajoute aucune nouvelle fonction publique.",
+    "sections": [
+      {
+        "title": "Pourquoi cette version compte",
+        "paragraphs": [
+          "Vix 3.0.1 a suivi Vix 3.0.0 trois jours plus tard parce que des comportements confirmés dans les opérations de fichiers, le déploiement de l’environnement d’exécution géré et la fermeture réseau exigeaient des corrections. Les applications qui utilisent ces voies devraient envisager la mise à jour. Les applications construites avec Vix 3.0.0 doivent être reconstruites avec la chaîne d’outils et le SDK 3.0.1 pour bénéficier de ces corrections."
+        ]
+      },
+      {
+        "title": "Changements observables et compatibilité",
+        "paragraphs": [
+          "Le modèle de programmation public de Vix 3.0 est conservé. Une copie dont la destination désigne sa propre source échoue désormais au lieu de se poursuivre. Les constructions Linux avec des dépendances OpenSSL gérées publient désormais les bibliothèques d’exécution vérifiées. Un pair HTTPS persistant peut achever une fermeture TLS réciproque après la fermeture authentifiée par le client, et les sockets d’écoute POSIX prises en charge peuvent redémarrer après la fermeture des connexions. Aucun changement de l’API publique n’est nécessaire pour ces corrections.",
+          "Cette version ne revendique aucune garantie universelle de compatibilité du code source ou de l’ABI binaire. Les opérations Files ne sont ni des transactions générales ni universellement durables après un arrêt brutal. La mise à niveau automatique avec vix upgrade reste expérimentale."
+        ]
+      }
+    ],
+    "qualification": [
+      { "area": "Archives hôtes complètes", "scope": "Chacune des cinq archives sur son exécuteur CI désigné." },
+      { "area": "Compilation croisée pour Android", "scope": "Depuis l’archive complète Linux x86-64 ; l’exécution sur appareil physique n’a pas été établie." },
+      { "area": "Cible WASI", "scope": "Compilation croisée et contrôles limités à l’exécution documentés." },
+      { "area": "Autres combinaisons hôte et cible", "scope": "La compilation équivalente pour les cibles depuis les quatre autres archives hôtes n’a pas été établie." },
+      { "area": "Signature Apple Developer ID et notarisation macOS", "scope": "Hors du périmètre de qualification de cette version." }
+    ],
+    "changes": [
+      {
+        "title": "Copie et remplacement de fichiers",
+        "component": "Domaine Files",
+        "paragraphs": [
+          "Dans Vix 3.0.0, une copie avec remplacement pouvait tronquer sa source lorsque la destination était le même fichier, y compris sous un autre nom créé par un lien physique. Une autre voie d’échec pouvait supprimer une destination qui existait avant la copie. Cela concerne les applications qui copient vers des chemins existants ou utilisent des alias.",
+          "Vix 3.0.1 vérifie l’identité du fichier sous-jacent, rejette un alias avec une erreur de copie et place les octets transférés dans un emplacement intermédiaire avant de publier la destination. Un transfert échoué laisse une destination existante en place. Les changements de la source pendant la copie, le remplacement concurrent de chemins et la durabilité après un arrêt brutal exigent toujours un traitement par l’application."
+        ],
+        "links": ["Référence copy_file()", "Copie et renommage"]
+      },
+      {
+        "title": "Suppression d’arborescences de répertoires",
+        "component": "Domaine Files",
+        "paragraphs": [
+          "Dans Vix 3.0.0, le parcours POSIX pouvait franchir les frontières prévues par des liens symboliques, et un état d’erreur périmé pouvait signaler un échec après une énumération réussie. Ces problèmes comptent lors de la suppression d’arborescences contenant des liens ou des points de montage.",
+          "Vix 3.0.1 parcourt les répertoires relativement à leurs descripteurs ouverts sous POSIX, supprime les entrées de liens symboliques sans entrer dans leur cible et refuse de franchir les systèmes de fichiers. La version limite aussi la profondeur du parcours et signale les échecs natifs. La suppression peut encore être partielle après une erreur ; il ne s’agit ni d’un bac à sable général pour le système de fichiers ni d’une suppression atomique."
+        ],
+        "links": ["Référence remove_tree()", "Suppression de fichiers et répertoires"]
+      },
+      {
+        "title": "Ouverture de fichiers ordinaires sous POSIX",
+        "component": "Domaine Files",
+        "paragraphs": [
+          "Dans Vix 3.0.0, un descripteur de fichier ordinaire pouvait être hérité par un processus enfant exécuté. L’ouverture d’un chemin désignant un FIFO ou un périphérique pouvait aussi attendre avant que Vix puisse rejeter cet objet comme fichier non ordinaire.",
+          "Lorsque l’hôte POSIX le permet, Vix 3.0.1 demande une ouverture non bloquante et la fermeture du descripteur lors de l’exécution d’un autre programme, puis vérifie que l’objet est un fichier ordinaire. Cela compte pour les applications qui lancent des processus ou reçoivent des chemins de système de fichiers d’autres acteurs. L’API ne fournit toujours ni échéance générale d’E/S ni bac à sable pour les chemins."
+        ],
+        "links": ["Référence open()", "Ouverture de fichiers", "Propriété des ressources"]
+      },
+      {
+        "title": "Publication des bibliothèques OpenSSL gérées",
+        "component": "Chaîne d’outils Vix",
+        "paragraphs": [
+          "La construction d’un projet natif Linux ou d’un fichier source autonome sous Vix 3.0.0 pouvait s’achever sans placer les bibliothèques OpenSSL attendues et gérées par le SDK dans .vix-runtime. Les noms des fichiers SDK différaient des identités d’exécution ELF : un exécutable pouvait ne pas se charger ou résoudre une bibliothèque système à la place.",
+          "Vix 3.0.1 identifie les bibliothèques SDK vérifiées par leurs noms d’exécution ELF et publie les octets correspondants pour les deux flux de travail. Les applications qui distribuent des exécutables Linux avec des dépendances OpenSSL gérées devraient reconstruire et vérifier le regroupement des bibliothèques d’exécution avec l’exécutable. Cela ne remplace pas les chaînes d’outils cibles externes et ne valide pas des bibliothèques système arbitraires."
+        ],
+        "links": ["Constructions natives", "Exécution autonome du code source", "Distributions complètes"]
+      },
+      {
+        "title": "Fermeture des sessions HTTPS persistantes",
+        "component": "Domaines HTTP et TLS",
+        "paragraphs": [
+          "Après des réponses keep-alive, un client Vix 3.0.0 pouvait envoyer une notification de fermeture TLS authentifiée et néanmoins observer une fin de fichier inattendue pendant l’arrêt. Les réponses HTTP pouvaient être complètes alors que la fermeture TLS réciproque ne l’était pas.",
+          "Vix 3.0.1 reconnaît la fermeture authentifiée du pair avant de retirer le transport persistant et tente la séquence bornée d’arrêt réciproque. Un message HTTP tronqué ou incomplet échoue toujours, et une simple fin du flux TCP n’est pas traitée comme une fermeture TLS authentifiée. Les applications utilisant HTTPS persistant avec un arrêt ordonné côté client sont concernées ; l’API publique est inchangée."
+        ],
+        "links": ["Arrêt et fermeture HTTP", "Arrêt TLS et troncature", "Session serveur persistante", "Arrêt du canal TLS"]
+      },
+      {
+        "title": "Redémarrage des sockets d’écoute TCP",
+        "component": "Domaine Network",
+        "paragraphs": [
+          "Sur les hôtes POSIX pris en charge, une socket d’écoute Vix 3.0.0 pouvait échouer avec EADDRINUSE lorsqu’elle était rouverte immédiatement sur le même point de terminaison après la fermeture d’une connexion acceptée ayant laissé un état TCP.",
+          "Vix 3.0.1 configure la réutilisation d’adresse propre aux sockets d’écoute avant la liaison sous POSIX. Une socket arrêtée peut redémarrer dans ces conditions ; une autre socket d’écoute encore active et en conflit reste rejetée. L’écoute sur un port partagé n’a pas été introduite. Windows conserve sa politique distincte pour les sockets."
+        ],
+        "links": ["Référence TcpListener", "Référence Provider::listen()", "Connexions et sockets d’écoute"]
+      }
+    ]
+  }
+}

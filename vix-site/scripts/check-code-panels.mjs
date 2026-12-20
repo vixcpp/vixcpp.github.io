@@ -50,8 +50,13 @@ assert.match(css, /--source-body-bg: #[0-9a-f]{6};/);
 assert.match(css, /--terminal-body-bg: #[0-9a-f]{6};/);
 assert.match(css, /\.code-panel--source \{[^}]*--syntax-comment:/);
 assert.match(css, /\.code-panel--terminal \.code-header \{/);
-assert.match(js, /addCopy\('Copy commands', 'copy-commands'/);
-assert.match(js, /addCopy\(terminal \? 'Copy transcript' : 'Copy'/);
+assert.match(js, /addCopy\(ui\.copyCommands, 'copy-commands'/);
+assert.match(js, /addCopy\(terminal \? ui\.copyTranscript : ui\.copy/);
+for (const locale of ['en', 'fr']) {
+  const messages = JSON.parse(await read(`src/i18n/${locale}.json`));
+  for (const key of ['copy', 'copyCommands', 'copyTranscript', 'copied', 'unavailable'])
+    assert.ok(messages.ui[key], `Missing ${locale} code-panel label: ${key}`);
+}
 assert.match(js, /panel\.classList\.contains\('code-panel--terminal'\)/);
 const color = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))?.[1];
 const luminance = (hex) => {

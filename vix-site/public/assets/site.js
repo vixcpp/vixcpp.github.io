@@ -1,8 +1,70 @@
 (() => {
   const root = document.documentElement;
+  const ui = JSON.parse(document.querySelector('#ui-messages')?.textContent || '{}');
+  const locale = root.lang === 'fr' ? 'fr' : 'en';
+  const languageSelector = document.querySelector('.language-selector');
+  languageSelector?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      languageSelector.open = false;
+      languageSelector.querySelector('summary')?.focus();
+    }
+  });
+  document.addEventListener('pointerdown', event => {
+    if (languageSelector && !languageSelector.contains(event.target)) languageSelector.open = false;
+  });
+  languageSelector?.querySelectorAll('a[lang]')?.forEach(link => link.addEventListener('click', () => {
+    const target = new URL(link.href);
+    if (location.search) target.search = location.search;
+    if (location.hash) target.hash = location.hash;
+    link.href = target.href;
+  }));
+  const analyticsNotice = document.querySelector('#analytics-notice');
+  const analyticsId = 'G-1B67VYZMXF';
+  const productionHost = location.protocol === 'https:' && !location.port &&
+    ['vixcpp.com', 'www.vixcpp.com'].includes(location.hostname);
+  let analyticsLoaded = false;
+  const loadAnalytics = () => {
+    if (!productionHost || analyticsLoaded) return;
+    analyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', analyticsId, {
+      page_title: document.title,
+      page_path: location.pathname,
+      page_location: `${location.origin}${location.pathname}`,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsId}`;
+    document.head.append(tag);
+  };
+  let analyticsChoice = null;
+  try { analyticsChoice = localStorage.getItem('vix-analytics-consent'); }
+  catch { /* browsing without storage */ }
+  if (analyticsChoice === 'granted') loadAnalytics();
+  else if (!analyticsChoice && analyticsNotice) analyticsNotice.hidden = false;
+  document.querySelector('#analytics-settings')?.addEventListener('click', () => {
+    if (analyticsNotice) {
+      analyticsNotice.hidden = false;
+      analyticsNotice.querySelector('button')?.focus();
+    }
+  });
+  document.querySelector('#analytics-allow')?.addEventListener('click', () => {
+    try { localStorage.setItem('vix-analytics-consent', 'granted'); } catch { /* browsing without storage */ }
+    if (analyticsNotice) analyticsNotice.hidden = true;
+    loadAnalytics();
+  });
+  document.querySelector('#analytics-decline')?.addEventListener('click', () => {
+    try { localStorage.setItem('vix-analytics-consent', 'denied'); } catch { /* browsing without storage */ }
+    window[`ga-disable-${analyticsId}`] = true;
+    if (analyticsNotice) analyticsNotice.hidden = true;
+  });
   const themeButton = document.querySelector('#theme-toggle');
   const describeThemeAction = () => {
-    const label = root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+    const label = root.dataset.theme === 'light' ? ui.themeDark : ui.themeLight;
     themeButton?.setAttribute('aria-label', label);
     themeButton?.setAttribute('title', label);
   };
@@ -64,6 +126,40 @@
       docsToggle.setAttribute('aria-expanded', String(!collapsed));
     });
   }
+  const copyWithSelection = value => {
+    const previousFocus = document.activeElement;
+    const selection = window.getSelection();
+    const previousRanges = selection ? [...Array(selection.rangeCount)].map((_, index) => selection.getRangeAt(index).cloneRange()) : [];
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.append(field);
+    try {
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      try {
+        selection?.removeAllRanges();
+        for (const range of previousRanges) selection?.addRange(range);
+        previousFocus?.focus?.({ preventScroll: true });
+      } catch { /* a removed selection or focus target need not affect the copy result */ }
+    }
+  };
+  const copyText = async value => {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch { /* use selection-based copy below */ }
+    }
+    return copyWithSelection(value);
+  };
   for (const panel of document.querySelectorAll('.code-panel')) {
     const code = panel.querySelector('pre code');
     const actions = panel.querySelector('.code-actions');
@@ -75,19 +171,19 @@
       button.type = 'button';
       button.textContent = label;
       button.setAttribute('aria-label', label);
+      let resetTimer;
       button.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(content());
-          button.textContent = 'Copied';
-          setTimeout(() => { button.textContent = label; }, 1800);
-        } catch { button.textContent = 'Unavailable'; }
+        const copied = await copyText(content());
+        clearTimeout(resetTimer);
+        button.textContent = copied ? ui.copied : ui.unavailable;
+        resetTimer = setTimeout(() => { button.textContent = label; }, 1800);
       });
       actions.append(button);
     };
     if (terminal && panel.dataset.hasCommands)
-      addCopy('Copy commands', 'copy-commands', () =>
+      addCopy(ui.copyCommands, 'copy-commands', () =>
         [...code.querySelectorAll('.terminal-command')].map(command => command.textContent).join('\n'));
-    addCopy(terminal ? 'Copy transcript' : 'Copy', 'copy-transcript', () => code.textContent);
+    addCopy(terminal ? ui.copyTranscript : ui.copy, 'copy-transcript', () => code.textContent);
   }
   const registry = document.querySelector('[data-status-registry]');
   if (registry) {
@@ -100,7 +196,7 @@
     };
     const groups = [...registry.querySelectorAll('[data-status-group]')];
     const update = () => {
-      const query = filters.query.value.trim().toLocaleLowerCase();
+      const query = filters.query.value.trim().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
       let total = 0;
       for (const group of groups) {
         let count = 0;
@@ -109,7 +205,7 @@
             (!filters.component.value || row.dataset.component === filters.component.value) &&
             (!filters.platform.value || row.dataset.platforms.split(' ').includes(filters.platform.value)) &&
             (!filters.state.value || group.dataset.statusGroup === filters.state.value) &&
-            (!query || row.dataset.search.includes(query));
+            (!query || row.dataset.search.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().includes(query));
           row.hidden = !match;
           if (match) count++;
         }
@@ -132,26 +228,27 @@
   if (!input || !results) return;
   let indexPromise;
   const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  const normalized = text => String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
   const search = async () => {
-    const terms = input.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    const terms = normalized(input.value).trim().split(/\s+/).filter(Boolean);
     if (!terms.length) { results.innerHTML = ''; return; }
-    indexPromise ||= fetch('/search-index.json').then(response => {
+    indexPromise ||= fetch(locale === 'fr' ? '/fr/search-index.json' : '/search-index.json').then(response => {
       if (!response.ok) throw new Error('Search index unavailable');
       return response.json();
     });
     let index;
     try { index = await indexPromise; }
-    catch { results.innerHTML = '<li>Site search is unavailable.</li>'; return; }
+    catch { results.innerHTML = `<li>${escape(ui.searchUnavailable)}</li>`; return; }
     const matches = index.flatMap(page => {
-      const title = page.title.toLocaleLowerCase();
-      const body = page.text.toLocaleLowerCase();
+      const title = normalized(page.title);
+      const body = normalized(page.text);
       const headings = page.headings || [];
       if (!terms.every(term => `${title} ${body}`.includes(term))) return [];
-      const matchedHeading = headings.find(heading => terms.every(term => heading.label.toLocaleLowerCase().includes(term)));
+      const matchedHeading = headings.find(heading => terms.every(term => normalized(heading.label).includes(term)));
       const score = terms.every(term => title.includes(term)) ? 3 : matchedHeading ? 2 : 1;
       return [{ page, heading: matchedHeading, score }];
     }).sort((a, b) => b.score - a.score || a.page.title.localeCompare(b.page.title)).slice(0, 15);
-    results.innerHTML = matches.length ? matches.map(({ page, heading }) => `<li><a href="${page.route}${heading ? `#${heading.id}` : ''}">${escape(page.title)}${heading ? ` · ${escape(heading.label)}` : ''}</a><small>${escape(page.description)}</small></li>`).join('') : '<li>No matching pages.</li>';
+    results.innerHTML = matches.length ? matches.map(({ page, heading }) => `<li><a href="${page.route}${heading ? `#${heading.id}` : ''}">${escape(page.title)}${heading ? ` · ${escape(heading.label)}` : ''}</a><small>${escape(page.description)}</small></li>`).join('') : `<li>${escape(ui.searchEmpty)}</li>`;
   };
   input.addEventListener('input', search);
   input.addEventListener('keydown', event => {

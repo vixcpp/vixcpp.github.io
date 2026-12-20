@@ -1,8 +1,281 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/install", "destination": "/downloads/", "permanent": true },
-    { "source": "/blog", "destination": "/news/", "permanent": true }
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/learn/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/learn/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/:page(installation|setup-environment)",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/installation/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/:page(installation|setup-environment)/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/installation/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/what-is-vixcpp",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/what-is-vixcpp/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/run-your-first-file",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/learn/first-program/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/run-your-first-file/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/learn/first-program/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/create-your-first-project",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/learn/first-project/",
+      "permanent": true
+    },
+    {
+      "source": "/getting-started/create-your-first-project/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/learn/first-project/",
+      "permanent": true
+    },
+    {
+      "source": "/cli",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/",
+      "permanent": true
+    },
+    {
+      "source": "/cli/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/",
+      "permanent": true
+    },
+    {
+      "source": "/cli/commands",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/",
+      "permanent": true
+    },
+    {
+      "source": "/cli/commands/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/",
+      "permanent": true
+    },
+    {
+      "source": "/cli/:command(add|build|dev|fmt|install|new|publish|remove|run|update|upgrade)",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/:command/",
+      "permanent": true
+    },
+    {
+      "source": "/cli/:command(add|build|dev|fmt|install|new|publish|remove|run|update|upgrade)/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/:command/",
+      "permanent": true
+    },
+    {
+      "source": "/cli/tests",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/test/",
+      "permanent": true
+    },
+    {
+      "source": "/cli/tests/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/test/",
+      "permanent": true
+    },
+    {
+      "source": "/api/core/print",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/reference/standard/functions/print/",
+      "permanent": true
+    },
+    {
+      "source": "/api/core/print/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/reference/standard/functions/print/",
+      "permanent": true
+    },
+    {
+      "source": "/api/core/input",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/reference/standard/functions/input/",
+      "permanent": true
+    },
+    {
+      "source": "/api/core/input/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/reference/standard/functions/input/",
+      "permanent": true
+    },
+    {
+      "source": "/install",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/downloads/",
+      "permanent": true
+    },
+    {
+      "source": "/install/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/downloads/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/news/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/runtime-arguments",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/run/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/runtime-arguments/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/toolchain/commands/run/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/news/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/fr",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/docs",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(learn|downloads|engineering|news|community)/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(learn|downloads|engineering|news|community)",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/releases/schedule",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/releases/schedule/",
+      "permanent": true
+    },
+    {
+      "source": "/releases/schedule/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/releases/schedule/",
+      "permanent": true
+    },
+    {
+      "source": "/releases",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/releases/",
+      "permanent": true
+    },
+    {
+      "source": "/releases/",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/releases/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/robots.txt",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://www.vixcpp.com/robots.txt",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": { "eq": "docs.vixcpp.com" } }],
+      "destination": "https://archive.vixcpp.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/install",
+      "destination": "/downloads/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/news/",
+      "permanent": true
+    }
   ]
 }

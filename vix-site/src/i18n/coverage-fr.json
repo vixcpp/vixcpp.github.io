@@ -1,0 +1,17 @@
+{
+  "Baseline: Vix.cpp 3.0.0, root commit": "Base : Vix.cpp 3.0.0, commit racine",
+  "Depth labels": "Niveaux de documentation",
+  "Concept and ownership guide; individual declarations remain to be reviewed": "Guide des concepts et de la propriété ; les déclarations individuelles restent à examiner",
+  "Released usage and behavior guide; Linux x86-64 operations exercised, other hosts rely on release qualification evidence": "Guide d’utilisation et de comportement de la version publiée ; opérations exercées sous Linux x86-64, autres hôtes évalués selon les preuves de qualification de la version",
+  "Parser-recognized field paths inventoried; semantic and platform validation depth varies by field": "Chemins de champs reconnus par l’analyseur inventoriés ; la profondeur de la validation sémantique et par plateforme varie selon le champ",
+  "Catalog identity, required evidence, classification limits, and pinned source; selected examples reproduced on Linux x86-64": "Identité du catalogue, preuves requises, limites de classification et code source épinglé ; certains exemples ont été reproduits sous Linux x86-64",
+  "Public identities and grouped overload contracts linked to a source-revision inventory and verified examples": "Identités publiques et contrats des surcharges regroupées, liés à un inventaire de révision du code source et à des exemples vérifiés",
+  "Public SDK headers (46)": "En-têtes publics du SDK (46)",
+  "Public surface": "Interface publique",
+  "Documented depth": "Niveau de documentation",
+  "CLI commands and discovered options (14)": "Commandes CLI et options recensées (14)",
+  "Configuration formats (6; 125 audited field paths)": "Formats de configuration (6 ; 125 chemins de champs examinés)",
+  "Plugin subcommands (4)": "Sous-commandes d’extension (4)",
+  "CLI environment inputs (22)": "Variables d’environnement de la CLI (22)",
+  "Diagnostic identities (38)": "Identités de diagnostic (38)"
+}
