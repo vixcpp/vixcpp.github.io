@@ -47,6 +47,7 @@ Completion requires a reviewed French equivalent of every published English page
 - [x] Automated regression tests
 - [x] Initial contributor documentation in `I18N.md`; revisit after coverage completion
 - [x] Completion report
+- [x] Commit and push to `origin/main`; Vercel deployment and sampled production routes verified
 
 ## Findings and unresolved work
 
