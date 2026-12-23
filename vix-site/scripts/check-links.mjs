@@ -20,7 +20,7 @@ async function walk(dir) {
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
       if (!canonical || !canonical[1].startsWith('https://vixcpp.com/'))
         broken.push(`${relative(out, path)} -> invalid canonical URL`);
-      for (const match of html.matchAll(/(?:href|src)="(https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/[^\"]*)?)"/gi))
+      for (const match of html.matchAll(/(?:href|src)="(https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?::\d+)?(?:\/[^\"]*)?)"/gi))
         broken.push(`${relative(out, path)} -> local-only navigation URL ${match[1]}`);
       for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
         const url = match[1].split(/[?#]/, 1)[0];

@@ -1,4 +1,9 @@
 {
+  "Classification": "Classification",
+  "Software defect": "Défaut logiciel",
+  "Outside functional scope": "Hors périmètre fonctionnel",
+  "Platform restriction": "Restriction de plateforme",
+  "Operational limitation": "Limitation opérationnelle",
   "Vix version": "Version de Vix",
   "Component": "Composant",
   "All components": "Tous les composants",

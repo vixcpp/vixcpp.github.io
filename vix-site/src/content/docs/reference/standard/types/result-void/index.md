@@ -137,14 +137,14 @@ if (result)
 }
 ```
 
-This fragment constructs a result value. It does not execute an operation; see [results and errors](/docs/standard/results-errors/) for propagation patterns.
+This fragment constructs a result value. It does not execute an operation; see [results and errors](/docs/standard/results/) for propagation patterns.
 
 ## Source code
 
-- [Result.hpp: public void specialization and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp#L442)
+- [Result.hpp: public void specialization and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Result.hpp#L442)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
 - [Standard API reference](/docs/reference/standard/)
-- [Concept and complete example](/docs/standard/results-errors/)
+- [Concept and complete example](/docs/standard/results/)

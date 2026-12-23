@@ -22,7 +22,7 @@ Choose a suitable type or ask for a new token according to the application's inp
 
 ## Source code
 
-- [Input.hpp: public identity and input implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp#L29)
+- [Input.hpp: public identity and input implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Input.hpp#L29)
 
 ## Related documentation
 

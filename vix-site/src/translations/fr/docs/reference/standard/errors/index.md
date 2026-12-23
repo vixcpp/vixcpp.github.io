@@ -58,7 +58,7 @@ Le fragment lit l’entrée standard du processus courant. Il revient à l’app
 
 ## Code source
 
-- [Input.hpp : identités publiques, surcharges de saisie et chemins de signalement](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp#L25)
+- [Input.hpp : identités publiques, surcharges de saisie et chemins de signalement](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Input.hpp#L25)
 
 ## Documentation associée
 

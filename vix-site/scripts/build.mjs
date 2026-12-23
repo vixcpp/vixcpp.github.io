@@ -15,7 +15,7 @@ import python from "highlight.js/lib/languages/python";
 import lua from "highlight.js/lib/languages/lua";
 import javascript from "highlight.js/lib/languages/javascript";
 import { renderDownloads } from "./downloads.mjs";
-import { loadTechnicalStatus, renderTechnicalStatus } from "./technical-status.mjs";
+import { loadTechnicalStatus, renderTechnicalStatus, renderTechnicalStatusPages } from "./technical-status.mjs";
 import { renderReleasePages } from "./release-pages.mjs";
 import { addLocalizedSearchTerms, localizeGenerated } from "./localize-generated.mjs";
 import { loadVepSnapshot, renderVepIndex } from "./vep-index.mjs";
@@ -142,8 +142,9 @@ function signatureLinksFor(reference) {
     .filter((item) => item.kind === "type" || item.kind === "enum")
     .flatMap((item) => [[item.qualifiedName, item.route], [item.qualifiedName.split("::").at(-1), item.route]]));
   if (reference.routePrefix === filesReferenceRoute) {
-    for (const label of ["vix::Result", "vix::Error", "vix::ErrorIdentity", "ErrorIdentity"])
-      routes.set(label, "/docs/standard/results-errors/");
+    routes.set("vix::Result", "/docs/standard/results/");
+    for (const label of ["vix::Error", "vix::ErrorIdentity", "ErrorIdentity"])
+      routes.set(label, "/docs/standard/errors/");
     routes.set("vix::WallInstant", "/docs/standard/time/");
   } else {
     for (const [label, route] of standardTypeRoutes) routes.set(label, route);
@@ -377,40 +378,46 @@ const filesReferenceSequence = [
 ];
 
 const docGroups = [
-  [
-    "Getting started",
-    [
-      ["Overview", "/docs/"],
-      ["Technical status", "/docs/statuses/"],
-      ["Project policies", "/docs/project/", [
-        ["Versioning", "/docs/project/versioning/"],
-        ["Compatibility", "/docs/project/compatibility/"],
-        ["Maintenance", "/docs/project/maintenance/"],
-      ]],
-      [
-        "Installation",
-        "/docs/installation/",
-        [
-          ["Migration", "/docs/installation/migration/"],
-          ["Release verification", "/docs/installation/verification/"],
-        ],
-      ],
-      ["First program", "/learn/first-program/"],
-      ["First project", "/learn/first-project/"],
-    ],
-  ],
+  ["Getting started", [
+    ["Overview", "/docs/"],
+    ["Installation", "/docs/installation/", [
+      ["Linux", "/docs/installation/linux/"],
+      ["macOS", "/docs/installation/macos/"],
+      ["Windows", "/docs/installation/windows/"],
+      ["Release verification", "/docs/installation/verification/"],
+      ["Migration", "/docs/installation/migration/", [["Vix 2 to Vix 3", "/docs/installation/migration/v2-to-v3/"]]],
+    ]],
+    ["First program", "/learn/first-program/"],
+    ["First project", "/learn/first-project/"],
+  ]],
   [
     "Standard",
     [
       ["Overview", "/docs/standard/"],
-      ["Results and errors", "/docs/standard/results-errors/"],
-      [
-        "Completion and cancellation",
-        "/docs/standard/completion-cancellation/",
-      ],
-      ["Time and deadlines", "/docs/standard/time/"],
-      ["Input and output", "/docs/standard/input-output/"],
-      ["Arguments", "/docs/standard/arguments/"],
+      ["Results", "/docs/standard/results/", [
+        ["Ownership", "/docs/standard/results/ownership/"],
+        ["Error propagation", "/docs/standard/results/error-propagation/"],
+        ["C++ interoperability", "/docs/standard/results/interoperability/"],
+      ]],
+      ["Errors", "/docs/standard/errors/", [
+        ["Identities", "/docs/standard/errors/identities/"],
+        ["Context and causes", "/docs/standard/errors/context-and-causes/"],
+      ]],
+      ["Completion", "/docs/standard/completion/"],
+      ["Cancellation", "/docs/standard/cancellation/", [
+        ["Callbacks and lifetime", "/docs/standard/cancellation/callbacks/"],
+      ]],
+      ["Time", "/docs/standard/time/", [
+        ["Clocks", "/docs/standard/time/clocks/"],
+        ["Deadlines", "/docs/standard/time/deadlines/"],
+      ]],
+      ["Input and output", "/docs/standard/input-output/", [
+        ["Print", "/docs/standard/input-output/print/"],
+        ["Input", "/docs/standard/input-output/input/"],
+      ]],
+      ["Arguments", "/docs/standard/arguments/", [
+        ["Validation", "/docs/standard/arguments/validation/"],
+      ]],
     ],
   ],
   [
@@ -486,6 +493,16 @@ const docGroups = [
       ],
     ],
   ],
+  ["Project", [
+    ["Project policies", "/docs/project/", [
+      ["Versioning", "/docs/project/versioning/"],
+      ["Compatibility", "/docs/project/compatibility/"],
+      ["Maintenance", "/docs/project/maintenance/"],
+    ]],
+    ["Known issues and limitations", "/docs/statuses/", [
+      ["Status definitions", "/docs/statuses/definitions/"],
+    ]],
+  ]],
 ];
 const esc = (value) =>
   String(value)
@@ -670,7 +687,7 @@ function docItems(available) {
 }
 
 function containsRoute([, href, children], current) {
-  return href === current || (references.some((reference) => reference.routePrefix === href) && current.startsWith(href)) || children.some((child) => containsRoute(child, current));
+  return href === current || (href && href !== "/docs/" && current.startsWith(href)) || children.some((child) => containsRoute(child, current));
 }
 
 function navigationSequence(groups) {
@@ -701,7 +718,7 @@ function sidebar(current, available, locale = "en") {
       ? `<a class="sidebar-overview" href="${esc(localizedHref(href, locale))}"${englishFallback(href, locale)}${current === href ? ' aria-current="page"' : ""}>${esc(ui.overview)}</a>` : "";
     return `<details class="sidebar-section" data-nav-key="${esc(key)}"${open}><summary>${esc(labelFor(label))}</summary><div class="sidebar-children">${overview}${children.map((child) => item(child, key)).join("")}</div></details>`;
   };
-  return `<aside class="sidebar" aria-label="${esc(ui.documentationSections)}"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>${esc(ui.browseDocs)}</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">${esc(ui.search)}</label><input id="docs-search" type="search" placeholder="${esc(ui.search)}" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${group === "Toolchain" || items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(labelFor(group))}</summary><nav aria-label="${esc(labelFor(group))}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
+  return `<aside class="sidebar" aria-label="${esc(ui.documentationSections)}"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-content" hidden>${esc(ui.browseDocs)}</button><div id="docs-nav-content" class="sidebar-inner"><label for="docs-search">${esc(ui.search)}</label><input id="docs-search" type="search" placeholder="${esc(ui.search)}" autocomplete="off"><ul id="search-results" class="search-results" aria-live="polite"></ul>${groups.map(([group, items]) => `<details class="sidebar-group" data-nav-key="group:${esc(group)}"${items.some((node) => containsRoute(node, current)) ? " open" : ""}><summary>${esc(labelFor(group))}</summary><nav aria-label="${esc(labelFor(group))}">${items.map((node) => item(node, group)).join("")}</nav></details>`).join("")}</div></aside>`;
 }
 const externalIcon =
   '<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M6 3h7v7M13 3 5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -759,7 +776,7 @@ function shell({
     articleSection: publicationLabel(engineeringPublication?.topic || newsPublication.category, locale),
     mainEntityOfPage: canonical,
   }).replaceAll("<", "\\u003c")}</script>` : "";
-  const tocHtml = isDocs && toc.length
+  const tocHtml = isDocs && sourceRoute !== "/docs/" && toc.length
     ? `<details class="inline-toc"><summary>${esc(ui.onThisPage)}</summary><nav aria-label="${esc(ui.onThisPage)}">${toc.map(({ id, label, depth }) => `<a class="toc-depth-${depth}" href="#${esc(id)}">${esc(label)}</a>`).join("")}</nav></details>`
     : "";
   const articleBody = tocHtml ? body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${tocHtml}`) : body;
@@ -835,7 +852,10 @@ const referenceSequences = new Map(references.map((reference) => [
 ]));
 const available = new Set(pageFiles.map(({ route }) => route));
 for (const page of releasePages) available.add(page.route);
-const technicalStatusHtml = renderTechnicalStatus(await loadTechnicalStatus(root, downloadPages.catalog, available));
+const technicalStatusData = await loadTechnicalStatus(root, downloadPages.catalog, available);
+const technicalStatusHtml = renderTechnicalStatus(technicalStatusData);
+const technicalStatusPages = renderTechnicalStatusPages(technicalStatusData);
+for (const page of technicalStatusPages) { available.add(page.route); frenchRoutes.add(page.route); }
 for (const route of engineeringPublications.keys())
   if (!available.has(route)) throw new Error(`Engineering publication has no page: ${route}`);
 const coverage = JSON.parse(
@@ -913,7 +933,12 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
         const filesChapter = route.startsWith(filesRoute) ? route.slice(filesRoute.length).split("/")[0] : "";
         const contextual = contextSymbolLinks[filesChapter] ?? {};
         const call = value.match(/^(?:([A-Za-z_]\w*)::)?([A-Za-z_]\w*)\([^()]*\)$/);
-        const target = !insideLink && (symbolLinks.get(value)
+        const completionRoute = route.startsWith('/docs/reference/standard/types/completion-void/')
+          ? '/docs/reference/standard/types/completion-void/'
+          : route.startsWith('/docs/reference/standard/types/completion/') || route.startsWith('/docs/standard/completion/')
+            ? '/docs/reference/standard/types/completion/' : null;
+        const completionMember = completionRoute && { 'value()': 'value', 'take()': 'take', 'error()': 'error' }[value];
+        const target = !insideLink && ((completionMember && `${completionRoute}#${completionMember}`) || symbolLinks.get(value)
           || (call?.[1] && symbolLinks.get(`${call[1]}::${call[2]}()`))
           || (call && contextual[call[2]] && `${filesReferenceRoute}${contextual[call[2]]}/`)
           || (call && symbolLinks.get(`${call[2]}()`)));
@@ -1160,6 +1185,23 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
       : plain(source)).slice(0, 20000),
   });
 }
+}
+for (const page of technicalStatusPages) {
+  for (const locale of ["en", "fr"]) {
+    const outputRoute = localizedRoute(page.route, locale);
+    const record = [...technicalStatusData.records.issues, ...technicalStatusData.records.limitations]
+      .find(item => page.route.endsWith(`/${item.id.toLowerCase()}/`));
+    const title = locale === "fr" ? `${record.id}: ${frenchTechnicalStatus[record.title] || record.title}` : page.title;
+    const description = locale === "fr" ? frenchTechnicalStatus[page.description] || page.description : page.description;
+    const body = locale === "fr" ? localizeGenerated(page.html, frenchTechnicalStatus)
+      .replaceAll("Known issues and limitations", "Problèmes connus et limitations") : page.html;
+    const target = join(out, outputRoute.slice(1), "index.html");
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, shell({ route: outputRoute, sourceRoute: page.route, locale,
+      title, description, body, available, isDocs: true }));
+    pages.push({ route: outputRoute, title, description, headings: [],
+      text: locale === "fr" ? localizeGenerated(page.text, frenchTechnicalStatus) : page.text });
+  }
 }
 for (const page of releasePages) {
   const target = join(out, page.route.slice(1), "index.html");

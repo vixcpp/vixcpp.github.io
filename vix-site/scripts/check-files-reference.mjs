@@ -76,7 +76,7 @@ for (const factory of ['existing', 'open_or_create', 'create_new', 'truncate_exi
 }
 const openReference = await readFile(join(built, 'docs/reference/files/functions/open/index.html'), 'utf8').catch(() => '');
 const openSignature = openReference.match(/<pre class="code-block"><code class="language-cpp">([\s\S]*?)<\/code><\/pre>/)?.[1] ?? '';
-for (const target of ['/docs/standard/results-errors/', '/docs/reference/files/types/file/', '/docs/reference/files/types/path/', '/docs/reference/files/types/openoptions/']) {
+for (const target of ['/docs/standard/results/', '/docs/reference/files/types/file/', '/docs/reference/files/types/path/', '/docs/reference/files/types/openoptions/']) {
   if (!openSignature.includes(`href="${target}"`)) errors.push(`open() signature does not link ${target}`);
 }
 for (const type of ['file', 'directoryiterator']) {

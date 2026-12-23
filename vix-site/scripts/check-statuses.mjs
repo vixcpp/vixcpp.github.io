@@ -11,7 +11,8 @@ const css = await readFile(join(root, 'public/assets/site.css'), 'utf8');
 const generator = await readFile(join(root, 'scripts/generate-files-reference.py'), 'utf8');
 const sitemap = await readFile(join(root, 'dist/sitemap.xml'), 'utf8');
 const search = JSON.parse(await readFile(join(root, 'dist/search-index.json'), 'utf8'));
-const reference = await readFile(join(root, 'dist/docs/statuses/index.html'), 'utf8');
+const reference = await readFile(join(root, 'dist/docs/statuses/definitions/index.html'), 'utf8');
+const index = await readFile(join(root, 'dist/docs/statuses/index.html'), 'utf8');
 
 assert.equal(history.version, 1);
 assert.ok(generator.includes('content/files-version-history.json') && generator.includes('render_version_history(name)'));
@@ -24,7 +25,8 @@ for (const [id, category] of Object.entries({
 })) {
   const item = statuses.get(id);
   assert.equal(item?.category, category, `Missing or misclassified status: ${id}`);
-  assert.ok(reference.includes(`id="${id}"`), `Status page omits ${id}`);
+  assert.ok(reference.includes(`id="${id}"`), `Definitions omit ${id}`);
+  assert.ok(index.includes(`id="${id}"`), `Legacy anchor omitted: ${id}`);
   assert.ok(reference.includes(item.label));
   assert.ok(statusLabel(statuses, id, category).includes(`technical-status-tone-${item.tone}`));
 }

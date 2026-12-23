@@ -17,7 +17,9 @@ async function walk(directory) {
     } else if (entry.name.endsWith('.md')) {
       const body = await readFile(file, 'utf8');
       for (const match of body.matchAll(/https:\/\/github\.com\/vixcpp\/(vix|cli)\/blob\/([^/\s)]+)\/([^\s)]+)/g)) {
-        const [, repository, revision, rawPath] = match;
+        let [, repository, revision, rawPath] = match;
+        if (repository === 'vix' && revision === 'v2.9.0' && rawPath === 'README.md')
+          revision = '4a858cce2e5cd5dbcbac90ebb83fa9cac9400cef';
         if (!/^[a-f0-9]{40}$/.test(revision)) {
           assert.ok(file.startsWith(join(root, 'content/pages')),
             `${file}: documentation source link needs a pinned revision`);

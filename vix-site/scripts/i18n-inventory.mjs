@@ -44,7 +44,7 @@ for (const file of (await files(dist, 'index.html')).sort()) {
   const location = relative(dist, file).replaceAll('\\', '/');
   const route = location === 'index.html' ? '/' : `/${location.replace(/\/index\.html$/, '')}/`;
   if (route.startsWith('/fr/')) continue;
-  const source = sources.get(route) || (route.startsWith('/releases/') ? 'content/releases.json' : null);
+  const source = sources.get(route) || (route.startsWith('/releases/') ? 'content/releases.json' : /^\/docs\/statuses\/vix-3-[a-z]\d+\/$/.test(route) ? 'content/technical-status.json' : null);
   if (!source) throw new Error(`No source identified for ${route}`);
   const fingerprint = await sourceFingerprint(root, source, route);
   const old = previousByRoute.get(route);
@@ -57,7 +57,8 @@ for (const file of (await files(dist, 'index.html')).sort()) {
   try { await readFile(join(root, draftFile)); hasDraft = true; }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const generatedRelease = route.startsWith('/releases/') && route !== '/releases/schedule/';
-  if (generatedRelease) {
+  const generatedStatus = /^\/docs\/statuses\/vix-3-[a-z]\d+\/$/.test(route);
+  if (generatedRelease || generatedStatus) {
     const generatedPath = join(dist, 'fr', route.slice(1), 'index.html');
     try { await readFile(generatedPath); hasTranslation = true; }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -76,7 +77,7 @@ for (const file of (await files(dist, 'index.html')).sort()) {
     id: route,
     enSource: source,
     enUrl: route,
-    frSource: hasTranslation ? generatedRelease ? 'src/i18n/release-pages-fr.json' : translationFile : null,
+    frSource: hasTranslation ? generatedRelease ? 'src/i18n/release-pages-fr.json' : generatedStatus ? 'src/i18n/technical-status-fr.json' : translationFile : null,
     frUrl: route === '/' ? '/fr/' : `/fr${route}`,
     type: route.startsWith('/docs/reference/') ? 'api-reference'
       : route.startsWith('/docs/diagnostics/') ? 'diagnostic'

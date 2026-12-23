@@ -152,14 +152,14 @@ if (result)
 }
 ```
 
-Ce fragment crée une valeur représentant une issue. Il ne lance pas d’opération. Voir [résultats et erreurs](/docs/standard/results-errors/) pour les formes de propagation.
+Ce fragment crée une valeur représentant une issue. Il ne lance pas d’opération. Voir [résultats et erreurs](/docs/standard/results/) pour les formes de propagation.
 
 ## Code source
 
-- [Result.hpp : modèle public et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp#L108)
+- [Result.hpp : modèle public et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Result.hpp#L108)
 
 ## Documentation associée
 
 - [Présentation de Standard](/docs/standard/)
 - [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/results-errors/)
+- [Concept et exemple complet](/docs/standard/results/)

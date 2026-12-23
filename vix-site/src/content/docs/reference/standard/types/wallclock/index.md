@@ -54,7 +54,7 @@ The value reflects a system-clock observation; it is not suitable for measuring 
 
 ## Source code
 
-- [WallClock.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/WallClock.hpp#L79)
+- [WallClock.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/WallClock.hpp#L79)
 
 ## Related documentation
 

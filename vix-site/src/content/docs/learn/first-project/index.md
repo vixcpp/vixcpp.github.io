@@ -1,29 +1,88 @@
 # First project
 
-Use the native Toolchain to create and run a C++20 executable project:
+With [Vix 3.0.2 installed](/docs/installation/) and a C++ compiler available, create a native executable project. The installation guides cover [Linux](/docs/installation/linux/), [macOS](/docs/installation/macos/) and [Windows](/docs/installation/windows/).
 
-```terminal
-$ vix new hello
-$ cd hello
-$ vix run
-```
+## Create the project
 
-`vix new` writes a `vix.toml` that declares the project and its executable target. The [manifest reference](/docs/toolchain/manifests/vix-toml/) explains the target's source files and relationships. `vix build` produces project artifacts, `vix run` builds when necessary and executes a selected executable, and `vix test` runs declared tests. Building a project does not create the standalone source command's `./main` output contract.
-
-With the installed development CLI on Linux x86-64, these commands produced the following output. Durations depend on the host:
+[`vix new`](/docs/toolchain/commands/new/) creates the `hello` directory. Enter it before running project commands:
 
 ```console
 $ vix new hello
-Created native C++ project hello
-Next: open the project directory and run vix run
 $ cd hello
-$ vix run
-Compiling hello...
-Compiling hello 0.79s
-Linking hello 0.09s
-Hello, world!
-$ vix run
-Hello, world!
 ```
 
-Packages are declared as requirements and resolved into `vix.lock`. A package can come from Git or a Registry, and both sources participate in the same dependency graph. `vix install` materializes locked content without selecting newer versions; `vix update` is the operation that may change selections. Commit the manifest and lockfile when teammates or CI need the same package identities and revisions. See [dependency management](/docs/toolchain/dependencies/) before adding a package to a multi-target project.
+## Look at the files
+
+Vix 3.0.2 creates these starter files:
+
+```text
+hello/
+├── vix.toml
+└── src/
+    └── main.cpp
+```
+
+[`vix.toml`](/docs/toolchain/manifests/vix-toml/) describes the build. `src/main.cpp` contains the program. Build state appears only after a build, so it is not part of this starter tree.
+
+## Read the manifest
+
+The generated `vix.toml` contains:
+
+```toml
+format = 1
+
+[project]
+cxx-standard = 'c++20'
+name = 'hello'
+
+[[targets]]
+kind = 'executable'
+name = 'hello'
+sources = [ 'src/main.cpp' ]
+```
+
+The project is named `hello`, uses C++20 and has one executable target built from `src/main.cpp`. The [manifest reference](/docs/toolchain/manifests/vix-toml/) covers additional fields and targets.
+
+## Read the program
+
+The generated `src/main.cpp` is:
+
+```cpp
+#include <vix/Print.hpp>
+
+int main()
+{
+  vix::print("Hello, world!");
+  return 0;
+}
+```
+
+Edit this file to change the program. [`vix::print`](/docs/reference/standard/functions/print/) writes its message to standard output.
+
+## Run the project
+
+[`vix run`](/docs/toolchain/commands/run/) builds the executable if needed, then starts it:
+
+```console
+$ vix run
+```
+
+The program prints `Hello, world!`. Vix may also display compilation and linking progress.
+
+## Build the project
+
+[`vix build`](/docs/toolchain/commands/build/) compiles without starting the program:
+
+```console
+$ vix build
+```
+
+For a Linux native build with Vix 3.0.2, the executable is under `.vix/build/<context>/backend/hello`. The context directory depends on the build configuration; it is not a path to hard-code. The [build command](/docs/toolchain/commands/build/) explains artifact locations for other backends. `vix run` selects the project target without requiring that path.
+
+## Change and run again
+
+In `src/main.cpp`, replace `"Hello, world!"` with `"Hello, Vix!"`. Run `vix run` again; the program prints `Hello, Vix!`.
+
+## Continue
+
+Explore the [Toolchain](/docs/toolchain/), [Standard](/docs/standard/) and [Domains](/docs/domains/). When the project needs packages, read [dependency management](/docs/toolchain/dependencies/) and the [Registry](/docs/toolchain/registry/).

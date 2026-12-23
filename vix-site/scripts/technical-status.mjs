@@ -73,6 +73,10 @@ export async function loadTechnicalStatus(root, catalog, available) {
   return { records, releases, statuses, latest: releases[0].tag };
 }
 
+function classification(item) {
+  return item.states ? 'Software defect' : ['VIX-3-L003', 'VIX-3-L004'].includes(item.id) ? 'Outside functional scope' : item.id === 'VIX-3-L005' ? 'Platform restriction' : 'Operational limitation';
+}
+
 function row(item, state, data) {
   const id = item.id.toLowerCase();
   const behavior = state.status === 'limitation' ? item.impact :
@@ -81,9 +85,9 @@ function row(item, state, data) {
     item.historyRows?.get(state.version)?.behavior || item.behavior;
   const search = `${item.id} ${item.title} ${item.component} ${item.documents.join(' ')} ${behavior}`.toLowerCase();
   const attrs = `data-status-row data-version="${state.version}" data-component="${escape(item.component)}" data-platforms="${item.platforms.join(' ')}" data-search="${escape(search)}"`;
-  return `<tr ${attrs}><td>${link(`#${id}`, item.id)}</td><td><strong>${escape(item.title)}</strong><br><small>${escape(item.component)}</small></td>` +
+  return `<tr ${attrs}><td>${link(`/docs/statuses/${id}/`, item.id)}</td><td><strong>${escape(item.title)}</strong><br><small>${escape(item.component)} · ${escape(classification(item))}</small></td>` +
     `<td>Vix ${escape(state.version.slice(1))}</td><td>${escape(item.platformScope || item.platforms.map(p => platforms[p]).join(', '))}</td>` +
-    `<td>${statusLabel(data.statuses, state.status, 'behavior')}</td><td>${escape(behavior)}</td><td>${link(`#${id}`, 'Details')}</td></tr>`;
+    `<td>${statusLabel(data.statuses, state.status, 'behavior')}</td><td>${escape(behavior)}</td><td>${link(`/docs/statuses/${id}/`, 'Details')}</td></tr>`;
 }
 
 function detail(item, data) {
@@ -101,8 +105,8 @@ function detail(item, data) {
   const stateSummary = isIssue ? item.states.map(state => `${statusLabel(data.statuses, state.status, 'behavior')} in ${escape(state.version.slice(1))}`).join('; ') : '';
   const behaviors = isIssue ? item.states.map(state => field(`Vix ${state.version.slice(1)}`,
     escape(item.historyRows?.get(state.version)?.behavior || item.behavior))).join('') : '';
-  return `<article class="status-record" id="${item.id.toLowerCase()}"><h3>${escape(item.id)}: ${escape(item.title)}</h3><dl>` +
-    field('Component', escape(item.component)) + field('Applies to', escape(item.platformScope || item.platforms.map(p => platforms[p]).join(', '))) +
+  return `<article class="status-record" id="${item.id.toLowerCase()}"><dl>` +
+    field('Classification', escape(classification(item))) + field('Component', escape(item.component)) + field('Applies to', escape(item.platformScope || item.platforms.map(p => platforms[p]).join(', '))) +
     field('Versions', escape(isIssue ? item.states.map(s => s.version.slice(1)).join(', ') : item.versions.map(v => v.slice(1)).join(', '))) +
     (isIssue ? field('Published status', stateSummary) : '') +
     (isIssue ? field('Conditions', escape(item.conditions)) + behaviors +
@@ -138,6 +142,16 @@ export function renderTechnicalStatus(data) {
   return `<div class="status-registry" data-status-registry data-default-version="${escape(data.latest)}">${controls}` +
     `<p class="status-summary" aria-live="polite"><span data-status-total></span> published records match. This register does not guarantee that no other problems exist.</p>` +
     `<noscript><p>All published version records are listed below. Use the Version column to find your release.</p></noscript><div data-status-groups>${tables}</div>` +
-    `<h2>Technical records</h2><div class="status-records">${all.map(item => detail(item, data)).join('')}</div>` +
     `<p>See ${link('/docs/platforms/', 'Platform Support')} for availability and qualification. These records describe known behavior; they are not severity ratings.</p></div>`;
+}
+
+export function renderTechnicalStatusPages(data) {
+  return [...data.records.issues, ...data.records.limitations].map(item => ({
+    route: `/docs/statuses/${item.id.toLowerCase()}/`,
+    title: `${item.id}: ${item.title}`,
+    description: item.impact,
+    html: `<h1>${escape(item.id)}: ${escape(item.title)}</h1>` + detail(item, data) +
+      `<p>${link('/docs/statuses/', 'Known issues and limitations')}</p>`,
+    text: `${item.id} ${item.title} ${item.impact} ${item.limits || ''}`,
+  }));
 }

@@ -24,11 +24,15 @@ $ node verify.mjs KEY_ID PUBLIC_KEY_HEX VERSION \
 
 Remplacez les valeurs en majuscules par l’identifiant de la clé, la clé publique vérifiée indépendamment, la version sans son `v` initial et le nom de fichier exact affiché pour cette version. Le vérificateur n’extrait ni n’installe l’archive. Gardez ensemble la CLI et le SDK de la même distribution hôte ; ne substituez pas un SDK cible à une archive hôte.
 
-Le manifeste actuel de Vix 3.0.2 porte le numéro de séquence 195 et identifie cinq archives hôtes complètes. Chacune contient un SDK natif et les SDK cibles Android ARM64 API 21, Android x86-64 API 21 et WASI Preview 2. Les SDK cibles sont couverts par l’empreinte signée de l’archive qui les contient ; ils ne constituent pas des téléchargements de version distincts. Le fichier `SHA256SUMS` publié aide à vérifier les octets téléchargés. L’identité de construction et la provenance de la version apportent d’autres éléments, sans remplacer la vérification de la signature du manifeste.
+`SHA256SUMS` fournit une empreinte supplémentaire et la provenance décrit l’identité de construction. Aucun des deux ne remplace l’authentification du manifeste signé. Utilisez le manifeste et la signature liés depuis la [page de la version](/releases/) que vous vérifiez.
 
-## Correction d’une publication et métadonnées historiques
+## Linux et macOS
 
-La publication initiale 3.0.0 limitée à Linux a été remplacée. Son manifeste d’origine portait le numéro de séquence 192 ; la publication finale complète et multiplateforme de Vix 3.0.0 porte le numéro 193 et utilise un nom de fichier Linux x86-64 terminé par `-r2`. Vérifiez cette version historique avec son propre manifeste et sa propre signature, pas avec les fichiers de Vix 3.0.2. Ne supposez pas que les archives 3.0.0 initiale et de remplacement contiennent les mêmes octets. Les éléments de vérification historiques sont conservés dans le [relevé d’ingénierie de la version](https://github.com/vixcpp/vix/tree/0495c068097356a360ceb19d80aab8733117845b/.github/release-history/v3.0.0-initial) ; ils ne forment pas un catalogue de distribution actif.
+Exécutez le vérificateur Node.js 20+ dans un terminal avec la commande ci-dessus. Après vérification, extrayez le `.tar.gz` choisi avec `tar`.
+
+## Windows
+
+Exécutez le même vérificateur Node.js 20+ dans PowerShell, avec le nom exact du `.zip` et les chemins des fichiers de manifeste et de signature téléchargés. Après vérification, extrayez avec `Expand-Archive`. `Get-FileHash -Algorithm SHA256` peut contrôler séparément l’empreinte de l’archive, mais le manifeste signé reste la source de l’empreinte attendue.
 
 ## Archives GitHub du code source
 

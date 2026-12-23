@@ -51,14 +51,14 @@ Clé et valeur descriptives ; le Standard ne définit aucun vocabulaire universe
 vix::Error::Context context{"path", "config.toml"};
 ```
 
-La clé décrit la valeur associée ; elle ne modifie pas l’identité d’une erreur. Voir [Résultats et erreurs](/docs/standard/results-errors/) pour un exemple d’erreur qui conserve du contexte.
+La clé décrit la valeur associée ; elle ne modifie pas l’identité d’une erreur. Voir [Résultats et erreurs](/docs/standard/errors/) pour un exemple d’erreur qui conserve du contexte.
 
 ## Code source
 
-- [Error.hpp : définition publique du type imbriqué Context et implémentation d’Error](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp#L119)
+- [Error.hpp : définition publique du type imbriqué Context et implémentation d’Error](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Error.hpp#L119)
 
 ## Documentation associée
 
 - [Présentation du Standard](/docs/standard/)
 - [Référence de l’API Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/results-errors/)
+- [Concept et exemple complet](/docs/standard/errors/)

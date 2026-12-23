@@ -154,10 +154,10 @@ This fragment constructs a terminal value; it does not request cancellation of a
 
 ## Source code
 
-- [Completion.hpp: public void specialization and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp#L544)
+- [Completion.hpp: public void specialization and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Completion.hpp#L544)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
 - [Standard API reference](/docs/reference/standard/)
-- [Concept and complete example](/docs/standard/completion-cancellation/)
+- [Concept and complete example](/docs/standard/completion/)

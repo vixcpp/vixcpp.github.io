@@ -136,14 +136,14 @@ if (result)
 }
 ```
 
-Ce fragment construit une valeur résultat. Il n’exécute pas d’opération ; voir [résultats et erreurs](/docs/standard/results-errors/) pour les formes de propagation.
+Ce fragment construit une valeur résultat. Il n’exécute pas d’opération ; voir [résultats et erreurs](/docs/standard/results/) pour les formes de propagation.
 
 ## Code source
 
-- [Result.hpp : spécialisation publique pour void et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp#L442)
+- [Result.hpp : spécialisation publique pour void et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Result.hpp#L442)
 
 ## Documentation associée
 
 - [Présentation de Standard](/docs/standard/)
 - [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/results-errors/)
+- [Concept et exemple complet](/docs/standard/results/)

@@ -5,15 +5,16 @@ import { consoleMarkup, isTerminalFence } from './terminal-markup.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');
-const [home, standard, tls, archive, css, js, installation, firstProject] = await Promise.all([
+const [home, standard, tls, archive, css, js, installation, firstProject, firstProgram] = await Promise.all([
   read('dist/index.html'),
-  read('dist/docs/standard/results-errors/index.html'),
+  read('dist/docs/standard/results/index.html'),
   read('dist/docs/domains/tls/getting-started/index.html'),
   read('dist/downloads/archive/index.html'),
   read('dist/assets/site.css'),
   read('dist/assets/site.js'),
-  read('dist/docs/installation/index.html'),
+  read('dist/docs/installation/linux/index.html'),
   read('dist/learn/first-project/index.html'),
+  read('dist/learn/first-program/index.html'),
 ]);
 
 assert.match(home, /class="code-panel code-panel--source"[\s\S]*?<span class="code-label">main\.cpp<\/span>/);
@@ -26,8 +27,11 @@ assert.match(tls, /class="code-panel code-panel--terminal"/);
 assert.match(archive, /class="code-panel code-panel--source"/);
 assert.match(installation, /class="code-panel code-panel--terminal"/);
 assert.match(firstProject, /class="code-panel code-panel--terminal" data-has-commands="true"/);
-assert.match(firstProject, /class="language-terminal"/);
 assert.match(firstProject, /class="language-console"/);
+assert.match(firstProject, /class="language-toml"/);
+assert.match(firstProject, /class="language-cpp"/);
+assert.match(firstProgram, /class="language-console"/);
+assert.match(firstProgram, /class="language-cpp"/);
 assert.equal(isTerminalFence('console'), true);
 assert.equal(isTerminalFence('terminal'), true);
 assert.equal(isTerminalFence('bash'), false);

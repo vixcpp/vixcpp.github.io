@@ -9,10 +9,10 @@
     "/docs/specifications/",
     "/docs/toolchain/build-system/",
     "/docs/domains/files/",
-    "/docs/reference/coverage/"
+    "/docs/reference/coverage/",
+    "/docs/standard/"
   ],
   "historicalExamples": [
-    "/docs/standard/",
     "/docs/domains/process/",
     "/docs/domains/network/",
     "/docs/domains/concurrency/",

@@ -10,7 +10,7 @@ Begin with a [published host distribution](/docs/installation/) and a compatible
 
 ## 2. Create a native project
 
-[First project](/learn/first-project/) creates a project with `vix.toml`. Read [`vix new`](/docs/toolchain/commands/new/) when starting in a new directory, or [`vix init`](/docs/toolchain/commands/init/) when adopting an existing one. A native manifest declares targets, source files, tests, and relationships; [the manifest reference](/docs/toolchain/manifests/vix-toml/) explains its supported fields.
+[First project](/learn/first-project/) creates a project with [`vix.toml`](/docs/toolchain/manifests/vix-toml/). Read [`vix new`](/docs/toolchain/commands/new/) when starting in a new directory, or [`vix init`](/docs/toolchain/commands/init/) when adopting an existing one. A native manifest declares targets, source files, tests, and relationships; [the manifest reference](/docs/toolchain/manifests/vix-toml/) explains its supported fields.
 
 [`vix build`](/docs/toolchain/commands/build/) constructs artifacts. [`vix run`](/docs/toolchain/commands/run/) builds when needed and executes a selected program. On the qualified Linux x86-64 native path, the Vix build engine does not require CMake or Ninja. Other published hosts and some compatibility cases have different requirements, described in [build system](/docs/toolchain/build-system/) and [platform support](/docs/platforms/).
 
@@ -18,7 +18,7 @@ Begin with a [published host distribution](/docs/installation/) and a compatible
 
 The [Standard](/docs/standard/) gives operations a shared vocabulary for success, failure, ownership, completion, and time. Start with [results and errors](/docs/standard/results-errors/): a result must be checked before using its value, and an error identity conveys more than display text. Continue with [completion and cancellation](/docs/standard/completion-cancellation/) and [time and deadlines](/docs/standard/time/) when working with operations that outlive one synchronous call.
 
-For ordinary interaction, use [Input and output](/docs/standard/input-output/) for `vix::input()` and `vix::print()`, and [Arguments](/docs/standard/arguments/) for `vix::args()` and `vix::Arguments`. Those guides describe the actual signatures and platform restrictions. They are more useful than replacing every C++ standard type with a Vix-specific type.
+For ordinary interaction, use [Input and output](/docs/standard/input-output/) for [`vix::input()`](/docs/reference/standard/functions/input/) and [`vix::print()`](/docs/reference/standard/functions/print/), and [Arguments](/docs/standard/arguments/) for [`vix::args()`](/docs/reference/standard/functions/args/) and [`vix::Arguments`](/docs/reference/standard/types/arguments/). Those guides describe the actual signatures and platform restrictions. They are more useful than replacing every C++ standard type with a Vix-specific type.
 
 ## 4. Own resources and use Domains
 
@@ -32,7 +32,7 @@ Use [`vix dev`](/docs/toolchain/commands/dev/) for the supported continuous deve
 
 ## 6. Manage dependencies and diagnose failures
 
-[Dependency management](/docs/toolchain/dependencies/) relates declarations in `vix.toml`, exact selections in [`vix.lock`](/docs/toolchain/manifests/vix-lock/), acquired package content, and build artifacts. [`vix add`](/docs/toolchain/commands/add/) declares and resolves a requirement. [`vix install`](/docs/toolchain/commands/install/) materializes a locked graph; [`vix update`](/docs/toolchain/commands/update/) selects again; [`vix remove`](/docs/toolchain/commands/remove/) drops a root requirement. The [Registry guide](/docs/toolchain/registry/) explains source trust and lifecycle behavior.
+[Dependency management](/docs/toolchain/dependencies/) relates declarations in [`vix.toml`](/docs/toolchain/manifests/vix-toml/), exact selections in [`vix.lock`](/docs/toolchain/manifests/vix-lock/), acquired package content, and build artifacts. [`vix add`](/docs/toolchain/commands/add/) declares and resolves a requirement. [`vix install`](/docs/toolchain/commands/install/) materializes a locked graph; [`vix update`](/docs/toolchain/commands/update/) selects again; [`vix remove`](/docs/toolchain/commands/remove/) drops a root requirement. The [Registry guide](/docs/toolchain/registry/) explains source trust and lifecycle behavior.
 
 When a command fails, keep its diagnostic identity and notes. The [diagnostic index](/docs/diagnostics/) leads to individual entries; [classification](/docs/diagnostics/classification/) explains what evidence supports them. A nonzero program exit and a failed build have different causes.
 

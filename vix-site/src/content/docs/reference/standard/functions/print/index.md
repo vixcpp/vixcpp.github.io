@@ -19,7 +19,7 @@ Writes supported values to stdout separated by spaces and followed by a newline.
 | Failure | A write or nesting-depth failure returns false, possibly after a prefix was written. A POSIX broken pipe retains the process's signal behavior. Unsupported types fail compilation. |
 | Ownership | Values are borrowed for the duration of the call; C strings must be valid and terminated. |
 | Thread safety | Calls to `vix::print` are serialized with one another; unrelated stdout writers are not coordinated. |
-| Platform | This header rejects Android and WASI in the audited source. |
+| Platform | This header rejects Android and WASI in Vix 3.0.2. |
 
 ## Example
 
@@ -35,7 +35,7 @@ This fragment writes to the current process's standard output. `true` does not p
 
 ## Source code
 
-- [Print.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp#L267)
+- [Print.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Print.hpp#L267)
 
 ## Related documentation
 

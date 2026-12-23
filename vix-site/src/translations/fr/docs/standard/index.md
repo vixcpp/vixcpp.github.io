@@ -1,77 +1,33 @@
 # Vix Standard
 
-Vix Standard réunit un petit ensemble d’interfaces C++ pour les entrées et sorties d’un programme, l’accès aux arguments, les erreurs des opérations, les états terminaux, l’annulation et le temps. Il fournit un vocabulaire commun aux Domaines Vix. Il ne remplace ni le langage C++, ni sa bibliothèque standard, ni les fonctions du système d’exploitation, ni les bibliothèques tierces. Utilisez les conteneurs, les chaînes, la gestion des ressources par RAII et `<chrono>` de C++ lorsque leurs contrats conviennent ; choisissez une interface Vix lorsque son résultat explicite, son identité ou son contrat d’opération vous est utile.
+Vix Standard fournit le vocabulaire C++ commun pour les résultats, les erreurs, les issues finales, l’annulation, le temps, les flux et les arguments du programme. Il forme la fondation utilisée par les Domaines Vix, que vous développiez un outil en ligne de commande, une bibliothèque, un compilateur ou un autre logiciel natif. Chaque Domaine définit néanmoins ses propres contrats de ressources, d’exécution et de durée de vie.
 
-Les déclarations publiques examinées ici se trouvent dans les 14 en-têtes destinés aux applications sous `standard/include/vix/`, à la révision du code source Vix `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. L’exécutable installé utilisé pour les exemples annonce `vix 3.0.0-dev.127227c` ; il s’agit d’une autre révision de développement. Les en-têtes sous `vix/detail/` servent à l’implémentation et ne font pas partie de l’API destinée aux applications. L’en-tête commun `<vix/standard.hpp>` inclut les composants publics sans ajouter d’identité supplémentaire.
+Vix complète C++ et sa bibliothèque standard. Continuez à utiliser les conteneurs ordinaires, RAII, `std::chrono` et les exceptions lorsqu’ils conviennent. Choisissez une interface Vix lorsque son identité d’erreur, son issue explicite ou son contrat de coordination aide à concevoir votre logiciel.
 
-## Commencer par un programme
+## Explorer les concepts
 
-[`vix::print()`](/docs/reference/standard/functions/print/) écrit les valeurs prises en charge sur la sortie standard et indique si cet appel a détecté un échec d’écriture. [`vix::input()`](/docs/reference/standard/functions/input/) lit une ligne, tandis que `input<T>()` lit un élément pris en charge et le convertit. [`vix::args()`](/docs/reference/standard/functions/args/) présente les arguments reçus par `main` sous forme de vue empruntée.
-
-```cpp
-#include <vix/Print.hpp>
-
-int main()
-{
-    return vix::print("Hello, Vix!") ? 0 : 1;
-}
-```
-
-```console
-$ vix main.cpp
-Hello, Vix!
-```
-
-Cette transcription provient d’une exécution directe d’un fichier source déjà présent dans le cache sous Linux x86-64 ; une première exécution peut aussi afficher la progression de la compilation. Le shell gère la redirection des entrées et sorties standard. Vix Standard traite ses propres appels à ces flux, mais n’implémente pas la syntaxe des pipelines du shell.
-
-## États terminaux et erreurs
-
-[`Result<T>`](/docs/reference/standard/types/result/) contient soit une valeur issue d’une réussite, soit une [`Error`](/docs/reference/standard/types/error/). [`Result<void>`](/docs/reference/standard/types/result-void/) exprime une réussite sans valeur. Une erreur possède une [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) stable, composée d’un domaine et d’un code ; son message et son contexte aident à comprendre l’échec, mais ne constituent pas son identité utilisable par le programme. Vérifiez un résultat avant d’accéder à sa valeur ou à son erreur. Un accès invalide termine le processus ; il ne produit pas un autre résultat récupérable.
-
-[`Completion<T>`](/docs/reference/standard/types/completion/) atteste de l’état terminal d’une opération qui peut réussir, échouer ou être annulée. Il ne représente pas un travail en attente. Une [`CancellationSource`](/docs/reference/standard/types/cancellationsource/) peut demander l’annulation ; un [`CancellationToken`](/docs/reference/standard/types/cancellationtoken/) permet au travail d’observer cette demande. L’annulation est coopérative : une demande ne prouve pas que le travail s’est arrêté. Les chapitres [Résultats et erreurs](/docs/standard/results-errors/) et [Achèvement et annulation](/docs/standard/completion-cancellation/) expliquent les différences entre ces états.
-
-## Contraintes temporelles
-
-[`Duration`](/docs/reference/standard/types/duration/) stocke un nombre signé de nanosecondes. [`MonotonicClock`](/docs/reference/standard/types/monotonicclock/) sert à mesurer le temps écoulé et à définir les limites d’une [`Deadline`](/docs/reference/standard/types/deadline/). [`WallClock`](/docs/reference/standard/types/wallclock/) produit des horodatages liés au calendrier, qui peuvent reculer si l’horloge système change. Une échéance indique quand un travail cesse d’être utile ; l’opération qui l’emploie doit faire respecter cette contrainte. Voir [Temps et échéances](/docs/standard/time/).
-
-## Utilisation du Standard dans les Domaines
-
-Le Standard fournit des types pour les valeurs et les états terminaux ; chaque Domaine définit néanmoins son propre contrat de ressources, d’opérations et de durée de vie. Voici des exemples tirés des en-têtes publics examinés :
-
-| Domaine | Interfaces du Standard dans son contrat public |
+| Famille | Responsabilité |
 | --- | --- |
-| [Files](/docs/domains/files/) | Les opérations sur les fichiers renvoient `Result<T>` ou `Result<void>` et signalent des valeurs `ErrorIdentity` propres au Domaine. |
-| [Process](/docs/domains/process/) | La création de processus et les opérations sur les descripteurs de fichiers renvoient un `Result` ; l’attente d’un processus accepte aussi un `CancellationToken` et une `Deadline` facultative, avec un état terminal `Completion`. |
-| [Network](/docs/domains/network/) | `Operation<T>` utilise les options d’annulation et d’échéance et produit un `Completion<T>` terminal ; la gestion des connexions utilise `Result`. |
-| [Concurrency](/docs/domains/concurrency/) | La soumission d’un travail renvoie un `Result` indiquant son acceptation ; un travail accepté publie un `Completion` et peut observer une annulation ou une échéance. |
-| [TLS](/docs/domains/tls/) | La configuration et la construction des canaux utilisent `Result` et des identités d’erreur propres à TLS. |
-| [HTTP](/docs/domains/http/) | Les opérations HTTP combinent `Result` avec les handles d’opération Network et des échéances facultatives. |
+| [Résultats](/docs/standard/results/) | Retourner une valeur ou un échec opérationnel que l’appelant peut traiter. |
+| [Erreurs](/docs/standard/errors/) | Donner à un échec une identité stable, une explication, un contexte et éventuellement une cause. |
+| [Achèvement](/docs/standard/completion/) | Représenter le succès, l’échec ou l’annulation finale d’une opération. |
+| [Annulation](/docs/standard/cancellation/) | Demander et observer un arrêt coopératif. |
+| [Temps](/docs/standard/time/) | Représenter des intervalles, des observations d’horloge et des échéances monotones. |
+| [Entrées et sorties](/docs/standard/input-output/) | Lire l’entrée standard et écrire les valeurs prises en charge sur la sortie standard. |
+| [Arguments du programme](/docs/standard/arguments/) | Emprunter et examiner les arguments transmis à `main`. |
 
-Une valeur d’erreur ne possède pas de fichier ni de handle d’opération, sauf si son type conteneur le prévoit explicitement. L’annulation et les échéances ne dispensent pas de respecter les règles du Domaine concernant les tampons, les fonctions de rappel et les handles. Consultez le contrat du Domaine concerné avant de libérer les données utilisées par un travail en cours.
+Un `Result` décrit un succès ou un échec achevé. Un `Completion` distingue aussi l’annulation, mais aucun de ces types ne démarre le travail. Une demande d’annulation et une échéance sont des contraintes que le fournisseur d’une opération doit observer ; elles n’arrêtent pas un thread et n’exécutent pas une minuterie.
 
-## Limites liées aux plateformes et au Toolchain
+## En-têtes et portabilité
 
-Les en-têtes examinés ciblent C++20. `Result`, `Error`, `Completion`, l’annulation et le temps sont définis dans des en-têtes ; `input` et `print` refusent actuellement Android et WASI lors de la compilation. La saisie typée de nombres à virgule flottante requiert en outre une bibliothèque standard dotée d’une version de `std::from_chars` pour ces nombres. Un programme source nécessite toujours un compilateur installé et un SDK Vix appropriés. La révision du Toolchain utilisée pour les transcriptions est indiquée séparément plus haut ; un autre SDK peut exposer un contrat différent.
+Incluez l’en-tête de l’interface utilisée, par exemple `<vix/Result.hpp>` ou `<vix/Deadline.hpp>`. L’en-tête pratique `<vix/standard.hpp>` inclut les composants publics du Standard. Sur Android et WASI, il omet volontairement `Print.hpp` et `Input.hpp` ; inclure directement ces en-têtes sur ces cibles est rejeté à la compilation. Les autres en-têtes sont des interfaces C++20, sous réserve de la prise en charge du compilateur et de la bibliothèque standard concernés. Une distribution hôte et un SDK cible Android ou WASI sont des environnements distincts ; voir les [plateformes](/docs/platforms/).
 
-| Comprendre le concept | Consulter l’API |
-| --- | --- |
-| [Entrées et sorties](/docs/standard/input-output/) | [`print()`](/docs/reference/standard/functions/print/), [`input()`](/docs/reference/standard/functions/input/), [erreurs de saisie](/docs/reference/standard/errors/) |
-| [Arguments du programme](/docs/standard/arguments/) | [`args()`](/docs/reference/standard/functions/args/), [`Arguments`](/docs/reference/standard/types/arguments/) |
-| [Résultats et erreurs](/docs/standard/results-errors/) | [`Result<T>`](/docs/reference/standard/types/result/), [`Result<void>`](/docs/reference/standard/types/result-void/), [`Error`](/docs/reference/standard/types/error/), [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) |
-| [Achèvement et annulation](/docs/standard/completion-cancellation/) | [`Completion<T>`](/docs/reference/standard/types/completion/), [`CompletionStatus`](/docs/reference/standard/enums/completionstatus/), [types d’annulation](/docs/reference/standard/types/) |
-| [Temps et échéances](/docs/standard/time/) | [`Duration`](/docs/reference/standard/types/duration/), [horloges et instants](/docs/reference/standard/types/), [`Deadline`](/docs/reference/standard/types/deadline/) |
+La génération stable actuelle est [Vix 3.0.2](/releases/v3.0.2/). La [référence API](/docs/reference/standard/) décrit les déclarations et les contrats des membres. L’[index des spécifications](/docs/specifications/) précise le statut des textes normatifs ; les brouillons archivés ne créent pas de garanties supplémentaires.
 
-## Code source
+## Dans un logiciel plus vaste
 
-- [standard.hpp : en-tête public commun](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/standard.hpp)
-- [Result.hpp : représentation du résultat synchrone](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp)
-- [Completion.hpp : états terminaux des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Completion.hpp)
+[Files](/docs/domains/files/) retourne des résultats et des erreurs propres à son domaine. [Concurrency](/docs/domains/concurrency/) distingue l’admission d’un travail de son achèvement ultérieur. [Process](/docs/domains/process/) et [Network](/docs/domains/network/) illustrent l’annulation et les échéances. Consultez le Domaine concerné pour connaître l’issue qu’il publie lorsque le travail, l’annulation et les contraintes temporelles se rencontrent.
 
-## Documentation associée
+Le [premier programme](/learn/first-program/) offre un point de départ court. Vous pouvez ensuite choisir une famille ci-dessus ou consulter directement sa [référence API](/docs/reference/standard/).
 
-- [Référence de l’API Standard](/docs/reference/standard/)
-- [Domaine Files](/docs/domains/files/)
-- [Domaine Network](/docs/domains/network/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [`vix run`](/docs/toolchain/commands/run/)
-- [Plateformes prises en charge](/docs/platforms/)
+Les exemples de terminal utilisent Vix 3.0.2 sous Linux x86-64. Un premier appel peut également afficher la progression de la compilation ; les transcriptions montrent les exécutions suivantes et la sortie du programme.

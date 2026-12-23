@@ -23,19 +23,20 @@ assert.ok(['v3.0.0', 'v3.0.1', 'v3.0.2'].every(tag => catalog.verifiedCurrent.ha
 assert.match(html, /data-default-version="v3\.0\.2"/);
 assert.match(html, /<option value="v3\.0\.2">Vix 3\.0\.2<\/option><option value="v3\.0\.1">Vix 3\.0\.1<\/option><option value="v3\.0\.0">Vix 3\.0\.0<\/option>/);
 for (const id of ids) {
-  assert.match(html, new RegExp(`id="${id.toLowerCase()}"`));
-  assert.match(html, new RegExp(`href="#${id.toLowerCase()}"`));
+  assert.match(html, new RegExp(`href="/docs/statuses/${id.toLowerCase()}/"`));
+  assert.match(await readFile(join(root, `dist/docs/statuses/${id.toLowerCase()}/index.html`), "utf8"), new RegExp(`id="${id.toLowerCase()}"`));
 }
 for (const item of data.issues) {
   assert.deepEqual(item.states, [{ version: 'v3.0.0', status: 'known-issue' }, { version: 'v3.0.1', status: 'addressed' }]);
-  assert.ok(html.includes(item.conditions) && html.includes(item.impact));
+  const detail = await readFile(join(root, `dist/docs/statuses/${item.id.toLowerCase()}/index.html`), "utf8");
+  assert.ok(detail.includes(item.conditions) && detail.includes(item.impact));
   assert.ok(html.includes(`data-version="v3.0.0" data-component="${item.component}"`));
   assert.ok(html.includes(`data-version="v3.0.1" data-component="${item.component}"`));
-  for (const url of item.documents) assert.ok(html.includes(`href="${url}"`));
+  for (const url of item.documents) assert.ok(detail.includes(`href="${url}"`));
 }
 for (const id of ['VIX-3-F004', 'VIX-3-F005']) {
   assert.equal(data.issues.find(item => item.id === id).evidence?.kind, 'implementation-source');
-  assert.match(html, new RegExp(`id="${id.toLowerCase()}"[\\s\\S]*?Implementation source`));
+  assert.match(await readFile(join(root, `dist/docs/statuses/${id.toLowerCase()}/index.html`), "utf8"), /Implementation source/);
 }
 for (const item of data.limitations) {
   assert.ok(item.versions.every(v => catalog.verifiedCurrent.has(v)));

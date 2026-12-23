@@ -1,6 +1,6 @@
 # Standard API reference
 
-This reference lists the public identities in the 14 application-facing Standard component headers. `<vix/standard.hpp>` includes them together. Header-only definitions are linked at audited source revision `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. The installed executable used for examples reports `vix 3.0.0-dev.127227c`; no revision match is assumed.
+This reference covers the public interfaces of the 14 Standard component headers in Vix 3.0.2. The convenience `<vix/standard.hpp>` includes them, except Print and Input on Android and WASI. Source links identify the published Vix 3.0.2 tag.
 
 Standard supplies common result, error, completion, cancellation, time, input, output and argument types used by other Domains. A [`Result<T>`](/docs/reference/standard/types/result/) distinguishes a value from an operation error; a [`Completion<T>`](/docs/reference/standard/types/completion/) also represents cancellation. These types do not choose an execution context or schedule work by themselves.
 
@@ -27,7 +27,7 @@ This fragment reads a line from standard input and writes it to standard output.
 
 ## Source code
 
-- [standard.hpp: public umbrella header](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/standard.hpp)
+- [standard.hpp: public umbrella header](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/standard.hpp)
 
 ## Related documentation
 

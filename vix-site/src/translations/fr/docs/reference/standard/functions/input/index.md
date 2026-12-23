@@ -50,7 +50,7 @@ L’invite est écrite avant la lecture. Voir [Entrées et sorties](/docs/standa
 
 ## Code source
 
-- [Input.hpp : déclaration et implémentation publiques](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp#L285)
+- [Input.hpp : déclaration et implémentation publiques](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Input.hpp#L285)
 
 ## Documentation associée
 

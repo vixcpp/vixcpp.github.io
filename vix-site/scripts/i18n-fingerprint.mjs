@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export async function sourceFingerprint(root, source, route) {
-  const dependencies = source === 'content/releases.json' && route.startsWith('/releases/')
+  const dependencies = source === 'content/technical-status.json' ? ['content/files-version-history.json', 'content/public-version-histories.json', 'scripts/technical-status.mjs'] : source === 'content/releases.json' && route.startsWith('/releases/')
     ? ['content/release-details.json', 'content/downloads-notes.json', 'scripts/release-pages.mjs']
     : ({
       '/downloads/': ['content/releases.json', 'content/downloads-notes.json', 'scripts/downloads.mjs'],

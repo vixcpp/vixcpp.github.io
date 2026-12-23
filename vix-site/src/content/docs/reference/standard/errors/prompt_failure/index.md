@@ -22,7 +22,7 @@ The fragment uses the explicit prompt overload. Inspect the output environment b
 
 ## Source code
 
-- [Input.hpp: public identity and input implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp#L31)
+- [Input.hpp: public identity and input implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Input.hpp#L31)
 
 ## Related documentation
 

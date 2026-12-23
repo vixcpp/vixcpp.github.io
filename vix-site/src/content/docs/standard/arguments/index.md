@@ -1,6 +1,6 @@
 # Program arguments
 
-A program receives `argc` and `argv` from its C++ entry point. [`vix::args(argc, argv)`](/docs/reference/standard/functions/args/) wraps them in an [`Arguments`](/docs/reference/standard/types/arguments/) view so ordinary code can count, index, and iterate the user arguments as `std::string_view`. It does not copy their bytes or parse option syntax.
+C++ supplies `argc` and `argv` to `main`. [`vix::args(argc, argv)`](/docs/reference/standard/functions/args/) wraps them in a borrowed [`Arguments`](/docs/reference/standard/types/arguments/) view. `program()` views `argv[0]` when present. `size()` counts only user arguments, so the ordinary `argc == 1` case has size zero. `operator[](0)` selects the first user argument. [`Arguments::iterator`](/docs/reference/standard/types/arguments-iterator/) visits those same user arguments as `std::string_view` values.
 
 **main.cpp**
 
@@ -10,14 +10,14 @@ A program receives `argc` and `argv` from its C++ entry point. [`vix::args(argc,
 
 #include <string>
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     const auto arguments = vix::args(argc, argv);
-    if (!vix::print(arguments.size()))
+    if (!vix::print("arguments", arguments.size()))
     {
         return 1;
     }
-    for (auto argument : arguments)
+    for (const auto argument : arguments)
     {
         if (!vix::print(std::string("[") + std::string(argument) + "]"))
         {
@@ -29,32 +29,17 @@ int main(int argc, char** argv)
 ```
 
 ```console
-$ vix main.cpp -- alpha 'two words' '' --release
-4
+$ vix main.cpp -- alpha "two words" ""
+arguments 3
 [alpha]
 [two words]
 []
-[--release]
 ```
 
-The shell turns quotes into argument boundaries; quote characters are not part of `argv`. The `--` marks the end of Vix CLI options. Here `--release` is a program argument because it follows the separator. The program receives the tokens in order. [`vix run`](/docs/toolchain/commands/run/#program-arguments) uses the same boundary for project executables. Direct source execution may compile first; this transcript is from a cached invocation.
+Run `vix main.cpp -- alpha "two words"` to pass two user arguments through direct source execution. For a native project, [`vix run`](/docs/toolchain/commands/run/#program-arguments) also uses `--` to separate Toolchain options from program arguments. The shell groups quoted text into one argument; quote characters are not part of the resulting string. An explicitly empty quoted argument is still an argument.
 
-`program()` views `argv[0]`; `size()` counts only subsequent entries. Thus an ordinary `main` with `argc == 1` has `size() == 0` and `empty() == true`. `operator[](0)` selects the first user argument, and `begin()`/`end()` iterate only user arguments. `Arguments::iterator` is a forward iterator yielding string views. There is no built-in interpretation of flags, `name=value`, or subcommands.
+## A borrowed view
 
-## Ownership and invalid use
+`Arguments` stores the original metadata and pointers. It does not scan or copy the argument strings. A copied `Arguments` is another view of the same storage, and returned string views borrow that storage too. Keep `argv` and its null-terminated strings valid for the lifetime of all these views. Synchronize external mutation of the same storage with readers.
 
-`Arguments` stores the original `argc` and `argv` pointers. It does not own the argument array or strings. Keep that storage alive and unchanged while using the view or any returned `std::string_view`. Copying an `Arguments` copies the view, not the strings. If another thread mutates `argv`, synchronize that mutation with readers.
-
-A negative `argc`, a null `argv` with positive `argc`, indexing past `size()`, or accessing a null entry violates the contract and terminates in debug and release builds. `program()` returns an empty view when `argc == 0`; the iterator range is then empty. Do not use out-of-range indexing as an argument-validation technique: check `size()` first.
-
-## Source code
-
-- [Args.hpp: borrowed argument view and iterator](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp)
-
-## Related documentation
-
-- [`Arguments` API](/docs/reference/standard/types/arguments/)
-- [`args()` API](/docs/reference/standard/functions/args/)
-- [`vix run` argument forwarding](/docs/toolchain/commands/run/#program-arguments)
-- [Input and output](/docs/standard/input-output/)
-- [Engineering analysis of the borrowed Args view](/engineering/research/args/)
+A negative `argc`, null `argv` with positive `argc`, null accessed entry, out-of-range index or invalid iterator dereference violates the contract and terminates in Debug and Release. `program()` returns an empty view if `argc == 0`, and the iterator range is empty. Check `size()` before indexing. The Standard does not currently supply a general options or subcommand parser; the [validation guide](/docs/standard/arguments/validation/) shows application-level parsing without claiming a new Vix API.

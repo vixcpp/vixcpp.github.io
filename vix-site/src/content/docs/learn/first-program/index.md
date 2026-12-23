@@ -1,29 +1,62 @@
 # First program
 
-Install a [published Vix.cpp host distribution](/docs/installation/) and a compatible C++20 compiler. Save this program as `main.cpp`:
+Install [Vix 3.0.2](/docs/installation/) for [Linux](/docs/installation/linux/), [macOS](/docs/installation/macos/) or [Windows](/docs/installation/windows/), along with the C++ compiler required on your host.
+
+## Write main.cpp
+
+Save this complete program as `main.cpp`:
 
 ```cpp
 #include <vix/Print.hpp>
 
 int main()
 {
-    return vix::print("Hello, world!") ? 0 : 1;
+    vix::print("Hello, world!");
 }
 ```
 
-Run it directly with `vix main.cpp`. The Toolchain builds the source if needed and then runs the resulting program, forwarding its standard input, output, and error streams. These are actual cold and warm runs with the installed development CLI on Linux x86-64; the compile duration varies by machine:
+[`vix::print`](/docs/reference/standard/functions/print/) writes the greeting to standard output.
+
+## Run it
+
+From the directory containing `main.cpp`:
 
 ```console
 $ vix main.cpp
-Compiling main...
-Compiling main 0.83s
-Hello, world!
-$ vix main.cpp
+```
+
+The program prints:
+
+```text
 Hello, world!
 ```
 
-The program returns a nonzero status if `vix::print()` fails. An unchanged second run can reuse the cached artifact without printing build progress.
+Vix may display build progress before the program's output. The [run command](/docs/toolchain/commands/run/) explains the single-file form.
 
-`vix build main.cpp` produces an executable named `main` in the invocation directory on Unix-like systems. `vix build main.cpp -r` selects Release compilation. Run the resulting `./main` independently of the CLI. An explicit `-o app` chooses another output name; the output destination is protected against unsafe replacement.
+## Change the message
 
-Application arguments begin after `--`: `vix main.cpp -- input.txt`. Vix.cpp's own build options belong before that separator. The [Run command](/docs/toolchain/commands/run/) explains runtime working directories, environment overrides, exit statuses, and development diagnostics.
+Replace `"Hello, world!"` with `"Hello, Vix!"` in `main.cpp`, then run `vix main.cpp` again. The program now prints `Hello, Vix!`.
+
+## Build without running
+
+[`vix build`](/docs/toolchain/commands/build/) compiles the source without starting the program:
+
+```console
+$ vix build main.cpp
+```
+
+On Linux and macOS, run the resulting executable with `./main`. On Windows, use `.\main.exe` in PowerShell. These commands run the compiled program independently of Vix.
+
+To select Release settings, use:
+
+```console
+$ vix build main.cpp -r
+```
+
+To pass application arguments when running through Vix, put them after `--`:
+
+```console
+$ vix main.cpp -- input.txt
+```
+
+This greeting ignores the argument. See [arguments](/docs/standard/arguments/) when your program needs to read it, then continue with a [native project](/learn/first-project/).

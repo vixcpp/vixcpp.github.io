@@ -96,14 +96,14 @@ auto registration = token.on_cancel([]()
 });
 ```
 
-Gardez `registration` en vie tant que son rappel peut être nécessaire. Demander l’annulation peut invoquer le rappel de manière synchrone ; voir [achèvement et annulation](/docs/standard/completion-cancellation/).
+Gardez `registration` en vie tant que son rappel peut être nécessaire. Demander l’annulation peut invoquer le rappel de manière synchrone ; voir [achèvement et annulation](/docs/standard/cancellation/).
 
 ## Code source
 
-- [Cancellation.hpp : déclaration du jeton et enregistrement des rappels](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L419)
+- [Cancellation.hpp : déclaration du jeton et enregistrement des rappels](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L419)
 
 ## Documentation associée
 
 - [Présentation de Standard](/docs/standard/)
 - [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/completion-cancellation/)
+- [Concept et exemple complet](/docs/standard/cancellation/)

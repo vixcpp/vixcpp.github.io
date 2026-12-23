@@ -28,20 +28,22 @@ const sources = new Set(publication.published.map(path => join(docs, path)));
 for (const reference of publication.references)
   for (const file of await markdown(join(docs, reference.sourceTree))) sources.add(file);
 const routes = new Set([...sources].map(route));
+const technical = JSON.parse(await readFile(join(site, 'content/technical-status.json'), 'utf8'));
+const generatedRoutes = new Set([...technical.issues, ...technical.limitations].map(item => `/docs/statuses/${item.id.toLowerCase()}/`));
 assert.equal(routes.size, sources.size, 'published sources have duplicate normalized routes');
 const search = JSON.parse(await readFile(join(dist, 'search-index.json'), 'utf8'));
 const searchRoutes = new Set(search.map(row => row.route));
 for (const publicRoute of routes)
   assert.ok(searchRoutes.has(publicRoute), `search omits published documentation ${publicRoute}`);
 for (const publicRoute of searchRoutes)
-  assert.ok(routes.has(publicRoute) || publicRoute.startsWith('/engineering/') || publicRoute.startsWith('/releases/') || publicRoute.startsWith('/news/'),
+  assert.ok(routes.has(publicRoute) || generatedRoutes.has(publicRoute) || publicRoute.startsWith('/engineering/') || publicRoute.startsWith('/releases/') || publicRoute.startsWith('/news/'),
     `search contains an unclassified route ${publicRoute}`);
-for (const publicRoute of routes) {
+for (const publicRoute of [...routes, ...generatedRoutes]) {
   assert.ok(await stat(join(dist, publicRoute.slice(1), 'index.html')).catch(() => null),
     `missing generated documentation route ${publicRoute}`);
 }
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
-for (const publicRoute of routes)
+for (const publicRoute of [...routes, ...generatedRoutes])
   assert.ok(sitemap.includes(`<loc>https://vixcpp.com${publicRoute}</loc>`),
     `sitemap omits ${publicRoute}`);
 for (const row of search)

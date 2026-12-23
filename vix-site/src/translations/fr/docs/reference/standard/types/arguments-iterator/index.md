@@ -102,7 +102,7 @@ La vue obtenue par déréférencement emprunte le stockage `argv` d’origine. C
 
 ## Code source
 
-- [Args.hpp : itérateur public imbriqué et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp#L51)
+- [Args.hpp : itérateur public imbriqué et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Args.hpp#L51)
 
 ## Documentation associée
 

@@ -153,14 +153,14 @@ if (result)
 }
 ```
 
-This fragment creates an outcome value. It does not start an operation. See [results and errors](/docs/standard/results-errors/) for propagation patterns.
+This fragment creates an outcome value. It does not start an operation. See [results and errors](/docs/standard/results/) for propagation patterns.
 
 ## Source code
 
-- [Result.hpp: public template and inline implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Result.hpp#L108)
+- [Result.hpp: public template and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Result.hpp#L108)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
 - [Standard API reference](/docs/reference/standard/)
-- [Concept and complete example](/docs/standard/results-errors/)
+- [Concept and complete example](/docs/standard/results/)

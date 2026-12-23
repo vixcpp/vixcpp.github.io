@@ -95,14 +95,14 @@ registration.reset();
 bool first_request = source.request_cancel();
 ```
 
-In this single-threaded sequence, the callback has been unregistered before the request, so `calls` remains zero. `reset()` can wait when an invocation is already running on another thread; see [completion and cancellation](/docs/standard/completion-cancellation/).
+In this single-threaded sequence, the callback has been unregistered before the request, so `calls` remains zero. `reset()` can wait when an invocation is already running on another thread; see [completion and cancellation](/docs/standard/cancellation/).
 
 ## Source code
 
-- [Cancellation.hpp: registration declaration and inline teardown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L228)
+- [Cancellation.hpp: registration declaration and inline teardown](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L228)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
 - [Standard API reference](/docs/reference/standard/)
-- [Concept and complete example](/docs/standard/completion-cancellation/)
+- [Concept and complete example](/docs/standard/cancellation/)

@@ -101,14 +101,14 @@ bool first_request = source.request_cancel();
 bool observed = token.is_cancel_requested();
 ```
 
-La première demande retourne `true` ; `observed` vaut ensuite `true` pour ce jeton. La demande n’arrête pas à elle seule un thread ou une opération. Voir [achèvement et annulation](/docs/standard/completion-cancellation/).
+La première demande retourne `true` ; `observed` vaut ensuite `true` pour ce jeton. La demande n’arrête pas à elle seule un thread ou une opération. Voir [achèvement et annulation](/docs/standard/cancellation/).
 
 ## Code source
 
-- [Cancellation.hpp : déclaration de la source et comportement de la demande partagée](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L659)
+- [Cancellation.hpp : déclaration de la source et comportement de la demande partagée](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L659)
 
 ## Documentation associée
 
 - [Présentation de Standard](/docs/standard/)
 - [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/completion-cancellation/)
+- [Concept et exemple complet](/docs/standard/cancellation/)

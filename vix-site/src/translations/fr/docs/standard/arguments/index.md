@@ -1,6 +1,6 @@
 # Arguments du programme
 
-Le point d’entrée C++ d’un programme reçoit `argc` et `argv`. [`vix::args(argc, argv)`](/docs/reference/standard/functions/args/) les regroupe dans une vue [`Arguments`](/docs/reference/standard/types/arguments/). Le code peut ainsi compter les arguments fournis par l’utilisateur, y accéder par indice et les parcourir sous forme de `std::string_view`. Cette vue ne copie pas leurs octets et n’analyse pas la syntaxe des options.
+C++ fournit `argc` et `argv` à `main`. [`vix::args(argc, argv)`](/docs/reference/standard/functions/args/) les enveloppe dans une vue [`Arguments`](/docs/reference/standard/types/arguments/) empruntée. `program()` expose `argv[0]` lorsqu’il existe. `size()` compte uniquement les arguments utilisateur : le cas ordinaire `argc == 1` donne donc une taille nulle. `operator[](0)` sélectionne le premier argument utilisateur. [`Arguments::iterator`](/docs/reference/standard/types/arguments-iterator/) parcourt ces mêmes arguments comme des `std::string_view`.
 
 **main.cpp**
 
@@ -10,14 +10,14 @@ Le point d’entrée C++ d’un programme reçoit `argc` et `argv`. [`vix::args(
 
 #include <string>
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     const auto arguments = vix::args(argc, argv);
-    if (!vix::print(arguments.size()))
+    if (!vix::print("arguments", arguments.size()))
     {
         return 1;
     }
-    for (auto argument : arguments)
+    for (const auto argument : arguments)
     {
         if (!vix::print(std::string("[") + std::string(argument) + "]"))
         {
@@ -29,32 +29,17 @@ int main(int argc, char** argv)
 ```
 
 ```console
-$ vix main.cpp -- alpha 'two words' '' --release
-4
+$ vix main.cpp -- alpha "two words" ""
+arguments 3
 [alpha]
 [two words]
 []
-[--release]
 ```
 
-Le shell utilise les guillemets pour délimiter les arguments ; ces caractères ne font pas partie de `argv`. Le séparateur `--` marque la fin des options de la CLI Vix. Ici, `--release` est donc un argument du programme. Celui-ci reçoit les éléments dans leur ordre d’origine. [`vix run`](/docs/toolchain/commands/run/#program-arguments) utilise le même séparateur pour les exécutables des projets. L’exécution directe d’un fichier source peut nécessiter une compilation préalable ; la transcription ci-dessus provient d’une exécution utilisant le cache.
+Exécutez `vix main.cpp -- alpha "two words"` pour transmettre deux arguments utilisateur lors de l’exécution directe d’une source. Pour un projet natif, [`vix run`](/docs/toolchain/commands/run/#program-arguments) utilise aussi `--` pour séparer les options du Toolchain des arguments du programme. Le shell rassemble le texte entre guillemets en un seul argument ; les guillemets ne font pas partie de la chaîne obtenue. Un argument cité explicitement mais vide reste un argument.
 
-`program()` donne une vue sur `argv[0]`, tandis que `size()` ne compte que les entrées suivantes. Ainsi, dans un `main` ordinaire où `argc == 1`, `size() == 0` et `empty() == true`. `operator[](0)` désigne le premier argument fourni par l’utilisateur. `begin()` et `end()` ne parcourent que ces arguments. `Arguments::iterator` est un itérateur avant qui produit des vues sur des chaînes. Aucun traitement des options, des paires `name=value` ou des sous-commandes n’est intégré.
+## Une vue empruntée
 
-## Propriété et utilisation invalide
+`Arguments` stocke les métadonnées et pointeurs d’origine. Il n’analyse ni ne copie les chaînes des arguments. Une copie d’`Arguments` est une autre vue du même stockage, et les vues de chaînes retournées l’empruntent aussi. Gardez `argv` et ses chaînes terminées par zéro valides pendant toute la durée de vie de ces vues. Synchronisez les modifications externes de ce stockage avec les lecteurs.
 
-`Arguments` conserve les pointeurs `argc` et `argv` d’origine. Il ne possède ni le tableau d’arguments ni les chaînes. Leur stockage doit rester valide et inchangé tant que vous utilisez la vue ou un `std::string_view` qu’elle a renvoyé. Copier un `Arguments` copie la vue, pas les chaînes. Si un autre thread modifie `argv`, synchronisez cette modification avec les lectures.
-
-Un `argc` négatif, un `argv` nul avec un `argc` positif, un indice au-delà de `size()` ou l’accès à une entrée nulle violent le contrat et provoquent la terminaison, aussi bien en compilation Debug qu’en compilation Release. `program()` renvoie une vue vide lorsque `argc == 0` ; la plage d’itération est alors vide. Ne validez pas les arguments en accédant à un indice hors limites : vérifiez d’abord `size()`.
-
-## Code source
-
-- [Args.hpp : vue empruntée sur les arguments et itérateur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp)
-
-## Documentation associée
-
-- [API `Arguments`](/docs/reference/standard/types/arguments/)
-- [API `args()`](/docs/reference/standard/functions/args/)
-- [Transmission des arguments avec `vix run`](/docs/toolchain/commands/run/#program-arguments)
-- [Entrées et sorties](/docs/standard/input-output/)
-- [Analyse technique de la vue empruntée Args](/engineering/research/args/)
+Un `argc` négatif, un `argv` nul avec `argc` positif, une entrée nulle accédée, un indice hors limites ou le déréférencement d’un itérateur invalide viole le contrat et termine en Debug comme en Release. `program()` retourne une vue vide si `argc == 0`, et la plage des itérateurs est vide. Vérifiez `size()` avant un accès indexé. Le Standard ne fournit actuellement aucun analyseur général d’options ou de sous-commandes ; le [guide de validation](/docs/standard/arguments/validation/) montre une analyse propre à l’application sans prétendre définir une nouvelle API Vix.

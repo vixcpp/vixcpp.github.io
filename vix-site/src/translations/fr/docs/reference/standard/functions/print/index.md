@@ -19,7 +19,7 @@ bool print(const Values &...values) noexcept;
 | Échec | Un échec d’écriture ou le dépassement de la profondeur d’imbrication renvoie `false`, éventuellement après l’écriture d’un préfixe. Sous POSIX, un tube fermé conserve le comportement du processus vis-à-vis des signaux. Les types non pris en charge provoquent une erreur de compilation. |
 | Propriété | Les valeurs sont empruntées pendant l’appel ; les chaînes C doivent être valides et terminées. |
 | Sûreté des threads | Les appels à `vix::print` sont sérialisés entre eux ; les autres écritures sur la sortie standard ne sont pas coordonnées. |
-| Plateformes | Cet en-tête refuse Android et WASI dans le code source examiné. |
+| Plateformes | Cet en-tête refuse Android et WASI dans Vix 3.0.2. |
 
 ## Exemple
 
@@ -35,7 +35,7 @@ Ce fragment écrit sur la sortie standard du processus courant. La valeur `true`
 
 ## Code source
 
-- [Print.hpp : déclaration et implémentation publiques](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Print.hpp#L267)
+- [Print.hpp : déclaration et implémentation publiques](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Print.hpp#L267)
 
 ## Documentation associée
 

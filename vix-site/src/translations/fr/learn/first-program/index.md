@@ -1,29 +1,62 @@
 # Premier programme
 
-Installez une [distribution hôte Vix.cpp publiée](/docs/installation/) et un compilateur C++20 compatible. Enregistrez ce programme dans `main.cpp` :
+Installez [Vix 3.0.2](/docs/installation/) pour [Linux](/docs/installation/linux/), [macOS](/docs/installation/macos/) ou [Windows](/docs/installation/windows/), avec le compilateur C++ nécessaire sur votre hôte.
+
+## Écrire main.cpp
+
+Enregistrez ce programme complet dans `main.cpp` :
 
 ```cpp
 #include <vix/Print.hpp>
 
 int main()
 {
-    return vix::print("Hello, world!") ? 0 : 1;
+    vix::print("Hello, world!");
 }
 ```
 
-Lancez-le directement avec `vix main.cpp`. La chaîne d’outils construit le fichier source si nécessaire, puis exécute le programme obtenu en transmettant ses flux d’entrée, de sortie et d’erreur standards. Voici des exécutions réelles à froid et à chaud avec la CLI de développement installée sous Linux x86-64 ; le temps de compilation varie selon la machine :
+[`vix::print`](/docs/reference/standard/functions/print/) écrit le message sur la sortie standard.
+
+## Lancer le programme
+
+Depuis le répertoire contenant `main.cpp` :
 
 ```console
 $ vix main.cpp
-Compiling main...
-Compiling main 0.83s
-Hello, world!
-$ vix main.cpp
+```
+
+Le programme affiche :
+
+```text
 Hello, world!
 ```
 
-Le programme renvoie un code non nul si `vix::print()` échoue. Une deuxième exécution sans changement peut réutiliser l’artefact en cache sans afficher la progression de la construction.
+Vix peut afficher la progression de la compilation avant la sortie du programme. La [commande run](/docs/toolchain/commands/run/) explique l’exécution d’un seul fichier.
 
-`vix build main.cpp` produit un exécutable nommé `main` dans le répertoire d’invocation sur les systèmes de type Unix. `vix build main.cpp -r` sélectionne la compilation Release. Lancez ensuite `./main` indépendamment de la CLI. Une option explicite `-o app` choisit un autre nom de sortie ; la destination de sortie est protégée contre les remplacements dangereux.
+## Modifier le message
 
-Les arguments de l’application commencent après `--` : `vix main.cpp -- input.txt`. Les options de construction propres à Vix.cpp se placent avant ce séparateur. La [commande Run](/docs/toolchain/commands/run/) explique les répertoires de travail à l’exécution, les substitutions d’environnement, les codes de sortie et les diagnostics de développement.
+Remplacez `"Hello, world!"` par `"Hello, Vix!"` dans `main.cpp`, puis relancez `vix main.cpp`. Le programme affiche alors `Hello, Vix!`.
+
+## Compiler sans lancer
+
+[`vix build`](/docs/toolchain/commands/build/) compile le fichier sans démarrer le programme :
+
+```console
+$ vix build main.cpp
+```
+
+Sous Linux et macOS, lancez l’exécutable obtenu avec `./main`. Sous Windows, utilisez `.\main.exe` dans PowerShell. Ces commandes exécutent le programme compilé indépendamment de Vix.
+
+Pour choisir les paramètres Release :
+
+```console
+$ vix build main.cpp -r
+```
+
+Pour passer des arguments au programme lancé par Vix, placez-les après `--` :
+
+```console
+$ vix main.cpp -- input.txt
+```
+
+Ce programme ignore l’argument. Consultez les [arguments](/docs/standard/arguments/) lorsque votre programme doit le lire, puis créez un [projet natif](/learn/first-project/).

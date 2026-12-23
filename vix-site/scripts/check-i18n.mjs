@@ -49,7 +49,7 @@ for (const page of inventory.pages) {
   seenFrench.add(page.frUrl);
   translationFiles.add(page.frSource);
   const source = await read(page.frSource);
-  if (page.type === 'generated-release' || page.frSource === 'src/i18n/release-pages-fr.json') {
+  if (page.type === 'generated-release' || page.frSource === 'src/i18n/release-pages-fr.json' || page.frSource === 'src/i18n/technical-status-fr.json') {
     const translations = JSON.parse(source);
     assert.ok(Object.keys(translations).length > 0, 'French release strings missing');
   } else assert.ok(source.includes('# '), `French page has no title: ${page.frSource}`);
@@ -90,7 +90,7 @@ for (const page of inventory.pages) {
         !/(?:&lt;|::|\boperator\b)/.test(value) && frenchText.has(value))
       throw new Error(`Untranslated English prose on ${page.frUrl}: ${value.slice(0, 90)}`);
   }
-  if (page.frSource === 'src/i18n/release-pages-fr.json') {
+  if (page.frSource === 'src/i18n/release-pages-fr.json' || page.frSource === 'src/i18n/technical-status-fr.json') {
     const assets = [...enHtml.matchAll(/href="(https:\/\/github\.com\/vixcpp\/vix\/releases\/download\/[^\"]+)"/g)].map(match => match[1]);
     for (const asset of assets) assert.ok(frHtml.includes(`href="${asset}"`), `Release artifact changed in translation: ${page.frUrl}`);
     assert.ok(searchRoutes[1].has(page.frUrl), `French release search gap: ${page.frUrl}`);

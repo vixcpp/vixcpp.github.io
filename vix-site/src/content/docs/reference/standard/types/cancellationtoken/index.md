@@ -97,14 +97,14 @@ auto registration = token.on_cancel([]()
 });
 ```
 
-Keep `registration` alive while its callback may be needed. Requesting cancellation can invoke the callback synchronously; see [completion and cancellation](/docs/standard/completion-cancellation/).
+Keep `registration` alive while its callback may be needed. Requesting cancellation can invoke the callback synchronously; see [completion and cancellation](/docs/standard/cancellation/).
 
 ## Source code
 
-- [Cancellation.hpp: token declaration and callback registration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L419)
+- [Cancellation.hpp: token declaration and callback registration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L419)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
 - [Standard API reference](/docs/reference/standard/)
-- [Concept and complete example](/docs/standard/completion-cancellation/)
+- [Concept and complete example](/docs/standard/cancellation/)

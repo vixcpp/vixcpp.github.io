@@ -167,14 +167,14 @@ if (detailed.identity() == unavailable)
 }
 ```
 
-Pour un programme complet, voir [résultats et erreurs](/docs/standard/results-errors/).
+Pour un programme complet, voir [résultats et erreurs](/docs/standard/errors/).
 
 ## Code source
 
-- [Error.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Error.hpp#L95)
+- [Error.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Error.hpp#L95)
 
 ## Documentation associée
 
 - [Présentation de Standard](/docs/standard/)
 - [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/results-errors/)
+- [Concept et exemple complet](/docs/standard/errors/)

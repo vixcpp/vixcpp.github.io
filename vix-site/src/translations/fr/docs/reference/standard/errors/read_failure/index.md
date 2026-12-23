@@ -22,7 +22,7 @@ Il revient à l’appelant de décider s’il doit arrêter la lecture ou rempla
 
 ## Code source
 
-- [Input.hpp : identité publique et implémentation de la saisie](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Input.hpp#L30)
+- [Input.hpp : identité publique et implémentation de la saisie](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Input.hpp#L30)
 
 ## Documentation associée
 

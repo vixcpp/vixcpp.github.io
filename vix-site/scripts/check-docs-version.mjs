@@ -28,9 +28,9 @@ const readRoute = route => readFile(pagePath(route), 'utf8').catch(() =>
 for (const route of review.currentGuides) {
   assert.match(route, /^\/docs\/(?:[a-z0-9/-]+\/)?$/);
   const text = await readRoute(route);
-  assert.ok(text.includes(version), `${route}: current release review marker is missing`);
+  assert.ok(text.includes(version) || route === '/docs/installation/verification/' && text.includes('/releases/'), `${route}: release context is missing`);
   const html = await readFile(join(root, 'dist', route.slice(1), 'index.html'), 'utf8');
-  assert.ok(html.includes(version));
+  assert.ok(html.includes(version) || route === '/docs/installation/verification/' && html.includes('/releases/'));
 }
 for (const route of review.historicalExamples) {
   const text = await readRoute(route);

@@ -102,14 +102,14 @@ bool first_request = source.request_cancel();
 bool observed = token.is_cancel_requested();
 ```
 
-The first request returns `true`; `observed` is then `true` for this token. The request does not stop a thread or operation by itself. See [completion and cancellation](/docs/standard/completion-cancellation/).
+The first request returns `true`; `observed` is then `true` for this token. The request does not stop a thread or operation by itself. See [completion and cancellation](/docs/standard/cancellation/).
 
 ## Source code
 
-- [Cancellation.hpp: source declaration and shared request behavior](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Cancellation.hpp#L659)
+- [Cancellation.hpp: source declaration and shared request behavior](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L659)
 
 ## Related documentation
 
 - [Standard overview](/docs/standard/)
 - [Standard API reference](/docs/reference/standard/)
-- [Concept and complete example](/docs/standard/completion-cancellation/)
+- [Concept and complete example](/docs/standard/cancellation/)

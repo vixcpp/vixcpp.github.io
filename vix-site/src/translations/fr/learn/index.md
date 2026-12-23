@@ -10,7 +10,7 @@ Le [premier programme](/learn/first-program/) montre un seul fichier `main.cpp`.
 
 ## 2. Créer un projet natif
 
-Le [premier projet](/learn/first-project/) crée un projet avec `vix.toml`. Consultez [`vix new`](/docs/toolchain/commands/new/) pour partir d’un nouveau répertoire, ou [`vix init`](/docs/toolchain/commands/init/) pour adopter un répertoire existant. Un manifeste natif déclare les cibles, fichiers sources, tests et relations ; la [référence du manifeste](/docs/toolchain/manifests/vix-toml/) décrit les champs pris en charge.
+Le [premier projet](/learn/first-project/) crée un projet avec [`vix.toml`](/docs/toolchain/manifests/vix-toml/). Consultez [`vix new`](/docs/toolchain/commands/new/) pour partir d’un nouveau répertoire, ou [`vix init`](/docs/toolchain/commands/init/) pour adopter un répertoire existant. Un manifeste natif déclare les cibles, fichiers sources, tests et relations ; la [référence du manifeste](/docs/toolchain/manifests/vix-toml/) décrit les champs pris en charge.
 
 [`vix build`](/docs/toolchain/commands/build/) construit les artefacts. [`vix run`](/docs/toolchain/commands/run/) construit si nécessaire et exécute un programme sélectionné. Sur la voie native qualifiée Linux x86-64, le moteur de construction Vix n’exige ni CMake ni Ninja. Les autres hôtes publiés et certains cas de compatibilité ont d’autres exigences, décrites dans le [système de construction](/docs/toolchain/build-system/) et les [plateformes prises en charge](/docs/platforms/).
 
@@ -18,7 +18,7 @@ Le [premier projet](/learn/first-project/) crée un projet avec `vix.toml`. Cons
 
 [Standard](/docs/standard/) fournit aux opérations un vocabulaire commun pour la réussite, l’échec, la propriété, l’achèvement et le temps. Commencez par les [résultats et erreurs](/docs/standard/results-errors/) : il faut vérifier un résultat avant d’utiliser sa valeur, et l’identité d’une erreur apporte plus qu’un texte affiché. Poursuivez avec l’[achèvement et l’annulation](/docs/standard/completion-cancellation/) et le [temps et les échéances](/docs/standard/time/) pour les opérations qui dépassent un seul appel synchrone.
 
-Pour les interactions ordinaires, consultez les [entrées et sorties](/docs/standard/input-output/) pour `vix::input()` et `vix::print()`, puis les [arguments](/docs/standard/arguments/) pour `vix::args()` et `vix::Arguments`. Ces guides décrivent les signatures réelles et les restrictions de plateforme. Ils sont plus utiles que de remplacer chaque type de la bibliothèque standard C++ par un type propre à Vix.
+Pour les interactions ordinaires, consultez les [entrées et sorties](/docs/standard/input-output/) pour [`vix::input()`](/docs/reference/standard/functions/input/) et [`vix::print()`](/docs/reference/standard/functions/print/), puis les [arguments](/docs/standard/arguments/) pour [`vix::args()`](/docs/reference/standard/functions/args/) et [`vix::Arguments`](/docs/reference/standard/types/arguments/). Ces guides décrivent les signatures réelles et les restrictions de plateforme. Ils sont plus utiles que de remplacer chaque type de la bibliothèque standard C++ par un type propre à Vix.
 
 ## 4. Gérer les ressources et utiliser les domaines
 

@@ -24,11 +24,15 @@ $ node verify.mjs KEY_ID PUBLIC_KEY_HEX VERSION \
 
 Replace the capitalized values with the key ID, independently checked public key, version without the leading `v`, and exact filename shown for that release. The verifier does not extract or install the archive. Keep the CLI and SDK from the same host distribution together; do not substitute a target SDK for a host archive.
 
-The current Vix 3.0.2 manifest has sequence 195 and identifies five complete host archives. Each includes a native SDK and the Android ARM64 API 21, Android x86-64 API 21, and WASI Preview 2 target SDKs. The target SDKs are covered by their containing archive's signed digest; they are not separate release downloads. The published `SHA256SUMS` file is useful for checking downloaded bytes. Release build identity and provenance provide additional evidence and do not replace manifest signature verification.
+`SHA256SUMS` provides an additional checksum, while release provenance records build identity. Neither replaces authentication of the signed manifest. Use the manifest and signature linked from the exact [release page](/releases/) you are verifying.
 
-## Publication correction and historical metadata
+## Linux and macOS
 
-The initial 3.0.0 Linux-only publication was superseded. Its original manifest used sequence 192; the final complete cross-platform Vix 3.0.0 publication uses sequence 193 and a Linux x86-64 filename ending in `-r2`. Verify that historical release using its own manifest and signature, not the Vix 3.0.2 files. Do not assume the initial and replacement 3.0.0 archives have identical bytes. Historical verification evidence is retained in the [release engineering record](https://github.com/vixcpp/vix/tree/0495c068097356a360ceb19d80aab8733117845b/.github/release-history/v3.0.0-initial); it is not an active distribution catalog.
+Run the Node.js 20+ verifier in a terminal using the command above. After it succeeds, extract the selected `.tar.gz` with `tar`.
+
+## Windows
+
+Run the same Node.js 20+ verifier in PowerShell, using the exact `.zip` filename and paths for the downloaded manifest and signature. After it succeeds, extract with `Expand-Archive`. PowerShell `Get-FileHash -Algorithm SHA256` can independently check an archive digest, but the signed manifest remains the authority for that expected digest.
 
 ## GitHub source archives
 

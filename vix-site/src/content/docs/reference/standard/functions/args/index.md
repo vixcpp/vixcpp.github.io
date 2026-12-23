@@ -32,7 +32,7 @@ Here `argc` and `argv` are the parameters of `main()`. The range excludes `argv[
 
 ## Source code
 
-- [Args.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/standard/include/vix/Args.hpp#L136)
+- [Args.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Args.hpp#L136)
 
 ## Related documentation
 
