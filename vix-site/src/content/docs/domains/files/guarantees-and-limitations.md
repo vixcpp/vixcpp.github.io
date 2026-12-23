@@ -2,7 +2,7 @@
 
 Files provides synchronous access to the native filesystem. Its contracts describe how resources are acquired and released, what an operation returns on success, and how operational failures are reported. They do not imply that the filesystem is exclusively controlled by the caller or that a failed operation leaves it unchanged.
 
-This page describes the Vix 3.0.1 Files contracts and their limits. The corrected 3.0.0 behaviors are recorded in [Version history](#version-history). Neither release provides general filesystem transactions or crash recovery.
+This page describes the Vix 3.0.2 Files contracts and their limits. The corrected 3.0.0 behaviors are recorded in [Version history](#version-history). Files provides no general filesystem transactions or crash recovery.
 
 ## Paths and filesystem identity
 
@@ -137,16 +137,17 @@ In particular, maximum file sizes, name lengths, case sensitivity, link support,
 
 See [Platform support](/docs/domains/files/platform-support/) for the configured targets and provider differences.
 
-## Validation scope
+<a id="validation-scope"></a>
+## Applicability
 
-The current reference inventory is pinned to Vix 3.0.1 source commit `bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`. The historical Files documentation examples were executed against an earlier source revision; those results are not attributed to the 3.0.1 source. The 3.0.1 release qualification covers the official host distributions, while physical-device Android execution, crash durability and exhaustive concurrent behavior are not established here.
+The reference describes the public Vix 3.0.2 interfaces. The examples in these Files guides were executed on Linux x86-64 with the stable Vix 3.0.2 CLI. Their execution does not establish behavior on Android devices, WASI hosts, macOS or Windows. Files does not promise crash durability or exhaustive isolation under concurrent access.
 
-The public headers are the source of the API contracts; the version-history notes distinguish corrected defects from remaining limits. For signatures and type definitions, see the [API reference](/docs/domains/files/api-reference/).
+For signatures and type definitions, see the [API reference](/docs/domains/files/api-reference/) and [platform support](/docs/domains/files/platform-support/).
 
 ## Source code
 
-- [Public Files headers](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files) declare the interfaces and policies.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement the native providers whose limitations are described here.
+- [Public Files headers](https://github.com/vixcpp/vix/tree/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files) declare the interfaces and policies.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement the native providers whose limitations are described here.
 
 ## Related documentation
 

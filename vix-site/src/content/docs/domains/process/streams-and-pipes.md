@@ -14,7 +14,7 @@ A new [`ProcessSpec`](/docs/reference/process/types/processspec/) inherits stdin
 
 [`ChildInput::write_some()`](/docs/reference/process/types/childinput/#write-some) and [`ChildOutput::read_some()`](/docs/reference/process/types/childoutput/#read-some) are synchronous byte transfers. A positive result may be smaller than the requested span. A zero-byte read means EOF, after all writers of that pipe are closed. A zero-length span returns zero without performing I/O; do not confuse that with EOF. `write_some()` on a pipe whose reader has closed reports [`broken_pipe`](/docs/reference/process/errors/broken_pipe/) when the provider can classify it; the POSIX provider suppresses only the SIGPIPE caused by that write, preserving a signal already pending for the caller. `close()` explicitly releases an endpoint and reports close-time errors. Repeated close after a prior successful close is a contract fault; a prior close failure is cached.
 
-This complete example writes a line to a child, closes the input writer, drains its stdout to EOF, and waits for a successful exit. The child uses [`vix::input()`](/docs/reference/standard/functions/input/) and [`vix::print()`](/docs/reference/standard/functions/print/).
+Run this complete example with [direct source execution](/docs/toolchain/commands/run/). It writes a line to a child, closes the input writer, drains its stdout to EOF, and waits for a successful exit. The child uses [`vix::input()`](/docs/reference/standard/functions/input/) and [`vix::print()`](/docs/reference/standard/functions/print/).
 
 **main.cpp**
 
@@ -133,6 +133,127 @@ sample
 
 The successful output is `sample`. Closing stdin is important for a child that reads until EOF. Pipe reads and writes are byte-oriented; a write is not guaranteed to correspond to one read. The loop handles partial writes and reads. It does not impose a general output cap: for untrusted or unbounded child output, count bytes and stop or stream them to a controlled sink under an application policy.
 
+## Capture stdout and stderr separately
+
+Run the next program with [direct source execution](/docs/toolchain/commands/run/). It starts a controlled child that writes one short line to each output stream. The parent requests two pipes with [`StandardOutput::pipe()`](/docs/reference/process/types/standardoutput/#pipe) and [`StandardError::pipe()`](/docs/reference/process/types/standarderror/#pipe), transfers both read endpoints, and displays the bytes after observing EOF and exit. Vix Standard has no stderr printing helper in this example, so the child uses the ordinary C `std::fputs` for its diagnostic.
+
+**main.cpp**
+
+```cpp
+#include <array>
+#include <cstddef>
+#include <cstdio>
+#include <string>
+#include <utility>
+#include <vix/Args.hpp>
+#include <vix/Print.hpp>
+#include <vix/files/Path.hpp>
+#include <vix/process/ProcessDomain.hpp>
+
+bool read_to_end(vix::process::ChildOutput& output, std::string& text)
+{
+    std::array<std::byte, 64> buffer{};
+    for (;;)
+    {
+        auto count = output.read_some(buffer);
+        if (!count)
+        {
+            return false;
+        }
+        if (count.value() == 0)
+        {
+            return true;
+        }
+        text.append(reinterpret_cast<const char*>(buffer.data()), count.value());
+    }
+}
+
+int main(int argc, char** argv)
+{
+    auto arguments = vix::args(argc, argv);
+    if (!arguments.empty() && arguments[0] == "--child")
+    {
+        if (!vix::print("result"))
+        {
+            return 1;
+        }
+        return std::fputs("diagnostic\n", stderr) >= 0 ? 0 : 2;
+    }
+    auto path = vix::files::Path::from_utf8(argv[0]);
+    if (!path)
+    {
+        return 3;
+    }
+    auto executable = vix::process::Executable::path(path.take());
+    if (!executable)
+    {
+        return 4;
+    }
+    vix::process::ProcessSpec spec(executable.take());
+    if (!spec.add_argument("--child"))
+    {
+        return 5;
+    }
+    spec.set_stdout(vix::process::StandardOutput::pipe());
+    spec.set_stderr(vix::process::StandardError::pipe());
+    auto started = vix::process::spawn(std::move(spec));
+    if (!started)
+    {
+        return 6;
+    }
+    auto child = started.take();
+    auto output_result = child.take_stdout();
+    auto error_result = child.take_stderr();
+    if (!output_result || !error_result)
+    {
+        (void)child.terminate();
+        (void)child.wait();
+        return 7;
+    }
+    auto output = output_result.take();
+    auto error_output = error_result.take();
+    std::string result_text;
+    std::string error_text;
+    if (!read_to_end(output, result_text) || !read_to_end(error_output, error_text))
+    {
+        (void)child.terminate();
+        (void)child.wait();
+        return 8;
+    }
+    if (!output.close() || !error_output.close())
+    {
+        (void)child.wait();
+        return 9;
+    }
+    auto status = child.wait();
+    if (!status || !status.value().succeeded())
+    {
+        return 10;
+    }
+    if (!result_text.empty() && result_text.back() == '\n')
+    {
+        result_text.pop_back();
+    }
+    if (!error_text.empty() && error_text.back() == '\n')
+    {
+        error_text.pop_back();
+    }
+    if (!vix::print("stdout:", result_text))
+    {
+        return 11;
+    }
+    return vix::print("stderr:", error_text) ? 0 : 12;
+}
+```
+
+```console
+$ vix main.cpp
+stdout: result
+stderr: diagnostic
+```
+
+The program exited with code zero on Linux x86-64 with Vix 3.0.2. Build progress, when emitted, is separate from these two program lines. The parent removes the known final newline from each captured line before printing. It reads stdout before stderr, which is safe for this deliberately bounded output. Do not apply that sequence to an arbitrary child: if stderr fills while the parent is waiting for stdout EOF, both processes can block. Drain both streams independently, merge them with [`StandardError::merge_with_stdout()`](/docs/reference/process/types/standarderror/#merge-with-stdout), or redirect one to a suitable open [`files::File`](/docs/reference/files/types/file/). A file-backed policy borrows the File through launch; create or truncate that file deliberately with [Files open and writing](/docs/domains/files/writing-files/) before handing it to Process.
+
 ## Blocking and deadlock
 
 ```text
@@ -145,9 +266,9 @@ Pipe capacity is finite. `wait()` does not drain a pipe. If a child can produce 
 
 ## Source code
 
-- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

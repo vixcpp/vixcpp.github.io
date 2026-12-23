@@ -42,7 +42,7 @@ The Windows provider limits each CRT transfer request to the range of an `unsign
 | `read_utf8()` | The binary vector and a separate string can be live together | Validates every accepted byte as UTF-8. |
 | Repeated `read_some()` | The caller's reusable buffer | The caller handles partial reads, EOF, limits and any processing. |
 
-This comparison describes allocation behavior, not measured speed. No benchmark number is published for the documented source revision. To measure a workload, run each approach in a separate process with representative input and the intended filesystem, compiler and cache conditions. Include UTF-8 validation when comparing text reads with byte reads.
+This comparison describes allocation behavior, not measured speed. No benchmark number is a Files performance guarantee. To measure a workload, run each approach in a separate process with representative input and the intended filesystem, compiler and cache conditions. Include UTF-8 validation when comparing text reads with byte reads.
 
 ## Writing and copying
 
@@ -68,7 +68,7 @@ Recursive removal has a different resource model from non-recursive iteration. T
 
 ## Allocation failures
 
-Standard's allocation policy distinguishes process heap exhaustion from recoverable operational errors. An allocation that fails with `std::bad_alloc` inside `detail::allocation_or_terminate()` terminates the process rather than returning a Files error. In particular, the whole-file read buffer and content growth, construction of the UTF-8 string, and copy transfer-buffer allocation are covered by this policy in the audited implementation.
+Standard's allocation policy distinguishes process heap exhaustion from recoverable operational errors. An allocation that fails with `std::bad_alloc` inside `detail::allocation_or_terminate()` terminates the process rather than returning a Files error. This applies to whole-file read buffers and growth, UTF-8 string construction and copy transfer-buffer allocation.
 
 Not every native operation or library allocation is necessarily covered by the same wrapper. Files does not promise that arbitrary resource failures are converted into a `Result`, nor does it provide a general mechanism to recover from memory exhaustion. A content limit helps prevent unwanted data accumulation but does not reserve memory or guarantee that allocations below that limit will succeed.
 
@@ -96,8 +96,8 @@ See [Platform support](/docs/domains/files/platform-support/) for target-specifi
 
 ## Source code
 
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesCommon.cpp) implements whole-file reads, writes and text validation.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement native transfers and copying.
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesCommon.cpp) implements whole-file reads, writes and text validation.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement native transfers and copying.
 
 ## Related documentation
 

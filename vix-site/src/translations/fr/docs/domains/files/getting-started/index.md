@@ -1,23 +1,15 @@
 # Premiers pas
 
-Ce programme crée un fichier, le relit et affiche son contenu. Exécutez-le dans un nouveau répertoire afin que le chemin utilisé appartienne à l’exemple.
+Créez un répertoire de travail neuf pour cet exemple. Le programme écrit un fichier, le relit et affiche son contenu. Il utilise la création exclusive : un fichier existant n’est jamais remplacé.
 
-## Premier programme
+<a id="first-program"></a><a id="run-with-the-native-toolchain"></a>
+## Écrire et lire un fichier
 
-Enregistrez ce code dans `main.cpp` :
+Enregistrez ce programme complet sous le nom **main.cpp**. Exécutez-le par [exécution directe du fichier source](/docs/toolchain/commands/run/) :
 
 ```cpp
 #include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <cstdio>
-#include <string_view>
-
-bool report(std::string_view message)
-{
-    return std::fwrite(message.data(), 1, message.size(), stderr) == message.size() &&
-           std::fputc('\n', stderr) != EOF;
-}
 
 int main()
 {
@@ -26,32 +18,22 @@ int main()
     auto path = Path::from_utf8("hello.txt");
     if (!path)
     {
-        report(path.error().message());
         return 1;
     }
 
     auto written = write_utf8(path.value(), "Hello from Vix!", WriteOptions::create_new());
     if (!written)
     {
-        if (written.error().identity() == errors::already_exists)
-        {
-            report("hello.txt already exists");
-        }
-        else
-        {
-            report(written.error().message());
-        }
-        return 1;
+        return 2;
     }
 
     auto content = read_utf8(path.value(), ReadLimit{1024});
     if (!content)
     {
-        report(content.error().message());
-        return 1;
+        return 3;
     }
 
-    return vix::print(content.value()) ? 0 : 1;
+    return vix::print(content.value()) ? 0 : 4;
 }
 ```
 
@@ -60,19 +42,32 @@ $ vix main.cpp
 Hello from Vix!
 ```
 
-[`Path::from_utf8()`](/docs/reference/files/types/path/from_utf8/) valide l’écriture UTF-8 du chemin sans accéder au système de fichiers. Le chemin relatif est résolu par rapport au répertoire de travail du processus lorsqu’une opération l’utilise. [`WriteOptions::create_new()`](/docs/reference/files/types/writeoptions/create_new/) construit une politique de création exclusive. [`write_utf8()`](/docs/reference/files/functions/write_utf8/) applique cette politique et vérifie le résultat de la fermeture après l’écriture. [`read_utf8()`](/docs/reference/files/functions/read_utf8/) accepte au plus 1 024 octets, valide le contenu et renvoie une chaîne. La limite de lecture ne borne pas la mémoire totale du processus.
+L’exécution réussie crée **hello.txt** avec exactement ce contenu (15 octets UTF-8, sans saut de ligne final) :
 
-Le programme utilise [`vix::print()`](/docs/standard/input-output/) pour la sortie standard et réserve la sortie d’erreur aux diagnostics. Il vérifie le résultat de `print()`, car la sortie peut échouer. `Print.hpp` n’est pas disponible sur Android ni WASI dans les en-têtes du Standard examinés ; les applications ciblant ces plateformes doivent utiliser une interface de sortie disponible.
+```text
+Hello from Vix!
+```
 
-## Exécuter avec le Toolchain natif
+[Path::from_utf8()](/docs/reference/files/types/path/from_utf8/) valide l’écriture du chemin. [WriteOptions::create_new()](/docs/reference/files/types/writeoptions/create_new/) choisit la création exclusive ; [write_utf8()](/docs/reference/files/functions/write_utf8/) l’applique. [read_utf8()](/docs/reference/files/functions/read_utf8/) accepte au plus 1 024 octets de contenu et valide UTF-8. [vix::print()](/docs/reference/standard/functions/print/) écrit le texte renvoyé sur la sortie standard.
 
-La transcription ci-dessus utilise l’exécution directe d’un fichier source avec la CLI installée. Elle montre la sortie standard du programme ; si le résultat n’est pas dans le cache, le Toolchain peut aussi afficher la progression de la compilation sur la sortie d’erreur. La première exécution réussie laisse un fichier `hello.txt` contenant les 15 octets UTF-8 de ce texte. Une seconde exécution affiche `hello.txt already exists` sur la sortie d’erreur et se termine avec le code un. Elle ne remplace pas le fichier. Utilisez un nouveau répertoire d’exemple pour répéter la création réussie.
+## Réexécuter le programme
 
-La commande native utilise le SDK Vix installé. Sa bibliothèque Files doit être présente et compatible avec la CLI. La révision du code source documentée ici peut différer du SDK installé localement ; la page [Plateformes prises en charge](/docs/domains/files/platform-support/) explique cette distinction. Consultez les guides [exécution directe d’un fichier source](/learn/first-program/) et [projet natif](/learn/first-project/) pour les autres modes de construction.
+Le fichier existe maintenant. Une seconde exécution emprunte la branche d’échec et laisse son contenu inchangé :
 
-## Utiliser Files dans un projet natif
+```console
+$ vix main.cpp
+program exited with status 2
+```
 
-Pour un projet contenant le même `main.cpp`, placez à côté ce manifeste de format 1 vérifié sous le nom `vix.toml` :
+Le diagnostic provient de la CLI Vix après le retour du code 2 par le programme. Celui-ci n’affiche pas lui-même de message d’erreur. Pour répéter la réussite, utilisez un nouveau répertoire d’exemple ou supprimez uniquement son fichier **hello.txt** après en avoir vérifié le contenu. Sous Linux et macOS, inspectez-le avec `cat hello.txt` ; dans Windows PowerShell, utilisez `Get-Content hello.txt`. Une compilation initiale peut aussi afficher séparément des messages de progression variables du Toolchain.
+
+<a id="handle-each-result"></a>
+Pour produire un diagnostic utile dans une application, examinez le [Result](/docs/reference/standard/types/result/) en échec et comparez son [ErrorIdentity](/docs/reference/standard/types/erroridentity/) à [already_exists](/docs/reference/files/errors/already_exists/). Le guide de [gestion des erreurs](/docs/domains/files/error-handling/) développe cette méthode sans comparer le texte des messages. Une écriture échouée peut avoir des effets partiels ; la création exclusive évite de remplacer une destination préexistante, sans rendre chaque échec transactionnel.
+
+<a id="use-files-in-a-native-project"></a>
+## Utiliser un projet natif
+
+Placez le même **main.cpp** à côté de ce **vix.toml** :
 
 ```toml
 format = 1
@@ -90,20 +85,23 @@ sources = ["main.cpp"]
 private = ["Files"]
 ```
 
-Le composant SDK `Files` fournit les en-têtes et la bibliothèque Files, avec leur dépendance au Standard. Lancez `vix build` pour produire l’exécutable, puis `vix run` pour le construire si nécessaire et l’exécuter. L’exemple utilise toujours une création exclusive : exécutez donc le projet dans un répertoire où `hello.txt` n’existe pas. Les tests sont déclarés séparément dans `vix.toml` et exécutés avec [`vix test`](/docs/toolchain/commands/test/) ; l’exemple ci-dessus n’en déclare aucun. La [référence du manifeste](/docs/toolchain/manifests/vix-toml/) définit les champs et les relations entre les cibles.
+L’exécutable utilise Files en interne : `targets.sdk.private` sélectionne donc son composant SDK. Files apporte sa dépendance publique au Standard. Une bibliothèque qui expose des types Files dans son interface publique peut avoir besoin de `targets.sdk.public`. Consultez la [référence du manifeste](/docs/toolchain/manifests/vix-toml/#field-targets-sdk) et le [guide du système de construction](/docs/toolchain/build-system/).
 
-## Traiter chaque résultat
+Utilisez [vix build](/docs/toolchain/commands/build/) pour construire la cible, puis [vix run](/docs/toolchain/commands/run/) dans un répertoire de projet où **hello.txt** est absent :
 
-Chaque opération Files de cet exemple renvoie un [`vix::Result`](/docs/standard/results-errors/). Vérifiez-le avant d’appeler `value()` ou `error()`. La comparaison avec [`errors::already_exists`](/docs/reference/files/errors/already_exists/) détermine la réaction à adopter ; le texte du message de diagnostic n’est pas une identité stable. Une écriture réussie signifie que les octets ont été transférés et que la fermeture a réussi. Elle ne garantit pas la persistance des données en cas de panne d’alimentation. Si l’écriture échoue après la création, un fichier partiel peut subsister.
+```bash
+vix build
+vix run
+```
 
-Poursuivez avec [Chemins](/docs/domains/files/paths/), [Propriété des ressources](/docs/domains/files/resource-ownership/), [Gestion des erreurs](/docs/domains/files/error-handling/) et la [référence de l’API Files](/docs/reference/files/).
+La sortie vérifiée du programme exécuté par `vix run` est :
 
-## Code source
+```text
+Hello from Vix!
+```
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) déclare les opérations utilisées dans ce programme.
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) implémente les chemins communs de lecture et d’écriture UTF-8.
+Les messages de compilation et d’édition de liens dépendent de l’environnement et peuvent apparaître séparément. L’exécution crée le même **hello.txt**. Le [tutoriel de projet](/learn/first-project/) explique les artefacts produits et le parcours natif ; les guides [Chemins](/docs/domains/files/paths/) et [Propriété des ressources](/docs/domains/files/resource-ownership/) poursuivent l’apprentissage de Files.
 
-## Documentation associée
+`vix::print` n’est pas disponible pour les cibles Android et WASI dans Vix 3.0.2 ; les opérations Files ont leur propre périmètre de [prise en charge des plateformes](/docs/domains/files/platform-support/).
 
-- [Chemins](/docs/domains/files/paths/) explique la construction des chemins.
-- [Propriété des ressources](/docs/domains/files/resource-ownership/) explique les handles renvoyés par d’autres opérations.
+<a id="source-code"></a><a id="related-documentation"></a>

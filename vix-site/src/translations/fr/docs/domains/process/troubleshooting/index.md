@@ -14,7 +14,26 @@ Un échec Process prend généralement la forme d’un [`Result`](/docs/referenc
 | Une sortie volumineuse consomme de la mémoire | `read_some()` n’impose aucune limite à la collecte ; l’accumulation par l’application croît. | Traitez la sortie progressivement ou imposez une limite en octets. |
 | Un descendant subsiste après la terminaison | `terminate()` vise un seul enfant géré. | Appliquez une politique de hiérarchie propre à l’application ; Vix n’expose aucune API d’arborescence de processus. |
 
-L’exemple complet suivant reproduit une validation d’entrée, un exécutable absent, un flux non relié à un tube et une demande de terminaison après observation de la sortie. Il vérifie les identités plutôt que le texte des messages d’erreur. Le nom relatif manquant désigne volontairement un chemin d’exemple local absent.
+## Examiner une erreur Process
+
+Comparez l’[`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) avant de choisir une stratégie de récupération. Une même condition native ne produit pas nécessairement la même identité Process sur tous les fournisseurs ; consultez la référence liée et le contexte de l’erreur lorsqu’il est disponible.
+
+| Identité ou symptôme | Vérification | Réaction pratique |
+| --- | --- | --- |
+| [`executable_not_found`](/docs/reference/process/errors/executable_not_found/) ou [`not_executable`](/docs/reference/process/errors/not_executable/) | Chemin sélectionné, `PATH` effectif de l’enfant, format et droit d’exécution. | Sélectionnez un programme installé par un chemin fiable ; ne répétez pas indéfiniment le même lancement invalide. |
+| [`access_denied`](/docs/reference/process/errors/access_denied/) | Permissions natives de l’exécutable, du répertoire de travail et des fichiers configurés. | Corrigez la permission ou choisissez une ressource accessible à l’enfant. |
+| [`invalid_argument`](/docs/reference/process/errors/invalid_argument/) ou [`invalid_environment`](/docs/reference/process/errors/invalid_environment/) | UTF-8, NUL incorporé, nom de variable et conversion propre à la plateforme. | Corrigez la configuration avant un nouveau lancement. |
+| [`invalid_working_directory`](/docs/reference/process/errors/invalid_working_directory/) | Existence et accessibilité du répertoire de l’enfant. | Transmettez un répertoire accessible ; le succès du setter ne le validait pas. |
+| [`invalid_stdio`](/docs/reference/process/errors/invalid_stdio/) | État ouvert et mode d’accès du handle Files emprunté. | Gardez un `files::File` compatible ouvert pendant `spawn()`. |
+| [`stdio_not_piped`](/docs/reference/process/errors/stdio_not_piped/) ou [`pipe_already_transferred`](/docs/reference/process/errors/pipe_already_transferred/) | Politique du flux et appels précédents à `take_*()`. | Demandez un tube dans la spécification et transférez chaque extrémité une fois. |
+| [`broken_pipe`](/docs/reference/process/errors/broken_pipe/) ou [`pipe_read_failed`](/docs/reference/process/errors/pipe_read_failed/) | Fermeture de l’extrémité distante et sortie éventuelle de l’enfant. | Traitez les données partielles selon le protocole applicatif ; fermez vos extrémités et observez l’enfant. |
+| [`wait_timed_out`](/docs/reference/process/errors/wait_timed_out/) | Portée de l’échéance : attente plutôt que durée de vie de l’enfant. | Attendez de nouveau, ou demandez une terminaison puis observez la sortie. |
+| [`wait_failed`](/docs/reference/process/errors/wait_failed/) ou [`observation_lost`](/docs/reference/process/errors/observation_lost/) | Capacité du parent à observer encore l’enfant géré. | Préservez le contexte du diagnostic ; ne déduisez pas le code de sortie de l’enfant. |
+| [`termination_failed`](/docs/reference/process/errors/termination_failed/) ou [`already_exited`](/docs/reference/process/errors/already_exited/) | Sortie déjà observée de l’enfant ou échec de la terminaison native. | Vérifiez avec `wait()` lorsque possible ; une demande de terminaison n’est pas une sortie observée. |
+| [`resource_exhausted`](/docs/reference/process/errors/resource_exhausted/) | Handles et tubes ouverts, nombre d’enfants et limites de l’hôte. | Libérez les ressources possédées et réduisez les lancements simultanés. |
+| Composant SDK `Process` absent ou symbole Vix non résolu | Sélection SDK de la cible dans `vix.toml` et détails de [`L1001`](/docs/diagnostics/L1001/). | Ajoutez le composant requis à la cible, puis reconstruisez ; il s’agit d’un échec de la Toolchain, pas d’une identité d’erreur Process. |
+
+Exécutez l’exemple complet suivant par [exécution directe du fichier source](/docs/toolchain/commands/run/). Il reproduit une validation d’entrée, un exécutable absent, un flux non relié à un tube et une demande de terminaison après observation de la sortie. Il vérifie les identités plutôt que le texte des messages d’erreur. Le nom relatif manquant désigne volontairement un chemin d’exemple local absent.
 
 **main.cpp**
 
@@ -95,9 +114,9 @@ Le système d’exploitation peut refuser la création d’un processus pour des
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

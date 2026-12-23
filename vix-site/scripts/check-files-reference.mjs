@@ -8,8 +8,9 @@ const source = resolve(process.env.VIX_FILES_SOURCE_ROOT ?? resolve(site, '../..
 const root = join(site, 'src/content/docs/reference/files');
 const inventory = JSON.parse(await readFile(join(site, 'content/files-api-inventory.json'), 'utf8'));
 const errors = [];
-if (inventory.sourceRevision !== 'bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c' || inventory.version !== '3.0.1')
-  errors.push('Files reference is not pinned to the published Vix 3.0.1 source');
+const stableTag = execFileSync('git', ['rev-parse', 'v3.0.2^{commit}'], { cwd: source, encoding: 'utf8' }).trim();
+if (inventory.sourceRevision !== stableTag || inventory.version !== '3.0.2')
+  errors.push('Files reference is not pinned to the published Vix 3.0.2 source');
 const routes = new Set();
 const names = new Set();
 const accounted = new Set();
@@ -106,9 +107,11 @@ for (const page of referenceRoutes) {
   if (!sitemap.includes(`https://vixcpp.com${page.route}</loc>`)) errors.push(`sitemap omits ${page.route}`);
 }
 const examples = JSON.parse(await readFile(join(site, 'content/validation/files-examples.json'), 'utf8'));
-// Existing example executions are pinned to the earlier source revision. Do not
-// misattribute those runs to the refreshed 3.0.1 reference inventory.
+// Earlier direct-compiler evidence and current stable-CLI evidence have separate
+// source identities. Do not attribute one run to the other revision.
 if (!/^[0-9a-f]{40}$/.test(examples.sourceRevision)) errors.push('invalid example evidence source revision');
+if (examples.stableCliVersion !== 'vix 3.0.2' || examples.stableSourceRevision !== inventory.sourceRevision)
+  errors.push('Files examples lack stable Vix 3.0.2 execution evidence');
 if (inventory.symbols.some(item => item.exampleCoverage?.some(record => record.sourceRevision !== examples.sourceRevision)))
   errors.push('example coverage is misattributed to the current Files source revision');
 const filesChapters = join(site, 'src/content/docs/domains/files');
@@ -127,6 +130,8 @@ for (const entry of await readdir(filesChapters)) {
     if (record.kind === 'standalone-program' && (record.directCompileExit !== 0 || record.directRunExit !== 0 || record.nativeRunExit !== 0))
       errors.push(`program not fully validated ${entry}:${index + 1}`);
     if (record.kind === 'standalone-program') {
+      if (!record.stableCompiledViaCli || record.stableRunExit !== 0 || record.stableStdout !== record.nativeStdout)
+        errors.push(`program lacks matching stable Vix 3.0.2 execution ${entry}:${index + 1}`);
       const after = sourceText.slice(match.index + match[0].length);
       const transcript = after.match(/^\n\n```console\n([\s\S]*?)\n```/);
       const lines = [...(record.setupCommands ?? []).map(command => `$ ${command}`), `$ ${record.nativeCommand}`];

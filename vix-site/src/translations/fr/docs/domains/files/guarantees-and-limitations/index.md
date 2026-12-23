@@ -2,7 +2,7 @@
 
 Files donne accès de manière synchrone au système de fichiers natif. Ses contrats précisent comment les ressources sont acquises et libérées, ce que retourne une opération qui réussit et comment les échecs opérationnels sont signalés. Ils ne supposent ni que l'appelant contrôle exclusivement le système de fichiers ni qu'une opération échouée le laisse inchangé.
 
-Cette page décrit les contrats de Files dans Vix 3.0.1 et leurs limites. Les comportements corrigés depuis la version 3.0.0 figurent dans l'[historique des versions](#version-history). Aucune des deux versions ne fournit de transactions générales sur le système de fichiers ni de récupération après incident.
+Cette page décrit les contrats de Files dans Vix 3.0.2 et leurs limites. Les comportements corrigés depuis la version 3.0.0 figurent dans l'[historique des versions](#version-history). Files ne fournit ni transaction générale sur le système de fichiers ni récupération après incident.
 
 ## Chemins et identité des objets
 
@@ -137,16 +137,17 @@ En particulier, les tailles maximales des fichiers, les longueurs des noms, la s
 
 Voir [Plateformes prises en charge](/docs/domains/files/platform-support/) pour les cibles configurées et les différences entre fournisseurs.
 
-## Portée de la validation
+<a id="validation-scope"></a>
+## Applicabilité
 
-L'inventaire de référence actuel est lié au commit source Vix 3.0.1 `bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`. Les exemples historiques de la documentation Files ont été exécutés sur une révision source antérieure ; ces résultats ne sont pas attribués au code source de la version 3.0.1. La qualification de la version 3.0.1 couvre les distributions hôtes officielles, mais elle n'établit ici ni l'exécution sur appareil Android physique, ni la durabilité après incident, ni le comportement concurrent exhaustif.
+La référence décrit les interfaces publiques de Vix 3.0.2. Les exemples de ces guides Files ont été exécutés sous Linux x86-64 avec la CLI stable de Vix 3.0.2. Leur exécution n’établit pas le comportement sur des appareils Android, des hôtes WASI, macOS ou Windows. Files ne promet ni durabilité après incident ni isolation exhaustive face aux accès concurrents.
 
-Les en-têtes publics constituent la source des contrats d'API ; les notes d'historique distinguent les défauts corrigés des limites restantes. Pour les signatures et les définitions de types, voir la [référence API](/docs/domains/files/api-reference/).
+Pour les signatures et les définitions de types, voir la [référence API](/docs/domains/files/api-reference/) et les [plateformes prises en charge](/docs/domains/files/platform-support/).
 
 ## Code source
 
-- Les [en-têtes publics de Files](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files) déclarent les interfaces et les politiques.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implémentent les fournisseurs natifs dont les limites sont décrites ici.
+- Les [en-têtes publics de Files](https://github.com/vixcpp/vix/tree/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files) déclarent les interfaces et les politiques.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent les fournisseurs natifs dont les limites sont décrites ici.
 
 ## Documentation associée
 

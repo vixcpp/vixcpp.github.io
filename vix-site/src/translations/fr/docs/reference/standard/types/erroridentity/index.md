@@ -98,7 +98,7 @@ Utilisez le domaine et le code numérique pour prendre des décisions dans le pr
 
 ## Code source
 
-- [ErrorIdentity.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/ErrorIdentity.hpp#L80)
+- [ErrorIdentity.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/ErrorIdentity.hpp#L80)
 
 ## Documentation associée
 

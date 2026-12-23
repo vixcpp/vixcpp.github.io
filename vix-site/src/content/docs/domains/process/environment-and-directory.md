@@ -1,6 +1,6 @@
 # Environment and working directory
 
-[`Environment::inherit()`](/docs/reference/process/types/environment/#inherit) starts from the parent's environment captured when the child is prepared for `spawn()`. [`Environment::empty()`](/docs/reference/process/types/environment/#empty) starts with no inherited variables. `with(name, value)` and `without(name)` return new configurations; they do not mutate the original or the parent process. Invalid UTF-8, embedded NUL, an empty name or `=` in a name is rejected. Empty values are valid. POSIX name matching is case-sensitive; Windows matching is case-insensitive. An empty environment also removes inherited `PATH`, so name-based executable lookup requires an explicit usable `PATH`.
+[`Environment::inherit()`](/docs/reference/process/types/environment/#inherit) starts from the parent's environment captured when the child is prepared for `spawn()`. [`Environment::empty()`](/docs/reference/process/types/environment/#empty) starts with no inherited variables. [`with(name, value)`](/docs/reference/process/types/environment/#with) and [`without(name)`](/docs/reference/process/types/environment/#without) return new configurations; they do not mutate the original or the parent process. Invalid UTF-8, embedded NUL, an empty name or `=` in a name is rejected. Empty values are valid. POSIX name matching is case-sensitive; Windows matching is case-insensitive. An empty environment also removes inherited `PATH`, so name-based executable lookup requires an explicit usable `PATH`.
 
 [`set_working_directory()`](/docs/reference/process/types/processspec/#set-working-directory) stores a nonempty Files path. The provider checks and applies it during `spawn()`, not when the setter returns. A relative directory is resolved from the parent's launch context; once the child starts, its own relative file opens use its configured working directory. The parent working directory is not changed. The executable's containing directory does not become the child working directory by default.
 
@@ -28,7 +28,7 @@ if (!configured)
 
 The directory must exist when `spawn()` applies it. A successful setter only stores the requested path; it is not a probe of the child launch environment.
 
-The program below uses a second copy of itself to demonstrate two argument boundaries, a controlled environment, a child working directory and a piped stdout. It creates only the local `work-area` directory. The child's `std::getenv` and `std::filesystem` calls are ordinary C++ facilities used to inspect what it received.
+Build this native project with [`vix build`](/docs/toolchain/commands/build/) and launch it with [`vix run`](/docs/toolchain/commands/run/). Its [`vix.toml`](/docs/toolchain/manifests/vix-toml/) selects the Process SDK component. The program below uses a second copy of itself to demonstrate two argument boundaries, a controlled environment, a child working directory and a piped stdout. It creates only the local `work-area` directory. The child's `std::getenv` and `std::filesystem` calls are ordinary C++ facilities used to inspect what it received.
 
 ```text
 process-io/
@@ -176,9 +176,9 @@ The example uses `std::filesystem::absolute(argv[0]).string()` to relaunch itsel
 
 ## Source code
 
-- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

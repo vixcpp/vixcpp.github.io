@@ -1,6 +1,6 @@
 # Référence de l’API Files
 
-Les déclarations correspondent à la [révision du code source Vix `bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files). Le SDK ou la CLI installés peuvent provenir d’une autre révision. Les en-têtes publics sous `vix/files/` sont `Files.hpp`, `Path.hpp`, `File.hpp`, `Options.hpp`, `Errors.hpp`, `FileInfo.hpp` et `DirectoryIterator.hpp`. Les en-têtes sous `detail/` servent à l’intégration et ne sont pas des API prises en charge pour les applications.
+Cette référence couvre les interfaces publiques Files de Vix 3.0.2. Les sept en-têtes publics sous `vix/files/` sont `Files.hpp`, `Path.hpp`, `File.hpp`, `Options.hpp`, `Errors.hpp`, `FileInfo.hpp` et `DirectoryIterator.hpp`. Les en-têtes sous `detail/` sont des interfaces d’intégration privées. Les [guides Files](/docs/domains/files/) expliquent comment composer ces interfaces ; l’[index des spécifications](/docs/specifications/) distingue les contrats approuvés des propositions.
 
 ## Fonctions
 
@@ -78,8 +78,8 @@ Les déclarations correspondent à la [révision du code source Vix `bc804a0c9bd
 
 ## Code source
 
-- [En-têtes publics de Files : déclarations et contrats](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files)
-- [Implémentations de Files : comportements commun, POSIX et Windows](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src)
+- [En-têtes publics de Files : déclarations et contrats](https://github.com/vixcpp/vix/tree/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files)
+- [Implémentations de Files : comportements commun, POSIX et Windows](https://github.com/vixcpp/vix/tree/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src)
 
 ## Documentation associée
 

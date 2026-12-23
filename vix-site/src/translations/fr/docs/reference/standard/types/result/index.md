@@ -156,7 +156,7 @@ Ce fragment crée une valeur représentant une issue. Il ne lance pas d’opéra
 
 ## Code source
 
-- [Result.hpp : modèle public et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Result.hpp#L108)
+- [Result.hpp : modèle public et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Result.hpp#L108)
 
 ## Documentation associée
 

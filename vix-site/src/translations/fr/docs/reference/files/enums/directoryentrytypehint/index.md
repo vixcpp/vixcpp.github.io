@@ -25,11 +25,11 @@ Utilisez info() lorsque vous avez besoin des métadonnées actuelles du système
 
 ## Valeurs
 
-- <a id="regular"></a>`DirectoryEntryTypeHint::regular`: L’entrée semble être un fichier ordinaire. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L60)
-- <a id="directory"></a>`DirectoryEntryTypeHint::directory`: L’entrée semble être un répertoire. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L61)
-- <a id="symlink"></a>`DirectoryEntryTypeHint::symlink`: L’entrée semble être un lien symbolique. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L62)
-- <a id="other"></a>`DirectoryEntryTypeHint::other`: L’entrée semble avoir un autre type. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L63)
-- <a id="unknown"></a>`DirectoryEntryTypeHint::unknown`: Le type de l’entrée n’a pas pu être déterminé. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L64)
+- <a id="regular"></a>`DirectoryEntryTypeHint::regular`: L’entrée semble être un fichier ordinaire. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L60)
+- <a id="directory"></a>`DirectoryEntryTypeHint::directory`: L’entrée semble être un répertoire. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L61)
+- <a id="symlink"></a>`DirectoryEntryTypeHint::symlink`: L’entrée semble être un lien symbolique. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L62)
+- <a id="other"></a>`DirectoryEntryTypeHint::other`: L’entrée semble avoir un autre type. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L63)
+- <a id="unknown"></a>`DirectoryEntryTypeHint::unknown`: Le type de l’entrée n’a pas pu être déterminé. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L64)
 
 ## Exemple
 
@@ -47,7 +47,7 @@ L’appel distinct à [info()](/docs/reference/files/functions/info/) peut aussi
 
 ## Code source
 
-- [FileInfo.hpp : déclaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L58)
+- [FileInfo.hpp : déclaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L58)
 
 ## Documentation associée
 

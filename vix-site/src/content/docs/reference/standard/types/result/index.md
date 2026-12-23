@@ -157,7 +157,7 @@ This fragment creates an outcome value. It does not start an operation. See [res
 
 ## Source code
 
-- [Result.hpp: public template and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Result.hpp#L108)
+- [Result.hpp: public template and inline implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Result.hpp#L108)
 
 ## Related documentation
 

@@ -106,7 +106,7 @@ The first request returns `true`; `observed` is then `true` for this token. The 
 
 ## Source code
 
-- [Cancellation.hpp: source declaration and shared request behavior](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L659)
+- [Cancellation.hpp: source declaration and shared request behavior](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Cancellation.hpp#L659)
 
 ## Related documentation
 

@@ -1,71 +1,54 @@
 # Premiers pas
 
-Cet exemple exécute une seconde instance de son propre exécutable avec l’argument `--child`. Le programme lancé reste ainsi sous le contrôle du projet, sans dépendre d’un utilitaire de shell particulier. L’enfant hérite par défaut des flux standard du parent ; les deux lignes apparaissent donc dans le même terminal.
+Process lance un programme natif et permet au parent d’observer son issue. Le premier exemple utilise Git, qui doit être installé et accessible dans `PATH` sous Linux, macOS ou Windows. Vérifiez que `git --version` fonctionne dans votre terminal avant d’exécuter le programme.
 
-Enregistrez le programme sous `main.cpp` dans un répertoire de travail vide :
+Enregistrez ce programme complet sous le nom `main.cpp`, puis lancez-le par [exécution directe du fichier source](/docs/toolchain/commands/run/).
 
 **main.cpp**
 
 ```cpp
-#include <vix/Args.hpp>
-#include <vix/Print.hpp>
-#include <vix/files/Path.hpp>
-#include <vix/process/ProcessDomain.hpp>
 #include <utility>
+#include <vix/Print.hpp>
+#include <vix/process/ProcessDomain.hpp>
 
-int main(int argc, char** argv)
+int main()
 {
-    auto arguments = vix::args(argc, argv);
-    if (!arguments.empty() && arguments[0] == "--child")
-    {
-        return vix::print("Hello from child") ? 0 : 1;
-    }
-
-    auto path = vix::files::Path::from_utf8(argv[0]);
-    if (!path)
-    {
-        return 2;
-    }
-    auto executable = vix::process::Executable::path(path.take());
+    auto executable = vix::process::Executable::search_path("git");
     if (!executable)
     {
-        return 3;
+        return 1;
     }
     vix::process::ProcessSpec spec(executable.take());
-    if (!spec.add_argument("--child"))
+    if (!spec.add_argument("--version"))
     {
-        return 4;
+        return 2;
     }
     auto started = vix::process::spawn(std::move(spec));
     if (!started)
     {
-        return 5;
+        return 3;
     }
     auto child = started.take();
-    auto observed = child.wait();
-    if (!observed)
+    auto status = child.wait();
+    if (!status)
     {
-        return 6;
+        return 4;
     }
-    return vix::print("child succeeded:", observed.value().succeeded()) ? 0 : 7;
+    return vix::print("Git succeeded:", status.value().succeeded()) ? 0 : 5;
 }
 ```
 
 ```console
 $ vix main.cpp
-Hello from child
-child succeeded: true
+git version 2.43.0
+Git succeeded: true
 ```
 
-La CLI installée fournit le composant SDK Process lors de l’exécution directe d’un fichier source. Sur Linux x86-64, la commande s’est terminée avec le code 0 et a affiché les deux lignes montrées ; une exécution sans cache peut aussi afficher la progression de la compilation sur stderr. Un projet natif sélectionne plutôt `Process` au moyen de [`[targets.sdk]`](/docs/toolchain/manifests/vix-toml/#field-targets-sdk), comme le montre l’exemple à deux cibles ci-dessous.
-
-`Executable::path()` accepte un [`files::Path`](/docs/reference/files/types/path/) non vide, mais ne vérifie pas le système de fichiers. `ProcessSpec` possède les chaînes des arguments. `spawn()` confirme le lancement natif ; l’enfant peut encore échouer par la suite. `wait()` bloque jusqu’à la terminaison et retourne un [`ExitStatus`](/docs/reference/process/types/exitstatus/). La vérification finale par `succeeded()` décide de l’issue de l’enfant, distincte de la réussite de l’attente. L’enfant peut se terminer avant le retour de `spawn()` ; son handle permet toujours l’observation.
-
-L’exemple utilise `argv[0]` parce qu’il relance l’exécutable du projet en cours. Les programmes qui reçoivent un chemin d’exécutable non fiable doivent le valider et le sélectionner selon leur propre politique. Le code source et la transcription ont été testés avec la CLI installée ; les encodages d’arguments des autres plateformes nécessitent des vérifications propres à leurs fournisseurs.
+Il s’agit de la sortie observée sur l’hôte Linux de test ; votre version de Git peut différer. L’enfant hérite de stdout et Git affiche donc lui-même sa version. Le parent affiche le résultat après le retour de [`wait()`](/docs/reference/process/types/process/#wait). [`Executable::search_path()`](/docs/reference/process/types/executable/#search-path) mémorise le nom ; [`ProcessSpec::add_argument()`](/docs/reference/process/types/processspec/#add-argument) mémorise `--version` ; [`spawn()`](/docs/reference/process/functions/spawn/) résout le nom et lance l’enfant. La réussite du lancement et celle de l’enfant sont deux résultats distincts. Le programme retourne un code non nul si la sélection, la configuration, le lancement, l’attente ou l’affichage échoue.
 
 ## Deux cibles exécutables
 
-Le parent et l’enfant peuvent aussi être des programmes distincts. Ce projet natif construit les deux cibles. Le parent trouve `child` à côté de son propre exécutable, lui transmet un argument contenant un espace, puis attend sa sortie. L’enfant affiche l’argument effectivement reçu.
+Pour utiliser un enfant appartenant à votre projet, créez ce projet natif. Le parent reçoit le chemin réel de l’exécutable enfant comme argument ; il ne déduit pas ce chemin de `argv[0]` et ne suppose pas que le répertoire du contexte de compilation porte un nom fixe.
 
 ```text
 process-pair/
@@ -117,61 +100,84 @@ int main(int argc, char** argv)
 **src/parent.cpp**
 
 ```cpp
-#include <filesystem>
 #include <utility>
+#include <vix/Args.hpp>
 #include <vix/Print.hpp>
 #include <vix/files/Path.hpp>
 #include <vix/process/ProcessDomain.hpp>
 
 int main(int argc, char** argv)
 {
-    auto sibling = std::filesystem::path(argv[0]).parent_path() / "child";
-    auto path = vix::files::Path::from_utf8(sibling.string());
-    if (!path)
+    auto arguments = vix::args(argc, argv);
+    if (arguments.size() != 1)
     {
         return 1;
+    }
+    auto path = vix::files::Path::from_utf8(arguments[0]);
+    if (!path)
+    {
+        return 2;
     }
     auto executable = vix::process::Executable::path(path.take());
     if (!executable)
     {
-        return 2;
+        return 3;
     }
     vix::process::ProcessSpec spec(executable.take());
     if (!spec.add_argument("two words"))
     {
-        return 3;
+        return 4;
     }
     auto started = vix::process::spawn(std::move(spec));
     if (!started)
     {
-        return 4;
+        return 5;
     }
     auto child = started.take();
     auto status = child.wait();
     if (!status)
     {
-        return 5;
+        return 6;
     }
-    return vix::print("Child succeeded:", status.value().succeeded()) ? 0 : 6;
+    return vix::print("Child succeeded:", status.value().succeeded()) ? 0 : 7;
 }
 ```
 
+Seul `parent` utilise l’API Process : sa cible sélectionne donc le composant SDK `Process`. [`vix.toml`](/docs/toolchain/manifests/vix-toml/#field-targets-sdk) déclare les deux cibles ; l’enfant utilise le Standard du SDK installé. Le composant `Process` apporte ses dépendances publiques Standard et Files.
+
+Sous Linux et macOS, construisez les deux cibles avec [`vix build`](/docs/toolchain/commands/build/), repérez l’artefact enfant nouvellement produit, puis transmettez son chemin après `--` à [`vix run`](/docs/toolchain/commands/run/) :
+
+```bash
+vix build
+child=$(find .vix/build -type f -path '*/backend/child' -print -quit)
+vix run parent -- "$child"
+```
+
+La sortie du programme vérifiée sous Linux x86-64 était :
+
 ```console
-$ vix build --quiet
-$ vix run parent --quiet --diagnostics=off
+$ vix run parent -- "$child"
 Child received: two words
 Child succeeded: true
 ```
 
-Le composant SDK `Process` n’est lié qu’à `parent`, qui utilise l’API Process. `vix build` construit les deux cibles exécutables. L’exemple suppose que la construction native place ces exécutables ensemble, comme l’a fait la CLI testée. Si une cible est déplacée ou empaquetée séparément, sélectionnez explicitement son chemin réel. L’enfant et le parent partagent le terminal parce que stdin, stdout et stderr sont hérités par défaut. La réussite de `spawn()` signifie que le système d’exploitation a accepté le lancement ; les vérifications distinctes de `wait()` et de `succeeded()` établissent le résultat observé.
+La progression de la construction varie et peut apparaître séparément. Dans un projet neuf, l’artefact natif se trouve sous `.vix/build/<context>/backend/` ; le nom du contexte dépend de la configuration. L’enfant est sélectionné explicitement et `"two words"` lui parvient comme un seul argument. Sous Windows PowerShell, utilisez l’extension de l’exécutable et la recherche de chemin propres à cet environnement :
 
-Omettre la déclaration SDK `Process` dans la cible parent tout en appelant cette API peut produire [`error[L1001]`](/docs/diagnostics/L1001/) pour un symbole Vix non résolu à l’édition de liens. Inclure un en-tête n’ajoute pas les bibliothèques natives requises à la cible du projet. Ce diagnostic du Toolchain est distinct d’une `Error` retournée par `spawn()` à l’exécution.
+```powershell
+vix build
+$child = (Get-ChildItem .vix/build -Recurse -Filter child.exe | Select-Object -First 1).FullName
+vix run parent -- $child
+```
+
+Cette procédure Windows suit les conventions publiées des cibles et de la CLI ; la sortie à l’exécution de cet exemple a été vérifiée sous Linux uniquement. Si plusieurs contextes de compilation existent, sélectionnez explicitement le bon artefact enfant. L’enfant peut se terminer avant que le parent appelle `wait()` ; l’[`ExitStatus`](/docs/reference/process/types/exitstatus/) obtenu permet toujours de distinguer son issue. Pour la communication par tubes, poursuivez avec les [flux standard et les tubes](/docs/domains/process/streams-and-pipes/).
+
+L’absence du composant SDK dans la cible parent peut produire [`error[L1001]`](/docs/diagnostics/L1001/) à l’édition de liens. Ce diagnostic de la Toolchain est distinct d’une [`Error`](/docs/reference/standard/types/error/) Process retournée à l’exécution.
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

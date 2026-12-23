@@ -4,11 +4,17 @@
 
 La destruction de [`Process`](/docs/reference/process/types/process/) ferme les extrémités de tubes que le parent possède encore et libère l’état de contrôle du parent. Elle ne termine **pas** l’enfant et ne l’attend pas. Sur POSIX, l’enregistrement d’un enfant abandonné est confié à un thread de collecte actif pendant la durée de vie du processus ; celui-ci recueille ultérieurement son état de sortie. Ce mécanisme n’attend pas dans le destructeur et ne fournit aucun résultat à l’appelant. Sur Windows, la destruction ferme le handle d’observation du processus et l’enfant continue indépendamment. Les destructeurs de `ChildInput` et `ChildOutput` ferment leurs extrémités possédées sans signaler les erreurs de fermeture ; utilisez `close()` explicitement si ces erreurs comptent.
 
-```text
-child running  -> child exits -> status observed/reaped -> parent handle released
-       |                |
-       +-- Process object may already have been destroyed
-```
+## Décisions distinctes du cycle de vie
+
+| Action du parent | Résultat établi | Ce qui reste à faire |
+| --- | --- | --- |
+| Fermer une extrémité de tube | Libère cette extrémité du parent ; fermer le rédacteur peut permettre à l’enfant de voir la fin de flux. | L’enfant peut continuer à s’exécuter. |
+| Annuler une attente ou atteindre son échéance | Arrête cette attente avec une issue Completion. | Le cycle de vie de l’enfant reste à décider. |
+| `terminate()` réussit | Le fournisseur a accepté la demande de terminaison forcée. | Observez l’état final avec `wait()` ; une concurrence peut modifier l’issue observée. |
+| `wait()` réussit | Le parent possède un [`ExitStatus`](/docs/reference/process/types/exitstatus/) de l’enfant géré. | Décidez si son code de sortie satisfait le contrat de l’application. |
+| Détruire `Process` | Libère le handle restant et les tubes non transférés du parent. | L’enfant n’est ni tué ni attendu automatiquement. |
+
+Si un enfant ne doit pas survivre à une tâche, conservez son handle `Process` jusqu’à une décision explicite. Lorsqu’une attente contrainte s’arrête, décidez si la tâche doit continuer, demandez une terminaison forcée uniquement si nécessaire, puis effectuez une dernière attente lorsque la confirmation de sortie compte. Fermez ou consommez les tubes pour permettre à un enfant bloqué sur sa communication de progresser. Ces étapes relèvent de l’application ; Process ne supervise pas les descendants et n’impose pas de durée de vie à l’enfant.
 
 Un enfant en cours d’exécution, un enfant terminé, un état recueilli et un handle C++ détruit sont des états différents. Sur POSIX, la collecte empêche qu’un enfant géré abandonné reste indéfiniment zombie tant que le processus parent est en vie, sous réserve que le thread de collecte progresse. Un enfant peut devenir orphelin si son processus parent se termine lui-même ; Vix ne gère pas cette hiérarchie. Le système d’exploitation peut réutiliser les identifiants de processus : [`ProcessId`](/docs/reference/process/types/processid/) est donc une identité d’observation Vix, pas une autorité native durable.
 
@@ -16,9 +22,9 @@ Un échec de `spawn()` nettoie les tubes préparés et les ressources natives de
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

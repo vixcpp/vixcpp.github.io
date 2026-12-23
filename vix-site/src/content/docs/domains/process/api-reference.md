@@ -10,13 +10,13 @@ The [Process symbol reference](/docs/reference/process/) documents public types,
 | Outcomes | [`WaitOptions`](/docs/reference/process/types/waitoptions/), [`ExitStatus`](/docs/reference/process/types/exitstatus/), [`ExitKind`](/docs/reference/process/enums/exitkind/), [`ProcessId`](/docs/reference/process/types/processid/) |
 | Failures | [Process error identities](/docs/reference/process/errors/) |
 
-The reference is pinned to source revision `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. The complete examples were run using installed `vix 3.0.0-dev.127227c`; an installed SDK may expose a different revision.
+The reference describes published Vix 3.0.2. Check the version of an installed SDK before using these declarations. The [conceptual guides](/docs/domains/process/) explain how to compose the interfaces; the pages here give their exact signatures and contracts.
 
 ## Source code
 
-- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

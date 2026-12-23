@@ -16,8 +16,8 @@ Définit le traitement d’un chemin cible absent lors d’une suppression.
 
 ## Valeurs
 
-- <a id="error"></a>`MissingPathPolicy::error`: Signale une erreur si la cible est absente. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L94)
-- <a id="ignore"></a>`MissingPathPolicy::ignore`: Considère la suppression comme réussie si la cible est absente. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L95)
+- <a id="error"></a>`MissingPathPolicy::error`: Signale une erreur si la cible est absente. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L94)
+- <a id="ignore"></a>`MissingPathPolicy::ignore`: Considère la suppression comme réussie si la cible est absente. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L95)
 
 ## Exemple
 
@@ -36,7 +36,7 @@ Les autres échecs de suppression restent des erreurs. Voir [RemoveTreeOptions](
 
 ## Code source
 
-- [Options.hpp : déclaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L92)
+- [Options.hpp : déclaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L92)
 
 ## Documentation associée
 

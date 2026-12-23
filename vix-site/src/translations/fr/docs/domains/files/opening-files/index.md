@@ -211,15 +211,15 @@ Une erreur ne signifie pas que le système de fichiers est resté inchangé. La 
 
 Lorsque l’ouverture réussit, le `File` renvoyé possède le descripteur natif. Prélevez la valeur du résultat avec `take()` pour transférer la propriété, ou utilisez `value()` pour y accéder à travers le résultat. La destruction du propriétaire libère le descripteur ; appelez explicitement `close()` lorsque son résultat importe.
 
-La matrice des dispositions suit les en-têtes audités et les branches des fournisseurs. Les programmes complets ont déjà été exécutés sous Linux x86-64 avec la version installée `vix 3.0.0-dev.127227c`. Ces exécutions sont des exemples historiques, pas des tests d’exécution de Vix 3.0.1. Le contrat actuel ci-dessus suit le code source de Vix 3.0.1 ; le comportement Windows décrit ici repose sur l’examen du code, pas sur une exécution native. Voir [Plateformes prises en charge](/docs/domains/files/platform-support/) pour les restrictions propres aux cibles.
+Les dispositions présentées ici s’appliquent à Vix 3.0.2. Leur effet dépend aussi du fournisseur natif et du système de fichiers. Voir [Plateformes prises en charge](/docs/domains/files/platform-support/) pour les restrictions propres aux cibles.
 
 Voir aussi [Lecture des fichiers](/docs/domains/files/reading-files/), [E/S en flux](/docs/domains/files/streaming-io/), [Positionnement dans un fichier](/docs/domains/files/file-positioning/) et [Gestion des erreurs](/docs/domains/files/error-handling/).
 
 ## Code source
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) déclare `open()`.
-- [Options.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp) définit les politiques d’accès et de disposition.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implémentent l’ouverture native.
+- [Files.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Files.hpp) déclare `open()`.
+- [Options.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp) définit les politiques d’accès et de disposition.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent l’ouverture native.
 
 ## Documentation associée
 

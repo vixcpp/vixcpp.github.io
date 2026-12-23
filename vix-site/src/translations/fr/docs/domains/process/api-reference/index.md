@@ -10,13 +10,13 @@ La [référence des symboles Process](/docs/reference/process/) décrit les type
 | Issues | [`WaitOptions`](/docs/reference/process/types/waitoptions/), [`ExitStatus`](/docs/reference/process/types/exitstatus/), [`ExitKind`](/docs/reference/process/enums/exitkind/), [`ProcessId`](/docs/reference/process/types/processid/) |
 | Échecs | [Identités d’erreur de Process](/docs/reference/process/errors/) |
 
-La référence est liée à la révision source `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. Les exemples complets ont été exécutés avec `vix 3.0.0-dev.127227c` installé ; un SDK installé peut exposer une autre révision.
+La référence décrit Vix 3.0.2, version publiée. Vérifiez la version du SDK installé avant d’utiliser ces déclarations. Les [guides conceptuels](/docs/domains/process/) expliquent comment composer les interfaces ; les pages suivantes donnent leurs signatures et contrats exacts.
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

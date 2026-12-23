@@ -36,9 +36,9 @@ These 29 identities are declared in `<vix/files/Errors.hpp>` in the `vix::files:
 
 ## Source code
 
-- [Errors.hpp: the 29 public Files error identities](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Errors.hpp)
-- [FilesPosix.cpp: POSIX native error translation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp)
-- [FilesWindows.cpp: Windows native error translation](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp)
+- [Errors.hpp: the 29 public Files error identities](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Errors.hpp)
+- [FilesPosix.cpp: POSIX native error translation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp)
+- [FilesWindows.cpp: Windows native error translation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp)
 
 ## Related documentation
 

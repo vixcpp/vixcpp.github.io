@@ -1,5 +1,5 @@
 {
-  "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
   "version": "3.0.2",
   "headerSha256": {
     "vix/Result.hpp": "ff7ba54bbd20b9a60d86fcc752e16080b643753b42b67b8002679e796937ccda",
@@ -41,7 +41,7 @@
       "route": "/docs/reference/standard/types/arguments/",
       "description": "A borrowed view of the user arguments in `main`.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Arguments::iterator",
@@ -51,7 +51,7 @@
       "route": "/docs/reference/standard/types/arguments-iterator/",
       "description": "Forward iterator over borrowed argument strings.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Result<T>",
@@ -61,7 +61,7 @@
       "route": "/docs/reference/standard/types/result/",
       "description": "A success value or an operational `Error`.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Result<void>",
@@ -71,7 +71,7 @@
       "route": "/docs/reference/standard/types/result-void/",
       "description": "Success without a payload, or an operational `Error`.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::ErrorIdentity",
@@ -81,7 +81,7 @@
       "route": "/docs/reference/standard/types/erroridentity/",
       "description": "Stable operational error identity: a domain and a code.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Error",
@@ -91,7 +91,7 @@
       "route": "/docs/reference/standard/types/error/",
       "description": "An owned diagnostic value for a recoverable operation failure.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Error::Context",
@@ -101,7 +101,7 @@
       "route": "/docs/reference/standard/types/error-context/",
       "description": "Owned key/value diagnostic context.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::CompletionStatus",
@@ -111,7 +111,7 @@
       "route": "/docs/reference/standard/enums/completionstatus/",
       "description": "Terminal state of a `Completion`.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Completion<T>",
@@ -121,7 +121,7 @@
       "route": "/docs/reference/standard/types/completion/",
       "description": "A terminal success, failure, or cancellation outcome.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Completion<void>",
@@ -131,7 +131,7 @@
       "route": "/docs/reference/standard/types/completion-void/",
       "description": "Terminal outcome without a success payload.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::CancellationSource",
@@ -141,7 +141,7 @@
       "route": "/docs/reference/standard/types/cancellationsource/",
       "description": "Authority to request cooperative cancellation.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::CancellationToken",
@@ -151,7 +151,7 @@
       "route": "/docs/reference/standard/types/cancellationtoken/",
       "description": "Read-only observation and callbacks for a cancellation request.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::CancellationRegistration",
@@ -161,7 +161,7 @@
       "route": "/docs/reference/standard/types/cancellationregistration/",
       "description": "Move-only lifetime handle for a cancellation callback.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Duration",
@@ -171,7 +171,7 @@
       "route": "/docs/reference/standard/types/duration/",
       "description": "Signed nanosecond interval.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::MonotonicInstant",
@@ -181,7 +181,7 @@
       "route": "/docs/reference/standard/types/monotonicinstant/",
       "description": "Instant in the process-local steady clock domain.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::MonotonicClock",
@@ -191,7 +191,7 @@
       "route": "/docs/reference/standard/types/monotonicclock/",
       "description": "Read the C++ steady clock for elapsed time and deadlines.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::WallInstant",
@@ -201,7 +201,7 @@
       "route": "/docs/reference/standard/types/wallinstant/",
       "description": "Signed nanoseconds since the Unix epoch.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::WallClock",
@@ -211,7 +211,7 @@
       "route": "/docs/reference/standard/types/wallclock/",
       "description": "Read the system clock for wall timestamps.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Deadline",
@@ -221,7 +221,7 @@
       "route": "/docs/reference/standard/types/deadline/",
       "description": "A monotonic time boundary, without an active timer.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::print",
@@ -231,7 +231,7 @@
       "route": "/docs/reference/standard/functions/print/",
       "description": "Writes supported values to stdout separated by spaces and followed by a newline. Returns false if this call detects a write failure. It serializes calls through its own mutex and stages output in bounded chunks. Unsupported types fail compilation; output is not automatically flushed at return. Android and WASI are not supported by this header.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::input",
@@ -241,7 +241,7 @@
       "route": "/docs/reference/standard/functions/input/",
       "description": "The non-template overload reads a line. The template overload reads one token as a supported string, integer, float, or double type. A prompt writes and flushes stdout first. Returns a result with a `vix.input` error identity on failure. Android and WASI are not supported by this header.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::args",
@@ -251,7 +251,7 @@
       "route": "/docs/reference/standard/functions/args/",
       "description": "Returns a borrowed argument view. It does not copy strings or parse options. Invalid metadata terminates.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::input_error::end_of_input",
@@ -262,7 +262,7 @@
       "route": "/docs/reference/standard/errors/#end-of-input",
       "description": "No byte was available before a line or token began.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::input_error::invalid_syntax",
@@ -273,7 +273,7 @@
       "route": "/docs/reference/standard/errors/#invalid-syntax",
       "description": "The entire token did not match the requested numeric type.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::input_error::numeric_range",
@@ -284,7 +284,7 @@
       "route": "/docs/reference/standard/errors/#numeric-range",
       "description": "A numeric token exceeded the representable range.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::input_error::read_failure",
@@ -295,7 +295,7 @@
       "route": "/docs/reference/standard/errors/#read-failure",
       "description": "The underlying input stream reported an error, including a failed pushback.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::input_error::prompt_failure",
@@ -306,7 +306,7 @@
       "route": "/docs/reference/standard/errors/#prompt-failure",
       "description": "Writing or flushing an explicit prompt failed.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::input_error::resource_limit",
@@ -317,7 +317,7 @@
       "route": "/docs/reference/standard/errors/#resource-limit",
       "description": "A line or string token exceeded 1 MiB, or a floating token exceeded 256 bytes.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Arguments::Arguments",
@@ -326,7 +326,7 @@
       "declaration": "Arguments(int argc, char** argv) noexcept",
       "parent": "vix::Arguments",
       "route": "/docs/reference/standard/types/arguments/#arguments",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Stores a borrowed view; rejects negative `argc` or null `argv` with positive `argc`.",
       "documentationStatus": "documented"
     },
@@ -337,7 +337,7 @@
       "declaration": "std::size_t size() const noexcept",
       "parent": "vix::Arguments",
       "route": "/docs/reference/standard/types/arguments/#size",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Number of user arguments, excluding the program name.",
       "documentationStatus": "documented"
     },
@@ -348,7 +348,7 @@
       "declaration": "bool empty() const noexcept",
       "parent": "vix::Arguments",
       "route": "/docs/reference/standard/types/arguments/#empty",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Whether there are no user arguments.",
       "documentationStatus": "documented"
     },
@@ -359,7 +359,7 @@
       "declaration": "std::string_view program() const noexcept",
       "parent": "vix::Arguments",
       "route": "/docs/reference/standard/types/arguments/#program",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "View of `argv[0]`, or empty when `argc == 0`.",
       "documentationStatus": "documented"
     },
@@ -370,7 +370,7 @@
       "declaration": "std::string_view operator[](std::size_t index) const noexcept",
       "parent": "vix::Arguments",
       "route": "/docs/reference/standard/types/arguments/#operator-index",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Zero-based user argument; out-of-range or null entry terminates.",
       "documentationStatus": "documented"
     },
@@ -381,7 +381,7 @@
       "declaration": "iterator begin() const noexcept",
       "parent": "vix::Arguments",
       "route": "/docs/reference/standard/types/arguments/#begin",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "First user argument; empty range when `argc == 0`.",
       "documentationStatus": "documented"
     },
@@ -392,7 +392,7 @@
       "declaration": "iterator end() const noexcept",
       "parent": "vix::Arguments",
       "route": "/docs/reference/standard/types/arguments/#end",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "One-past-last user argument.",
       "documentationStatus": "documented"
     },
@@ -403,7 +403,7 @@
       "declaration": "iterator() noexcept; iterator(char* const* position, char* const* end) noexcept",
       "parent": "vix::Arguments::iterator",
       "route": "/docs/reference/standard/types/arguments-iterator/#iterator",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct an empty iterator or an iterator over the underlying pointer range.",
       "documentationStatus": "documented"
     },
@@ -414,7 +414,7 @@
       "declaration": "std::string_view operator*() const noexcept",
       "parent": "vix::Arguments::iterator",
       "route": "/docs/reference/standard/types/arguments-iterator/#operator-star",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "View the current argument.",
       "documentationStatus": "documented"
     },
@@ -425,7 +425,7 @@
       "declaration": "iterator& operator++() noexcept; iterator operator++(int) noexcept",
       "parent": "vix::Arguments::iterator",
       "route": "/docs/reference/standard/types/arguments-iterator/#operator-increment",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Advance to the next argument; advancing past end terminates.",
       "documentationStatus": "documented"
     },
@@ -436,7 +436,7 @@
       "declaration": "bool operator==(const iterator&, const iterator&) noexcept",
       "parent": "vix::Arguments::iterator",
       "route": "/docs/reference/standard/types/arguments-iterator/#operator-equal",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Compare iterator positions.",
       "documentationStatus": "documented"
     },
@@ -447,7 +447,7 @@
       "declaration": "Result(const T&); Result(T&&); Result(const Error&); Result(Error&&)",
       "parent": "vix::Result<T>",
       "route": "/docs/reference/standard/types/result/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct exactly one success value or failure error.",
       "documentationStatus": "documented"
     },
@@ -458,7 +458,7 @@
       "declaration": "Result(const Result&); Result(Result&&)",
       "parent": "vix::Result<T>",
       "route": "/docs/reference/standard/types/result/#copy-move",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Copy when the payload permits; move transfers stored state. Assignment is deleted.",
       "documentationStatus": "documented"
     },
@@ -469,7 +469,7 @@
       "declaration": "explicit operator bool() const noexcept",
       "parent": "vix::Result<T>",
       "route": "/docs/reference/standard/types/result/#operator-bool",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "True for success, including after a value has been taken.",
       "documentationStatus": "documented"
     },
@@ -480,7 +480,7 @@
       "declaration": "T& value() &; const T& value() const&; T&& value() &&",
       "parent": "vix::Result<T>",
       "route": "/docs/reference/standard/types/result/#value",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Borrow or move the successful value; wrong-state or consumed access terminates.",
       "documentationStatus": "documented"
     },
@@ -491,7 +491,7 @@
       "declaration": "T take()",
       "parent": "vix::Result<T>",
       "route": "/docs/reference/standard/types/result/#take",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Move a successful value out once.",
       "documentationStatus": "documented"
     },
@@ -502,7 +502,7 @@
       "declaration": "Error& error() &; const Error& error() const&; Error&& error() &&",
       "parent": "vix::Result<T>",
       "route": "/docs/reference/standard/types/result/#error",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Access the failure error; success-state access terminates.",
       "documentationStatus": "documented"
     },
@@ -513,7 +513,7 @@
       "declaration": "static Result<void> success() noexcept",
       "parent": "vix::Result<void>",
       "route": "/docs/reference/standard/types/result-void/#success",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct successful completion without a value.",
       "documentationStatus": "documented"
     },
@@ -524,7 +524,7 @@
       "declaration": "Result(const Error&); Result(Error&&)",
       "parent": "vix::Result<void>",
       "route": "/docs/reference/standard/types/result-void/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct failure from an error; copy and move construction are supported.",
       "documentationStatus": "documented"
     },
@@ -535,7 +535,7 @@
       "declaration": "explicit operator bool() const noexcept",
       "parent": "vix::Result<void>",
       "route": "/docs/reference/standard/types/result-void/#operator-bool",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "True for success.",
       "documentationStatus": "documented"
     },
@@ -546,7 +546,7 @@
       "declaration": "Error& error() &; const Error& error() const&; Error&& error() &&",
       "parent": "vix::Result<void>",
       "route": "/docs/reference/standard/types/result-void/#error",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Access failure; access on success terminates.",
       "documentationStatus": "documented"
     },
@@ -557,7 +557,7 @@
       "declaration": "template <static_domain_literal Domain> static consteval ErrorIdentity define(std::uint32_t code)",
       "parent": "vix::ErrorIdentity",
       "route": "/docs/reference/standard/types/erroridentity/#define",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Create an identity at compile time.",
       "documentationStatus": "documented"
     },
@@ -568,7 +568,7 @@
       "declaration": "std::string_view domain() const noexcept",
       "parent": "vix::ErrorIdentity",
       "route": "/docs/reference/standard/types/erroridentity/#domain",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Static-lifetime domain string.",
       "documentationStatus": "documented"
     },
@@ -579,7 +579,7 @@
       "declaration": "std::uint32_t code() const noexcept",
       "parent": "vix::ErrorIdentity",
       "route": "/docs/reference/standard/types/erroridentity/#code",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Nonzero code, meaningful within its domain.",
       "documentationStatus": "documented"
     },
@@ -590,7 +590,7 @@
       "declaration": "bool operator==(ErrorIdentity, ErrorIdentity) noexcept",
       "parent": "vix::ErrorIdentity",
       "route": "/docs/reference/standard/types/erroridentity/#operator-equal",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Compare both domain and code.",
       "documentationStatus": "documented"
     },
@@ -601,7 +601,7 @@
       "declaration": "Error(ErrorIdentity); Error(ErrorIdentity, std::string); Error(ErrorIdentity, Error); Error(ErrorIdentity, std::string, Error)",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with identity, optional message, and optional nested cause.",
       "documentationStatus": "documented"
     },
@@ -612,7 +612,7 @@
       "declaration": "Error(const Error&); Error(Error&&); Error& operator=(const Error&); Error& operator=(Error&&)",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#copy-move",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Copy or move an error and its diagnostic data.",
       "documentationStatus": "documented"
     },
@@ -623,7 +623,7 @@
       "declaration": "const ErrorIdentity& identity() const noexcept",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#identity",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Stable domain and code.",
       "documentationStatus": "documented"
     },
@@ -634,7 +634,7 @@
       "declaration": "std::string_view message() const noexcept",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#message",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Borrow the diagnostic message; it may be empty.",
       "documentationStatus": "documented"
     },
@@ -645,7 +645,7 @@
       "declaration": "bool has_message() const noexcept",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#has-message",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Whether a nonempty message exists.",
       "documentationStatus": "documented"
     },
@@ -656,7 +656,7 @@
       "declaration": "const Error* cause() const noexcept",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#cause",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Pointer to immutable cause, or null.",
       "documentationStatus": "documented"
     },
@@ -667,7 +667,7 @@
       "declaration": "bool has_cause() const noexcept",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#has-cause",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Whether a nested cause exists.",
       "documentationStatus": "documented"
     },
@@ -678,7 +678,7 @@
       "declaration": "std::span<const Context> contexts() const noexcept",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#contexts",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Borrow the ordered context records.",
       "documentationStatus": "documented"
     },
@@ -689,7 +689,7 @@
       "declaration": "Error with_context(Context) const&; Error with_context(Context) &&",
       "parent": "vix::Error",
       "route": "/docs/reference/standard/types/error/#with-context",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return an enriched error without changing its identity.",
       "documentationStatus": "documented"
     },
@@ -700,7 +700,7 @@
       "declaration": "std::string key; std::string value;",
       "parent": "vix::Error::Context",
       "route": "/docs/reference/standard/types/error-context/#fields",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Descriptive key and value; Standard defines no universal key vocabulary.",
       "documentationStatus": "documented"
     },
@@ -711,7 +711,7 @@
       "declaration": "std::string key; std::string value;",
       "parent": "vix::Error::Context",
       "route": "/docs/reference/standard/types/error-context/#fields",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Descriptive key and value; Standard defines no universal key vocabulary.",
       "documentationStatus": "documented"
     },
@@ -722,7 +722,7 @@
       "declaration": "CompletionStatus::Success",
       "parent": "vix::CompletionStatus",
       "route": "/docs/reference/standard/enums/completionstatus/#success",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "A successful value or value-free success is present.",
       "documentationStatus": "documented"
     },
@@ -733,7 +733,7 @@
       "declaration": "CompletionStatus::Failure",
       "parent": "vix::CompletionStatus",
       "route": "/docs/reference/standard/enums/completionstatus/#failure",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "An `Error` is present.",
       "documentationStatus": "documented"
     },
@@ -744,7 +744,7 @@
       "declaration": "CompletionStatus::Cancelled",
       "parent": "vix::CompletionStatus",
       "route": "/docs/reference/standard/enums/completionstatus/#cancelled",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Neither a value nor an error is present.",
       "documentationStatus": "documented"
     },
@@ -755,7 +755,7 @@
       "declaration": "Completion(const T&); Completion(T&&); Completion(const Error&); Completion(Error&&); Completion(const Result<T>&); Completion(Result<T>&&)",
       "parent": "vix::Completion<T>",
       "route": "/docs/reference/standard/types/completion/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct success or failure; conversion from `Result<T>` cannot produce cancellation.",
       "documentationStatus": "documented"
     },
@@ -766,7 +766,7 @@
       "declaration": "static Completion<T> cancelled() noexcept",
       "parent": "vix::Completion<T>",
       "route": "/docs/reference/standard/types/completion/#cancelled",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct cancelled state without value or error.",
       "documentationStatus": "documented"
     },
@@ -777,7 +777,7 @@
       "declaration": "CompletionStatus status() const noexcept",
       "parent": "vix::Completion<T>",
       "route": "/docs/reference/standard/types/completion/#status",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Inspect terminal state.",
       "documentationStatus": "documented"
     },
@@ -788,7 +788,7 @@
       "declaration": "T& value() &; const T& value() const&; T&& value() &&",
       "parent": "vix::Completion<T>",
       "route": "/docs/reference/standard/types/completion/#value",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Access success payload only.",
       "documentationStatus": "documented"
     },
@@ -799,7 +799,7 @@
       "declaration": "T take()",
       "parent": "vix::Completion<T>",
       "route": "/docs/reference/standard/types/completion/#take",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Move success payload out once.",
       "documentationStatus": "documented"
     },
@@ -810,7 +810,7 @@
       "declaration": "Error& error() &; const Error& error() const&; Error&& error() &&",
       "parent": "vix::Completion<T>",
       "route": "/docs/reference/standard/types/completion/#error",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Access failure error only.",
       "documentationStatus": "documented"
     },
@@ -821,7 +821,7 @@
       "declaration": "static Completion<void> success() noexcept",
       "parent": "vix::Completion<void>",
       "route": "/docs/reference/standard/types/completion-void/#success",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct success.",
       "documentationStatus": "documented"
     },
@@ -832,7 +832,7 @@
       "declaration": "static Completion<void> cancelled() noexcept",
       "parent": "vix::Completion<void>",
       "route": "/docs/reference/standard/types/completion-void/#cancelled",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct cancellation.",
       "documentationStatus": "documented"
     },
@@ -843,7 +843,7 @@
       "declaration": "Completion(const Error&); Completion(Error&&); Completion(const Result<void>&); Completion(Result<void>&&)",
       "parent": "vix::Completion<void>",
       "route": "/docs/reference/standard/types/completion-void/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct failure or convert a result.",
       "documentationStatus": "documented"
     },
@@ -854,7 +854,7 @@
       "declaration": "CompletionStatus status() const noexcept",
       "parent": "vix::Completion<void>",
       "route": "/docs/reference/standard/types/completion-void/#status",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Inspect the terminal state.",
       "documentationStatus": "documented"
     },
@@ -865,7 +865,7 @@
       "declaration": "Error& error() &; const Error& error() const&; Error&& error() &&",
       "parent": "vix::Completion<void>",
       "route": "/docs/reference/standard/types/completion-void/#error",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Access only in failure state; otherwise terminates.",
       "documentationStatus": "documented"
     },
@@ -876,7 +876,7 @@
       "declaration": "CancellationSource(); copy/move constructors and assignments",
       "parent": "vix::CancellationSource",
       "route": "/docs/reference/standard/types/cancellationsource/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Create or share cancellation state.",
       "documentationStatus": "documented"
     },
@@ -887,7 +887,7 @@
       "declaration": "CancellationSource(); copy/move constructors and assignments",
       "parent": "vix::CancellationSource",
       "route": "/docs/reference/standard/types/cancellationsource/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Create or share cancellation state.",
       "documentationStatus": "documented"
     },
@@ -898,7 +898,7 @@
       "declaration": "CancellationToken token() const noexcept",
       "parent": "vix::CancellationSource",
       "route": "/docs/reference/standard/types/cancellationsource/#token",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Give an observer a token sharing the state.",
       "documentationStatus": "documented"
     },
@@ -909,7 +909,7 @@
       "declaration": "bool request_cancel() const noexcept",
       "parent": "vix::CancellationSource",
       "route": "/docs/reference/standard/types/cancellationsource/#request-cancel",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Record the first request and invoke callbacks. Returns true only for the first request.",
       "documentationStatus": "documented"
     },
@@ -920,7 +920,7 @@
       "declaration": "bool is_cancel_requested() const noexcept",
       "parent": "vix::CancellationSource",
       "route": "/docs/reference/standard/types/cancellationsource/#is-cancel-requested",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Observe whether a request was recorded.",
       "documentationStatus": "documented"
     },
@@ -931,7 +931,7 @@
       "declaration": "CancellationToken() noexcept; copy/move constructors and assignments",
       "parent": "vix::CancellationToken",
       "route": "/docs/reference/standard/types/cancellationtoken/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Empty or shared-state token.",
       "documentationStatus": "documented"
     },
@@ -942,7 +942,7 @@
       "declaration": "CancellationToken() noexcept; copy/move constructors and assignments",
       "parent": "vix::CancellationToken",
       "route": "/docs/reference/standard/types/cancellationtoken/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Empty or shared-state token.",
       "documentationStatus": "documented"
     },
@@ -953,7 +953,7 @@
       "declaration": "bool is_cancel_requested() const noexcept",
       "parent": "vix::CancellationToken",
       "route": "/docs/reference/standard/types/cancellationtoken/#is-cancel-requested",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Observe the shared request flag.",
       "documentationStatus": "documented"
     },
@@ -964,7 +964,7 @@
       "declaration": "CancellationRegistration on_cancel(std::function<void()> callback) const",
       "parent": "vix::CancellationToken",
       "route": "/docs/reference/standard/types/cancellationtoken/#on-cancel",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Register a nonempty callback; returned registration owns its lifetime.",
       "documentationStatus": "documented"
     },
@@ -975,7 +975,7 @@
       "declaration": "CancellationRegistration() noexcept; CancellationRegistration(CancellationRegistration&&) noexcept",
       "parent": "vix::CancellationRegistration",
       "route": "/docs/reference/standard/types/cancellationregistration/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Create an empty handle or take ownership.",
       "documentationStatus": "documented"
     },
@@ -986,7 +986,7 @@
       "declaration": "CancellationRegistration& operator=(CancellationRegistration&&) noexcept",
       "parent": "vix::CancellationRegistration",
       "route": "/docs/reference/standard/types/cancellationregistration/#operator-assign",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unregister the old callback and adopt the new one. Copying is deleted.",
       "documentationStatus": "documented"
     },
@@ -997,7 +997,7 @@
       "declaration": "~CancellationRegistration()",
       "parent": "vix::CancellationRegistration",
       "route": "/docs/reference/standard/types/cancellationregistration/#destruction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unregister on destruction.",
       "documentationStatus": "documented"
     },
@@ -1008,7 +1008,7 @@
       "declaration": "void reset() noexcept",
       "parent": "vix::CancellationRegistration",
       "route": "/docs/reference/standard/types/cancellationregistration/#reset",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Prevent new invocation; wait for a running invocation outside callback context.",
       "documentationStatus": "documented"
     },
@@ -1019,7 +1019,7 @@
       "declaration": "Duration() noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct zero duration.",
       "documentationStatus": "documented"
     },
@@ -1030,7 +1030,7 @@
       "declaration": "static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#units",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with named units; scaled overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1041,7 +1041,7 @@
       "declaration": "static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#units",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with named units; scaled overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1052,7 +1052,7 @@
       "declaration": "static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#units",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with named units; scaled overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1063,7 +1063,7 @@
       "declaration": "static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#units",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with named units; scaled overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1074,7 +1074,7 @@
       "declaration": "static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#units",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with named units; scaled overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1085,7 +1085,7 @@
       "declaration": "static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#units",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with named units; scaled overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1096,7 +1096,7 @@
       "declaration": "static Duration nanoseconds(std::int64_t); static Duration microseconds(std::int64_t); static Duration milliseconds(std::int64_t); static Duration seconds(std::int64_t); static Duration minutes(std::int64_t); static Duration hours(std::int64_t); static Duration days(std::int64_t)",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#units",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct with named units; scaled overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1107,7 +1107,7 @@
       "declaration": "static Duration zero() noexcept; static Duration min() noexcept; static Duration max() noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#bounds",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return representation boundaries or zero.",
       "documentationStatus": "documented"
     },
@@ -1118,7 +1118,7 @@
       "declaration": "static Duration zero() noexcept; static Duration min() noexcept; static Duration max() noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#bounds",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return representation boundaries or zero.",
       "documentationStatus": "documented"
     },
@@ -1129,7 +1129,7 @@
       "declaration": "static Duration zero() noexcept; static Duration min() noexcept; static Duration max() noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#bounds",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return representation boundaries or zero.",
       "documentationStatus": "documented"
     },
@@ -1140,7 +1140,7 @@
       "declaration": "static Duration from_chrono(std::chrono::nanoseconds) noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#from-chrono",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Convert from chrono nanoseconds.",
       "documentationStatus": "documented"
     },
@@ -1151,7 +1151,7 @@
       "declaration": "std::chrono::nanoseconds to_chrono() const noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#to-chrono",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Convert to chrono nanoseconds.",
       "documentationStatus": "documented"
     },
@@ -1162,7 +1162,7 @@
       "declaration": "std::int64_t nanosecond_count() const noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#nanosecond-count",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Read signed nanosecond count.",
       "documentationStatus": "documented"
     },
@@ -1173,7 +1173,7 @@
       "declaration": "std::optional<Duration> try_add(Duration) const noexcept; std::optional<Duration> try_subtract(Duration) const noexcept; std::optional<Duration> try_multiply(std::int64_t) const noexcept; std::optional<Duration> try_divide(std::int64_t) const noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt on overflow or invalid division.",
       "documentationStatus": "documented"
     },
@@ -1184,7 +1184,7 @@
       "declaration": "std::optional<Duration> try_add(Duration) const noexcept; std::optional<Duration> try_subtract(Duration) const noexcept; std::optional<Duration> try_multiply(std::int64_t) const noexcept; std::optional<Duration> try_divide(std::int64_t) const noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt on overflow or invalid division.",
       "documentationStatus": "documented"
     },
@@ -1195,7 +1195,7 @@
       "declaration": "std::optional<Duration> try_add(Duration) const noexcept; std::optional<Duration> try_subtract(Duration) const noexcept; std::optional<Duration> try_multiply(std::int64_t) const noexcept; std::optional<Duration> try_divide(std::int64_t) const noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt on overflow or invalid division.",
       "documentationStatus": "documented"
     },
@@ -1206,7 +1206,7 @@
       "declaration": "std::optional<Duration> try_add(Duration) const noexcept; std::optional<Duration> try_subtract(Duration) const noexcept; std::optional<Duration> try_multiply(std::int64_t) const noexcept; std::optional<Duration> try_divide(std::int64_t) const noexcept",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt on overflow or invalid division.",
       "documentationStatus": "documented"
     },
@@ -1217,7 +1217,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1228,7 +1228,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1239,7 +1239,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1250,7 +1250,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1261,7 +1261,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1272,7 +1272,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1283,7 +1283,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1294,7 +1294,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1305,7 +1305,7 @@
       "declaration": "operator+, operator-, unary operator-, operator*, operator/, operator+=, operator-=, operator*=, operator/=, operator<=>",
       "parent": "vix::Duration",
       "route": "/docs/reference/standard/types/duration/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Unchecked arithmetic terminates on invalid results; comparisons order signed counts.",
       "documentationStatus": "documented"
     },
@@ -1316,7 +1316,7 @@
       "declaration": "MonotonicInstant() noexcept",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Zero representation.",
       "documentationStatus": "documented"
     },
@@ -1327,7 +1327,7 @@
       "declaration": "static MonotonicInstant min() noexcept; static MonotonicInstant max() noexcept",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#bounds",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Representable extremes.",
       "documentationStatus": "documented"
     },
@@ -1338,7 +1338,7 @@
       "declaration": "static MonotonicInstant min() noexcept; static MonotonicInstant max() noexcept",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#bounds",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Representable extremes.",
       "documentationStatus": "documented"
     },
@@ -1349,7 +1349,7 @@
       "declaration": "std::optional<MonotonicInstant> try_add(Duration) const noexcept; std::optional<MonotonicInstant> try_subtract(Duration) const noexcept",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt when the result cannot be represented.",
       "documentationStatus": "documented"
     },
@@ -1360,7 +1360,7 @@
       "declaration": "std::optional<MonotonicInstant> try_add(Duration) const noexcept; std::optional<MonotonicInstant> try_subtract(Duration) const noexcept",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt when the result cannot be represented.",
       "documentationStatus": "documented"
     },
@@ -1371,7 +1371,7 @@
       "declaration": "operator+(MonotonicInstant, Duration), operator-(MonotonicInstant, Duration), operator-(MonotonicInstant, MonotonicInstant), operator<=>",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Shift an instant or calculate `Duration` between instants; overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1382,7 +1382,7 @@
       "declaration": "operator+(MonotonicInstant, Duration), operator-(MonotonicInstant, Duration), operator-(MonotonicInstant, MonotonicInstant), operator<=>",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Shift an instant or calculate `Duration` between instants; overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1393,7 +1393,7 @@
       "declaration": "operator+(MonotonicInstant, Duration), operator-(MonotonicInstant, Duration), operator-(MonotonicInstant, MonotonicInstant), operator<=>",
       "parent": "vix::MonotonicInstant",
       "route": "/docs/reference/standard/types/monotonicinstant/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Shift an instant or calculate `Duration` between instants; overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1404,7 +1404,7 @@
       "declaration": "static MonotonicInstant now() noexcept",
       "parent": "vix::MonotonicClock",
       "route": "/docs/reference/standard/types/monotonicclock/#now",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Read the steady clock and convert to a monotonic instant.",
       "documentationStatus": "documented"
     },
@@ -1415,7 +1415,7 @@
       "declaration": "WallInstant() noexcept",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#construction",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct epoch timestamp.",
       "documentationStatus": "documented"
     },
@@ -1426,7 +1426,7 @@
       "declaration": "static WallInstant from_unix_nanoseconds(std::int64_t) noexcept",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#from-unix-nanoseconds",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct from signed epoch nanoseconds.",
       "documentationStatus": "documented"
     },
@@ -1437,7 +1437,7 @@
       "declaration": "static WallInstant from_chrono(std::chrono::sys_time<std::chrono::nanoseconds>) noexcept",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#from-chrono",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Construct from a chrono system timestamp.",
       "documentationStatus": "documented"
     },
@@ -1448,7 +1448,7 @@
       "declaration": "std::int64_t unix_nanosecond_count() const noexcept",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#unix-nanosecond-count",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Read epoch nanoseconds.",
       "documentationStatus": "documented"
     },
@@ -1459,7 +1459,7 @@
       "declaration": "std::chrono::sys_time<std::chrono::nanoseconds> to_chrono() const noexcept",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#to-chrono",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Convert to chrono system timestamp.",
       "documentationStatus": "documented"
     },
@@ -1470,7 +1470,7 @@
       "declaration": "std::optional<WallInstant> try_add(Duration) const noexcept; std::optional<WallInstant> try_subtract(Duration) const noexcept",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt on overflow.",
       "documentationStatus": "documented"
     },
@@ -1481,7 +1481,7 @@
       "declaration": "std::optional<WallInstant> try_add(Duration) const noexcept; std::optional<WallInstant> try_subtract(Duration) const noexcept",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#checked-arithmetic",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return nullopt on overflow.",
       "documentationStatus": "documented"
     },
@@ -1492,7 +1492,7 @@
       "declaration": "operator+(WallInstant, Duration), operator-(WallInstant, Duration), operator-(WallInstant, WallInstant), operator<=>",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Shift or compare wall instants; difference is `Duration`; overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1503,7 +1503,7 @@
       "declaration": "operator+(WallInstant, Duration), operator-(WallInstant, Duration), operator-(WallInstant, WallInstant), operator<=>",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Shift or compare wall instants; difference is `Duration`; overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1514,7 +1514,7 @@
       "declaration": "operator+(WallInstant, Duration), operator-(WallInstant, Duration), operator-(WallInstant, WallInstant), operator<=>",
       "parent": "vix::WallInstant",
       "route": "/docs/reference/standard/types/wallinstant/#operators",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Shift or compare wall instants; difference is `Duration`; overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1525,7 +1525,7 @@
       "declaration": "static WallInstant now() noexcept",
       "parent": "vix::WallClock",
       "route": "/docs/reference/standard/types/wallclock/#now",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Read the system clock as a wall instant.",
       "documentationStatus": "documented"
     },
@@ -1536,7 +1536,7 @@
       "declaration": "static Deadline at(MonotonicInstant) noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#at",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Create an absolute boundary.",
       "documentationStatus": "documented"
     },
@@ -1547,7 +1547,7 @@
       "declaration": "static std::optional<Deadline> try_after(MonotonicInstant, Duration) noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#try-after",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Create a relative boundary, returning nullopt on overflow.",
       "documentationStatus": "documented"
     },
@@ -1558,7 +1558,7 @@
       "declaration": "static Deadline after(MonotonicInstant, Duration) noexcept; static Deadline after(Duration) noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#after",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Create relative boundary; second overload reads the clock. Overflow terminates.",
       "documentationStatus": "documented"
     },
@@ -1569,7 +1569,7 @@
       "declaration": "MonotonicInstant boundary() const noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#boundary",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return boundary without reading the clock.",
       "documentationStatus": "documented"
     },
@@ -1580,7 +1580,7 @@
       "declaration": "bool reached(MonotonicInstant) const noexcept; bool reached() const noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#reached",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Whether an explicit or current observation is at or beyond boundary.",
       "documentationStatus": "documented"
     },
@@ -1591,7 +1591,7 @@
       "declaration": "Duration remaining(MonotonicInstant) const noexcept; Duration remaining() const noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#remaining",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Nonnegative remaining interval, zero after boundary; unrepresentable difference terminates.",
       "documentationStatus": "documented"
     },
@@ -1602,7 +1602,7 @@
       "declaration": "static Deadline earlier(Deadline, Deadline) noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#earlier",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Return the earlier boundary.",
       "documentationStatus": "documented"
     },
@@ -1613,7 +1613,7 @@
       "declaration": "static std::optional<Deadline> earliest(std::optional<Deadline>, std::optional<Deadline>) noexcept",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#earliest",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Choose the earliest available constraint, or nullopt.",
       "documentationStatus": "documented"
     },
@@ -1624,7 +1624,7 @@
       "declaration": "operator<=>(Deadline, Deadline)",
       "parent": "vix::Deadline",
       "route": "/docs/reference/standard/types/deadline/#operator-compare",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "description": "Order boundaries.",
       "documentationStatus": "documented"
     },
@@ -1637,7 +1637,7 @@
       "route": "/docs/reference/standard/types/result/#destructor",
       "description": "Destroy the active value or error.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Result<void>::operator=",
@@ -1648,7 +1648,7 @@
       "route": "/docs/reference/standard/types/result-void/#assignment",
       "description": "Copy and move assignment are deleted.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Result<void>::~Result",
@@ -1659,7 +1659,7 @@
       "route": "/docs/reference/standard/types/result-void/#destructor",
       "description": "Destroy the active state.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Completion<T>::operator=",
@@ -1670,7 +1670,7 @@
       "route": "/docs/reference/standard/types/completion/#assignment",
       "description": "Copy and move assignment are deleted.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Completion<T>::~Completion",
@@ -1681,7 +1681,7 @@
       "route": "/docs/reference/standard/types/completion/#destructor",
       "description": "Destroy the active terminal state.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Completion<void>::operator=",
@@ -1692,7 +1692,7 @@
       "route": "/docs/reference/standard/types/completion-void/#assignment",
       "description": "Copy and move assignment are deleted.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Completion<void>::~Completion",
@@ -1703,7 +1703,7 @@
       "route": "/docs/reference/standard/types/completion-void/#destructor",
       "description": "Destroy the terminal state.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Error::~Error",
@@ -1714,7 +1714,7 @@
       "route": "/docs/reference/standard/types/error/#destructor",
       "description": "Destroy owned message and contexts and release shared cause ownership.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::ErrorIdentity::ErrorIdentity",
@@ -1725,7 +1725,7 @@
       "route": "/docs/reference/standard/types/erroridentity/#default-construction",
       "description": "Default construction is deleted; use define().",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::CancellationSource::~CancellationSource",
@@ -1736,7 +1736,7 @@
       "route": "/docs/reference/standard/types/cancellationsource/#destructor",
       "description": "Release one shared-state owner without requesting cancellation.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::CancellationToken::~CancellationToken",
@@ -1747,7 +1747,7 @@
       "route": "/docs/reference/standard/types/cancellationtoken/#destructor",
       "description": "Release one shared-state observer.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Arguments::iterator::value_type",
@@ -1758,7 +1758,7 @@
       "route": "/docs/reference/standard/types/arguments-iterator/#iterator-aliases",
       "description": "Public iterator alias for std::string_view.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Arguments::iterator::difference_type",
@@ -1769,7 +1769,7 @@
       "route": "/docs/reference/standard/types/arguments-iterator/#iterator-aliases",
       "description": "Public iterator alias for std::ptrdiff_t.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Arguments::iterator::iterator_concept",
@@ -1780,7 +1780,7 @@
       "route": "/docs/reference/standard/types/arguments-iterator/#iterator-aliases",
       "description": "Public iterator alias for std::forward_iterator_tag.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::Arguments::iterator::iterator_category",
@@ -1791,7 +1791,7 @@
       "route": "/docs/reference/standard/types/arguments-iterator/#iterator-aliases",
       "description": "Public iterator alias for std::forward_iterator_tag.",
       "documentationStatus": "documented",
-      "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     }
   ]
 }

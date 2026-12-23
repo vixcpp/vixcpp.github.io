@@ -14,8 +14,8 @@ Les valeurs de ces énumérations configurent les opérations ou classent l’é
 
 ## Code source
 
-- [Options.hpp : politiques d’accès, d’ouverture, de positionnement, de destination et de chemin absent](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp)
-- [FileInfo.hpp : énumérations du type d’objet et de l’indication de type d’une entrée de répertoire](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp)
+- [Options.hpp : politiques d’accès, d’ouverture, de positionnement, de destination et de chemin absent](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp)
+- [FileInfo.hpp : énumérations du type d’objet et de l’indication de type d’une entrée de répertoire](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp)
 
 ## Documentation associée
 

@@ -10,7 +10,7 @@
 
 À chaque itération, le fournisseur vérifie la terminaison observée avant l’annulation et l’expiration. Une course peut donc produire un achèvement réussi même si une demande a également été enregistrée. Répéter l’attente avec de nouvelles options est valide ; un état de réussite est mis en cache. Une échéance déjà expirée ne donne pas nécessairement un dépassement de délai si la sortie de l’enfant peut être observée en premier. Aucun instant précis de réveil n’est garanti.
 
-Le programme suivant garde un enfant bloqué sur son entrée standard reliée à un tube, laisse le parent attendre jusqu’à son échéance, puis termine explicitement l’enfant et attend sa sortie. L’enfant utilise l’entrée de Vix Standard ; le parent ne ferme pas son extrémité d’écriture avant l’échéance.
+Construisez ce projet natif avec [`vix build`](/docs/toolchain/commands/build/) et lancez-le avec [`vix run`](/docs/toolchain/commands/run/). Le programme suivant garde l’enfant bloqué sur stdin relié à un tube. Le parent demande soit l’annulation avant l’attente, soit une courte échéance. Après l’arrêt de l’attente, il demande explicitement la terminaison de l’enfant et observe son issue. L’enfant utilise l’entrée de Vix Standard ; le parent conserve son extrémité d’écriture jusqu’après l’attente contrainte.
 
 ```text
 process-wait/
@@ -40,7 +40,9 @@ private = ["Process"]
 
 ```cpp
 #include <filesystem>
+#include <optional>
 #include <vix/Args.hpp>
+#include <vix/Cancellation.hpp>
 #include <vix/Deadline.hpp>
 #include <vix/Duration.hpp>
 #include <vix/Input.hpp>
@@ -79,11 +81,21 @@ int main(int argc, char** argv)
         return 5;
     }
     auto child = started.take();
+    bool cancel_wait = !arguments.empty() && arguments[0] == "--cancel";
+    vix::CancellationSource cancellation;
+    if (cancel_wait)
+    {
+        (void)cancellation.request_cancel();
+    }
     auto observed = child.wait(vix::process::WaitOptions{
-        {}, vix::Deadline::after(vix::Duration::milliseconds(30))});
-    bool timed_out = observed.status() == vix::CompletionStatus::Failure &&
-        observed.error().identity() == vix::process::errors::wait_timed_out;
-    if (!timed_out)
+        cancellation.token(),
+        cancel_wait ? std::nullopt : std::optional<vix::Deadline>{
+            vix::Deadline::after(vix::Duration::milliseconds(30))}});
+    bool expected = cancel_wait
+        ? observed.status() == vix::CompletionStatus::Cancelled
+        : observed.status() == vix::CompletionStatus::Failure &&
+            observed.error().identity() == vix::process::errors::wait_timed_out;
+    if (!expected)
     {
         (void)child.terminate();
         (void)child.wait();
@@ -95,25 +107,28 @@ int main(int argc, char** argv)
     {
         return 7;
     }
-    return vix::print("wait timed out; termination observed") ? 0 : 8;
+    return vix::print(cancel_wait ? "wait cancelled; termination observed"
+                                  : "wait timed out; termination observed") ? 0 : 8;
 }
 ```
 
 ```console
 $ vix build --quiet
-$ vix run process-wait --quiet --diagnostics=off
+$ vix run process-wait --quiet
 wait timed out; termination observed
+$ vix run process-wait --quiet -- --cancel
+wait cancelled; termination observed
 ```
 
-Sur l’hôte testé, les deux commandes ont retourné le code zéro. Le transcript indique les conditions vérifiées par le parent, sans identifiant numérique de processus ni mesure de durée. L’enfant attendait encore lorsque l’échéance a été atteinte. `terminate()` a demandé une terminaison forcée, et le dernier `wait()` sans limite a confirmé la sortie. Si l’enfant pouvait se terminer indépendamment, l’attente initiale pourrait légitimement observer une réussite ; un délai supposé ne constitue pas une preuve de synchronisation.
+Sur l’hôte Linux testé, la construction et les deux exécutions se sont terminées avec le code zéro. La transcription présente les conditions vérifiées par le parent plutôt qu’un identifiant de processus ou une durée. Dans la seconde exécution, [`CancellationSource::request_cancel()`](/docs/reference/standard/types/cancellationsource/#request-cancel) est appelé avant l’attente ; un autre thread pourrait également effectuer cette demande pendant l’attente. `terminate()` demande ensuite la terminaison forcée, puis un `wait()` sans limite confirme la fin. Si l’enfant pouvait terminer de lui-même, l’attente contrainte pourrait légitimement observer sa réussite ; une durée supposée ne constitue pas une preuve de synchronisation.
 
 Une `CancellationSource` peut demander l’annulation d’une attente depuis un autre thread. La demande n’a aucune autorité sur l’enfant lui-même. L’appelant doit conserver le `Process`, décider d’attendre à nouveau ou de le terminer et gérer séparément la durée de vie des extrémités des tubes. Annuler une attente n’efface pas les effets déjà produits par l’enfant.
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

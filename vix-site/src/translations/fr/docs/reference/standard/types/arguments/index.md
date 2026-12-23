@@ -126,7 +126,7 @@ Utilisez `arguments.program()` pour `argv[0]` ; voir [arguments de la ligne de c
 
 ## Code source
 
-- [Args.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Args.hpp#L48)
+- [Args.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Args.hpp#L48)
 
 ## Documentation associée
 

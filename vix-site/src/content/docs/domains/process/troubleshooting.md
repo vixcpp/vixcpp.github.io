@@ -14,7 +14,26 @@ A Process failure is generally a failed [`Result`](/docs/reference/standard/type
 | Large output consumes memory | `read_some()` has no collection cap; the application's accumulation grows. | Stream or impose a byte limit. |
 | A descendant remains after termination | `terminate()` targets one managed child. | Use an application-specific hierarchy policy; no Vix process-tree API is exposed. |
 
-The following complete example reproduces input validation, missing executable, a non-piped stream and a termination request after observed exit. It checks identities rather than matching error messages. The relative missing name is a deliberately absent local example path.
+## Check a Process error
+
+Match an [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) before deciding how to recover. The same native condition need not map to the same Process identity on every provider; consult the linked identity and inspect the error context where available.
+
+| Identity or symptom | What to verify | Practical response |
+| --- | --- | --- |
+| [`executable_not_found`](/docs/reference/process/errors/executable_not_found/) or [`not_executable`](/docs/reference/process/errors/not_executable/) | Selected path, effective child `PATH`, file format and execute permission. | Select an installed executable with a trusted path; do not retry the same invalid selection indefinitely. |
+| [`access_denied`](/docs/reference/process/errors/access_denied/) | Native permissions on executable, working directory and configured files. | Correct the permission or choose a resource the child may access. |
+| [`invalid_argument`](/docs/reference/process/errors/invalid_argument/) or [`invalid_environment`](/docs/reference/process/errors/invalid_environment/) | UTF-8, embedded NUL, variable name and per-platform conversion. | Correct the configuration before another launch. |
+| [`invalid_working_directory`](/docs/reference/process/errors/invalid_working_directory/) | Existence and accessibility of the selected child directory. | Pass an accessible directory; a successful setter did not validate it. |
+| [`invalid_stdio`](/docs/reference/process/errors/invalid_stdio/) | Open state and access mode of a borrowed Files handle. | Keep a compatible `files::File` open through `spawn()`. |
+| [`stdio_not_piped`](/docs/reference/process/errors/stdio_not_piped/) or [`pipe_already_transferred`](/docs/reference/process/errors/pipe_already_transferred/) | Stream policy and previous `take_*()` calls. | Request a pipe in the spec and transfer each endpoint once. |
+| [`broken_pipe`](/docs/reference/process/errors/broken_pipe/) or [`pipe_read_failed`](/docs/reference/process/errors/pipe_read_failed/) | Whether the peer closed its endpoint and whether the child exited. | Treat partial data according to the application protocol; close owned endpoints and observe the child. |
+| [`wait_timed_out`](/docs/reference/process/errors/wait_timed_out/) | Whether the deadline applied to the wait rather than the child. | Wait again, or request termination and then observe exit. |
+| [`wait_failed`](/docs/reference/process/errors/wait_failed/) or [`observation_lost`](/docs/reference/process/errors/observation_lost/) | Whether the parent can still observe the managed child. | Preserve diagnostic context; do not infer the child’s exit code. |
+| [`termination_failed`](/docs/reference/process/errors/termination_failed/) or [`already_exited`](/docs/reference/process/errors/already_exited/) | Whether the child was already observed as exited, or native termination failed. | Reconcile with `wait()` when possible; a termination request is not an observed exit. |
+| [`resource_exhausted`](/docs/reference/process/errors/resource_exhausted/) | Open handles, pipes, number of children and host limits. | Release owned resources and reduce concurrent launches. |
+| A missing `Process` SDK component or unresolved Vix symbol | The target’s `vix.toml` SDK selection and [`L1001`](/docs/diagnostics/L1001/) details. | Add the required component to the target, then rebuild; this is a Toolchain failure, not a Process error identity. |
+
+Run the following complete example with [direct source execution](/docs/toolchain/commands/run/). It reproduces input validation, missing executable, a non-piped stream and a termination request after observed exit. It checks identities rather than matching error messages. The relative missing name is a deliberately absent local example path.
 
 **main.cpp**
 
@@ -95,9 +114,9 @@ An OS can fail process creation because of permissions or resource limits even w
 
 ## Source code
 
-- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

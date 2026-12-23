@@ -11,14 +11,14 @@ const reference = join(site, 'src/content/docs/reference/process');
 const chapters = join(site, 'src/content/docs/domains/process');
 const errors = [];
 const sha = (value) => createHash('sha256').update(value).digest('hex');
-const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8' }).trim();
-if (revision !== inventory.sourceRevision) errors.push('audited Process source revision moved');
+const revision = execFileSync('git', ['rev-parse', 'v3.0.2^{commit}'], { cwd: source, encoding: 'utf8' }).trim();
+if (revision !== inventory.sourceRevision || inventory.version !== '3.0.2') errors.push('Process reference differs from published Vix 3.0.2');
 if (evidence.sourceRevision !== inventory.sourceRevision) errors.push('example evidence has a different source revision');
 for (const [header, digest] of Object.entries(inventory.headerSha256)) {
-  const bytes = await readFile(join(source, 'domains/process/include', header));
+  const bytes = execFileSync('git', ['show', `${revision}:domains/process/include/${header}`], { cwd: source });
   if (sha(bytes) !== digest) errors.push(`public header changed: ${header}`);
 }
-const errorHeader = await readFile(join(source, 'domains/process/include/vix/process/Errors.hpp'), 'utf8');
+const errorHeader = execFileSync('git', ['show', `${revision}:domains/process/include/vix/process/Errors.hpp`], { cwd: source, encoding: 'utf8' });
 const declared = [...errorHeader.matchAll(/inline constexpr auto (\w+) = ErrorIdentity::define<"vix.process">\((\d+)\);/g)]
   .map((m) => `${m[1]}:${m[2]}`).sort();
 const indexed = inventory.symbols.filter((item) => item.kind === 'error')
@@ -61,8 +61,10 @@ const found = [];
 for (const file of await walk(chapters)) {
   const markdown = await readFile(file, 'utf8');
   if (/\/home\/|\/tmp\/|localhost|std::cout|std::cin|<iostream>|TODO|FIXME/.test(markdown)) errors.push(`nonportable public content: ${file}`);
-  const match = markdown.match(/\*\*(?:src\/)?main\.cpp\*\*\n\n```cpp\n([\s\S]*?)\n```\n\n```console\n([\s\S]*?)\n```/);
-  if (match) found.push({ page: file.slice(chapters.length + 1), sha256: sha(match[1]), transcriptSha256: sha(match[2]) });
+  const programs = [...markdown.matchAll(/\*\*(?:src\/)?main\.cpp\*\*\n\n```cpp\n([\s\S]*?)\n```\n\n```console\n([\s\S]*?)\n```/g)];
+  for (const [index, match] of programs.entries())
+    found.push({ page: file.slice(chapters.length + 1), ...(index ? { part: `program-${index + 1}` } : {}),
+      sha256: sha(match[1]), transcriptSha256: sha(match[2]) });
 }
 const started = await readFile(join(chapters, 'getting-started.md'), 'utf8');
 const twoTarget = started.split('## Two executable targets')[1]?.split('## Source code')[0] ?? '';

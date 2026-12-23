@@ -121,7 +121,7 @@ The conversion preserves the represented nanosecond count. The underlying system
 
 ## Source code
 
-- [WallInstant.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/WallInstant.hpp#L93)
+- [WallInstant.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/WallInstant.hpp#L93)
 
 ## Related documentation
 

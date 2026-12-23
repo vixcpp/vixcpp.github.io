@@ -19,9 +19,9 @@ Utilisé par FileInfo pour identifier le type général d’un objet du système
 
 ## Valeurs
 
-- <a id="regular"></a>`FileType::regular`: Un fichier ordinaire. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L38)
-- <a id="directory"></a>`FileType::directory`: Un répertoire. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L39)
-- <a id="other"></a>`FileType::other`: Un autre type d’objet du système de fichiers. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L40)
+- <a id="regular"></a>`FileType::regular`: Un fichier ordinaire. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L38)
+- <a id="directory"></a>`FileType::directory`: Un répertoire. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L39)
+- <a id="other"></a>`FileType::other`: Un autre type d’objet du système de fichiers. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L40)
 
 ## Exemple
 
@@ -39,7 +39,7 @@ if (metadata.type() == vix::files::FileType::regular && metadata.size())
 
 ## Code source
 
-- [FileInfo.hpp : déclaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp#L36)
+- [FileInfo.hpp : déclaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp#L36)
 
 ## Documentation associée
 

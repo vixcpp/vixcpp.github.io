@@ -35,7 +35,7 @@ This fragment writes to the current process's standard output. `true` does not p
 
 ## Source code
 
-- [Print.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Print.hpp#L267)
+- [Print.hpp: public declaration and implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Print.hpp#L267)
 
 ## Related documentation
 

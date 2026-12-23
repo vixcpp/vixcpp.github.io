@@ -256,13 +256,13 @@ L’API publique Files n’expose pas le descripteur natif possédé pour une ma
 
 La propriété des ressources est également distincte de l’héritage des descripteurs. Vix 3.0.1 demande `O_CLOEXEC` lors de l’ouverture des fichiers sous POSIX lorsque l’hôte le prend en charge, ce qui empêche la transmission de ces descripteurs à un processus enfant exécuté. Les applications doivent néanmoins examiner les autres ressources héritées et le comportement de lancement propre à la plateforme. Le fournisseur Windows utilise `_O_NOINHERIT` lors de la construction de son descripteur CRT. Voir [Considérations de sécurité](/docs/domains/files/security/) et [Concurrence et cohérence](/docs/domains/files/concurrency-and-consistency/) pour ces frontières.
 
-Les programmes complets ont déjà été exécutés sous Linux x86-64 avec la version installée `vix 3.0.0-dev.127227c`. Ces exécutions sont des exemples historiques, pas des tests d’exécution de Vix 3.0.1. Le contrat actuel ci-dessus suit le code source de Vix 3.0.1 ; le comportement propre à Windows repose sur l’examen du code source, pas sur un test natif sous Windows.
+Les règles de propriété présentées ici s’appliquent à Vix 3.0.2. Les diagnostics natifs de fermeture diffèrent selon le fournisseur ; voir [Plateformes prises en charge](/docs/domains/files/platform-support/).
 
 ## Code source
 
-- [File.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/File.hpp) déclare la propriété du descripteur, les déplacements et la fermeture.
-- [DirectoryIterator.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/DirectoryIterator.hpp) déclare la propriété et la fermeture du parcours.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implémentent le nettoyage natif.
+- [File.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/File.hpp) déclare la propriété du descripteur, les déplacements et la fermeture.
+- [DirectoryIterator.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/DirectoryIterator.hpp) déclare la propriété et la fermeture du parcours.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent le nettoyage natif.
 
 ## Documentation associée
 

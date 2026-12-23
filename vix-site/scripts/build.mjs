@@ -4,6 +4,7 @@ import { Marked } from "marked";
 import highlight from "highlight.js/lib/core";
 import { renderHomepage } from "./homepage.mjs";
 import { consoleMarkup, isTerminalFence } from "./terminal-markup.mjs";
+import { formatSymbolReference, formatProcessReference } from "./reference-model.mjs";
 import c from "highlight.js/lib/languages/c";
 import cpp from "highlight.js/lib/languages/cpp";
 import bash from "highlight.js/lib/languages/bash";
@@ -288,6 +289,7 @@ const processNavigation = [
   ["Termination and cleanup", `${processRoute}termination-and-cleanup/`],
   ["Ownership and thread safety", `${processRoute}ownership-and-thread-safety/`],
   ["Platform and security", `${processRoute}platform-security/`],
+  ["Guarantees and limitations", `${processRoute}guarantees-and-limitations/`],
   ["Troubleshooting", `${processRoute}troubleshooting/`],
   ["API reference", `${processRoute}api-reference/`],
 ];
@@ -918,6 +920,10 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
   let headingIndex = 0;
   const reference = references.find((entry) => route.startsWith(entry.routePrefix));
   const referenceDeclaration = reference?.inventory.symbols.find((item) => item.route === route)?.declaration;
+  if (reference?.routePrefix === filesReferenceRoute && referenceDeclaration)
+    source = formatSymbolReference(source, localeData[locale].ui);
+  if (reference?.routePrefix === "/docs/reference/process/" && referenceDeclaration)
+    source = formatProcessReference(source, localeData[locale].ui);
   let insideLink = false;
   const markdown = new Marked({
     gfm: true,

@@ -99,7 +99,7 @@ Use the domain and numeric code for program decisions. [Results and errors](/doc
 
 ## Source code
 
-- [ErrorIdentity.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/ErrorIdentity.hpp#L80)
+- [ErrorIdentity.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/ErrorIdentity.hpp#L80)
 
 ## Related documentation
 

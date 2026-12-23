@@ -28,7 +28,10 @@
       "nativeFilesAfterRun": [
         "current.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Current path: new\nPreviously opened file: old\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "concurrency-and-consistency",
@@ -55,7 +58,10 @@
       "nativeFilesAfterRun": [
         "claim.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "One creation succeeded; the other was rejected.\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "copying-and-renaming",
@@ -91,7 +97,10 @@
         "backup.bin",
         "main.cpp",
         "source.bin"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Copied 4 bytes\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "copying-and-renaming",
@@ -118,7 +127,10 @@
       "nativeFilesAfterRun": [
         "main.cpp",
         "result.txt"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Ready\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "directories",
@@ -150,7 +162,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 2.56s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "example/child/grandchild\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "directories",
@@ -188,7 +203,10 @@
       "nativeFilesAfterRun": [
         "entries/notes.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "file entries/notes.txt\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "directories",
@@ -216,7 +234,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 1.88s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Not found\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "error-handling",
@@ -238,7 +259,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 2.30s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "default\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "error-handling",
@@ -287,7 +311,10 @@
       "nativeFilesAfterRun": [
         "input.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Position: 3\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "file-positioning",
@@ -314,12 +341,15 @@
       "nativeFilesAfterRun": [
         "main.cpp",
         "position-example.bin"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "AxCDE\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "getting-started",
       "block": 1,
-      "sha256": "ad5e6d8263313d1dd77c758c8403fa36b3b4ce6a89b08eb6065881459248eee8",
+      "sha256": "eac98a0c5ff754c82b1809bd676e5a423875095fd8f5afc9855f43798a635203",
       "kind": "standalone-program",
       "directCompileExit": 0,
       "compilerDiagnostic": "",
@@ -337,11 +367,17 @@
       "setupCommands": [],
       "nativeRunExit": 0,
       "nativeStdout": "Hello from Vix!\n",
-      "nativeStderr": "Compiling main...\nCompiling main 2.08s\n",
+      "nativeStderr": "",
       "nativeFilesAfterRun": [
         "hello.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Hello from Vix!\n",
+      "stableCompiledViaCli": true,
+      "repeatRunExit": 2,
+      "repeatRunStderr": "program exited with status 2\n",
+      "nativeCliVersion": "vix 3.0.2"
     },
     {
       "page": "metadata",
@@ -388,7 +424,10 @@
       "nativeFilesAfterRun": [
         "main.cpp",
         "probe.txt"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Type: regular file\nSize: 3 bytes\nModified: available\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "metadata",
@@ -421,7 +460,10 @@
         "main.cpp",
         "other.txt",
         "probe.txt"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "First file is later: false\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "metadata",
@@ -472,7 +514,10 @@
       "nativeFilesAfterRun": [
         "main.cpp",
         "notes.txt"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "",
+      "stableCompiledViaCli": true
     },
     {
       "page": "opening-files",
@@ -499,7 +544,10 @@
       "nativeFilesAfterRun": [
         "events.log",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "",
+      "stableCompiledViaCli": true
     },
     {
       "page": "paths",
@@ -527,7 +575,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 1.55s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Path: reports/annual.tar.gz\nParent: reports\nFilename: annual.tar.gz\nExtension: .gz\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "paths",
@@ -549,7 +600,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 2.05s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "data/./cache/../config.json\ndata/config.json\nfalse\ntrue\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "paths",
@@ -581,7 +635,10 @@
       "nativeFilesAfterRun": [
         "entries/name.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "entries/name.txt\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "reading-files",
@@ -622,7 +679,10 @@
       "nativeFilesAfterRun": [
         "input.bin",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "4 bytes\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "reading-files",
@@ -651,7 +711,10 @@
       "nativeFilesAfterRun": [
         "input.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "ABC\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "reading-files",
@@ -691,7 +754,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 2.02s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "File and directory removed\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "removing",
@@ -713,7 +779,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 2.05s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "No removal required\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "resource-ownership",
@@ -750,7 +819,10 @@
       "nativeFilesAfterRun": [
         "input.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Original owner open: false\nNew owner open: true\nBytes read: 3\nOpen after close: false\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "resource-ownership",
@@ -776,7 +848,10 @@
       "nativeStderr": "Compiling main...\nCompiling main 2.27s\n",
       "nativeFilesAfterRun": [
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Entries: 0\nOriginal owner open: false\nOpen at end: true\nOpen after close: false\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "security",
@@ -805,7 +880,10 @@
       "nativeFilesAfterRun": [
         "main.cpp",
         "overview.txt"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Overview\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "streaming-io",
@@ -846,7 +924,10 @@
       "nativeFilesAfterRun": [
         "input.txt",
         "main.cpp"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Bytes: 8\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "streaming-io",
@@ -886,7 +967,10 @@
         "input.bin",
         "main.cpp",
         "output.bin"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Transfer complete\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "writing-files",
@@ -925,7 +1009,10 @@
       "nativeFilesAfterRun": [
         "main.cpp",
         "sample.bin"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Wrote 4 bytes\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "writing-files",
@@ -954,7 +1041,10 @@
       "nativeFilesAfterRun": [
         "main.cpp",
         "sample.txt"
-      ]
+      ],
+      "stableRunExit": 0,
+      "stableStdout": "Replaced sample.txt\n",
+      "stableCompiledViaCli": true
     },
     {
       "page": "writing-files",
@@ -968,5 +1058,7 @@
       "sha256": "607eac137d165d2756112cf06af38c43753f6bba6c8a09118b1e0e9a677b5c72",
       "kind": "declaration-only"
     }
-  ]
+  ],
+  "stableCliVersion": "vix 3.0.2",
+  "stableSourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
 }

@@ -1,6 +1,6 @@
 # Plateformes prises en charge
 
-Files expose la même interface C++ publique sur ses cibles configurées, mais les opérations de système de fichiers sont effectuées par le fournisseur natif choisi à la compilation. Celui-ci détermine l'interprétation des chemins, l'ouverture des fichiers, l'obtention des entrées de répertoire et la traduction des erreurs natives en erreurs Vix. Un programme qui compile sur deux cibles peut néanmoins rencontrer des comportements différents de leurs systèmes de fichiers. Les descriptions des fournisseurs ci-dessous correspondent au code source de Vix 3.0.1 ; les exécutions locales d'exemples mentionnées plus loin ont utilisé une version de développement antérieure.
+Files expose la même interface C++ publique sur ses cibles configurées, mais les opérations de système de fichiers sont effectuées par le fournisseur natif choisi à la compilation. Celui-ci détermine l'interprétation des chemins, l'ouverture des fichiers, l'obtention des entrées de répertoire et la traduction des erreurs natives en erreurs Vix. Un programme qui compile sur deux cibles peut néanmoins rencontrer des comportements différents de leurs systèmes de fichiers. Cette page décrit Vix 3.0.2.
 
 Files nécessite C++20 et se lie à Vix Standard. Il ne dépend pas des domaines Network, Process, Concurrency, HTTP ou TLS.
 
@@ -30,7 +30,7 @@ add_executable(app main.cpp)
 target_link_libraries(app PRIVATE vix::vix_files)
 ```
 
-Configurez ce projet externe en indiquant le préfixe du SDK voulu dans `CMAKE_PREFIX_PATH`. Cette cible et la recherche du paquet ont été vérifiées avec le SDK de développement Linux installé. Les applications Vix natives utilisent `vix.toml` et `vix build` ou `vix run`, comme indiqué dans [Premiers pas](/docs/domains/files/getting-started/).
+Configurez ce projet externe en indiquant le préfixe du SDK voulu dans `CMAKE_PREFIX_PATH`. Les applications Vix natives utilisent [`vix.toml`](/docs/toolchain/manifests/vix-toml/) et [`vix build`](/docs/toolchain/commands/build/) ou [`vix run`](/docs/toolchain/commands/run/), comme indiqué dans [Premiers pas](/docs/domains/files/getting-started/).
 
 ## Fournisseurs natifs
 
@@ -94,7 +94,7 @@ Le domaine agit sur les chemins de système de fichiers accessibles au processus
 
 Choisissez un emplacement de stockage avec les fonctions de l'environnement applicatif Android. Un chemin accessible à un exécutable natif lancé pendant le développement peut être inaccessible à une application installée avec d'autres permissions. Une compilation réussie pour une ABI Android ne prouve pas que l'application possède l'accès nécessaire au stockage.
 
-La qualification de la version Vix 3.0.1 n'a pas établi l'exécution d'applications Android sur des appareils physiques. En particulier, la compilation pour la cible ne prouve pas l'accès aux emplacements de stockage d'une application déployée.
+La compilation pour la cible ne prouve pas l’accès aux emplacements de stockage d’une application déployée. Testez ces emplacements avec les permissions et l’environnement d’exécution réels de l’application Android.
 
 ## WASI Preview 2
 
@@ -104,7 +104,7 @@ La compilation de Files exige la cible de compilateur `wasm32-wasip2`. L'hôte d
 
 Un chemin construit avec succès dans un programme invité peut tout de même échouer à l'ouverture si l'hôte n'a pas accordé la capacité nécessaire. Lorsque la constante d'erreur native `ENOTCAPABLE` est disponible, la traduction des erreurs POSIX l'associe à `errors::permission_denied` ; `EACCES` et `EPERM` sont associés à la même identité.
 
-Les exemples locaux consignés pour cette page n'ont pas exécuté le fournisseur WASI. La version Vix 3.0.1 a fait l'objet de vérifications plus limitées pour cette cible ; elles n'établissent pas que toutes les opérations Files réussissent avec toutes les configurations d'hôte.
+La disponibilité d’un SDK WASI n’établit pas que toutes les opérations Files réussissent avec toutes les configurations d’hôte. Testez les chemins autorisés et les opérations de système de fichiers dans l’hôte prévu.
 
 Les autorisations accordées par l'hôte et son comportement à l'exécution déterminent quelles opérations de système de fichiers peuvent réussir. Files ne crée pas ces autorisations et ne fournit pas de second mécanisme d'isolation.
 
@@ -136,27 +136,16 @@ Ne déduisez pas de la seule plateforme la prise en charge des liens symboliques
 
 Files est synchrone sur tous les fournisseurs configurés. Aucune de ces cibles n'ajoute d'interface Files d'annulation, d'échéance, de verrouillage portable des fichiers ou de garantie de latence en temps réel strict.
 
-## Portée de la validation
+## Choisir une cible de déploiement
 
-Ce tableau présente l'exercice local antérieur de documentation avec `vix 3.0.0-dev.127227c`. Il s'agit d'éléments historiques relatifs aux exemples, et non de la matrice de qualification de la version Vix 3.0.1.
+La [fiche de version Vix 3.0.2](/releases/v3.0.2/) indique les distributions hôtes et cibles publiées. Une compilation croisée réussie établit que le programme se compile pour sa cible ; l’accès au stockage et le comportement des opérations dépendent aussi de l’environnement d’exécution déployé, des permissions et du système de fichiers. Les exemples Files de ces guides ont été exécutés sous Linux x86-64 avec Vix 3.0.2. Ils n’établissent pas un comportement équivalent à l’exécution sur macOS, Windows, Android ou WASI.
 
-| Cible | État de la validation |
-| --- | --- |
-| Linux x86-64 | Le fournisseur a été compilé et des exemples Files ordinaires ont été exécutés avec la CLI de développement avant les corrections de Vix 3.0.1. |
-| Autres architectures Linux, macOS et Windows | Le code source du fournisseur a été examiné ; ces exemples locaux n'ont pas été exécutés sur ces hôtes. |
-| Android | Le code source de la cible a été examiné ; ces exemples locaux n'ont pas été exécutés sur un appareil physique. |
-| WASI Preview 2 | Le code source de la cible a été examiné ; ces exemples locaux n'ont pas été exécutés sur un hôte WASI. |
-
-La CLI native installée utilisée par ces exemples porte une révision de développement différente de celle du code source de Vix 3.0.1 décrit plus haut. Son exécution sur Linux ne valide pas le comportement sur Android, WASI, macOS ou Windows. Séparément, la [qualification de la version Vix 3.0.1](/releases/v3.0.1/) a testé chaque archive hôte complète sur son exécuteur CI désigné, exercé la compilation des cibles à partir de l'archive Linux x86-64 et consigné ses limites d'exécution.
-
-Vix 3.0.1 a corrigé les défauts de Vix 3.0.0 documentés concernant les copies de la source sur elle-même, la préservation de la destination et la suppression récursive POSIX. Files présente encore des limites propres aux fournisseurs concernant la gestion des ressources, les modifications concurrentes des chemins, les suppressions partielles et la durabilité. Consultez [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) et les [historiques des versions](/docs/reference/files/) avant de déployer des opérations destructives.
-
-Pour qualifier une nouvelle cible, exécutez les tests fonctionnels avec le compilateur et l'environnement d'exécution voulus, puis exercez les emplacements de stockage, les permissions, les conventions de noms de fichiers, les tailles maximales et les conditions d'échec réels de l'application. La compilation croisée vérifie la construction du programme ; les tests d'exécution établissent le comportement dans l'environnement de déploiement.
+Vix 3.0.1 a corrigé les défauts de Vix 3.0.0 concernant les copies de la source sur elle-même, la préservation de la destination et la suppression récursive POSIX ; ces corrections subsistent dans 3.0.2. Files présente encore des limites propres aux fournisseurs concernant la gestion des ressources, les modifications concurrentes des chemins, les suppressions partielles et la durabilité. Consultez [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) et les [historiques des versions](/docs/reference/files/) avant de déployer des opérations destructives.
 
 ## Code source
 
-- La [configuration CMake de Files](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/CMakeLists.txt) sélectionne les fournisseurs et les exigences des cibles.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implémentent les opérations natives de Vix 3.0.1.
+- La [configuration CMake de Files](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/CMakeLists.txt) sélectionne les fournisseurs et les exigences des cibles.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent les opérations natives de Vix 3.0.2.
 
 ## Documentation associée
 

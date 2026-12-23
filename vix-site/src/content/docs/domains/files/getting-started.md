@@ -1,23 +1,15 @@
 # Getting started
 
-This program creates a file, reads it back and prints its contents. Run it in a new directory so that the path belongs to the example.
+Create a new working directory for this example. The program writes a file, reads it back and prints its contents. It uses exclusive creation, so an existing file is never overwritten.
 
-## First program
+<a id="first-program"></a><a id="run-with-the-native-toolchain"></a>
+## Write and read a file
 
-Save this as `main.cpp`:
+Save this complete program as **main.cpp**. Run it with [direct source execution](/docs/toolchain/commands/run/):
 
 ```cpp
 #include <vix/Print.hpp>
 #include <vix/files/Files.hpp>
-
-#include <cstdio>
-#include <string_view>
-
-bool report(std::string_view message)
-{
-    return std::fwrite(message.data(), 1, message.size(), stderr) == message.size() &&
-           std::fputc('\n', stderr) != EOF;
-}
 
 int main()
 {
@@ -26,32 +18,22 @@ int main()
     auto path = Path::from_utf8("hello.txt");
     if (!path)
     {
-        report(path.error().message());
         return 1;
     }
 
     auto written = write_utf8(path.value(), "Hello from Vix!", WriteOptions::create_new());
     if (!written)
     {
-        if (written.error().identity() == errors::already_exists)
-        {
-            report("hello.txt already exists");
-        }
-        else
-        {
-            report(written.error().message());
-        }
-        return 1;
+        return 2;
     }
 
     auto content = read_utf8(path.value(), ReadLimit{1024});
     if (!content)
     {
-        report(content.error().message());
-        return 1;
+        return 3;
     }
 
-    return vix::print(content.value()) ? 0 : 1;
+    return vix::print(content.value()) ? 0 : 4;
 }
 ```
 
@@ -60,19 +42,32 @@ $ vix main.cpp
 Hello from Vix!
 ```
 
-[`Path::from_utf8()`](/docs/reference/files/types/path/from_utf8/) validates the UTF-8 spelling; it does not access the filesystem. The relative path is resolved against the process working directory when an operation uses it. [`WriteOptions::create_new()`](/docs/reference/files/types/writeoptions/create_new/) constructs an exclusive creation policy. [`write_utf8()`](/docs/reference/files/functions/write_utf8/) applies that policy and checks the close result after writing. [`read_utf8()`](/docs/reference/files/functions/read_utf8/) accepts at most 1024 bytes, validates the content and returns a string. The read limit does not bound total process memory.
+The successful run creates **hello.txt** with exactly this content (15 UTF-8 bytes, without a trailing newline):
 
-The program uses [`vix::print()`](/docs/standard/input-output/) for stdout and keeps diagnostics on stderr. It checks `print()` because output can fail. `Print.hpp` is unavailable on Android and WASI in the audited Standard headers; applications for those targets must use an available output interface.
+```text
+Hello from Vix!
+```
 
-## Run with the native Toolchain
+[Path::from_utf8()](/docs/reference/files/types/path/from_utf8/) validates the path spelling. [WriteOptions::create_new()](/docs/reference/files/types/writeoptions/create_new/) selects exclusive creation; [write_utf8()](/docs/reference/files/functions/write_utf8/) applies it. [read_utf8()](/docs/reference/files/functions/read_utf8/) accepts up to 1024 content bytes and validates UTF-8. [vix::print()](/docs/reference/standard/functions/print/) writes the returned text to standard output.
 
-The transcript above uses direct source execution with the installed CLI. It shows program stdout; on an uncached run the Toolchain may also print compilation progress to stderr. The first successful run leaves `hello.txt` containing the 15 UTF-8 bytes of that text. A second run reports `hello.txt already exists` on stderr and exits with status one. It does not replace the file. Use a fresh example directory to repeat the successful creation path.
+## Run it again
 
-The native command uses the installed Vix SDK. Its Files library must be present and compatible with the CLI. The source revision documented here and a locally installed SDK can differ; [Platform support](/docs/domains/files/platform-support/) explains that distinction. See the [standalone source workflow](/learn/first-program/) and [project workflow](/learn/first-project/) for other build modes.
+The same file now exists. A second run takes the failure branch and leaves its contents unchanged:
 
-## Use Files in a native project
+```console
+$ vix main.cpp
+program exited with status 2
+```
 
-For a project containing the same `main.cpp`, place this verified format-1 manifest beside it as `vix.toml`:
+The diagnostic is from the Vix CLI after the program returns 2. The program itself does not print an error message. To repeat the successful run, use a fresh example directory or remove only this example's **hello.txt** after checking its contents. On Linux and macOS, inspect it with `cat hello.txt`; on Windows PowerShell, use `Get-Content hello.txt`. Initial compilation may add separate, variable Toolchain progress messages.
+
+<a id="handle-each-result"></a>
+For a useful application diagnostic, inspect the failed [Result](/docs/reference/standard/types/result/) and compare its [ErrorIdentity](/docs/reference/standard/types/erroridentity/) with [already_exists](/docs/reference/files/errors/already_exists/). [Error handling](/docs/domains/files/error-handling/) develops this without comparing message text. A failed write may have partial filesystem effects; exclusive creation prevents replacement of a pre-existing destination, but does not make every failure transactional.
+
+<a id="use-files-in-a-native-project"></a>
+## Use a native project
+
+Place the same **main.cpp** beside this **vix.toml**:
 
 ```toml
 format = 1
@@ -90,20 +85,23 @@ sources = ["main.cpp"]
 private = ["Files"]
 ```
 
-The `Files` SDK component supplies the Files headers and library with its Standard dependency. Run `vix build` to produce the executable, then `vix run` to build if needed and execute it. The example still uses exclusive creation, so run the project in a directory where `hello.txt` is absent. Tests are declared separately in `vix.toml` and run with [`vix test`](/docs/toolchain/commands/test/); the example above does not declare one. The [manifest reference](/docs/toolchain/manifests/vix-toml/) defines the fields and target relationships.
+The executable uses Files internally, so `targets.sdk.private` selects its SDK component. Files brings its public Standard dependency. A library that exposes Files types in its public interface may instead need `targets.sdk.public`. See the [manifest reference](/docs/toolchain/manifests/vix-toml/#field-targets-sdk) and [build system guide](/docs/toolchain/build-system/).
 
-## Handle each result
+Use [vix build](/docs/toolchain/commands/build/) to build the target, then [vix run](/docs/toolchain/commands/run/) in a project directory where **hello.txt** is absent:
 
-Each Files operation in this example returns a [`vix::Result`](/docs/standard/results-errors/). Check it before calling `value()` or `error()`. The comparison with [`errors::already_exists`](/docs/reference/files/errors/already_exists/) is a recovery decision; diagnostic message wording is not a stable identity. A successful write means the bytes were transferred and closing succeeded. It does not establish power-failure durability. If writing fails after creation, a partial file can remain.
+```bash
+vix build
+vix run
+```
 
-Continue with [Paths](/docs/domains/files/paths/), [Resource ownership](/docs/domains/files/resource-ownership/), [Error handling](/docs/domains/files/error-handling/) and the [Files API reference](/docs/reference/files/).
+The verified `vix run` program output is:
 
-## Source code
+```text
+Hello from Vix!
+```
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/include/vix/files/Files.hpp) declares the operations used in this program.
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/files/src/FilesCommon.cpp) implements the common UTF-8 read and write paths.
+Build and link progress is environment-dependent and may appear separately. The run creates the same **hello.txt**. The [project tutorial](/learn/first-project/) explains generated artifacts and the native workflow; [Paths](/docs/domains/files/paths/) and [resource ownership](/docs/domains/files/resource-ownership/) continue the Files model.
 
-## Related documentation
+`vix::print` is unavailable for Android and WASI targets in Vix 3.0.2; the Files operations themselves have a separate [platform support](/docs/domains/files/platform-support/) boundary.
 
-- [Paths](/docs/domains/files/paths/) explains path construction.
-- [Resource ownership](/docs/domains/files/resource-ownership/) explains the handles returned by other operations.
+<a id="source-code"></a><a id="related-documentation"></a>

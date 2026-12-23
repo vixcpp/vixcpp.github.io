@@ -105,7 +105,7 @@ La première demande retourne `true` ; `observed` vaut ensuite `true` pour ce je
 
 ## Code source
 
-- [Cancellation.hpp : déclaration de la source et comportement de la demande partagée](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L659)
+- [Cancellation.hpp : déclaration de la source et comportement de la demande partagée](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Cancellation.hpp#L659)
 
 ## Documentation associée
 

@@ -1,38 +1,36 @@
 # Files
 
-The Files domain provides synchronous operations for working with files and directories. It covers path manipulation, binary and UTF-8 I/O, file positioning, metadata inspection, directory creation and traversal, copying, renaming, and removal.
+In Vix 3.0.2, the Files domain provides synchronous operations for working with files and directories. It covers path manipulation, binary and UTF-8 I/O, file positioning, metadata inspection, directory creation and traversal, copying, renaming, and removal.
 
-This chapter describes the Files implementation retained by Vix 3.0.2 from Vix 3.0.1 at source commit [`bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files). The [release history](/releases/) and affected [API references](/docs/reference/files/) retain the distinct Vix 3.0.0 behavior. Earlier example executions in this chapter remain labeled with the versions used to run them.
-
-The public interface is available in the `vix::files` namespace through `<vix/files/Files.hpp>`. Files requires C++20 and depends on Vix Standard. It does not require the other Vix domains.
+The public interface is available in the `vix::files` namespace through `<vix/files/Files.hpp>`. Files requires C++20 and uses [Vix Standard](/docs/standard/) for results and errors. Its SDK component depends directly on Standard, without requiring another Domain. Select `Files` for a native target through the [project manifest](/docs/toolchain/manifests/vix-toml/#field-targets-sdk); the [build system guide](/docs/toolchain/build-system/) explains dependency visibility.
 
 ## Paths and open files
 
-A `Path` represents a filesystem path. Constructing one from UTF-8 text validates the input without accessing the filesystem. Operations such as `parent()`, `joined()` and `lexically_normal()` manipulate the representation of a path rather than the object it names.
+A [`Path`](/docs/reference/files/types/path/) owns a filesystem path representation. Constructing one from UTF-8 text validates the input without accessing the filesystem. Its lexical operations manipulate the representation, not the object named by it. [Paths](/docs/domains/files/paths/) explains platform spelling and security boundaries.
 
-Opening a path with `open()` returns a `Result<File>`. A `File` owns a native file descriptor and releases it when destroyed. It cannot be copied, but ownership can be transferred by move construction. Use `close()` explicitly when the application needs to observe a close-time error.
+[`open()`](/docs/reference/files/functions/open/) returns a `Result<File>`. A [`File`](/docs/reference/files/types/file/) owns a native descriptor, releases it at destruction and can be moved but not copied. Call [`close()`](/docs/reference/files/types/file/close/) explicitly to observe a close-time error. [Resource ownership](/docs/domains/files/resource-ownership/) covers handles and iterators.
 
 A path does not establish the identity of a filesystem object. Two different paths may refer to the same file, and a path may refer to a different object the next time it is opened.
 
 ## Reading and writing
 
-`read_all()` reads a file as bytes, while `read_utf8()` reads its contents and validates their UTF-8 encoding. Both require a `ReadLimit`, expressed in bytes. If the contents exceed that limit, the operation fails rather than returning truncated data. The limit applies to the accepted contents, not to the total memory allocated by the operation.
+Use [Reading files](/docs/domains/files/reading-files/) for whole-file byte and UTF-8 reads and [Streaming I/O](/docs/domains/files/streaming-io/) for incremental transfers. A [`ReadLimit`](/docs/reference/files/types/readlimit/) limits accepted content, not total process memory.
 
-For files that should not be loaded entirely into memory, open a `File` and use `read_some()` or `write_some()` with caller-provided buffers. These operations return the number of bytes transferred; the caller is responsible for handling partial transfers. An open file also supports positioning through `seek()` and `tell()`.
+For files that should not be loaded entirely into memory, use caller-owned buffers and handle partial transfers. [File positioning](/docs/domains/files/file-positioning/) covers offsets and append behavior.
 
-Opening or writing a file requires an explicit policy. `OpenOptions` specifies access and opening disposition, while `WriteOptions` distinguishes creating a new file from replacing an existing one. Replacement truncates the destination. A subsequent write failure may leave it partially written.
+[Opening files](/docs/domains/files/opening-files/) compares access and disposition policies. [Writing files](/docs/domains/files/writing-files/) distinguishes exclusive creation from replacement and explains partial effects.
 
 ## Filesystem operations
 
-`info()` returns the type of a filesystem object and, where available, its size and last modification time. `exists()` distinguishes an absent target from a failure to determine its existence. Neither operation reserves the object for subsequent use.
+[Metadata](/docs/domains/files/metadata/) covers existence, type, size and modification time. An existence check never reserves the object for a later operation.
 
-Directories can be created individually or together with their missing parents. `iterate()` opens a directory for non-recursive traversal, returning entries one at a time. The order of entries is unspecified, and the directory may change during traversal.
+[Directories](/docs/domains/files/directories/) covers creation and non-recursive iteration. Entry order is unspecified, and the directory may change during traversal.
 
-Files also provides operations for copying file contents, renaming entries, and removing files and directories. A rename requires the source and destination to be on the same filesystem; it does not fall back to copying and removing the source.
+[Copying and renaming](/docs/domains/files/copying-and-renaming/) and [removal](/docs/domains/files/removing/) explain destination policies, filesystem boundaries and partial failure effects.
 
 ## Errors and side effects
 
-Operations that can fail under normal execution return a `vix::Result`. Error identities in `vix/files/Errors.hpp` allow applications to distinguish conditions such as missing files, permission failures and read limits without inspecting diagnostic messages.
+Operations that can fail normally return [`vix::Result`](/docs/reference/standard/types/result/). Files [error identities](/docs/reference/files/errors/) distinguish missing paths, permission failures and limits without comparing message text. [Error handling](/docs/domains/files/error-handling/) covers recovery and propagation.
 
 A contract violation is different from an operational failure. Reading from a closed `File`, for example, terminates the process. Allocation failure under the Standard's allocation policy is also not a recoverable Files error.
 
@@ -44,18 +42,13 @@ Files has native providers for Linux, macOS and Windows. The POSIX provider is a
 
 Files does not provide asynchronous I/O, cancellation, deadlines, file locking, transactional updates or filesystem isolation. Lexical path manipulation must not be used as an authorization mechanism.
 
-Vix 3.0.1 corrects the documented same-file copy, destination cleanup and POSIX recursive-traversal defects from Vix 3.0.0. Copying and removal still require application-level handling of concurrent path changes, partial deletion and durability. See [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the scope of these restrictions.
+Copying and removal still require application-level handling of concurrent path changes, partial deletion and durability. [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) gives the current boundary; the [release history](/releases/) retains version-specific corrections.
 
 ## Further reading
 
 Start with [Getting started](/docs/domains/files/getting-started/) to write and read a file. The [Paths](/docs/domains/files/paths/), [Resource ownership](/docs/domains/files/resource-ownership/) and [Error handling](/docs/domains/files/error-handling/) pages describe the concepts shared by the rest of the domain.
 
 For resource-sensitive applications, see [Streaming I/O](/docs/domains/files/streaming-io/) and [Memory and performance](/docs/domains/files/memory-and-performance/). Consult [Platform support](/docs/domains/files/platform-support/) when selecting a deployment target, and the [API reference](/docs/domains/files/api-reference/) for public types and function signatures.
-
-## Source code
-
-- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) is the public umbrella header.
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesCommon.cpp) contains shared logic; [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement native operations.
 
 ## Related documentation
 

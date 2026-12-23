@@ -17,9 +17,9 @@ Defines the reference position for file seeking.
 
 ## Values
 
-- <a id="begin"></a>`SeekOrigin::begin`: Offset relative to the beginning of the file. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L65)
-- <a id="current"></a>`SeekOrigin::current`: Offset relative to the current file position. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L66)
-- <a id="end"></a>`SeekOrigin::end`: Offset relative to the end of the file. [Source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L67)
+- <a id="begin"></a>`SeekOrigin::begin`: Offset relative to the beginning of the file. [Source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L65)
+- <a id="current"></a>`SeekOrigin::current`: Offset relative to the current file position. [Source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L66)
+- <a id="end"></a>`SeekOrigin::end`: Offset relative to the end of the file. [Source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L67)
 
 ## Example
 
@@ -39,7 +39,7 @@ See [File::seek()](/docs/reference/files/types/file/seek/) for invalid offsets a
 
 ## Source code
 
-- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L63)
+- [Options.hpp: Declaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L63)
 
 ## Related documentation
 

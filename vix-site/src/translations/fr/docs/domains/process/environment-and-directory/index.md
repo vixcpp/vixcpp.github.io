@@ -1,6 +1,6 @@
 # Environnement et répertoire de travail
 
-[`Environment::inherit()`](/docs/reference/process/types/environment/#inherit) part de l’environnement du parent capturé lors de la préparation de l’enfant pour `spawn()`. [`Environment::empty()`](/docs/reference/process/types/environment/#empty) ne reprend aucune variable héritée. `with(name, value)` et `without(name)` retournent de nouvelles configurations ; elles ne modifient ni l’original ni le processus parent. L’UTF-8 invalide, un caractère NUL incorporé, un nom vide ou le signe `=` dans un nom sont rejetés. Les valeurs vides sont valides. La comparaison des noms est sensible à la casse sur POSIX et insensible à la casse sur Windows. Un environnement vide supprime également le `PATH` hérité : rechercher un exécutable par son nom exige alors un `PATH` explicite et utilisable.
+[`Environment::inherit()`](/docs/reference/process/types/environment/#inherit) part de l’environnement du parent capturé lors de la préparation de l’enfant pour `spawn()`. [`Environment::empty()`](/docs/reference/process/types/environment/#empty) ne reprend aucune variable héritée. [`with(name, value)`](/docs/reference/process/types/environment/#with) et [`without(name)`](/docs/reference/process/types/environment/#without) retournent de nouvelles configurations ; elles ne modifient ni l’original ni le processus parent. L’UTF-8 invalide, un caractère NUL incorporé, un nom vide ou le signe `=` dans un nom sont rejetés. Les valeurs vides sont valides. La comparaison des noms est sensible à la casse sur POSIX et insensible à la casse sur Windows. Un environnement vide supprime également le `PATH` hérité : rechercher un exécutable par son nom exige alors un `PATH` explicite et utilisable.
 
 [`set_working_directory()`](/docs/reference/process/types/processspec/#set-working-directory) stocke un chemin Files non vide. Le fournisseur le vérifie et l’applique pendant `spawn()`, pas au retour de la méthode de configuration. Un répertoire relatif est résolu depuis le contexte de lancement du parent ; après le démarrage de l’enfant, ses ouvertures relatives de fichiers utilisent le répertoire de travail configuré. Le répertoire de travail du parent ne change pas. Le répertoire contenant l’exécutable ne devient pas par défaut celui de l’enfant.
 
@@ -28,7 +28,7 @@ if (!configured)
 
 Le répertoire doit exister lorsque `spawn()` l’applique. Une méthode de configuration qui réussit ne fait que stocker le chemin demandé ; elle ne vérifie pas l’environnement de lancement de l’enfant.
 
-Le programme suivant lance une seconde instance de lui-même pour montrer les limites de deux arguments, un environnement contrôlé, un répertoire de travail propre à l’enfant et une sortie standard reliée à un tube. Il ne crée que le répertoire local `work-area`. Dans l’enfant, les appels `std::getenv` et `std::filesystem` sont des fonctions C++ ordinaires servant à examiner ce qu’il a reçu.
+Construisez ce projet natif avec [`vix build`](/docs/toolchain/commands/build/) et lancez-le avec [`vix run`](/docs/toolchain/commands/run/). Son [`vix.toml`](/docs/toolchain/manifests/vix-toml/) sélectionne le composant SDK Process. Le programme suivant lance une seconde instance de lui-même pour montrer les limites de deux arguments, un environnement contrôlé, un répertoire de travail propre à l’enfant et une sortie standard reliée à un tube. Il ne crée que le répertoire local `work-area`. Dans l’enfant, les appels `std::getenv` et `std::filesystem` sont des fonctions C++ ordinaires servant à examiner ce qu’il a reçu.
 
 ```text
 process-io/
@@ -176,9 +176,9 @@ L’exemple utilise `std::filesystem::absolute(argv[0]).string()` pour se relanc
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

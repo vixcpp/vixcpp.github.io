@@ -17,9 +17,9 @@ Définit la position de référence pour un déplacement dans un fichier.
 
 ## Valeurs
 
-- <a id="begin"></a>`SeekOrigin::begin`: Décalage par rapport au début du fichier. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L65)
-- <a id="current"></a>`SeekOrigin::current`: Décalage par rapport à la position actuelle dans le fichier. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L66)
-- <a id="end"></a>`SeekOrigin::end`: Décalage par rapport à la fin du fichier. [Code source](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L67)
+- <a id="begin"></a>`SeekOrigin::begin`: Décalage par rapport au début du fichier. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L65)
+- <a id="current"></a>`SeekOrigin::current`: Décalage par rapport à la position actuelle dans le fichier. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L66)
+- <a id="end"></a>`SeekOrigin::end`: Décalage par rapport à la fin du fichier. [Code source](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L67)
 
 ## Exemple
 
@@ -39,7 +39,7 @@ Voir [File::seek()](/docs/reference/files/types/file/seek/) pour les décalages 
 
 ## Code source
 
-- [Options.hpp : déclaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp#L63)
+- [Options.hpp : déclaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp#L63)
 
 ## Documentation associée
 

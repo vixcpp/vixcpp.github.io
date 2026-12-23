@@ -35,7 +35,7 @@ Ce fragment écrit sur la sortie standard du processus courant. La valeur `true`
 
 ## Code source
 
-- [Print.hpp : déclaration et implémentation publiques](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Print.hpp#L267)
+- [Print.hpp : déclaration et implémentation publiques](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Print.hpp#L267)
 
 ## Documentation associée
 

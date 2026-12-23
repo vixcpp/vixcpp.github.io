@@ -99,7 +99,7 @@ Dans cette séquence exécutée par un seul thread, le rappel a été désenregi
 
 ## Code source
 
-- [Cancellation.hpp : déclaration de l’enregistrement et destruction dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L228)
+- [Cancellation.hpp : déclaration de l’enregistrement et destruction dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Cancellation.hpp#L228)
 
 ## Documentation associée
 

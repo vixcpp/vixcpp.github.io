@@ -154,12 +154,12 @@ L’accès au système de fichiers sous WASI Preview 2 dépend des capacités fo
 
 La configuration de l’hôte détermine ce qui est accessible. Les déploiements natifs dépendent eux aussi des permissions et mécanismes d’isolation de leur système d’exploitation. Files ne rend pas l’exécution native équivalente à une exécution WASI limitée par des capacités.
 
-Les observations de sécurité de cette page reposent sur les sources Files et Standard auditées ainsi que sur une validation sous Linux. Les comportements sensibles pour la sécurité sous Windows et WASI restent non vérifiés par une exécution native pour cette révision. Voir [Plateformes prises en charge](/docs/domains/files/platform-support/) et [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) pour évaluer une cible de déploiement.
+Files n’établit pas de frontière de confinement générale. Les points de réanalyse Windows et les autorisations de l’hôte WASI demandent une attention particulière ; voir [Plateformes prises en charge](/docs/domains/files/platform-support/) et [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) pour évaluer une cible de déploiement.
 
 ## Code source
 
-- [Path.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Path.hpp) déclare les opérations lexicales sur les chemins.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implémentent l’ouverture et les opérations destructives.
+- [Path.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Path.hpp) déclare les opérations lexicales sur les chemins.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent l’ouverture et les opérations destructives.
 
 ## Documentation associée
 

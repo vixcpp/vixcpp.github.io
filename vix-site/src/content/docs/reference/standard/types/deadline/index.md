@@ -155,7 +155,7 @@ if (limit && !limit->reached(now))
 
 ## Source code
 
-- [Deadline.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Deadline.hpp#L91)
+- [Deadline.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Deadline.hpp#L91)
 
 ## Related documentation
 

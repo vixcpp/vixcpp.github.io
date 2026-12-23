@@ -2,7 +2,7 @@
 
 Le domaine Process lance et gère des programmes enfants natifs. Il distingue la sélection de l’exécutable, la configuration du lancement, le handle d’un enfant en cours d’exécution, les extrémités de tubes et l’état final. Un processus possède son propre espace d’adressage et sa propre durée de vie dans le système d’exploitation ; il ne s’agit ni d’un appel de fonction C++ ni d’une tâche Vix Concurrency. L’enfant peut être écrit dans n’importe quel langage exécutable par l’hôte.
 
-L’API est déclarée par `<vix/process/ProcessDomain.hpp>` dans `vix::process`. Elle utilise Vix Standard pour `Result`, `Completion`, l’annulation et les échéances, ainsi que Vix Files pour les chemins et les flux associés à des fichiers. Elle n’exige pas de ressource d’exécution Concurrency. Ce chapitre examine la révision source Vix [`1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process). La CLI installée utilisée pour les exemples complets indique `vix 3.0.0-dev.127227c` ; sa révision est consignée séparément. Les exemples d’exécution ont été testés sur Linux x86-64.
+Dans Vix 3.0.2, incluez `<vix/process/ProcessDomain.hpp>` et utilisez l’espace de noms `vix::process`. Process utilise le [Standard](/docs/standard/) pour les résultats, les erreurs et les attentes soumises à des contraintes, et [Files](/docs/domains/files/) pour les chemins et les flux associés à des fichiers. Le composant SDK `Process` dépend directement de Standard et Files ; il ne nécessite pas de ressource d’exécution Concurrency. Sélectionnez-le dans [`vix.toml`](/docs/toolchain/manifests/vix-toml/#field-targets-sdk) pour un projet natif.
 
 ## Frontière avec le système d’exploitation
 
@@ -29,20 +29,23 @@ Executable + ProcessSpec
 
 Le parent et l’enfant disposent d’environnements et de répertoires de travail séparés. Un tube transporte des octets entre eux, mais la lecture, l’écriture et l’attente peuvent bloquer. Détruire l’objet `Process` ne termine pas l’enfant. Le parent doit décider quand fermer les tubes, attendre ou demander une terminaison forcée.
 
-## Catégories de contrat
+<a id="contract-categories"></a>
+## Périmètre et limites
 
-| Catégorie | Exemple pour Process |
-| --- | --- |
-| Garanti par cette API | Les arguments sont stockés séparément, la propriété d’une extrémité de tube est transférée une seule fois et l’état de sortie observé est mis en cache pour les attentes répétées. |
-| Détail de l’implémentation actuelle | Sur POSIX, l’attente vérifie l’état avec `waitpid(WNOHANG)` et de courtes pauses ; Windows utilise des handles de processus et des attentes temporisées. Ne dépendez pas des intervalles d’interrogation. |
-| Responsabilité de l’application | Sélectionner des exécutables de confiance, limiter le nombre d’enfants et la gestion de leur sortie, fermer les extrémités de tubes inutilisées et attendre lorsqu’une terminaison confirmée compte. |
-| Non pris en charge | Shell public, groupes de processus, terminaison d’une arborescence de descendants, contrôle des processus détachés, opérations Process asynchrones et collecte intégrée des sorties. |
-| Non spécifié | Ordonnancement de l’enfant par rapport au parent, moment exact de la terminaison et limites de ressources du système d’exploitation. |
-| Non vérifié ici | Comportement à l’exécution sur Windows, macOS, Android et WASI au-delà de l’examen du code source. |
+Process lance directement un enfant avec des arguments séparés. Il peut configurer son environnement, son répertoire de travail et ses flux standard, transférer les extrémités des tubes, observer la terminaison et demander une terminaison forcée. Il n’analyse pas les commandes d’un shell et ne collecte pas automatiquement toute la sortie. La page [Garanties et limites](/docs/domains/process/guarantees-and-limitations/) précise cette frontière, notamment pour les opérations bloquantes, les échéances d’attente et la gestion des arbres de processus.
+
+Le parent sélectionne des exécutables fiables, limite le nombre d’enfants et le volume de données conservées, ferme les extrémités de tubes inutilisées et attend lorsqu’une terminaison confirmée est nécessaire. Une échéance ou un jeton d’annulation peut arrêter une attente ; aucun des deux n’arrête l’enfant. Les plateformes et les différences natives sont décrites dans [Plateformes et sécurité](/docs/domains/process/platform-security/).
 
 ## Relation avec le C++ ordinaire
 
 Process lance un exécutable externe ; il ne lie pas une bibliothèque à l’espace d’adressage de l’appelant. L’enfant peut être écrit en C++, C, Rust, Go, Python ou dans un autre langage si l’hôte peut le lancer avec l’exécutable et les dépendances d’exécution sélectionnés. Pour du travail dans le même processus, un appel de fonction ordinaire, une cible de bibliothèque ou un thread C++ constituent d’autres choix, avec d’autres frontières de propriété et d’échec.
+
+| Choix | Situation adaptée |
+| --- | --- |
+| Appel de fonction ou bibliothèque liée | Le travail peut partager les objets C++ et les conditions d’échec de l’appelant. |
+| `std::thread` ou [Domaine Concurrency](/docs/domains/concurrency/) | Le travail doit s’exécuter dans ce processus et partager son espace d’adressage avec une synchronisation explicite. |
+| Process | Un exécutable, un espace d’adressage, un environnement ou un cycle de vie système distinct est nécessaire. |
+| Processus shell explicite | L’application a délibérément besoin de la syntaxe du shell et prend en charge la citation et la confiance. |
 
 L’API publique utilise [`files::Path`](/docs/reference/files/types/path/) pour les chemins, [`files::File`](/docs/reference/files/types/file/) pour les flux associés à des fichiers, `std::span<std::byte>` pour les tampons des tubes et les résultats, erreurs, jetons d’annulation et échéances de Vix Standard pour les issues des opérations. Un `std::thread` C++ peut vider indépendamment un tube pendant que l’appelant gère un autre flux, mais l’application doit coordonner les durées de vie des tampons et des extrémités. Aucune méthode Process ne soumet de travail au [domaine Concurrency](/docs/domains/concurrency/) ni ne transforme un appel synchrone sur un tube en opération asynchrone.
 
@@ -57,14 +60,15 @@ L’API publique utilise [`files::Path`](/docs/reference/files/types/path/) pour
 - [Terminaison et nettoyage](/docs/domains/process/termination-and-cleanup/) traite de la terminaison forcée, de la collecte et de la libération des ressources.
 - [Propriété et sûreté entre threads](/docs/domains/process/ownership-and-thread-safety/) donne les règles propres à chaque objet.
 - [Plateformes et sécurité](/docs/domains/process/platform-security/) décrit les différences entre systèmes d’exploitation et les frontières de confiance.
+- [Garanties et limites](/docs/domains/process/guarantees-and-limitations/) rassemble les frontières des contrats Process.
 - [Dépannage](/docs/domains/process/troubleshooting/) associe les échecs courants aux corrections.
 - [Référence API](/docs/domains/process/api-reference/) répertorie chaque déclaration publique et identité d’erreur.
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

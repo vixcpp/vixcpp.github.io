@@ -26,9 +26,9 @@ This fragment reads a token, then writes a result. Check the failed `Result` sep
 
 ## Source code
 
-- [Args.hpp: argument view factory](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Args.hpp#L136)
-- [Input.hpp: line and token input overloads](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Input.hpp#L285)
-- [Print.hpp: formatted output function](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Print.hpp#L267)
+- [Args.hpp: argument view factory](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Args.hpp#L136)
+- [Input.hpp: line and token input overloads](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Input.hpp#L285)
+- [Print.hpp: formatted output function](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Print.hpp#L267)
 
 ## Related documentation
 

@@ -110,9 +110,9 @@ Voir [lecture des fichiers](/docs/domains/files/reading-files/) pour un programm
 
 ## Code source
 
-- [File.hpp : déclaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/File.hpp#L123)
-- [FilesPosix.cpp : opérations sur les fichiers sous POSIX](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp#L238)
-- [FilesWindows.cpp : opérations sur les fichiers sous Windows](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp#L276)
+- [File.hpp : déclaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/File.hpp#L123)
+- [FilesPosix.cpp : opérations sur les fichiers sous POSIX](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp#L238)
+- [FilesWindows.cpp : opérations sur les fichiers sous Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp#L276)
 
 ## Documentation associée
 

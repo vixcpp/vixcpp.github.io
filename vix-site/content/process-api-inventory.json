@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
-  "version": "3.0.0-dev",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+  "version": "3.0.2",
   "headerSha256": {
     "vix/process/ChildInput.hpp": "b6e74db938d9ec9c0936141e0b0478ca48e5a10c77f8dd6f596639ac30ed9093",
     "vix/process/ChildOutput.hpp": "c41c16e6930735e2a0331d5cb3594878bf9cb4edbd1947f88bf913b95498fc42",
@@ -36,7 +36,7 @@
       "route": "/docs/reference/process/types/executable/",
       "description": "An owning, reusable executable selection. It does not launch or inspect a program.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::Executable::Executable()",
@@ -46,7 +46,7 @@
       "route": "/docs/reference/process/types/executable/#executable-delete",
       "description": "No default program selection exists.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -57,7 +57,7 @@
       "route": "/docs/reference/process/types/executable/#executable-const-executable",
       "description": "Copies the immutable selection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -68,7 +68,7 @@
       "route": "/docs/reference/process/types/executable/#executable-executable-noexcept",
       "description": "Moves the selection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -79,7 +79,7 @@
       "route": "/docs/reference/process/types/executable/#executable-operator-const-executable",
       "description": "Copies the selection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -90,7 +90,7 @@
       "route": "/docs/reference/process/types/executable/#executable-operator-executable-noexcept",
       "description": "Moves the selection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -101,7 +101,7 @@
       "route": "/docs/reference/process/types/executable/#executable",
       "description": "Releases configuration; does not affect a child.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -112,7 +112,7 @@
       "route": "/docs/reference/process/types/executable/#static-vix-result-executable-path-vix-files-path",
       "description": "Accepts a nonempty path; existence and execution are checked by spawn().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -123,7 +123,7 @@
       "route": "/docs/reference/process/types/executable/#static-vix-result-executable-search-path-std-string-view",
       "description": "Accepts a UTF-8 basename without separators or NUL; spawn() searches the effective child PATH.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Executable"
     },
     {
@@ -134,7 +134,7 @@
       "route": "/docs/reference/process/types/environment/",
       "description": "Immutable child-environment configuration. POSIX names are case-sensitive; Windows matching is case-insensitive.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::Environment::Environment()",
@@ -144,7 +144,7 @@
       "route": "/docs/reference/process/types/environment/#environment-delete",
       "description": "Use a named factory.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -155,7 +155,7 @@
       "route": "/docs/reference/process/types/environment/#environment-const-environment",
       "description": "Shares immutable configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -166,7 +166,7 @@
       "route": "/docs/reference/process/types/environment/#environment-environment-noexcept",
       "description": "Moves configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -177,7 +177,7 @@
       "route": "/docs/reference/process/types/environment/#environment-operator-const-environment",
       "description": "Copies configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -188,7 +188,7 @@
       "route": "/docs/reference/process/types/environment/#environment-operator-environment-noexcept",
       "description": "Moves configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -199,7 +199,7 @@
       "route": "/docs/reference/process/types/environment/#environment",
       "description": "Releases configuration without changing a parent or running child.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -210,7 +210,7 @@
       "route": "/docs/reference/process/types/environment/#static-environment-inherit-noexcept",
       "description": "Starts from parent variables captured for spawn().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -221,7 +221,7 @@
       "route": "/docs/reference/process/types/environment/#static-environment-empty-noexcept",
       "description": "Starts with no inherited variables, including PATH.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -232,7 +232,7 @@
       "route": "/docs/reference/process/types/environment/#vix-result-environment-with-std-string-view-name-std-string-view-value-const",
       "description": "Returns a new overlay with a value. Rejects empty, invalid UTF-8, NUL or equals in names; values may be empty.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -243,7 +243,7 @@
       "route": "/docs/reference/process/types/environment/#vix-result-environment-without-std-string-view-name-const",
       "description": "Returns a new overlay that removes a variable. Name validation is the same as with().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Environment"
     },
     {
@@ -254,7 +254,7 @@
       "route": "/docs/reference/process/types/processspec/",
       "description": "Owning launch configuration except file-backed stream policies, which borrow a File until spawn() finishes.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::ProcessSpec::ProcessSpec()",
@@ -264,7 +264,7 @@
       "route": "/docs/reference/process/types/processspec/#processspec-delete",
       "description": "An executable is required.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -275,7 +275,7 @@
       "route": "/docs/reference/process/types/processspec/#explicit-processspec-executable",
       "description": "Begins with inherited environment and streams, no arguments and no explicit directory.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -286,7 +286,7 @@
       "route": "/docs/reference/process/types/processspec/#processspec-const-processspec",
       "description": "Copies configuration; file stream policies still borrow the original File.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -297,7 +297,7 @@
       "route": "/docs/reference/process/types/processspec/#processspec-processspec-noexcept",
       "description": "Moves configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -308,7 +308,7 @@
       "route": "/docs/reference/process/types/processspec/#processspec-operator-const-processspec",
       "description": "Copies configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -319,7 +319,7 @@
       "route": "/docs/reference/process/types/processspec/#processspec-operator-processspec-noexcept",
       "description": "Moves configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -330,7 +330,7 @@
       "route": "/docs/reference/process/types/processspec/#processspec",
       "description": "Releases configuration; does not stop a child.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -341,7 +341,7 @@
       "route": "/docs/reference/process/types/processspec/#vix-result-void-add-argument-std-string-view",
       "description": "Copies one UTF-8 argument; empty is allowed, embedded NUL and malformed UTF-8 are rejected.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -352,7 +352,7 @@
       "route": "/docs/reference/process/types/processspec/#void-set-environment-environment",
       "description": "Replaces the child environment selection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -363,7 +363,7 @@
       "route": "/docs/reference/process/types/processspec/#vix-result-void-set-working-directory-vix-files-path",
       "description": "Stores a nonempty directory; spawn() checks usability. The parent directory is unchanged.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -374,7 +374,7 @@
       "route": "/docs/reference/process/types/processspec/#void-set-stdin-standardinput",
       "description": "Selects child stdin.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -385,7 +385,7 @@
       "route": "/docs/reference/process/types/processspec/#void-set-stdout-standardoutput",
       "description": "Selects child stdout.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -396,7 +396,7 @@
       "route": "/docs/reference/process/types/processspec/#void-set-stderr-standarderror",
       "description": "Selects child stderr.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessSpec"
     },
     {
@@ -407,7 +407,7 @@
       "route": "/docs/reference/process/types/standardinput/",
       "description": "Child standard-input policy. The selected mode is independent of stdout and stderr.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::StandardInput::StandardInput()",
@@ -417,7 +417,7 @@
       "route": "/docs/reference/process/types/standardinput/#standardinput-delete",
       "description": "Choose a mode.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -428,7 +428,7 @@
       "route": "/docs/reference/process/types/standardinput/#standardinput-const-standardinput-noexcept-default",
       "description": "Copies policy; a file policy retains its borrowed File pointer.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -439,7 +439,7 @@
       "route": "/docs/reference/process/types/standardinput/#standardinput-standardinput-noexcept-default",
       "description": "Moves policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -450,7 +450,7 @@
       "route": "/docs/reference/process/types/standardinput/#standardinput-operator-const-standardinput-noexcept-default",
       "description": "Copies policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -461,7 +461,7 @@
       "route": "/docs/reference/process/types/standardinput/#standardinput-operator-standardinput-noexcept-default",
       "description": "Moves policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -472,7 +472,7 @@
       "route": "/docs/reference/process/types/standardinput/#static-standardinput-inherit-noexcept",
       "description": "Connects the corresponding parent stream.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -483,7 +483,7 @@
       "route": "/docs/reference/process/types/standardinput/#static-standardinput-null-noexcept",
       "description": "Connects a null source, so reads reach EOF.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -494,7 +494,7 @@
       "route": "/docs/reference/process/types/standardinput/#static-standardinput-pipe-noexcept",
       "description": "Creates a child read endpoint and a parent ChildInput writer.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -505,7 +505,7 @@
       "route": "/docs/reference/process/types/standardinput/#static-standardinput-from-file-vix-files-file-noexcept",
       "description": "Borrows an open readable File until spawn() duplicates its native handle.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardInput"
     },
     {
@@ -516,7 +516,7 @@
       "route": "/docs/reference/process/types/standardoutput/",
       "description": "Child standard-output policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::StandardOutput::StandardOutput()",
@@ -526,7 +526,7 @@
       "route": "/docs/reference/process/types/standardoutput/#standardoutput-delete",
       "description": "Choose a mode.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -537,7 +537,7 @@
       "route": "/docs/reference/process/types/standardoutput/#standardoutput-const-standardoutput-noexcept-default",
       "description": "Copies policy; file policy retains a borrowed File pointer.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -548,7 +548,7 @@
       "route": "/docs/reference/process/types/standardoutput/#standardoutput-standardoutput-noexcept-default",
       "description": "Moves policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -559,7 +559,7 @@
       "route": "/docs/reference/process/types/standardoutput/#standardoutput-operator-const-standardoutput-noexcept-default",
       "description": "Copies policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -570,7 +570,7 @@
       "route": "/docs/reference/process/types/standardoutput/#standardoutput-operator-standardoutput-noexcept-default",
       "description": "Moves policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -581,7 +581,7 @@
       "route": "/docs/reference/process/types/standardoutput/#static-standardoutput-inherit-noexcept",
       "description": "Connects corresponding parent stream.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -592,7 +592,7 @@
       "route": "/docs/reference/process/types/standardoutput/#static-standardoutput-null-noexcept",
       "description": "Discards bytes.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -603,7 +603,7 @@
       "route": "/docs/reference/process/types/standardoutput/#static-standardoutput-pipe-noexcept",
       "description": "Creates a child write endpoint and a parent ChildOutput reader.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -614,7 +614,7 @@
       "route": "/docs/reference/process/types/standardoutput/#static-standardoutput-to-file-vix-files-file-noexcept",
       "description": "Borrows an open writable File until spawn() duplicates its native handle; does not truncate it.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardOutput"
     },
     {
@@ -625,7 +625,7 @@
       "route": "/docs/reference/process/types/standarderror/",
       "description": "Child standard-error policy. It can be independent or merged into stdout.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::StandardError::StandardError()",
@@ -635,7 +635,7 @@
       "route": "/docs/reference/process/types/standarderror/#standarderror-delete",
       "description": "Choose a mode.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -646,7 +646,7 @@
       "route": "/docs/reference/process/types/standarderror/#standarderror-const-standarderror-noexcept-default",
       "description": "Copies policy; file policy retains a borrowed File pointer.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -657,7 +657,7 @@
       "route": "/docs/reference/process/types/standarderror/#standarderror-standarderror-noexcept-default",
       "description": "Moves policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -668,7 +668,7 @@
       "route": "/docs/reference/process/types/standarderror/#standarderror-operator-const-standarderror-noexcept-default",
       "description": "Copies policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -679,7 +679,7 @@
       "route": "/docs/reference/process/types/standarderror/#standarderror-operator-standarderror-noexcept-default",
       "description": "Moves policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -690,7 +690,7 @@
       "route": "/docs/reference/process/types/standarderror/#static-standarderror-inherit-noexcept",
       "description": "Connects corresponding parent stream.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -701,7 +701,7 @@
       "route": "/docs/reference/process/types/standarderror/#static-standarderror-null-noexcept",
       "description": "Discards bytes.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -712,7 +712,7 @@
       "route": "/docs/reference/process/types/standarderror/#static-standarderror-pipe-noexcept",
       "description": "Creates a separate parent ChildOutput reader.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -723,7 +723,7 @@
       "route": "/docs/reference/process/types/standarderror/#static-standarderror-to-file-vix-files-file-noexcept",
       "description": "Borrows an open writable File until spawn() duplicates its native handle.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -734,7 +734,7 @@
       "route": "/docs/reference/process/types/standarderror/#static-standarderror-merge-with-stdout-noexcept",
       "description": "Routes stderr to the configured stdout destination; only stdout has a pipe reader when stdout is piped.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::StandardError"
     },
     {
@@ -745,7 +745,7 @@
       "route": "/docs/reference/process/types/process/",
       "description": "Move-only managed child handle. Preserve its lifetime during member calls; serialize endpoint transfer and destruction against other access.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::Process::Process()",
@@ -755,7 +755,7 @@
       "route": "/docs/reference/process/types/process/#process-delete",
       "description": "Obtain a process through spawn().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -766,7 +766,7 @@
       "route": "/docs/reference/process/types/process/#process-const-process-delete",
       "description": "Exclusive ownership.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -777,7 +777,7 @@
       "route": "/docs/reference/process/types/process/#process-operator-const-process-delete",
       "description": "Exclusive ownership.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -788,7 +788,7 @@
       "route": "/docs/reference/process/types/process/#process-process-noexcept",
       "description": "Transfers process observation and untransferred endpoints.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -799,7 +799,7 @@
       "route": "/docs/reference/process/types/process/#process-operator-process-delete",
       "description": "Move assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -810,7 +810,7 @@
       "route": "/docs/reference/process/types/process/#process-noexcept",
       "description": "Closes untransferred endpoints and releases control resources; does not kill or wait for the child.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -821,7 +821,7 @@
       "route": "/docs/reference/process/types/process/#processid-id-const-noexcept",
       "description": "Returns opaque diagnostic identity; do not parse it as a native PID.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -832,7 +832,7 @@
       "route": "/docs/reference/process/types/process/#vix-result-exitstatus-wait",
       "description": "Blocks until termination is observed or waiting fails; repeated waits return cached status.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -843,7 +843,7 @@
       "route": "/docs/reference/process/types/process/#vix-completion-exitstatus-wait-waitoptions",
       "description": "Blocks with optional cancellation/deadline; stopping the wait does not stop the child. Concurrent waits share observation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -854,7 +854,7 @@
       "route": "/docs/reference/process/types/process/#vix-result-void-terminate",
       "description": "Requests forced termination of this child only; does not wait for confirmation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -865,7 +865,7 @@
       "route": "/docs/reference/process/types/process/#vix-result-childinput-take-stdin",
       "description": "Transfers piped stdin writer once; errors if not piped or already taken.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -876,7 +876,7 @@
       "route": "/docs/reference/process/types/process/#vix-result-childoutput-take-stdout",
       "description": "Transfers piped stdout reader once; errors if not piped or already taken.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -887,7 +887,7 @@
       "route": "/docs/reference/process/types/process/#vix-result-childoutput-take-stderr",
       "description": "Transfers piped stderr reader once; errors if not piped or already taken.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::Process"
     },
     {
@@ -898,7 +898,7 @@
       "route": "/docs/reference/process/types/childinput/",
       "description": "Exclusive parent writer for piped child stdin. Do not concurrently close and write the same object.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::ChildInput::ChildInput()",
@@ -908,7 +908,7 @@
       "route": "/docs/reference/process/types/childinput/#childinput-delete",
       "description": "Obtain from Process::take_stdin().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -919,7 +919,7 @@
       "route": "/docs/reference/process/types/childinput/#childinput-const-childinput-delete",
       "description": "Endpoint ownership is exclusive.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -930,7 +930,7 @@
       "route": "/docs/reference/process/types/childinput/#childinput-operator-const-childinput-delete",
       "description": "Endpoint ownership is exclusive.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -941,7 +941,7 @@
       "route": "/docs/reference/process/types/childinput/#childinput-childinput-noexcept",
       "description": "Transfers endpoint.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -952,7 +952,7 @@
       "route": "/docs/reference/process/types/childinput/#childinput-operator-childinput-delete",
       "description": "Move assignment unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -963,7 +963,7 @@
       "route": "/docs/reference/process/types/childinput/#childinput-noexcept",
       "description": "Closes remaining endpoint without reporting close errors or terminating child.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -974,7 +974,7 @@
       "route": "/docs/reference/process/types/childinput/#bool-is-open-const-noexcept",
       "description": "Reports endpoint ownership, not child liveness.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -985,7 +985,7 @@
       "route": "/docs/reference/process/types/childinput/#vix-result-std-size-t-write-some-std-span-const-std-byte",
       "description": "Blocking partial byte write; zero-size succeeds with zero; broken pipe is an error.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -996,7 +996,7 @@
       "route": "/docs/reference/process/types/childinput/#vix-result-void-close",
       "description": "Closes write end so child can observe EOF; preserves closing error for later observation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildInput"
     },
     {
@@ -1007,7 +1007,7 @@
       "route": "/docs/reference/process/types/childoutput/",
       "description": "Exclusive parent reader for piped child stdout or stderr. Do not concurrently close and read the same object.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::ChildOutput::ChildOutput()",
@@ -1017,7 +1017,7 @@
       "route": "/docs/reference/process/types/childoutput/#childoutput-delete",
       "description": "Obtain from Process::take_stdout() or take_stderr().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1028,7 +1028,7 @@
       "route": "/docs/reference/process/types/childoutput/#childoutput-const-childoutput-delete",
       "description": "Endpoint ownership is exclusive.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1039,7 +1039,7 @@
       "route": "/docs/reference/process/types/childoutput/#childoutput-operator-const-childoutput-delete",
       "description": "Endpoint ownership is exclusive.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1050,7 +1050,7 @@
       "route": "/docs/reference/process/types/childoutput/#childoutput-childoutput-noexcept",
       "description": "Transfers endpoint.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1061,7 +1061,7 @@
       "route": "/docs/reference/process/types/childoutput/#childoutput-operator-childoutput-delete",
       "description": "Move assignment unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1072,7 +1072,7 @@
       "route": "/docs/reference/process/types/childoutput/#childoutput-noexcept",
       "description": "Closes remaining endpoint without reporting close errors or terminating child.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1083,7 +1083,7 @@
       "route": "/docs/reference/process/types/childoutput/#bool-is-open-const-noexcept",
       "description": "Reports endpoint ownership, not child liveness or buffered bytes.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1094,7 +1094,7 @@
       "route": "/docs/reference/process/types/childoutput/#vix-result-std-size-t-read-some-std-span-std-byte",
       "description": "Blocking partial byte read; zero for nonempty buffer means EOF, zero-size buffer also returns zero.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1105,7 +1105,7 @@
       "route": "/docs/reference/process/types/childoutput/#vix-result-void-close",
       "description": "Closes reader; preserves closing error for later observation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ChildOutput"
     },
     {
@@ -1116,7 +1116,7 @@
       "route": "/docs/reference/process/types/processid/",
       "description": "Opaque diagnostic process identity. A native PID may be reused and does not confer ownership.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::ProcessId::ProcessId()",
@@ -1126,7 +1126,7 @@
       "route": "/docs/reference/process/types/processid/#processid-delete",
       "description": "Obtain from Process::id().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessId"
     },
     {
@@ -1137,7 +1137,7 @@
       "route": "/docs/reference/process/types/processid/#processid-const-processid-noexcept-default",
       "description": "Copies identity.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessId"
     },
     {
@@ -1148,7 +1148,7 @@
       "route": "/docs/reference/process/types/processid/#processid-processid-noexcept-default",
       "description": "Moves identity.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessId"
     },
     {
@@ -1159,7 +1159,7 @@
       "route": "/docs/reference/process/types/processid/#processid-operator-const-processid-noexcept-default",
       "description": "Copies identity.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessId"
     },
     {
@@ -1170,7 +1170,7 @@
       "route": "/docs/reference/process/types/processid/#processid-operator-processid-noexcept-default",
       "description": "Moves identity.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessId"
     },
     {
@@ -1181,7 +1181,7 @@
       "route": "/docs/reference/process/types/processid/#std-string-display-const",
       "description": "Returns diagnostic text; representation is not a stable serialization format.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessId"
     },
     {
@@ -1192,7 +1192,7 @@
       "route": "/docs/reference/process/types/processid/#operator-processid-processid-noexcept",
       "description": "Compares generation and native identifier; does not test liveness.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ProcessId"
     },
     {
@@ -1203,7 +1203,7 @@
       "route": "/docs/reference/process/types/exitstatus/",
       "description": "Observed child outcome. A nonzero exit code is an outcome, not a failed Process operation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::ExitStatus::ExitStatus()",
@@ -1213,7 +1213,7 @@
       "route": "/docs/reference/process/types/exitstatus/#exitstatus-delete",
       "description": "Produced by the provider after observation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1224,7 +1224,7 @@
       "route": "/docs/reference/process/types/exitstatus/#exitstatus-const-exitstatus-noexcept-default",
       "description": "Copies status.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1235,7 +1235,7 @@
       "route": "/docs/reference/process/types/exitstatus/#exitstatus-exitstatus-noexcept-default",
       "description": "Moves status.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1246,7 +1246,7 @@
       "route": "/docs/reference/process/types/exitstatus/#exitstatus-operator-const-exitstatus-noexcept-default",
       "description": "Copies status.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1257,7 +1257,7 @@
       "route": "/docs/reference/process/types/exitstatus/#exitstatus-operator-exitstatus-noexcept-default",
       "description": "Moves status.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1268,7 +1268,7 @@
       "route": "/docs/reference/process/types/exitstatus/#exitkind-kind-const-noexcept",
       "description": "Returns exited or abnormal.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1279,7 +1279,7 @@
       "route": "/docs/reference/process/types/exitstatus/#std-optional-std-uint32-t-exit-code-const-noexcept",
       "description": "Returns code only when the provider reports an exited status.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1290,7 +1290,7 @@
       "route": "/docs/reference/process/types/exitstatus/#bool-succeeded-const-noexcept",
       "description": "True only for exited with code zero.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitStatus"
     },
     {
@@ -1301,7 +1301,7 @@
       "route": "/docs/reference/process/types/waitoptions/",
       "description": "Value holding a cancellation token and optional deadline for Process::wait. Both defaults mean an unrestricted wait.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::WaitOptions::WaitOptions(vix::CancellationToken cancellation = {}, std::optional<vix::Deadline> deadline = std::nullopt)",
@@ -1311,7 +1311,7 @@
       "route": "/docs/reference/process/types/waitoptions/#waitoptions-vix-cancellationtoken-cancellation-std-optional-vix-deadline-deadline-std-nullopt-noexcept",
       "description": "Controls one wait. Cancellation and expiration stop observation only; they do not terminate the child.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::WaitOptions"
     },
     {
@@ -1322,7 +1322,7 @@
       "route": "/docs/reference/process/functions/spawn/",
       "description": "Launch one configured child. Returns a Process after native launch or an Error; child success is observed separately.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::ExitKind",
@@ -1332,7 +1332,7 @@
       "route": "/docs/reference/process/enums/exitkind/",
       "description": "Classifies observed termination as normal exit or abnormal termination.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::process::ExitKind::exited",
@@ -1342,7 +1342,7 @@
       "route": "/docs/reference/process/enums/exitkind/#exited",
       "description": "The provider reports a normal exit with an exit code; a nonzero code still has this kind.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitKind"
     },
     {
@@ -1353,7 +1353,7 @@
       "route": "/docs/reference/process/enums/exitkind/#abnormal",
       "description": "The POSIX provider reports signal termination with no exit code; Windows forced termination is represented as exited with its termination code.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::ExitKind"
     },
     {
@@ -1364,7 +1364,7 @@
       "route": "/docs/reference/process/errors/executable_not_found/",
       "description": "No executable candidate was found, or a platform launch lookup reported absence.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1375,7 +1375,7 @@
       "route": "/docs/reference/process/errors/not_executable/",
       "description": "The Windows provider classified a candidate as not executable; POSIX may classify a similar native error differently.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1386,7 +1386,7 @@
       "route": "/docs/reference/process/errors/access_denied/",
       "description": "The operating system refused launch or access to a needed resource.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1397,7 +1397,7 @@
       "route": "/docs/reference/process/errors/invalid_argument/",
       "description": "Executable name, path or child argument failed public validation; Windows can also reject a command line over its limit.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1408,7 +1408,7 @@
       "route": "/docs/reference/process/errors/invalid_environment/",
       "description": "An environment name or value failed validation or native environment preparation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1419,7 +1419,7 @@
       "route": "/docs/reference/process/errors/invalid_working_directory/",
       "description": "Working directory was empty or unavailable at launch.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1430,7 +1430,7 @@
       "route": "/docs/reference/process/errors/invalid_stdio/",
       "description": "A configured file or inherited standard stream could not be prepared.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1441,7 +1441,7 @@
       "route": "/docs/reference/process/errors/stdio_not_piped/",
       "description": "A take_* method was called for a stream without its own pipe.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1452,7 +1452,7 @@
       "route": "/docs/reference/process/errors/pipe_already_transferred/",
       "description": "A pipe endpoint was taken previously.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1463,7 +1463,7 @@
       "route": "/docs/reference/process/errors/broken_pipe/",
       "description": "The child closed the receiving end or the OS rejected a pipe write.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1474,7 +1474,7 @@
       "route": "/docs/reference/process/errors/resource_exhausted/",
       "description": "Native handle, descriptor, thread, process or related resource allocation failed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1485,7 +1485,7 @@
       "route": "/docs/reference/process/errors/spawn_failed/",
       "description": "The provider could not launch the child for a reason not classified more narrowly.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1496,7 +1496,7 @@
       "route": "/docs/reference/process/errors/wait_failed/",
       "description": "Native termination observation failed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1507,7 +1507,7 @@
       "route": "/docs/reference/process/errors/observation_lost/",
       "description": "The POSIX provider lost reliable ownership of child status.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1518,7 +1518,7 @@
       "route": "/docs/reference/process/errors/wait_timed_out/",
       "description": "A wait deadline expired; the child may still be running.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1529,7 +1529,7 @@
       "route": "/docs/reference/process/errors/termination_failed/",
       "description": "The OS rejected a forced termination request.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1540,7 +1540,7 @@
       "route": "/docs/reference/process/errors/already_exited/",
       "description": "Termination was requested after exit was already observed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1551,7 +1551,7 @@
       "route": "/docs/reference/process/errors/pipe_read_failed/",
       "description": "A native pipe read failed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1562,7 +1562,7 @@
       "route": "/docs/reference/process/errors/close_failed/",
       "description": "Explicit endpoint closure failed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     },
     {
@@ -1573,7 +1573,7 @@
       "route": "/docs/reference/process/errors/unsupported_capability/",
       "description": "The host provider does not implement native child creation, as on WASI Preview 2.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::process::errors"
     }
   ]

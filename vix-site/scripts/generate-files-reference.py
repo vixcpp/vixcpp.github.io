@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the pinned Files public declarations into navigable reference pages.
-
-The descriptions come from the reviewed public-header documentation. This tool
-never edits the implementation and is only run when updating the source snapshot.
-"""
+"""Extract the published Files declarations into navigable reference pages."""
 
 import json
 import hashlib
@@ -17,10 +13,11 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 SOURCE = Path(os.environ.get("VIX_FILES_SOURCE_ROOT", SITE.parent.parent / "vix")).resolve()
-HEADERS = SOURCE / "domains/files/include/vix/files"
 OUTPUT = SITE / "src/content/docs/reference/files"
 INVENTORY = SITE / "content/files-api-inventory.json"
-REVISION = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SOURCE, text=True).strip()
+REVISION = subprocess.check_output(["git", "rev-parse", "v3.0.2^{commit}"], cwd=SOURCE, text=True).strip()
+def released_text(path):
+    return subprocess.check_output(["git", "show", f"{REVISION}:{path}"], cwd=SOURCE, text=True)
 if (SOURCE / "domains/files/src/FilesPosix.cpp").exists() is False:
     raise SystemExit(f"Files source is unavailable: {SOURCE}")
 HEADER_NAMES = ["Files", "Path", "File", "Options", "Errors", "FileInfo", "DirectoryIterator"]
@@ -271,7 +268,7 @@ def source_link(header, line):
 
 PROVIDERS = {}
 for provider in ("FilesCommon", "FilesPosix", "FilesWindows"):
-    lines = (SOURCE / f"domains/files/src/{provider}.cpp").read_text(encoding="utf8").splitlines()
+    lines = released_text(f"domains/files/src/{provider}.cpp").splitlines()
     PROVIDERS[provider] = lines
 
 
@@ -410,7 +407,7 @@ def page(item, context=None, extra=""):
 
 items = []
 for header in HEADER_NAMES:
-    source = (HEADERS / f"{header}.hpp").read_text(encoding="utf8")
+    source = released_text(f"domains/files/include/vix/files/{header}.hpp")
     lines = source.splitlines()
     type_ranges = []
     for match in re.finditer(r"^  class (\w+)\s*$", source, re.M):
@@ -552,7 +549,7 @@ for header in HEADER_NAMES:
         methods = "\n".join(f"- [`{x['qualifiedName'].split('::')[-1]}`]({x['route']}): {x['description'].split('.')[0].strip() or 'See declaration'}." for x in member_items)
         write_page(OUTPUT / "types" / type_name.lower() / "index.md", page(type_item, TYPE_CONTEXT[type_name]) + "\n\n## Public members\n\n" + methods)
 
-index = ["# Files API reference", "", f"Declarations are pinned to [Vix source commit `{REVISION}`](https://github.com/vixcpp/vix/tree/{REVISION}/domains/files/include/vix/files). The installed SDK or CLI may have a different revision. Public headers are `Files.hpp`, `Path.hpp`, `File.hpp`, `Options.hpp`, `Errors.hpp`, `FileInfo.hpp` and `DirectoryIterator.hpp` under `vix/files/`. Headers under `detail/` are integration interfaces, not supported application APIs.", "", "## Functions", ""]
+index = ["# Files API reference", "", "This reference covers the public Files interfaces in Vix 3.0.2. The seven public headers are `Files.hpp`, `Path.hpp`, `File.hpp`, `Options.hpp`, `Errors.hpp`, `FileInfo.hpp` and `DirectoryIterator.hpp` under `vix/files/`. Headers under `detail/` are private integration interfaces. The [Files guides](/docs/domains/files/) explain how to compose these interfaces; the [specifications index](/docs/specifications/) distinguishes approved contracts from proposals.", "", "## Functions", ""]
 for item in items:
     if item["kind"] == "function":
         index.append(f"- [`{item['qualifiedName']}`]({item['route']}): {item['description'].split('.')[0].strip()}.")
@@ -574,7 +571,7 @@ for kind, heading in (("function", "Functions"), ("type", "Types"), ("enum", "En
     lines = [f"# Files {heading.lower()}", "", "[Files API reference](/docs/reference/files/)", ""]
     lines += [f"- [`{item['qualifiedName']}`]({item['route']}): {item['description'].split('.')[0].strip()}." for item in items if item["kind"] == kind]
     write_page(OUTPUT / folder / "index.md", "\n".join(lines))
-hashes = {f"vix/files/{name}.hpp": hashlib.sha256((HEADERS / f"{name}.hpp").read_bytes()).hexdigest() for name in HEADER_NAMES}
+hashes = {f"vix/files/{name}.hpp": hashlib.sha256(released_text(f"domains/files/include/vix/files/{name}.hpp").encode("utf8")).hexdigest() for name in HEADER_NAMES}
 validated_examples = SITE / "content/validation/files-examples.json"
 if validated_examples.exists():
     evidence = json.loads(validated_examples.read_text(encoding="utf8"))
@@ -614,6 +611,6 @@ namespaces = [
     {"qualifiedName": "vix::files::errors", "header": "vix/files/Errors.hpp", "declaration": "namespace vix::files::errors", "route": f"{ROUTE}errors/",
      "sourceLocation": "domains/files/include/vix/files/Errors.hpp:61"},
 ]
-INVENTORY.write_text(json.dumps({"sourceRevision": REVISION, "version": "3.0.1", "headerSha256": hashes,
+INVENTORY.write_text(json.dumps({"sourceRevision": REVISION, "version": "3.0.2", "headerSha256": hashes,
                                  "namespaces": namespaces, "publicAliases": [], "symbols": items}, indent=2) + "\n", encoding="utf8")
 print(f"Generated {len(items)} inventory entries and {len(list(OUTPUT.rglob('*.md')))} reference pages for {REVISION}")

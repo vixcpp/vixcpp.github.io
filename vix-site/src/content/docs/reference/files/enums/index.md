@@ -14,8 +14,8 @@ The enum values configure operations or classify observed filesystem state. A ty
 
 ## Source code
 
-- [Options.hpp: access, opening, seeking, destination and missing-path policies](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp)
-- [FileInfo.hpp: filesystem type and directory-entry hint enums](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/FileInfo.hpp)
+- [Options.hpp: access, opening, seeking, destination and missing-path policies](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp)
+- [FileInfo.hpp: filesystem type and directory-entry hint enums](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp)
 
 ## Related documentation
 

@@ -140,7 +140,7 @@ Ce fragment construit une valeur résultat. Il n’exécute pas d’opération ;
 
 ## Code source
 
-- [Result.hpp : spécialisation publique pour void et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Result.hpp#L442)
+- [Result.hpp : spécialisation publique pour void et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Result.hpp#L442)
 
 ## Documentation associée
 

@@ -100,7 +100,7 @@ Gardez `registration` en vie tant que son rappel peut être nécessaire. Demande
 
 ## Code source
 
-- [Cancellation.hpp : déclaration du jeton et enregistrement des rappels](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L419)
+- [Cancellation.hpp : déclaration du jeton et enregistrement des rappels](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Cancellation.hpp#L419)
 
 ## Documentation associée
 

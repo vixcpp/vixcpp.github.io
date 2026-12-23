@@ -101,7 +101,7 @@ Keep `registration` alive while its callback may be needed. Requesting cancellat
 
 ## Source code
 
-- [Cancellation.hpp: token declaration and callback registration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Cancellation.hpp#L419)
+- [Cancellation.hpp: token declaration and callback registration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Cancellation.hpp#L419)
 
 ## Related documentation
 

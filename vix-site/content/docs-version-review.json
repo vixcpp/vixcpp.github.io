@@ -9,16 +9,14 @@
     "/docs/specifications/",
     "/docs/toolchain/build-system/",
     "/docs/domains/files/",
+    "/docs/domains/process/",
     "/docs/reference/coverage/",
     "/docs/standard/"
   ],
   "historicalExamples": [
-    "/docs/domains/process/",
     "/docs/domains/network/",
     "/docs/domains/concurrency/",
     "/docs/domains/tls/",
-    "/docs/domains/files/opening-files/",
-    "/docs/domains/files/resource-ownership/",
     "/docs/toolchain/commands/build/",
     "/docs/toolchain/commands/run/"
   ]

@@ -210,12 +210,12 @@ Heap exhaustion is also outside the ordinary Files error model. Allocations guar
 
 Choose an appropriate `ReadLimit` for whole-file reads and use caller-provided buffers for large or unpredictable inputs. See [Memory and performance](/docs/domains/files/memory-and-performance/) for the costs and limits of these approaches.
 
-The two complete programs on this page compiled and ran against the documented source on Linux x86-64 and through the installed native CLI. The application error helper was inspected but was not run independently. Native behavior on other platforms requires separate validation.
+The two complete programs on this page run with Vix 3.0.2 on Linux x86-64. The application error helper is an excerpt for composition; it is not a standalone program. Native error translation can differ between providers; see [Platform support](/docs/domains/files/platform-support/).
 
 ## Source code
 
-- [Errors.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Errors.hpp) defines the Files error identities.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) translate native failures.
+- [Errors.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Errors.hpp) defines the Files error identities.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) translate native failures.
 
 ## Related documentation
 

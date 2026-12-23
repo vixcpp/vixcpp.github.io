@@ -42,7 +42,7 @@ Le fournisseur Windows limite chaque demande de transfert CRT à la plage d’un
 | `read_utf8()` | Le vecteur binaire et une chaîne distincte peuvent coexister | Valide chaque octet accepté comme UTF-8. |
 | Appels répétés à `read_some()` | Le tampon réutilisable de l’appelant | L’appelant traite les lectures partielles, la fin du fichier, les limites et les données. |
 
-Cette comparaison décrit les allocations, pas une vitesse mesurée. Aucun résultat de benchmark n’est publié pour la révision du code source documentée. Pour mesurer une charge, exécutez chaque approche dans un processus distinct avec une entrée représentative, le système de fichiers voulu et des conditions définies de compilateur et de cache. Incluez la validation UTF-8 lorsque vous comparez les lectures de texte aux lectures d’octets.
+Cette comparaison décrit les allocations, pas une vitesse mesurée. Aucun chiffre de benchmark ne constitue une garantie de performance de Files. Pour mesurer une charge, exécutez chaque approche dans un processus distinct avec une entrée représentative, le système de fichiers voulu et des conditions définies de compilateur et de cache. Incluez la validation UTF-8 lorsque vous comparez les lectures de texte aux lectures d’octets.
 
 ## Écriture et copie
 
@@ -68,7 +68,7 @@ La suppression récursive possède un autre modèle de ressources que le parcour
 
 ## Échecs d’allocation
 
-La politique d’allocation de Standard distingue l’épuisement du tas du processus des erreurs opérationnelles récupérables. Une allocation qui échoue avec `std::bad_alloc` dans `detail::allocation_or_terminate()` termine le processus au lieu de renvoyer une erreur Files. Dans l’implémentation auditée, cette politique couvre notamment le tampon et la croissance du contenu lors des lectures intégrales, la construction de la chaîne UTF-8 et l’allocation du tampon de copie.
+La politique d’allocation de Standard distingue l’épuisement du tas du processus des erreurs opérationnelles récupérables. Une allocation qui échoue avec `std::bad_alloc` dans `detail::allocation_or_terminate()` termine le processus au lieu de renvoyer une erreur Files. Elle s’applique notamment aux tampons et à la croissance du contenu lors des lectures intégrales, à la construction de la chaîne UTF-8 et à l’allocation du tampon de copie.
 
 Toutes les allocations natives ou de bibliothèque ne sont pas nécessairement couvertes par le même mécanisme. Files ne promet pas que tout échec de ressources arbitraire sera converti en `Result` et ne fournit aucun moyen général de récupérer après un épuisement de la mémoire. Une limite de contenu aide à éviter une accumulation indésirable, mais ne réserve pas de mémoire et ne garantit pas la réussite des allocations en dessous de la limite.
 
@@ -96,8 +96,8 @@ Voir [Plateformes prises en charge](/docs/domains/files/platform-support/) pour 
 
 ## Code source
 
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesCommon.cpp) implémente les lectures intégrales, les écritures et la validation du texte.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implémentent les transferts et copies natifs.
+- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesCommon.cpp) implémente les lectures intégrales, les écritures et la validation du texte.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent les transferts et copies natifs.
 
 ## Documentation associée
 

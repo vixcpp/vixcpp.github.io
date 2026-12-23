@@ -1,12 +1,12 @@
 {
-  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
-  "installedCli": "3.0.0-dev.127227c",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+  "installedCli": "vix 3.0.2",
   "platform": "Linux x86-64",
   "records": [
     {
       "page": "getting-started.md",
-      "sha256": "7b28ef3c71eec9dbac187c8dc049ea2995fd9fc045ba7328f1771fb78b4e52d0",
-      "transcriptSha256": "c4bada1b55a08582f3762ad37ac05a1db8abd566164823d2c245120efbeb1942"
+      "sha256": "7055feff4d0f592e2580416dc1eef58e3fb8c4faf3ce3f51f789c978ef6144e2",
+      "transcriptSha256": "25341efe78a31cbf3ae675376099dc0404c97a70af2fa27c562e9ac39c628666"
     },
     {
       "page": "environment-and-directory.md",
@@ -20,8 +20,8 @@
     },
     {
       "page": "cancellation-and-deadlines.md",
-      "sha256": "9408d2d9bdb52a8056b44817fb85402190a2825ff4d0539442d1a2df22d9dfcd",
-      "transcriptSha256": "72eea43a661a679eb493030b7f62c6a9afb5a351dc3609a93e880018c0525ec0"
+      "sha256": "ec78f14a5e413afac0cdc6518ad3f8a61ec576e13ffe5355dd7172e72bc33a11",
+      "transcriptSha256": "726cccf144951badfe5a394bfb80d31070100c3af076a6488aa72bae879f5a77"
     },
     {
       "page": "troubleshooting.md",
@@ -31,8 +31,14 @@
     {
       "page": "getting-started.md",
       "part": "two-target",
-      "sha256": "1e9ede7930b4cc41bb1dcdfe4e1ea174ed94edae6803639b33de7cca841134c6",
-      "transcriptSha256": "e89c4642987559b69cb92e51b486fc8c3e06fc91aa5ab54dcd414f5f6efbab8a"
+      "sha256": "87dd21c1314be9cd0b3063be794bdb67d05c1f808336b2d2226a8dd66c75337a",
+      "transcriptSha256": "8dee9055820b800ff9ea37af6c4fec19a3d09d3329662054c5177efd6e8f414d"
+    },
+    {
+      "page": "streams-and-pipes.md",
+      "part": "program-2",
+      "sha256": "244240825a8810a998d77327877c2728751bd9a1343ac6ebb692cfc1e4dd7223",
+      "transcriptSha256": "5b1c3926252cc268841db39ddcfc424995a7460278f69bf5eefddccaac2f0e0b"
     }
   ]
 }

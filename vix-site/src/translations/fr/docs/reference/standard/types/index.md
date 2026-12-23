@@ -37,7 +37,7 @@ Le fragment utilise une échéance monotone. Transmettez-la à une opération qu
 
 ## Code source
 
-- [standard.hpp : ensemble des en-têtes publics](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/standard.hpp)
+- [standard.hpp : ensemble des en-têtes publics](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/standard.hpp)
 
 ## Documentation associée
 

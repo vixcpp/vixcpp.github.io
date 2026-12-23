@@ -210,12 +210,12 @@ L’épuisement du tas est également hors du modèle ordinaire d’erreurs de F
 
 Choisissez un `ReadLimit` adapté aux lectures intégrales et utilisez des tampons fournis par l’appelant pour les entrées volumineuses ou imprévisibles. Voir [Mémoire et performances](/docs/domains/files/memory-and-performance/) pour les coûts et les limites de ces approches.
 
-Les deux programmes complets de cette page ont été compilés et exécutés sur Linux x86-64 avec le code source documenté et la CLI native installée. La fonction d’erreur de l’application a été examinée, mais n’a pas été exécutée indépendamment. Le comportement natif sur les autres plateformes demande une validation distincte.
+Les deux programmes complets de cette page s’exécutent avec Vix 3.0.2 sous Linux x86-64. La fonction d’erreur de l’application est un extrait destiné à la composition ; elle ne constitue pas un programme autonome. La traduction des erreurs natives peut différer entre fournisseurs ; voir [Plateformes prises en charge](/docs/domains/files/platform-support/).
 
 ## Code source
 
-- [Errors.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Errors.hpp) définit les identités d’erreur Files.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) traduisent les échecs natifs.
+- [Errors.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Errors.hpp) définit les identités d’erreur Files.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) traduisent les échecs natifs.
 
 ## Documentation associée
 

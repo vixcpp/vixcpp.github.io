@@ -1,38 +1,36 @@
 # Files
 
-Le Domaine Files fournit des opérations synchrones sur les fichiers et les répertoires. Il couvre la manipulation des chemins, les entrées et sorties binaires et UTF-8, le positionnement dans un fichier, l’examen des métadonnées, la création et le parcours des répertoires, ainsi que la copie, le renommage et la suppression.
+Dans Vix 3.0.2, le Domaine Files fournit des opérations synchrones sur les fichiers et les répertoires. Il couvre la manipulation des chemins, les entrées et sorties binaires et UTF-8, le positionnement dans un fichier, l’examen des métadonnées, la création et le parcours des répertoires, ainsi que la copie, le renommage et la suppression.
 
-Ce chapitre décrit l’implémentation de Files conservée par Vix 3.0.2 depuis Vix 3.0.1, à la révision du code source [`bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files). L’[historique des versions](/releases/) et les [références d’API concernées](/docs/reference/files/) distinguent le comportement de Vix 3.0.0. Les exemples exécutés avec une version antérieure conservent l’indication de cette version.
-
-L’interface publique se trouve dans l’espace de noms `vix::files` et est accessible par `<vix/files/Files.hpp>`. Files exige C++20 et dépend de Vix Standard. Il ne dépend pas des autres Domaines Vix.
+L’interface publique se trouve dans l’espace de noms `vix::files` et est accessible par `<vix/files/Files.hpp>`. Files exige C++20 et utilise le [Standard Vix](/docs/standard/) pour les résultats et les erreurs. Son composant SDK dépend directement du Standard, sans exiger un autre Domaine. Sélectionnez `Files` pour une cible native dans le [manifeste du projet](/docs/toolchain/manifests/vix-toml/#field-targets-sdk) ; le [guide du système de construction](/docs/toolchain/build-system/) explique la visibilité des dépendances.
 
 ## Chemins et fichiers ouverts
 
-Un `Path` représente un chemin de système de fichiers. Sa construction à partir d’un texte UTF-8 valide l’entrée sans accéder au système de fichiers. Des opérations comme `parent()`, `joined()` et `lexically_normal()` manipulent la représentation du chemin, pas l’objet qu’il désigne.
+Un [`Path`](/docs/reference/files/types/path/) possède la représentation d’un chemin. Sa construction à partir d’un texte UTF-8 valide l’entrée sans accéder au système de fichiers. Ses opérations lexicales manipulent la représentation, pas l’objet désigné. La page [Chemins](/docs/domains/files/paths/) explique les écritures propres aux plateformes et les limites de sécurité.
 
-Ouvrir un chemin avec `open()` renvoie un `Result<File>`. Un `File` possède un descripteur de fichier natif et le libère lors de sa destruction. Il ne peut pas être copié, mais sa propriété peut être transférée par construction avec déplacement. Utilisez explicitement `close()` lorsque l’application doit observer une erreur survenant à la fermeture.
+[`open()`](/docs/reference/files/functions/open/) renvoie un `Result<File>`. Un [`File`](/docs/reference/files/types/file/) possède un descripteur natif, le libère à la destruction et peut être déplacé mais pas copié. Appelez explicitement [`close()`](/docs/reference/files/types/file/close/) pour observer une erreur de fermeture. [Propriété des ressources](/docs/domains/files/resource-ownership/) couvre les handles et les itérateurs.
 
 Un chemin n’établit pas l’identité d’un objet du système de fichiers. Deux chemins différents peuvent désigner le même fichier, et un chemin peut désigner un autre objet à la prochaine ouverture.
 
 ## Lecture et écriture
 
-`read_all()` lit un fichier sous forme d’octets, tandis que `read_utf8()` lit son contenu et valide son encodage UTF-8. Les deux exigent un `ReadLimit` exprimé en octets. Si le contenu dépasse cette limite, l’opération échoue au lieu de renvoyer des données tronquées. La limite porte sur le contenu accepté, pas sur la mémoire totale allouée par l’opération.
+La page [Lecture des fichiers](/docs/domains/files/reading-files/) traite des lectures complètes binaires et UTF-8 ; [Entrées et sorties progressives](/docs/domains/files/streaming-io/) traite des transferts par étapes. Un [`ReadLimit`](/docs/reference/files/types/readlimit/) borne le contenu accepté, pas la mémoire totale du processus.
 
-Pour les fichiers qui ne doivent pas être chargés entièrement en mémoire, ouvrez un `File` et utilisez `read_some()` ou `write_some()` avec des tampons fournis par l’appelant. Ces opérations renvoient le nombre d’octets transférés ; l’appelant doit traiter les transferts partiels. Un fichier ouvert prend aussi en charge le positionnement avec `seek()` et `tell()`.
+Pour éviter de charger entièrement un fichier en mémoire, utilisez des tampons fournis par l’appelant et traitez les transferts partiels. [Positionnement dans les fichiers](/docs/domains/files/file-positioning/) couvre les décalages et le mode d’ajout.
 
-L’ouverture ou l’écriture d’un fichier exige une politique explicite. `OpenOptions` précise l’accès et la disposition d’ouverture, tandis que `WriteOptions` distingue la création d’un nouveau fichier du remplacement d’un fichier existant. Le remplacement tronque la destination. Un échec d’écriture ultérieur peut la laisser partiellement écrite.
+[Ouverture des fichiers](/docs/domains/files/opening-files/) compare les politiques d’accès et de disposition. [Écriture des fichiers](/docs/domains/files/writing-files/) distingue la création exclusive du remplacement et explique les effets partiels.
 
 ## Opérations sur le système de fichiers
 
-`info()` renvoie le type d’un objet du système de fichiers et, lorsque ces données sont disponibles, sa taille et sa dernière date de modification. `exists()` distingue une cible absente d’un échec à déterminer son existence. Aucune de ces opérations ne réserve l’objet pour une utilisation ultérieure.
+La page [Métadonnées](/docs/domains/files/metadata/) couvre l’existence, le type, la taille et la date de modification. Une vérification d’existence ne réserve jamais l’objet pour une opération ultérieure.
 
-Les répertoires peuvent être créés séparément ou avec leurs parents manquants. `iterate()` ouvre un répertoire pour le parcourir sans récursion et renvoie ses entrées une par une. Leur ordre n’est pas spécifié et le répertoire peut changer pendant le parcours.
+[Répertoires](/docs/domains/files/directories/) couvre la création et le parcours non récursif. L’ordre des entrées n’est pas spécifié et le répertoire peut changer pendant le parcours.
 
-Files fournit aussi des opérations pour copier le contenu de fichiers, renommer des entrées et supprimer des fichiers et des répertoires. Un renommage exige que la source et la destination se trouvent sur le même système de fichiers ; il ne se rabat pas sur une copie suivie de la suppression de la source.
+[Copie et renommage](/docs/domains/files/copying-and-renaming/) ainsi que [Suppression](/docs/domains/files/removing/) expliquent les politiques de destination, les frontières entre systèmes de fichiers et les effets partiels d’un échec.
 
 ## Erreurs et effets de bord
 
-Les opérations susceptibles d’échouer pendant une exécution ordinaire renvoient un `vix::Result`. Les identités d’erreur définies dans `vix/files/Errors.hpp` permettent aux applications de distinguer, par exemple, un fichier absent, un refus d’accès ou une limite de lecture, sans examiner le texte des messages de diagnostic.
+Les opérations susceptibles d’échouer normalement renvoient un [`vix::Result`](/docs/reference/standard/types/result/). Les [identités d’erreur Files](/docs/reference/files/errors/) distinguent les chemins absents, les refus d’accès et les limites sans comparer le texte des messages. La [gestion des erreurs](/docs/domains/files/error-handling/) traite de la récupération et de la propagation.
 
 Une violation de contrat est différente d’un échec opérationnel. Lire depuis un `File` fermé, par exemple, termine le processus. Un échec d’allocation soumis à la politique d’allocation du Standard n’est pas non plus une erreur Files récupérable.
 
@@ -44,18 +42,13 @@ Files possède des fournisseurs natifs pour Linux, macOS et Windows. Le fourniss
 
 Files ne fournit ni entrées et sorties asynchrones, ni annulation, ni échéances, ni verrouillage de fichiers, ni mises à jour transactionnelles, ni isolation du système de fichiers. La manipulation lexicale des chemins ne doit pas servir de mécanisme d’autorisation.
 
-Vix 3.0.1 corrige les défauts documentés de Vix 3.0.0 concernant la copie d’un fichier sur lui-même, le nettoyage de la destination et le parcours récursif POSIX. La copie et la suppression exigent toujours que l’application tienne compte des changements de chemin concurrents, des suppressions partielles et de la durabilité. Voir [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) pour la portée de ces restrictions.
+La copie et la suppression exigent toujours que l’application tienne compte des changements de chemin concurrents, des suppressions partielles et de la durabilité. [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) précise le périmètre actuel ; l’[historique des versions](/releases/) conserve les corrections propres à chaque version.
 
 ## Pour aller plus loin
 
 Commencez par [Premiers pas](/docs/domains/files/getting-started/) pour écrire et lire un fichier. Les pages [Chemins](/docs/domains/files/paths/), [Propriété des ressources](/docs/domains/files/resource-ownership/) et [Gestion des erreurs](/docs/domains/files/error-handling/) présentent les concepts communs au reste du Domaine.
 
 Pour les applications sensibles à l’utilisation des ressources, consultez [Entrées et sorties progressives](/docs/domains/files/streaming-io/) et [Mémoire et performances](/docs/domains/files/memory-and-performance/). Consultez [Plateformes prises en charge](/docs/domains/files/platform-support/) avant de choisir une cible de déploiement, ainsi que la [référence de l’API](/docs/domains/files/api-reference/) pour les types et signatures publics.
-
-## Code source
-
-- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) est l’en-tête public commun.
-- [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesCommon.cpp) contient la logique partagée ; [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implémentent les opérations natives.
 
 ## Documentation associée
 

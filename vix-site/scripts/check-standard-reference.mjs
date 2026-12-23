@@ -16,7 +16,7 @@ if (Object.keys(inventory.headerSha256).sort().join() !== expected.join())
   errors.push('Standard public header inventory differs from the 14 components and umbrella');
 if (inventory.sourceRevision !== evidence.sourceRevision) errors.push('example evidence revision differs from source inventory');
 if (evidence.installedCli !== 'vix 3.0.2') errors.push('Standard examples need Vix 3.0.2 evidence');
-const released = execFileSync('git', ['rev-parse', 'v3.0.2'], { cwd: source, encoding: 'utf8' }).trim();
+const released = execFileSync('git', ['rev-parse', 'v3.0.2^{commit}'], { cwd: source, encoding: 'utf8' }).trim();
 if (released !== inventory.sourceRevision) errors.push(`Standard source revision differs from v3.0.2: ${released}`);
 for (const header of expected) {
   const actual = execFileSync('git', ['show', `${inventory.sourceRevision}:standard/include/${header}`], { cwd: source });

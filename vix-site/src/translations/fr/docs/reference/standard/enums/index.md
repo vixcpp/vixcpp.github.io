@@ -19,7 +19,7 @@ Ici, `completion` est un `vix::Completion<int>`.
 
 ## Code source
 
-- [Completion.hpp : énumération et types d’achèvement](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Completion.hpp#L39)
+- [Completion.hpp : énumération et types d’achèvement](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Completion.hpp#L39)
 
 ## Documentation associée
 

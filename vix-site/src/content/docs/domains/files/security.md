@@ -154,12 +154,12 @@ WASI Preview 2 filesystem access depends on the capabilities supplied by the hos
 
 The host's configuration determines what is accessible. Native application deployments likewise depend on their operating system's permissions and isolation mechanisms. Files does not make native execution equivalent to capability-restricted WASI execution.
 
-The security observations on this page are based on the audited Files and Standard sources and Linux validation. Security-sensitive behavior on Windows and WASI remains unverified by native execution for this revision. See [Platform support](/docs/domains/files/platform-support/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) when evaluating a deployment target.
+Files does not establish a general containment boundary. Windows reparse points and WASI host grants require particular care; see [Platform support](/docs/domains/files/platform-support/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) when evaluating a deployment target.
 
 ## Source code
 
-- [Path.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Path.hpp) declares lexical path operations.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement opening and destructive operations.
+- [Path.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Path.hpp) declares lexical path operations.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement opening and destructive operations.
 
 ## Related documentation
 

@@ -34,9 +34,9 @@ Les limites actuelles de la copie sont décrites dans [Copie et renommage](/docs
 
 ## Code source
 
-- [Errors.hpp : déclaration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Errors.hpp#L219)
-- [FilesPosix.cpp : préparation et transfert de la copie](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp#L474)
-- [FilesWindows.cpp : préparation et transfert de la copie](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp#L526)
+- [Errors.hpp : déclaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Errors.hpp#L219)
+- [FilesPosix.cpp : préparation et transfert de la copie](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp#L474)
+- [FilesWindows.cpp : préparation et transfert de la copie](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp#L526)
 
 ## Documentation associée
 

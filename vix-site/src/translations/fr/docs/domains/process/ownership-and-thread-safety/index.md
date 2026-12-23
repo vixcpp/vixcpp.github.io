@@ -1,8 +1,26 @@
 # Propriété et sûreté entre threads
 
+## Configurations et ressources empruntées
+
 [`Executable`](/docs/reference/process/types/executable/), [`Environment`](/docs/reference/process/types/environment/) et [`ProcessSpec`](/docs/reference/process/types/processspec/) sont des objets de configuration. `ProcessSpec` copie ses arguments et possède une configuration mutable indépendante ; les valeurs `Executable` et `Environment` partagent un état interne immuable entre leurs copies. Les politiques de flux associés à un fichier constituent une exception voulue : elles contiennent un pointeur `files::File*` emprunté jusqu’à ce que `spawn()` duplique le handle natif. Gardez ce `File` en vie et ouvert avec le mode d’accès approprié pendant le lancement. Déplacer un objet de configuration transfère son état ; n’utilisez pas un objet après déplacement sauf si son API l’autorise explicitement.
 
+## Handle de processus et extrémités de tubes
+
 [`Process`](/docs/reference/process/types/process/) possède exclusivement un enregistrement de contrôle et les extrémités de tubes qui n’ont pas encore été transférées. Il est constructible par déplacement et non copiable. Les méthodes ne peuvent pas être appelées sur un `Process` après déplacement ; le fournisseur traite cet usage comme une violation du contrat et termine le processus. `take_stdin()`, `take_stdout()` et `take_stderr()` transfèrent chacune une extrémité exactement une fois. L’objet [`ChildInput`](/docs/reference/process/types/childinput/) ou [`ChildOutput`](/docs/reference/process/types/childoutput/) retourné possède indépendamment son extrémité et peut survivre à l’objet C++ `Process`, même si le processus enfant a déjà quitté.
+
+## Vue d’ensemble de la propriété
+
+| Valeur | Ressource possédée ou empruntée |
+| --- | --- |
+| `Executable` et `Environment` | Valeurs copiables de sélection et d’environnement ; leur stockage immuable peut être partagé. |
+| `ProcessSpec` | Arguments et configuration copiables ; les politiques de flux associés à un fichier empruntent un `files::File` ouvert jusqu’à `spawn()`. |
+| `Process` | Enregistrement d’observation et extrémités parent non transférées ; déplacement uniquement. |
+| `ChildInput` et `ChildOutput` | Extrémités de tubes transférables ; `close()` explicite signale les erreurs que la destruction ne peut pas rapporter. |
+| `ProcessId`, `ExitStatus`, `WaitOptions` | Valeurs représentant une identité, une sortie observée ou des contraintes d’attente ; aucune ne possède le processus enfant lui-même. |
+
+Un [`Result<Process>`](/docs/reference/standard/types/result/) possède sa valeur de réussite jusqu’à ce que `take()` déplace ce `Process` vers l’appelant. Après `take()`, ne traitez pas le résultat consommé comme s’il détenait toujours le processus. Un `files::File` emprunté doit rester ouvert jusqu’à la fin de la préparation du doublon natif par `spawn()` ; fermer ensuite le fichier du parent ne ferme pas le flux dupliqué de l’enfant.
+
+## Accès concurrents
 
 | Objet ou opération | Usage concurrent établi par le code source et les tests | Limite d’exclusivité |
 | --- | --- | --- |
@@ -17,9 +35,9 @@ Un identifiant numérique ne possède ni ne protège un processus. L’attente, 
 
 ## Code source
 
-- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Documentation associée
 

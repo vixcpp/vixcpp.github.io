@@ -1,6 +1,6 @@
 # Files API reference
 
-Declarations are pinned to [Vix source commit `bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c`](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files). The installed SDK or CLI may have a different revision. Public headers are `Files.hpp`, `Path.hpp`, `File.hpp`, `Options.hpp`, `Errors.hpp`, `FileInfo.hpp` and `DirectoryIterator.hpp` under `vix/files/`. Headers under `detail/` are integration interfaces, not supported application APIs.
+This reference covers the public Files interfaces in Vix 3.0.2. The seven public headers are `Files.hpp`, `Path.hpp`, `File.hpp`, `Options.hpp`, `Errors.hpp`, `FileInfo.hpp` and `DirectoryIterator.hpp` under `vix/files/`. Headers under `detail/` are private integration interfaces. The [Files guides](/docs/domains/files/) explain how to compose these interfaces; the [specifications index](/docs/specifications/) distinguishes approved contracts from proposals.
 
 ## Functions
 
@@ -78,8 +78,8 @@ Declarations are pinned to [Vix source commit `bc804a0c9bdea0f810c4eb67fb7c0a21e
 
 ## Source code
 
-- [Files public headers: Declarations and contracts](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files)
-- [Files implementations: Common, POSIX and Windows behavior](https://github.com/vixcpp/vix/tree/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src)
+- [Files public headers: Declarations and contracts](https://github.com/vixcpp/vix/tree/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files)
+- [Files implementations: Common, POSIX and Windows behavior](https://github.com/vixcpp/vix/tree/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src)
 
 ## Related documentation
 

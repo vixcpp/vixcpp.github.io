@@ -211,15 +211,15 @@ An error does not imply that the filesystem was unchanged. Creation or truncatio
 
 When opening succeeds, the returned `File` owns the native descriptor. Move the value out of the result with `take()` when transferring ownership, or use `value()` to access it through the result. Destroying the owner releases the descriptor; call `close()` explicitly when its result matters.
 
-The disposition matrix follows the audited headers and provider branches. The complete programs were previously run on Linux x86-64 with the installed `vix 3.0.0-dev.127227c` build. Those executions are historical examples, not Vix 3.0.1 runtime tests. The current contract above follows the Vix 3.0.1 source; Windows behavior described here comes from source inspection, not native execution. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
+The dispositions shown here apply to Vix 3.0.2. Their effect still depends on the native provider and filesystem. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
 
 See also [Reading files](/docs/domains/files/reading-files/), [Streaming I/O](/docs/domains/files/streaming-io/), [File positioning](/docs/domains/files/file-positioning/) and [Error handling](/docs/domains/files/error-handling/).
 
 ## Source code
 
-- [Files.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Files.hpp) declares `open()`.
-- [Options.hpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/include/vix/files/Options.hpp) defines access and disposition policies.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement native opening.
+- [Files.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Files.hpp) declares `open()`.
+- [Options.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp) defines access and disposition policies.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement native opening.
 
 ## Related documentation
 

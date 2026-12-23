@@ -4,11 +4,17 @@
 
 Destruction of [`Process`](/docs/reference/process/types/process/) closes parent pipe endpoints it still owns and releases parent control state. It does **not** terminate the child or wait for it. On POSIX, an abandoned child record is handed to a process-lifetime reaper thread, which later collects its exit status; that mechanism does not wait in the destructor or give the caller a result. On Windows, destruction closes the process observation handle, and the child continues independently. `ChildInput` and `ChildOutput` destructors close their owned endpoints without reporting a close error; use explicit `close()` if the error matters.
 
-```text
-child running  -> child exits -> status observed/reaped -> parent handle released
-       |                |
-       +-- Process object may already have been destroyed
-```
+## Separate lifecycle decisions
+
+| Parent action | What it establishes | What remains |
+| --- | --- | --- |
+| Close a pipe endpoint | Releases that parent endpoint; a writer close may allow the child to see EOF. | The child can continue running. |
+| Cancel or time out a wait | Stops that waiting operation with a Completion outcome. | The child still needs a lifecycle decision. |
+| `terminate()` succeeds | The provider accepted the forced termination request. | Observe the terminal state with `wait()`; a race can affect the observed outcome. |
+| `wait()` succeeds | The parent has an [`ExitStatus`](/docs/reference/process/types/exitstatus/) for the managed child. | Decide whether its exit code satisfies the application’s contract. |
+| Destroy `Process` | Releases the parent’s remaining handle and untransferred pipes. | The child is not automatically killed or awaited. |
+
+For a child that must not outlive a task, keep its `Process` handle until you have made an explicit policy decision. If a constrained wait stops, check whether the task should continue, request forced termination only if appropriate, and perform a final wait when confirmed exit matters. Close or drain pipes so a child waiting on communication can make progress. These steps are application policy; Process does not supervise descendants or impose a lifetime limit on the child.
 
 A running child, a terminated child, a collected status and a destroyed C++ handle are different states. POSIX child reaping prevents an abandoned managed child from remaining a zombie indefinitely while the parent process stays alive, subject to the reaper thread making progress. A child may become orphaned if its parent process itself terminates; Vix does not manage that hierarchy. Process identifiers can be reused by the OS, so [`ProcessId`](/docs/reference/process/types/processid/) is a Vix observation identity, not a durable native authority.
 
@@ -16,9 +22,9 @@ A failed `spawn()` cleans up its prepared pipe and native launch resources as im
 
 ## Source code
 
-- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

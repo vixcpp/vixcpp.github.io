@@ -2,7 +2,7 @@
 
 The Process Domain starts and manages native child programs. It separates executable selection, launch configuration, a running child handle, pipe endpoints and terminal status. A process has its own operating-system address space and lifetime; it is not a C++ function call or a Vix Concurrency task. The child may be written in any language that the host can execute.
 
-The API is declared by `<vix/process/ProcessDomain.hpp>` in `vix::process`, with Vix Standard for `Result`, `Completion`, cancellation and deadlines, and Vix Files for paths and file-backed streams. It does not require a Concurrency execution resource. This chapter audits Vix source revision [`1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process). The installed CLI used for the complete examples reports `vix 3.0.0-dev.127227c`; its revision is recorded separately. Runtime examples were tested on Linux x86-64.
+In Vix 3.0.2, include `<vix/process/ProcessDomain.hpp>` and use the `vix::process` namespace. Process uses [Standard](/docs/standard/) for results, errors and constrained waits, and [Files](/docs/domains/files/) for paths and file-backed streams. The `Process` SDK component depends directly on Standard and Files; it does not require a Concurrency execution resource. Select it through [`vix.toml`](/docs/toolchain/manifests/vix-toml/#field-targets-sdk) for a native project.
 
 ## The operating-system boundary
 
@@ -29,20 +29,23 @@ Executable + ProcessSpec
 
 The parent and child have separate environments and working directories. A pipe connects bytes between them, but reading, writing and waiting can block. Destroying the `Process` object does not terminate the child. The parent must decide when to close pipes, wait, or request forced termination.
 
-## Contract categories
+<a id="contract-categories"></a>
+## Scope and limits
 
-| Category | Process example |
-| --- | --- |
-| Guaranteed by this API | Arguments are stored separately, pipe ownership transfers once, observed exit status is cached for repeated waits. |
-| Current implementation detail | POSIX waiting probes with `waitpid(WNOHANG)` and short sleeps; Windows uses process handles and timed waits. Do not depend on polling intervals. |
-| Application responsibility | Select trusted executables, bound child count and output handling, close unused pipe ends, and wait when confirmed termination matters. |
-| Unsupported | A public shell, process groups, descendant-tree termination, detached-process control, asynchronous Process operations and built-in output collection. |
-| Unspecified | Scheduling of the child relative to the parent, exact termination timing and OS resource limits. |
-| Unverified here | Runtime behavior on Windows, macOS, Android and WASI beyond source inspection. |
+Process launches a child directly with separate arguments. It can configure the child's environment, working directory and standard streams, transfer pipe endpoints, observe termination and request forced termination. It does not parse shell commands or collect all output automatically. [Guarantees and limitations](/docs/domains/process/guarantees-and-limitations/) explains the precise boundary, including blocking operations, waiting deadlines and process-tree management.
+
+The parent selects trusted executables, limits the number of children and the volume of data it retains, closes unused pipe ends, and waits when confirmed termination matters. A deadline or cancellation token can stop one wait; neither stops the child. Platform availability and native differences are covered in [platform support and security](/docs/domains/process/platform-security/).
 
 ## Relationship with ordinary C++
 
 Process starts an external executable; it does not link a library into the caller's address space. The child can be written in C++, C, Rust, Go, Python or another language if the host can launch it with the selected executable and runtime dependencies. For in-process work, an ordinary function call, library target or C++ thread remains a different choice with different ownership and failure boundaries.
+
+| Choose | When the work belongs there |
+| --- | --- |
+| Function call or linked library | Work can share the caller’s C++ objects and failure boundary. |
+| `std::thread` or the [Concurrency Domain](/docs/domains/concurrency/) | Work should execute within this process and share its address space under explicit synchronization. |
+| Process | A separate executable, address space, environment or operating-system lifecycle is needed. |
+| Explicit shell process | The application intentionally needs shell syntax and accepts responsibility for quoting and trust. |
 
 The public API uses [`files::Path`](/docs/reference/files/types/path/) for paths, [`files::File`](/docs/reference/files/types/file/) for file-backed streams, `std::span<std::byte>` for pipe buffers, and Vix Standard results, errors, cancellation tokens and deadlines for operation outcomes. A C++ `std::thread` can independently drain a pipe while the caller handles another stream, but the application must coordinate its buffer and endpoint lifetimes. No Process method submits work to the [Concurrency Domain](/docs/domains/concurrency/) or turns a synchronous pipe call into an asynchronous one.
 
@@ -57,14 +60,15 @@ The public API uses [`files::Path`](/docs/reference/files/types/path/) for paths
 - [Termination and cleanup](/docs/domains/process/termination-and-cleanup/) covers forced termination, reaping and resource release.
 - [Ownership and thread safety](/docs/domains/process/ownership-and-thread-safety/) gives per-object rules.
 - [Platform and security](/docs/domains/process/platform-security/) describes operating-system differences and trust boundaries.
+- [Guarantees and limitations](/docs/domains/process/guarantees-and-limitations/) collects the Process contract boundaries.
 - [Troubleshooting](/docs/domains/process/troubleshooting/) maps common failures to corrections.
 - [API reference](/docs/domains/process/api-reference/) indexes every public declaration and error identity.
 
 ## Source code
 
-- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/include/vix/process/Process.hpp)
-- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessPosix.cpp)
-- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/process/src/ProcessWindows.cpp)
+- [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
+- [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
+- [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
 ## Related documentation
 

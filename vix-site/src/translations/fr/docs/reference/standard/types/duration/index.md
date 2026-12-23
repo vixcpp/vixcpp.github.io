@@ -160,7 +160,7 @@ Pour un programme complet, voir [temps et échéances](/docs/standard/time/).
 
 ## Code source
 
-- [Duration.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/standard/include/vix/Duration.hpp#L79)
+- [Duration.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Duration.hpp#L79)
 
 ## Documentation associée
 

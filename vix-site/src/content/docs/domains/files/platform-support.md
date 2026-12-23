@@ -1,6 +1,6 @@
 # Platform support
 
-Files exposes the same public C++ interface on its configured targets, but filesystem operations are performed by the native provider selected at build time. The provider determines how paths are interpreted, files are opened, directory entries are obtained and native errors are translated into Vix errors. A program that compiles on two targets may still encounter different filesystem behavior on each of them. The provider descriptions below reflect Vix 3.0.1 source; the local example executions cited later used an earlier development build.
+Files exposes the same public C++ interface on its configured targets, but filesystem operations are performed by the native provider selected at build time. The provider determines how paths are interpreted, files are opened, directory entries are obtained and native errors are translated into Vix errors. A program that compiles on two targets may still encounter different filesystem behavior on each of them. This page describes Vix 3.0.2.
 
 Files requires C++20 and links against Vix Standard. It does not require the Network, Process, Concurrency, HTTP or TLS domains.
 
@@ -30,7 +30,7 @@ add_executable(app main.cpp)
 target_link_libraries(app PRIVATE vix::vix_files)
 ```
 
-Configure that external project with the intended SDK prefix in `CMAKE_PREFIX_PATH`. This target and package lookup were checked against the installed Linux development SDK. Native Vix applications use `vix.toml` and `vix build` or `vix run` as shown in [Getting started](/docs/domains/files/getting-started/).
+Configure that external project with the intended SDK prefix in `CMAKE_PREFIX_PATH`. Native Vix applications use [`vix.toml`](/docs/toolchain/manifests/vix-toml/) and [`vix build`](/docs/toolchain/commands/build/) or [`vix run`](/docs/toolchain/commands/run/) as shown in [Getting started](/docs/domains/files/getting-started/).
 
 ## Native providers
 
@@ -94,7 +94,7 @@ The domain operates on filesystem paths available to the process. It does not re
 
 Choose an application storage location using the facilities of the Android application environment. A path accessible to a native executable launched during development may not be accessible to an installed application with different permissions. A successful build for an Android ABI is not evidence that the application has the storage access it needs.
 
-Android application execution on physical devices was not established by the Vix 3.0.1 release qualification. In particular, target compilation does not establish access to a deployed application's storage locations.
+Target compilation does not establish access to a deployed application's storage locations. Test those locations with the application's actual Android permissions and runtime environment.
 
 ## WASI Preview 2
 
@@ -104,7 +104,7 @@ The Files build requires the `wasm32-wasip2` compiler target. The host must gran
 
 A path constructed successfully inside a guest program may still fail to open because the host has not granted the necessary capability. The POSIX error translation maps `ENOTCAPABLE` to `errors::permission_denied` when that native error constant is available, and also translates `EACCES` and `EPERM` to the same identity.
 
-The local examples recorded for this page did not execute the WASI provider. The Vix 3.0.1 release performed narrower WASI target checks; those checks do not establish that every Files operation succeeds under every host configuration.
+The availability of a WASI SDK does not establish that every Files operation succeeds under every host configuration. Test the granted paths and filesystem operations in the intended host.
 
 Host grants and runtime behavior determine which filesystem operations can succeed. Files does not create those grants or provide a second isolation mechanism of its own.
 
@@ -136,27 +136,16 @@ Do not infer support for symbolic links, sparse allocation, atomic replacement o
 
 Files is synchronous on every configured provider. None of these targets adds a Files cancellation interface, deadline, portable file locking mechanism or hard real-time latency guarantee.
 
-## Validation scope
+## Choosing a deployment target
 
-This table records the earlier local documentation exercise using `vix 3.0.0-dev.127227c`. It is historical example evidence, not the Vix 3.0.1 release qualification matrix.
+The [Vix 3.0.2 release record](/releases/v3.0.2/) identifies the published host and target distributions. A successful cross-build establishes that the program compiles for its target; storage access and operation behavior also depend on the deployed runtime, permissions and filesystem. The Files examples in these guides were executed on Linux x86-64 with Vix 3.0.2. They do not establish equivalent runtime behavior on macOS, Windows, Android or WASI.
 
-| Target | Validation status |
-| --- | --- |
-| Linux x86-64 | Provider built and ordinary Files examples executed with the development CLI before the Vix 3.0.1 corrections. |
-| Other Linux architectures, macOS and Windows | Provider source inspected; these local examples did not execute on those hosts. |
-| Android | Target source inspected; these local examples did not run on a physical device. |
-| WASI Preview 2 | Target source inspected; these local examples did not run in a WASI host. |
-
-The installed native CLI used by those examples has a different development revision from the Vix 3.0.1 source described above. Its Linux execution does not validate Android, WASI, macOS or Windows behavior. Separately, the [Vix 3.0.1 release qualification](/releases/v3.0.1/) tested each complete host archive on its designated CI runner, exercised target compilation from the Linux x86-64 archive, and recorded its runtime limits.
-
-Vix 3.0.1 corrected the documented source-copy, destination-preservation and POSIX recursive-removal defects from Vix 3.0.0. Files still has provider-specific limits involving resource handling, concurrent path changes, partial deletion and durability. Consult [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) and the [version histories](/docs/reference/files/) before deploying destructive operations.
-
-When qualifying a new target, run the functional tests with the intended compiler and runtime, then exercise the application's actual storage locations, permissions, filename conventions, maximum file sizes and failure conditions. Cross-compilation checks the build; runtime tests establish behavior in the deployment environment.
+Vix 3.0.1 corrected the source-copy, destination-preservation and POSIX recursive-removal defects from Vix 3.0.0; those corrections remain in 3.0.2. Files still has provider-specific limits involving resource handling, concurrent path changes, partial deletion and durability. Consult [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) and the [version histories](/docs/reference/files/) before deploying destructive operations.
 
 ## Source code
 
-- [Files CMake configuration](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/CMakeLists.txt) selects providers and target requirements.
-- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/files/src/FilesWindows.cpp) implement Vix 3.0.1 native operations.
+- [Files CMake configuration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/CMakeLists.txt) selects providers and target requirements.
+- [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement the Vix 3.0.2 native operations.
 
 ## Related documentation
 
