@@ -1,8 +1,17 @@
 # Premiers pas
 
-Ce programme unique crée un socket d’écoute sur l’adresse IPv4 de boucle locale, demande un port disponible au système d’exploitation, se connecte à ce port et accepte la connexion. Les deux points de terminaison restent dans le même processus pour cet exemple local. La même API peut communiquer avec un exécutable distinct qui respecte le protocole d’octets attendu. Enregistrez le code suivant dans `main.cpp` :
+Une connexion TCP transporte des octets entre deux points de terminaison. Ce premier programme conserve les deux extrémités dans un seul processus et lie le socket d’écoute à la boucle locale IPv4 : il n’ouvre donc pas de service sur les interfaces externes. Il demande au système d’exploitation un port libre au lieu de supposer qu’un port fixe est disponible.
+
+Distinguez les responsabilités avant de lire le code : une [`Address`](/docs/reference/network/types/address/) représente une adresse IP numérique, un [`Endpoint`](/docs/reference/network/types/endpoint/) associe adresse et port, un [`TcpListener`](/docs/reference/network/types/tcplistener/) accepte une connexion, et chaque [`TcpConnection`](/docs/reference/network/types/tcpconnection/) transporte des octets dans un ou deux sens. Le [`Provider`](/docs/reference/network/types/provider/) fait progresser les opérations. Aucun de ces types n’analyse un protocole applicatif à votre place.
+
+## Échanger des octets sur la boucle locale
+
+Enregistrez le programme complet sous `main.cpp`, puis utilisez [l’exécution directe d’un fichier source](/docs/toolchain/commands/run/). Le SDK installé fournit Network pour cette commande.
+
+**main.cpp**
 
 ```cpp
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <span>
@@ -59,55 +68,57 @@ int main()
     {
         return 8;
     }
-    std::array<std::byte, 32> buffer{};
-    auto receiving = run(provider, receiver.receive(buffer));
-    if (!receiving || receiving.value().status() != vix::CompletionStatus::Success)
+    std::array<std::byte, 2> buffer{};
+    std::string received;
+    while (received.size() < message.size())
     {
-        return 9;
+        auto space = std::span<std::byte>{buffer}.first(
+            std::min(buffer.size(), message.size() - received.size()));
+        auto receiving = run(provider, receiver.receive(space));
+        if (!receiving)
+        {
+            return 9;
+        }
+        auto completion = receiving.take();
+        if (completion.status() != vix::CompletionStatus::Success)
+        {
+            return 10;
+        }
+        const std::size_t count = completion.value();
+        if (count == 0)
+        {
+            return 11;
+        }
+        received.append(reinterpret_cast<const char*>(buffer.data()), count);
     }
-    auto count = receiving.value().value();
-    std::string received(reinterpret_cast<const char*>(buffer.data()), count);
-    if (!sender.shutdown_write())
-    {
-        return 10;
-    }
-    auto final_read = run(provider, receiver.receive(buffer));
-    if (!final_read || final_read.value().status() != vix::CompletionStatus::Success)
-    {
-        return 11;
-    }
-    bool eof = final_read.value().value() == 0;
-    if (!sender.close() || !receiver.close() || !listener.close() || !provider.shutdown())
+    auto sender_closed = sender.close();
+    auto receiver_closed = receiver.close();
+    auto listener_closed = listener.close();
+    auto provider_closed = provider.shutdown();
+    if (!sender_closed || !receiver_closed || !listener_closed || !provider_closed)
     {
         return 12;
     }
-    return vix::print(received, eof) ? 0 : 13;
+    return vix::print(received) ? 0 : 13;
 }
 ```
 
 ```console
 $ vix main.cpp
-sample true
+sample
 ```
 
-La CLI installée fournit le composant SDK Network pendant l’exécution directe du fichier source ; aucune configuration TLS ou HTTP n’est nécessaire. `Address::parse()` et `Endpoint::create()` n’effectuent aucune E/S réseau. `listen()` associe l’adresse de manière synchrone ; `local_endpoint()` retourne le port effectivement choisi. `connect()` et `accept()` ne démarrent que lorsque leurs opérations sont consommées par `run()`. Le `Result` extérieur vérifie l’admission par l’exécuteur ; le `Completion` intérieur vérifie l’opération réseau.
 
-L’émetteur fournit six octets. Le succès de `send()` indique que les six ont été acceptés localement. Le récepteur utilise le nombre d’octets réellement retourné pour construire son texte. Après `shutdown_write()`, la prochaine réception non vide observe zéro octet et affiche `true` pour la fin de flux. Ce résultat local ne prouve pas que chaque lecture réseau fournit un message applicatif complet. Les deux connexions et le socket d’écoute sont fermés explicitement avant l’arrêt du fournisseur. Le numéro de port n’est pas affiché, car le système d’exploitation le choisit.
+Le socket d’écoute reçoit le port zéro dans [`Endpoint::create()`](/docs/reference/network/types/endpoint/#create) ; [`local_endpoint()`](/docs/reference/network/types/tcplistener/#local-endpoint) fournit le port réel après l’association. [`connect()`](/docs/reference/network/types/provider/#connect) et [`accept()`](/docs/reference/network/types/tcplistener/#accept) construisent des opérations différées. [`run()`](/docs/reference/network/functions/run/) démarre chacune et attend son [`Completion`](/docs/reference/standard/types/completion/) terminal. Le [`Result`](/docs/reference/standard/types/result/) extérieur et l’achèvement intérieur sont examinés séparément.
 
-La commande testée a quitté avec le code zéro sur Linux x86-64. La transcription montre la sortie standard du programme ; lors d’une exécution sans cache, le Toolchain peut aussi afficher la progression de la compilation sur stderr.
+L’émetteur fournit six octets alors que le tampon de réception n’en contient que deux. La boucle avance selon le nombre d’octets retourné et ne s’arrête qu’après les six octets ; cet exemple vérifie ainsi plusieurs lectures. TCP peut découper ou regrouper les envois différemment lors d’autres exécutions. La réussite de [`send()`](/docs/reference/network/types/tcpconnection/#send) signifie que le socket local a accepté les octets, pas qu’une application distante les a traités.
 
-## Code source
+L’exécution observée sous Linux x86-64 avec Vix 3.0.2 s’est terminée avec le code zéro et a affiché `sample`. La progression de la compilation peut apparaître séparément sur stderr. Le port n’est pas imprimé car le système d’exploitation le choisit. Chaque connexion et le socket d’écoute sont fermés avant l’arrêt du fournisseur. Chaque appel de nettoyage s’exécute indépendamment : un premier échec de fermeture n’empêche pas les suivants.
 
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+## Pour continuer
 
-## Documentation associée
-
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+- [Adresses et points de terminaison](/docs/domains/network/addresses-and-endpoints/) explique IPv4, IPv6 et le choix des ports.
+- [Fournisseurs et progression](/docs/domains/network/providers-and-progress/) explique l’exécution en arrière-plan et coopérative.
+- [Flux et délimitation](/docs/domains/network/streams-and-framing/) explique comment définir les frontières des messages au-dessus de TCP.
+- [Connexions et sockets d’écoute](/docs/domains/network/connections-and-listeners/) approfondit leur cycle de vie.
+- [Client et serveur](/docs/domains/network/client-and-server/) déplace l’échange vers deux cibles exécutables natives.

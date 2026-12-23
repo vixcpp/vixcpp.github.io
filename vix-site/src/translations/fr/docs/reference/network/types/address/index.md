@@ -91,8 +91,8 @@ Voir [adresses et points de terminaison](/docs/domains/network/addresses-and-end
 
 ## Code source
 
-- [Address.hpp: déclaration publique](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp#L156)
-- [Address.cpp : analyse et formatage numériques](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp)
+- [Address.hpp: déclaration publique](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Address.hpp#L156)
+- [Address.cpp : analyse et formatage numériques](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Address.cpp)
 
 ## Documentation associée
 

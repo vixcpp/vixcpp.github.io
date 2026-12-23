@@ -9,14 +9,14 @@ The [Network symbol reference](/docs/reference/network/) covers the public value
 | TCP resources | [`TcpListener`](/docs/reference/network/types/tcplistener/), [`ListenOptions`](/docs/reference/network/types/listenoptions/), [`TcpConnection`](/docs/reference/network/types/tcpconnection/) |
 | Failures | [Network error identities](/docs/reference/network/errors/) |
 
-The reference is pinned to source revision `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. The complete examples were compiled and run using the installed CLI revision shown in the [overview](/docs/domains/network/).
+The reference is pinned to source revision `aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0`. The complete examples were compiled and run using the installed CLI revision shown in the [overview](/docs/domains/network/).
 
 ## Source code
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
+- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
+- [TCP connection declarations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
+- [Network implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Network.cpp): connection, listener and operation behavior.
+- [Engine implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
 
 ## Related documentation
 

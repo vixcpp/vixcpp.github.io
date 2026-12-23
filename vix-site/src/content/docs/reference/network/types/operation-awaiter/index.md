@@ -108,8 +108,8 @@ The `co_await` expression constructs the nested awaiter. [Providers and progress
 
 ## Source code
 
-- [Operation.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp#L497)
-- [Engine.cpp: operation progression and shutdown](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Operation.hpp: public declaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Operation.hpp#L497)
+- [Engine.cpp: operation progression and shutdown](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

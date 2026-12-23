@@ -58,7 +58,9 @@ int main()
         cancelled_accept.value().status() == vix::CompletionStatus::Cancelled;
     auto held = provider.shutdown();
     bool dependency_reported = !held && held.error().identity() == provider_in_use;
-    if (!listener.close() || !provider.shutdown())
+    auto listener_closed = listener.close();
+    auto provider_closed = provider.shutdown();
+    if (!listener_closed || !provider_closed)
     {
         return 6;
     }
@@ -73,19 +75,3 @@ accept timed out: true cancelled: true provider held: true
 ```
 
 The transcript records the tested Linux result, not a universal 30 ms wake-up guarantee. An uncached direct run may also print compilation progress to stderr. A caller should choose a deadline based on its own requirements and still handle a successful accept if a peer arrives as expiry races. The pre-cancelled accept returned a `Cancelled` completion. The subsequent `provider.shutdown()` failure is [`provider_in_use`](/docs/reference/network/errors/provider_in_use/); after `listener.close()`, shutdown succeeds. A `CancellationSource` can instead request cancellation through a token, including from another thread, but a cooperative provider must still be driven by its owner to observe it.
-
-## Source code
-
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
-
-## Related documentation
-
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)

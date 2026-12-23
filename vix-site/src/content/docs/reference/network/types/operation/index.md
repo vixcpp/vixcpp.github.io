@@ -111,8 +111,8 @@ Here `provider` and `endpoint` are existing Network objects; the fragment requir
 
 ## Source code
 
-- [Operation.hpp: public template definition](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp#L437)
-- [Engine.cpp: operation progress and completion](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Operation.hpp: public template definition](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Operation.hpp#L437)
+- [Engine.cpp: operation progress and completion](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Engine.cpp)
 
 ## Related documentation
 

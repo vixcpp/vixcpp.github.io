@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
-  "installedCliVersion": "vix 3.0.0-dev.127227c",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+  "installedCliVersion": "vix 3.0.2",
   "records": [
     {
       "page": "addresses-and-endpoints.md",
@@ -9,13 +9,31 @@
     },
     {
       "page": "getting-started.md",
-      "sourceSha256": "0da6b3ef325fbddcb5df246a400e3622c83e8f8c1c3a082fa9f9541942d92dce",
-      "transcriptSha256": "715c53216bac4c2c0d32699cbc4058f91b76de93896c2d934af847b56abaf1fe"
+      "sourceSha256": "5927dde5f5af2286c3ca24894f01c729b14b78e543b81aa97904b0b185db4e82",
+      "transcriptSha256": "2f7cedd36351552defb46159c1a6c4c2ed588daecc9be19fbc8d4fb7d43f7a58"
+    },
+    {
+      "page": "providers-and-progress.md",
+      "sourceSha256": "b47b80b13be75bb3c5a3f104f30bb729798621370cea0fabc86e9d5e6339641f",
+      "transcriptSha256": "8aaaaa99e88a5625f1eaba70387b27db3881fc8fb833cdd56eb918239951031a"
     },
     {
       "page": "cancellation-and-deadlines.md",
-      "sourceSha256": "3de81cac233b1bceb3665c48cb5cac7ce0a1b417531b33a002bd210d71c9d281",
+      "sourceSha256": "c345538481b5464863cf427308f0484b5c007def8db0116a7faa1ae10d573544",
       "transcriptSha256": "8a6646488fa6862316b9f36a66ba9abb583c2cedb04ba29dc85f75ee7620c089"
+    }
+  ],
+  "testedPlatform": "Linux x86-64",
+  "projects": [
+    {
+      "manifestSha256": "e95e7e3e98d21d5a2ba382aab9e84afc9d4e6b63e66d8070664354d00b251f41",
+      "serverSha256": "dfb2588a882a85b216a367216eee9b7da61a93eeb932836af7000bb9a43ad066",
+      "clientSha256": "abf0baf592bda23a6792e949243563648e8650d7e0a7c3c0052a0c533e59140a",
+      "page": "client-and-server.md",
+      "transcriptSha256": [
+        "2b2fc233227c3c8989c539c98cb0139ae68f402b62706d6ba0001f98f615c2f0",
+        "0ef10f22fd7ff21157d689eeff22a1673eb66611bea44024d2263496bdc826c2"
+      ]
     }
   ]
 }

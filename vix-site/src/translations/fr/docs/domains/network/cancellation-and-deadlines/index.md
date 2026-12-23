@@ -58,7 +58,9 @@ int main()
         cancelled_accept.value().status() == vix::CompletionStatus::Cancelled;
     auto held = provider.shutdown();
     bool dependency_reported = !held && held.error().identity() == provider_in_use;
-    if (!listener.close() || !provider.shutdown())
+    auto listener_closed = listener.close();
+    auto provider_closed = provider.shutdown();
+    if (!listener_closed || !provider_closed)
     {
         return 6;
     }
@@ -73,19 +75,3 @@ accept timed out: true cancelled: true provider held: true
 ```
 
 La transcription montre le résultat testé sur Linux, et non une garantie universelle de réveil après 30 ms. Une exécution directe sans cache peut également afficher la progression de la compilation sur stderr. L’appelant doit choisir une échéance selon ses propres besoins et traiter aussi une acceptation réussie si un pair arrive au moment de l’expiration. L’acceptation avec jeton déjà annulé a retourné un achèvement `Cancelled`. L’échec de `provider.shutdown()` qui suit est [`provider_in_use`](/docs/reference/network/errors/provider_in_use/) ; après `listener.close()`, l’arrêt réussit. Un `CancellationSource` peut aussi demander l’annulation par l’intermédiaire d’un jeton, y compris depuis un autre thread, mais un fournisseur coopératif doit toujours progresser sur son thread propriétaire pour l’observer.
-
-## Code source
-
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
-
-## Documentation associée
-
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)

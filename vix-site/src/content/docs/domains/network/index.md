@@ -4,7 +4,9 @@ The Network Domain is a general-purpose foundation for communication between IP 
 
 Network uses [Standard](/docs/standard/) results, errors, completion, cancellation and deadlines. A [`Provider`](/docs/reference/network/types/provider/) owns the networking engine. It can progress operations on background threads or through explicit cooperative polling. [`Operation<T>`](/docs/reference/network/types/operation/) is a single-consumer asynchronous operation; [`run()`](/docs/reference/network/functions/run/) bridges one operation into synchronous code. Network does not require the Concurrency Domain or a TLS or HTTP target to build and link.
 
-This documentation audits source revision [`1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network). Complete examples were run with installed `vix 3.0.0-dev.127227c` on Linux x86-64. Source availability on another platform does not establish the same runtime validation there.
+This section describes Network in Vix 3.0.2. Include `<vix/network/Provider.hpp>` for the provider, TCP resources and synchronous runner; `<vix/network/Address.hpp>` declares addresses and endpoints. The API lives in `vix::network`. In a native project, select the Network SDK component through [`vix.toml`](/docs/toolchain/manifests/vix-toml/). Network depends on [Standard](/docs/standard/); it does not require the Concurrency, TLS or HTTP components. TLS and HTTP build higher-level communication on network foundations where their own contracts apply.
+
+A compiler distributing build work, a synchronization tool, a binary-protocol library and a network service can all use these same transport interfaces. Each application chooses its own message format, admission policy and resource limits.
 
 ## The communication model
 
@@ -28,6 +30,7 @@ A successful `send()` completion means the entire supplied buffer was accepted b
 - [Addresses and endpoints](/docs/domains/network/addresses-and-endpoints/) explains numeric parsing, IPv6 scope and ports.
 - [Providers and progress](/docs/domains/network/providers-and-progress/) covers background, cooperative and synchronous execution.
 - [Connections and listeners](/docs/domains/network/connections-and-listeners/) traces bind, connect and accept.
+- [Client and server](/docs/domains/network/client-and-server/) builds two independent executable targets.
 - [Streams and framing](/docs/domains/network/streams-and-framing/) covers transfer counts and application message boundaries.
 - [Operation outcomes](/docs/domains/network/operation-outcomes/) separates runner failure from network completion and partial progress.
 - [Cancellation and deadlines](/docs/domains/network/cancellation-and-deadlines/) explains termination arbitration and buffer reuse.
@@ -37,20 +40,6 @@ A successful `send()` completion means the entire supplied buffer was accepted b
 - [Security boundaries](/docs/domains/network/security/) covers untrusted input, exposure and plaintext transport.
 - [Platform support](/docs/domains/network/platform-support/) separates source, build and runtime evidence.
 - [Troubleshooting](/docs/domains/network/troubleshooting/) maps observed failures to decisions.
+- [Guarantees and limitations](/docs/domains/network/guarantees-and-limitations/) summarizes contract boundaries.
+- [Guarantees and limitations](/docs/domains/network/guarantees-and-limitations/) summarizes contract boundaries.
 - [API reference](/docs/reference/network/) indexes all public declarations and error identities.
-
-## Source code
-
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
-
-## Related documentation
-
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)

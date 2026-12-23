@@ -51,19 +51,3 @@ Creating an operation does not start its socket action. The start can complete i
 | `Success` | The particular operation reached its success boundary. For send, all supplied bytes were accepted locally; for receive, inspect the returned count. | Continue according to the application protocol. |
 | `Failure` | Inspect the contained `Error`, such as [`timed_out`](/docs/reference/network/errors/timed_out/) or a mapped native failure. | Decide whether the resource remains useful; do not assume a retry is harmless. |
 | `Cancelled` | A requested cancellation won the operation's terminal arbitration. | Observe completion before reusing buffers; already accepted bytes are not retracted. |
-
-## Source code
-
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
-
-## Related documentation
-
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)

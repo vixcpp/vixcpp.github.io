@@ -10,6 +10,8 @@ enum class AddressFamily : std::uint8_t
 };
 ```
 
+Indique la famille d’adresse IP numérique représentée par une `Address`. Cette valeur n’établit pas la connectivité de l’hôte.
+
 ## ipv4
 
 Sélectionne la représentation numérique IPv4. Une [`Address`](/docs/reference/network/types/address/) IPv4 possède un identifiant de portée nul. Cette valeur d’énumération ne garantit pas qu’une route ou un socket d’écoute IPv4 est disponible.
@@ -33,8 +35,8 @@ L’analyse d’une adresse numérique ne résout aucun nom et ne contacte aucun
 
 ## Code source
 
-- [Address.hpp : déclaration de l’énumération](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp#L76)
-- [Address.cpp : analyse et formatage numériques](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp)
+- [Address.hpp : déclaration de l’énumération](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Address.hpp#L76)
+- [Address.cpp : analyse et formatage numériques](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Address.cpp)
 
 ## Documentation associée
 

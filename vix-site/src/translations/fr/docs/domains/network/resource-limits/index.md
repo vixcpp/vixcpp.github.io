@@ -15,19 +15,3 @@ Quand un pair reçoit lentement, les tampons finis des sockets créent une contr
 Une politique adaptée à un programme de longue durée comprend une limite d’admission pour les connexions acceptées, une taille maximale pour chaque message applicatif, des échéances pour les opérations qui ne doivent pas attendre indéfiniment, ainsi que le nettoyage explicite des opérations terminales et des ressources inactives. L’annulation dépend de la progression du fournisseur et ne retire pas les octets déjà transférés. Une nouvelle tentative peut répéter des effets chez le pair ; toute politique de répétition appartient donc au protocole applicatif.
 
 Le moteur utilise les ressources natives de disponibilité et de travail. Des opérations locales réussies ne prouvent ni débit universel, ni latence garantie, ni borne de mémoire globale, ni absence de verrou, ni qualification pour la production. Examinez la plateforme, le compilateur et la charge pour établir les garanties nécessaires à votre logiciel.
-
-## Code source
-
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
-
-## Documentation associée
-
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)

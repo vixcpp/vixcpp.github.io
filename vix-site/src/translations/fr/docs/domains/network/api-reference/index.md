@@ -9,14 +9,14 @@ La [référence des symboles Network](/docs/reference/network/) présente les va
 | Ressources TCP | [`TcpListener`](/docs/reference/network/types/tcplistener/), [`ListenOptions`](/docs/reference/network/types/listenoptions/), [`TcpConnection`](/docs/reference/network/types/tcpconnection/) |
 | Échecs | [Identités d’erreur Network](/docs/reference/network/errors/) |
 
-La référence est liée à la révision source `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. Les exemples complets ont été compilés et exécutés avec la version de la CLI installée indiquée dans la [présentation](/docs/domains/network/).
+La référence est liée à la révision source `aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0`. Les exemples complets ont été compilés et exécutés avec la version de la CLI installée indiquée dans la [présentation](/docs/domains/network/).
 
 ## Code source
 
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
+- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
+- [Implémentation de Network](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
+- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
 
 ## Documentation associée
 

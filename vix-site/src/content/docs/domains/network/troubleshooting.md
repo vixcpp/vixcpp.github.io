@@ -18,18 +18,20 @@ Network failures can be returned by a synchronous `Result`, placed in an asynchr
 
 The [address example](/docs/domains/network/addresses-and-endpoints/) verifies two validation identities; the [deadline example](/docs/domains/network/cancellation-and-deadlines/) verifies `timed_out` and `provider_in_use` without depending on incidental OS error text. Preserve errors and completion status when diagnosing other cases. A connection object can be locally valid while the peer has already failed; the next transfer is the point at which that failure may become observable.
 
-## Source code
+## Identify the failing boundary
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
+First determine whether the call returned a synchronous [`Result`](/docs/reference/standard/types/result/) or an asynchronous [`Completion`](/docs/reference/standard/types/completion/). For [`run()`](/docs/reference/network/functions/run/), inspect the outer result before the completion. Preserve the [`Error`](/docs/reference/standard/types/error/) identity and context. Then compare the phase of failure with the table below; a successful TCP connection does not prove that the application protocol succeeded.
 
-## Related documentation
+| Symptom and identity | Check | Appropriate response |
+| --- | --- | --- |
+| Bind fails with [`address_in_use`](/docs/reference/network/errors/address_in_use/) or [`address_unavailable`](/docs/reference/network/errors/address_unavailable/) | Inspect the chosen local address, port and live listeners; verify the interface exists. | Release a conflicting listener or choose a valid interface. Use port zero when a fixed port is unnecessary. |
+| Connection fails with [`connection_refused`](/docs/reference/network/errors/connection_refused/), [`network_unreachable`](/docs/reference/network/errors/network_unreachable/) or [`host_unreachable`](/docs/reference/network/errors/host_unreachable/) | Verify destination address, port, route and that the intended service is listening. | Correct the endpoint or deployment. A repeated attempt needs an application retry policy. |
+| Transfer reports [`connection_reset`](/docs/reference/network/errors/connection_reset/), [`connection_aborted`](/docs/reference/network/errors/connection_aborted/) or [`peer_closed`](/docs/reference/network/errors/peer_closed/) | Inspect which operation failed and whether the peer closed or failed earlier. | Discard an incomplete record; decide at protocol level whether a new connection is appropriate. |
+| Send reports [`write_shutdown`](/docs/reference/network/errors/write_shutdown/) | Verify whether local [`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) was already called. | Do not send again on that connection; create a new exchange if the protocol requires it. |
+| Start or close reports [`operation_in_progress`](/docs/reference/network/errors/operation_in_progress/) | Check same-direction send/receive, active accept, cooperative thread affinity and provider reentrancy. | Observe the active operation before reusing or closing the resource. A true contract violation may terminate rather than return this identity. |
+| Operation reports [`provider_stopped`](/docs/reference/network/errors/provider_stopped/) or shutdown reports [`provider_in_use`](/docs/reference/network/errors/provider_in_use/) | Check whether the provider was stopped, or whether a connection, listener or operation still depends on it. | Do not submit to a stopped provider; retire dependencies before shutdown. |
+| TCP operation reports [`transport_owned`](/docs/reference/network/errors/transport_owned/) | Check whether a higher transport layer has claimed the connection. | Use that transport's API; do not concurrently operate on its underlying TCP connection. |
+| Operation fails with [`timed_out`](/docs/reference/network/errors/timed_out/) | Check the absolute deadline and whether cooperative progression was driven. | Distinguish expiry from cancellation; observe terminal completion before releasing buffers. |
+| Resource creation reports [`resource_exhausted`](/docs/reference/network/errors/resource_exhausted/) | Inspect connection count, open sockets, buffers and OS limits. | Apply admission and memory limits; close idle resources. Do not assume immediate retry succeeds. |
 
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+If the error is a Toolchain build or link diagnostic rather than a `vix.network` identity, check the [Network SDK component](/docs/domains/network/) in [`vix.toml`](/docs/toolchain/manifests/vix-toml/) and consult [Toolchain diagnostics](/docs/diagnostics/). A TCP `receive()` returning fewer bytes than expected is not necessarily an error; [framing](/docs/domains/network/streams-and-framing/) determines when a record is complete.

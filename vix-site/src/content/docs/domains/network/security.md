@@ -8,18 +8,10 @@ Loopback limits communication to the local host, but it does not authenticate an
 
 The Domain does not sandbox remote peers or provide certificate validation, credentials, authorization, rate limiting or application protocol safety. An endpoint is a numeric address and port, not an authenticated identity. A local write accepted by the socket is not cryptographic integrity or proof of remote processing.
 
-## Source code
+## Limit exposure and untrusted work
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
+For local discovery programs, bind to [`127.0.0.1`](/docs/domains/network/addresses-and-endpoints/) or `::1`. A wildcard bind (`0.0.0.0` or `::`) may accept connections through other interfaces. Neither choice authenticates peers. Before deploying a public listener, establish who may connect, how the application authenticates them, and how many concurrent sessions and bytes each peer may consume.
 
-## Related documentation
+A length field supplied by a peer is untrusted even if the TCP transfer itself succeeded. Validate its representation and maximum before allocating a payload. Cap incomplete-frame memory and idle time; a slow peer can keep a connection and borrowed buffer occupied. Set operation deadlines where waiting indefinitely is unacceptable, while remembering that an elapsed deadline requires provider progress and cannot undo bytes already sent. Never log received binary data as trusted text without an encoding and escaping policy.
 
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+Network has no sandbox or automatic per-peer rate limiter. Operating-system firewall rules, process privileges, network namespaces and application authentication belong to deployment and higher layers. [Resource limits](/docs/domains/network/resource-limits/) and [framing](/docs/domains/network/streams-and-framing/) describe the controls the application can implement with these interfaces.

@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
-  "version": "3.0.0-dev",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+  "version": "3.0.2",
   "headerSha256": {
     "vix/network/Address.hpp": "bfda8b10127076d43bd09584b1a0493b37e0a0754aba18d5a2bb2a83a19f0805",
     "vix/network/Endpoint.hpp": "f5b7bddf071621706bcbc298078969130333244c6361f8a45ac6b5dadb0591ad",
@@ -27,7 +27,7 @@
       "route": "/docs/reference/network/types/address/",
       "description": "Numeric IPv4 or IPv6 address value. Parsing does not resolve names, open a socket or contact a peer.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::Address::parse",
@@ -37,7 +37,7 @@
       "route": "/docs/reference/network/types/address/#parse",
       "description": "Parses numeric IPv4 or IPv6, with an optional decimal IPv6 scope. Invalid text returns invalid_address; input text is not retained.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Address"
     },
     {
@@ -48,7 +48,7 @@
       "route": "/docs/reference/network/types/address/#family",
       "description": "Returns ipv4 or ipv6.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Address"
     },
     {
@@ -59,7 +59,7 @@
       "route": "/docs/reference/network/types/address/#scope-id",
       "description": "Returns numeric scope; zero for IPv4 and for IPv6 without a nonzero scope.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Address"
     },
     {
@@ -70,7 +70,7 @@
       "route": "/docs/reference/network/types/address/#display",
       "description": "Returns normalized numeric text, including a nonzero IPv6 scope suffix; formatting allocation can fail under Standard policy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Address"
     },
     {
@@ -81,7 +81,7 @@
       "route": "/docs/reference/network/types/address/#equality",
       "description": "Compares family, bytes and scope rather than original spelling.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Address"
     },
     {
@@ -92,7 +92,7 @@
       "route": "/docs/reference/network/types/endpoint/",
       "description": "Value combining an Address and a 16-bit TCP port; construction performs no network I/O.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::Endpoint::create",
@@ -102,7 +102,7 @@
       "route": "/docs/reference/network/types/endpoint/#create",
       "description": "Accepts 0 through 65535, returns invalid_port above that range. Port zero is valid as a value and for listener allocation, but not for outgoing connect.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Endpoint"
     },
     {
@@ -113,7 +113,7 @@
       "route": "/docs/reference/network/types/endpoint/#address",
       "description": "Borrows the stored address; reference expires with or when moving the endpoint.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Endpoint"
     },
     {
@@ -124,7 +124,7 @@
       "route": "/docs/reference/network/types/endpoint/#port",
       "description": "Returns the stored port, including zero before OS assignment.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Endpoint"
     },
     {
@@ -135,7 +135,7 @@
       "route": "/docs/reference/network/types/endpoint/#equality",
       "description": "Compares stored address and port; does not test connectivity.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Endpoint"
     },
     {
@@ -146,7 +146,7 @@
       "route": "/docs/reference/network/types/operationoptions/",
       "description": "Aggregate options applied to one asynchronous operation when it starts.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::OperationOptions::cancellation",
@@ -156,7 +156,7 @@
       "route": "/docs/reference/network/types/operationoptions/#cancellation",
       "description": "Default token has no cancellation request. A request can produce a Cancelled completion after provider progress.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::OperationOptions"
     },
     {
@@ -167,7 +167,7 @@
       "route": "/docs/reference/network/types/operationoptions/#deadline",
       "description": "Absent by default. Expiration can produce Failure with timed_out; it is not a connection lifetime limit.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::OperationOptions"
     },
     {
@@ -178,7 +178,7 @@
       "route": "/docs/reference/network/types/operation/",
       "description": "Move-only, single-consumer lazy asynchronous operation template. T is the successful completion value; void is supported.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::Operation<T>::move-constructor",
@@ -188,7 +188,7 @@
       "route": "/docs/reference/network/types/operation/#move-constructor",
       "description": "Transfers operation state and starter; the source must not be consumed again.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>"
     },
     {
@@ -199,7 +199,7 @@
       "route": "/docs/reference/network/types/operation/#copy-constructor",
       "description": "Copying is unavailable; an operation has one consuming owner.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>"
     },
     {
@@ -210,7 +210,7 @@
       "route": "/docs/reference/network/types/operation/#move-assignment",
       "description": "Move assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>"
     },
     {
@@ -221,7 +221,7 @@
       "route": "/docs/reference/network/types/operation/#copy-assignment",
       "description": "Copy assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>"
     },
     {
@@ -232,7 +232,7 @@
       "route": "/docs/reference/network/types/operation/#co-await-rvalue",
       "description": "Consumes an rvalue operation, registers the awaiting coroutine and starts the operation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>"
     },
     {
@@ -243,7 +243,7 @@
       "route": "/docs/reference/network/types/operation/#co-await-lvalue",
       "description": "An lvalue operation cannot be awaited directly; move an explicitly stored operation when consuming it.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>"
     },
     {
@@ -254,7 +254,7 @@
       "route": "/docs/reference/network/types/operation-awaiter/",
       "description": "Public nested Operation<T>::Awaiter type used by the coroutine protocol. Application code normally uses co_await instead of constructing it.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::Operation<T>::Awaiter::state",
@@ -264,7 +264,7 @@
       "route": "/docs/reference/network/types/operation-awaiter/#state",
       "description": "Owns shared operation state while awaiting; detail type is not a public extension point.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>::Awaiter"
     },
     {
@@ -275,7 +275,7 @@
       "route": "/docs/reference/network/types/operation-awaiter/#starter",
       "description": "Starts the operation during await_suspend; implementation-facing callable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>::Awaiter"
     },
     {
@@ -286,7 +286,7 @@
       "route": "/docs/reference/network/types/operation-awaiter/#await-ready",
       "description": "Returns false so await_suspend performs registration; immediate completion can still avoid lasting suspension.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>::Awaiter"
     },
     {
@@ -297,7 +297,7 @@
       "route": "/docs/reference/network/types/operation-awaiter/#await-suspend",
       "description": "Registers a continuation, invokes starter and commits the suspension decision; true means suspended.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>::Awaiter"
     },
     {
@@ -308,7 +308,7 @@
       "route": "/docs/reference/network/types/operation-awaiter/#await-resume",
       "description": "Takes the terminal completion once when resumed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>::Awaiter"
     },
     {
@@ -319,7 +319,7 @@
       "route": "/docs/reference/network/types/operation-awaiter/#destructor",
       "description": "Abandons retained state. Destroying a started, incomplete operation is a contract violation and currently terminates.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Operation<T>::Awaiter"
     },
     {
@@ -330,7 +330,7 @@
       "route": "/docs/reference/network/types/provider/",
       "description": "Owning Network engine handle. Background and cooperative modes have different progress and thread requirements.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::Provider::create",
@@ -340,7 +340,7 @@
       "route": "/docs/reference/network/types/provider/#create",
       "description": "Creates background progression with a reactor and continuation workers; unavailable on WASI.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -351,7 +351,7 @@
       "route": "/docs/reference/network/types/provider/#create-cooperative",
       "description": "Creates a thread-affine provider progressed by owner poll() or supported run().",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -362,7 +362,7 @@
       "route": "/docs/reference/network/types/provider/#move-constructor",
       "description": "Transfers engine handle, not cooperative thread ownership.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -373,7 +373,7 @@
       "route": "/docs/reference/network/types/provider/#copy-constructor",
       "description": "Provider is noncopyable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -384,7 +384,7 @@
       "route": "/docs/reference/network/types/provider/#move-assignment",
       "description": "Move assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -395,7 +395,7 @@
       "route": "/docs/reference/network/types/provider/#copy-assignment",
       "description": "Copy assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -406,7 +406,7 @@
       "route": "/docs/reference/network/types/provider/#destructor",
       "description": "Releases handle. Live dependent resources or wrong-thread cooperative destruction invoke a contract-fault path.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -417,7 +417,7 @@
       "route": "/docs/reference/network/types/provider/#shutdown",
       "description": "Stops engine only without live resources or operations; returns provider_in_use if dependencies remain. Repeated successful shutdown succeeds.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -428,7 +428,7 @@
       "route": "/docs/reference/network/types/provider/#poll",
       "description": "One nonblocking cooperative progress turn on owner thread; count is actions, not bytes or completions.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -439,7 +439,7 @@
       "route": "/docs/reference/network/types/provider/#connect",
       "description": "Creates lazy outgoing TCP connect; remote port zero fails when started.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -450,7 +450,7 @@
       "route": "/docs/reference/network/types/provider/#listen",
       "description": "Synchronously binds and listens; port zero requests OS assignment.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::Provider"
     },
     {
@@ -461,7 +461,7 @@
       "route": "/docs/reference/network/types/listenoptions/",
       "description": "Aggregate listener configuration with one public requested backlog field.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::ListenOptions::backlog",
@@ -471,7 +471,7 @@
       "route": "/docs/reference/network/types/listenoptions/#backlog",
       "description": "Requested pending-connection queue size. Zero is rejected; OS may cap an accepted value.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::ListenOptions"
     },
     {
@@ -482,7 +482,7 @@
       "route": "/docs/reference/network/types/tcplistener/",
       "description": "Move-only owner of one bound TCP listener; accepted connections have independent ownership.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::TcpListener::move-constructor",
@@ -492,7 +492,7 @@
       "route": "/docs/reference/network/types/tcplistener/#move-constructor",
       "description": "Transfers listener state; the source cannot accept again.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -503,7 +503,7 @@
       "route": "/docs/reference/network/types/tcplistener/#copy-constructor",
       "description": "Copying is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -514,7 +514,7 @@
       "route": "/docs/reference/network/types/tcplistener/#move-assignment",
       "description": "Move assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -525,7 +525,7 @@
       "route": "/docs/reference/network/types/tcplistener/#copy-assignment",
       "description": "Copy assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -536,7 +536,7 @@
       "route": "/docs/reference/network/types/tcplistener/#destructor",
       "description": "Releases owned state; explicit close reports errors.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -547,7 +547,7 @@
       "route": "/docs/reference/network/types/tcplistener/#accept",
       "description": "Creates lazy accept; only one active accept is allowed. Success transfers one independent connection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -558,7 +558,7 @@
       "route": "/docs/reference/network/types/tcplistener/#local-endpoint",
       "description": "Returns actual bound address and OS-assigned port, or peer_closed on a closed/moved-from listener.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -569,7 +569,7 @@
       "route": "/docs/reference/network/types/tcplistener/#close",
       "description": "Stops new accepts and releases socket. Active accept returns operation_in_progress; prior accepted connections remain usable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpListener"
     },
     {
@@ -580,7 +580,7 @@
       "route": "/docs/reference/network/types/tcpconnection/",
       "description": "Move-only owner of one TCP byte-stream connection. One receive and one send can be active concurrently.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::TcpConnection::move-constructor",
@@ -590,7 +590,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#move-constructor",
       "description": "Transfers public ownership without creating another connection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -601,7 +601,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#copy-constructor",
       "description": "Copying is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -612,7 +612,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#move-assignment",
       "description": "Move assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -623,7 +623,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#copy-assignment",
       "description": "Copy assignment is unavailable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -634,7 +634,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#destructor",
       "description": "Releases owned state; destructor cannot report native close errors.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -645,7 +645,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#close",
       "description": "Closes both directions. Active I/O returns operation_in_progress; repeated close is supported and replays prior close error.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -656,7 +656,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#shutdown-write",
       "description": "Half-closes local sending direction. Receive remains available; active send is refused.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -667,7 +667,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#receive",
       "description": "Borrows writable storage until terminal completion. Success returns actual byte count; zero with nonempty span is EOF.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -678,7 +678,7 @@
       "route": "/docs/reference/network/types/tcpconnection/#send",
       "description": "Borrows unchanged bytes until terminal completion. Success means full span locally accepted; failure may have transmitted a prefix.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::TcpConnection"
     },
     {
@@ -689,7 +689,7 @@
       "route": "/docs/reference/network/functions/run/",
       "description": "Blocks until one operation terminalizes; outer Result reports runner admission/setup, inner Completion reports operation outcome.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::AddressFamily",
@@ -699,7 +699,7 @@
       "route": "/docs/reference/network/enums/addressfamily/",
       "description": "Distinguishes numeric IPv4 and IPv6 address values.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::AddressFamily::ipv4",
@@ -709,7 +709,7 @@
       "route": "/docs/reference/network/enums/addressfamily/#ipv4",
       "description": "Four-byte Internet Protocol address family; scope_id is zero.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::AddressFamily"
     },
     {
@@ -720,7 +720,7 @@
       "route": "/docs/reference/network/enums/addressfamily/#ipv6",
       "description": "Sixteen-byte Internet Protocol address family; numeric scope may be present.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::network::AddressFamily"
     },
     {
@@ -731,7 +731,7 @@
       "route": "/docs/reference/network/errors/invalid_address/",
       "description": "Numeric IP text or IPv6 scope is invalid; Address::parse does not resolve hostnames.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::invalid_port",
@@ -741,7 +741,7 @@
       "route": "/docs/reference/network/errors/invalid_port/",
       "description": "Endpoint port exceeds 65535, or a connect operation targets port zero.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::resource_exhausted",
@@ -751,7 +751,7 @@
       "route": "/docs/reference/network/errors/resource_exhausted/",
       "description": "A socket, reactor, worker or related operation resource could not be allocated.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::io_failure",
@@ -761,7 +761,7 @@
       "route": "/docs/reference/network/errors/io_failure/",
       "description": "A native network or reactor operation failed without a narrower transport classification.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::close_failed",
@@ -771,7 +771,7 @@
       "route": "/docs/reference/network/errors/close_failed/",
       "description": "Native socket closure failed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::provider_in_use",
@@ -781,7 +781,7 @@
       "route": "/docs/reference/network/errors/provider_in_use/",
       "description": "Provider shutdown found live operations or resource leases.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::timed_out",
@@ -791,7 +791,7 @@
       "route": "/docs/reference/network/errors/timed_out/",
       "description": "An operation deadline expired before an accepted terminal native outcome.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::provider_stopped",
@@ -801,7 +801,7 @@
       "route": "/docs/reference/network/errors/provider_stopped/",
       "description": "An operation or runner was used after its provider stopped or had no lifecycle authority.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::permission_denied",
@@ -811,7 +811,7 @@
       "route": "/docs/reference/network/errors/permission_denied/",
       "description": "The OS denied a network action.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::address_unavailable",
@@ -821,7 +821,7 @@
       "route": "/docs/reference/network/errors/address_unavailable/",
       "description": "A selected local address cannot be used on the host.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::unsupported",
@@ -831,7 +831,7 @@
       "route": "/docs/reference/network/errors/unsupported/",
       "description": "The selected platform or provider mode does not implement the requested capability.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::connection_refused",
@@ -841,7 +841,7 @@
       "route": "/docs/reference/network/errors/connection_refused/",
       "description": "The target actively refused connection establishment.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::connection_reset",
@@ -851,7 +851,7 @@
       "route": "/docs/reference/network/errors/connection_reset/",
       "description": "The transport was reset during communication.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::connection_aborted",
@@ -861,7 +861,7 @@
       "route": "/docs/reference/network/errors/connection_aborted/",
       "description": "The native transport aborted a pending or active connection.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::network_unreachable",
@@ -871,7 +871,7 @@
       "route": "/docs/reference/network/errors/network_unreachable/",
       "description": "The OS reports no route to the target network.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::host_unreachable",
@@ -881,7 +881,7 @@
       "route": "/docs/reference/network/errors/host_unreachable/",
       "description": "The OS reports the selected host unreachable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::peer_closed",
@@ -891,7 +891,7 @@
       "route": "/docs/reference/network/errors/peer_closed/",
       "description": "An operation uses a closed connection or listener, or native transport reports closure.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::operation_in_progress",
@@ -901,7 +901,7 @@
       "route": "/docs/reference/network/errors/operation_in_progress/",
       "description": "An operation conflicts with active I/O, thread affinity, polling, or runner reentrancy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::write_shutdown",
@@ -911,7 +911,7 @@
       "route": "/docs/reference/network/errors/write_shutdown/",
       "description": "A send starts after local write shutdown.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::address_in_use",
@@ -921,7 +921,7 @@
       "route": "/docs/reference/network/errors/address_in_use/",
       "description": "A bind conflicts with an existing local address and port.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::network::transport_owned",
@@ -931,7 +931,7 @@
       "route": "/docs/reference/network/errors/transport_owned/",
       "description": "A higher-level private transport lease owns the TCP resource.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     }
   ]
 }

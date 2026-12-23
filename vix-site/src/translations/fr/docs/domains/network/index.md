@@ -4,7 +4,9 @@ Le domaine Network est une base générale pour la communication entre points de
 
 Network utilise les résultats, erreurs, achèvements, annulations et échéances du [Standard](/docs/standard/). Un [`Provider`](/docs/reference/network/types/provider/) possède le moteur réseau. Il peut faire progresser les opérations sur des threads d’arrière-plan ou par des appels explicites et coopératifs à `poll()`. Une [`Operation<T>`](/docs/reference/network/types/operation/) est une opération asynchrone à consommateur unique ; [`run()`](/docs/reference/network/functions/run/) permet de l’utiliser depuis du code synchrone. La construction et l’édition de liens avec Network ne nécessitent ni le domaine Concurrency, ni une cible TLS ou HTTP.
 
-Cette documentation examine la révision source [`1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`](https://github.com/vixcpp/vix/tree/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network). Les exemples complets ont été exécutés avec `vix 3.0.0-dev.127227c` installé sur Linux x86-64. La disponibilité du code source sur une autre plateforme n’y établit pas la même validation à l’exécution.
+Cette section décrit Network dans Vix 3.0.2. Incluez `<vix/network/Provider.hpp>` pour le fournisseur, les ressources TCP et l’exécuteur synchrone ; `<vix/network/Address.hpp>` déclare les adresses et les points de terminaison. L’API appartient à `vix::network`. Dans un projet natif, sélectionnez le composant SDK Network au moyen de [`vix.toml`](/docs/toolchain/manifests/vix-toml/). Network dépend du [Standard](/docs/standard/) ; il ne requiert ni Concurrency, ni TLS, ni HTTP. TLS et HTTP utilisent les fondations réseau lorsque leurs propres contrats s’appliquent.
+
+Un compilateur qui distribue des constructions, un outil de synchronisation, une bibliothèque de protocole binaire ou un service réseau peuvent employer ces mêmes interfaces de transport. Chaque application définit son format de message, sa politique d’admission et ses limites de ressources.
 
 ## Modèle de communication
 
@@ -28,6 +30,7 @@ Un achèvement réussi de `send()` signifie que le socket local a accepté l’i
 - [Adresses et points de terminaison](/docs/domains/network/addresses-and-endpoints/) explique l’analyse numérique, la portée IPv6 et les ports.
 - [Fournisseurs et progression](/docs/domains/network/providers-and-progress/) décrit l’exécution en arrière-plan, coopérative et synchrone.
 - [Connexions et sockets d’écoute](/docs/domains/network/connections-and-listeners/) suit l’association, la connexion et l’acceptation.
+- [Client et serveur](/docs/domains/network/client-and-server/) construit deux cibles exécutables indépendantes.
 - [Flux et délimitation](/docs/domains/network/streams-and-framing/) explique les nombres d’octets transférés et les limites des messages applicatifs.
 - [Issues des opérations](/docs/domains/network/operation-outcomes/) distingue l’échec de l’exécuteur, l’achèvement réseau et la progression partielle.
 - [Annulation et échéances](/docs/domains/network/cancellation-and-deadlines/) décrit l’arbitrage des issues terminales et la réutilisation des tampons.
@@ -37,20 +40,5 @@ Un achèvement réussi de `send()` signifie que le socket local a accepté l’i
 - [Limites de sécurité](/docs/domains/network/security/) traite des entrées non fiables, de l’exposition et du transport en clair.
 - [Plateformes prises en charge](/docs/domains/network/platform-support/) distingue la disponibilité du code source et les validations de construction et d’exécution.
 - [Dépannage](/docs/domains/network/troubleshooting/) relie les échecs observés aux décisions à prendre.
+- [Garanties et limitations](/docs/domains/network/guarantees-and-limitations/) rassemble les limites du contrat.
 - [Référence API](/docs/reference/network/) répertorie les déclarations publiques et les identités d’erreur.
-
-## Code source
-
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
-
-## Documentation associée
-
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)

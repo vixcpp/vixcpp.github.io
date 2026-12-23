@@ -49,18 +49,7 @@ L’ordre de l’[exemple en boucle locale](/docs/domains/network/getting-starte
 Source du comportement ci-dessus : [Vix 3.0.0](https://github.com/vixcpp/vix/blob/53e3ca96b8f89355fa272e1c937568025de93f05/domains/network/src/PosixSocket.cpp) · [Vix 3.0.1](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/PosixSocket.cpp). Les exemples exécutés ailleurs sur cette page conservent les versions qui y sont indiquées.
 <!-- version-history:listener-restart:end -->
 
-## Code source
+## Pour continuer
 
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
-
-## Documentation associée
-
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+- [Client et serveur](/docs/domains/network/client-and-server/) utilise sockets d’écoute et connexions dans deux exécutables.
+- [Arrêt et nettoyage](/docs/domains/network/shutdown-and-cleanup/) explique la fermeture après les opérations actives.

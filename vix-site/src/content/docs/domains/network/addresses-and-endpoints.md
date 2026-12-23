@@ -43,20 +43,13 @@ $ vix main.cpp
 
 The transcript shows program stdout. On an uncached run, the Toolchain may also print compilation progress to stderr.
 
-## Source code
+## Choose an address deliberately
 
-- [Address and endpoint declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp): numeric parsing, values, ports and error identities.
-- [Address implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp): parsing and formatting.
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
+| Purpose | IPv4 | IPv6 | Effect |
+| --- | --- | --- | --- |
+| Local-only communication | `127.0.0.1` | `::1` | Binds or targets the host's loopback interface. |
+| Listen on eligible interfaces | `0.0.0.0` | `::` | May expose the listener beyond the local host. |
 
-## Related documentation
+A wildcard address is appropriate for binding, not an ordinary remote service destination. The operating system and its configuration determine whether IPv6 is enabled and whether a wildcard listener also handles IPv4. Do not infer dual-stack reachability from an [`Address`](/docs/reference/network/types/address/) value alone.
 
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+[`Address::parse()`](/docs/reference/network/types/address/#parse) accepts numeric text only. An IPv6 zone suffix must be a decimal numeric scope ID; interface names are not resolved. `display()` can normalize spelling and is not required to reproduce the input. Equality compares stored family, address bytes and scope ID. An [`Endpoint`](/docs/reference/network/types/endpoint/) owns its address and a 16-bit port. Its `address()` accessor returns a reference tied to the endpoint's lifetime. Port zero is a valid constructed value for a listener request, but a remote [`connect()`](/docs/reference/network/types/provider/#connect) requires a nonzero destination port.

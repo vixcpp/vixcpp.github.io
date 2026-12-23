@@ -8,18 +8,10 @@ La boucle locale limite la communication à l’hôte local, mais elle n’authe
 
 Le domaine ne confine pas les pairs distants et ne fournit ni validation de certificat, ni identifiants, ni autorisation, ni limitation du débit, ni sûreté du protocole applicatif. Un point de terminaison est une adresse numérique et un port, pas une identité authentifiée. Une écriture locale acceptée par le socket ne prouve ni l’intégrité cryptographique ni le traitement distant.
 
-## Code source
+## Limiter l’exposition et le travail non fiable
 
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+Pour les programmes de découverte locaux, associez le socket à [`127.0.0.1`](/docs/domains/network/addresses-and-endpoints/) ou `::1`. Une association générique (`0.0.0.0` ou `::`) peut accepter des connexions depuis d’autres interfaces. Aucun de ces choix n’authentifie les pairs. Avant de déployer un socket public, déterminez qui peut se connecter, comment l’application l’authentifie et combien de sessions et d’octets chaque pair peut consommer.
 
-## Documentation associée
+Un champ de longueur fourni par un pair reste non fiable même si le transfert TCP a réussi. Vérifiez sa représentation et sa borne avant d’allouer la charge. Bornez la mémoire des messages incomplets et leur durée d’inactivité : un pair lent peut conserver connexion et tampon emprunté occupés. Définissez des échéances lorsque l’attente illimitée est inacceptable, en gardant à l’esprit qu’une échéance écoulée exige la progression du fournisseur et n’annule pas les octets déjà envoyés. N’enregistrez pas des données binaires reçues comme du texte fiable sans politique d’encodage et d’échappement.
 
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+Network ne fournit ni confinement ni limitation automatique du débit par pair. Les règles de pare-feu, privilèges de processus, espaces réseau et authentification applicative relèvent du déploiement et des couches supérieures. [Limites de ressources](/docs/domains/network/resource-limits/) et [délimitation](/docs/domains/network/streams-and-framing/) décrivent les contrôles que l’application peut construire avec ces interfaces.

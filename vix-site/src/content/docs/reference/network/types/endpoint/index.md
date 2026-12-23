@@ -85,8 +85,8 @@ See [addresses and endpoints](/docs/domains/network/addresses-and-endpoints/) fo
 
 ## Source code
 
-- [Address.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp#L385)
-- [Address.cpp: endpoint construction](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp#L54)
+- [Address.hpp: public declaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Address.hpp#L385)
+- [Address.cpp: endpoint construction](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Address.cpp#L54)
 
 ## Related documentation
 

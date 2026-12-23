@@ -15,18 +15,10 @@
 
 When a higher-level transport component takes exclusive ownership of a TCP connection, ordinary public operations on the claimed transport can report [`transport_owned`](/docs/reference/network/errors/transport_owned/). That internal lease mechanism is not a public extension API. A connection object or its provider must not be released while an outstanding operation still depends on them.
 
-## Source code
+## Borrowed spans and terminal completion
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
+[`send()`](/docs/reference/network/types/tcpconnection/#send) receives a `std::span<const std::byte>`: the span does not own the bytes. A local array remains safe while a synchronous [`run()`](/docs/reference/network/functions/run/) call waits, provided no other thread changes it. In coroutine code, the array or vector must live in a frame or owner that outlives the pending operation. Do not resize a vector, move its storage or modify its bytes before completion. A request to cancel does not end the borrow; observing the terminal [`Completion`](/docs/reference/standard/types/completion/) does.
 
-## Related documentation
+[`receive()`](/docs/reference/network/types/tcpconnection/#receive) similarly borrows writable storage. The application must avoid reading, writing, reallocating or destroying that storage while the operation can still write into it. On success, inspect only the returned count. On failure or cancellation, do not assume the buffer holds a complete application message. C++ synchronization is still needed when another thread observes application state.
 
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+A [`Result<TcpConnection>`](/docs/reference/standard/types/result/) or `Completion<TcpConnection>` owns its successful connection value. Calling `take()` transfers that value into a move-only local object; inspect each containing state before transferring. The local connection then owns the socket and must outlive operations using it. A copied [`Endpoint`](/docs/reference/network/types/endpoint/) is independent of its source, while the reference from `Endpoint::address()` remains tied to that particular endpoint value.

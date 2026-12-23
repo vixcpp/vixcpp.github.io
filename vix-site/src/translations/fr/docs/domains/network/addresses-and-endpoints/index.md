@@ -43,20 +43,13 @@ $ vix main.cpp
 
 La transcription montre la sortie standard du programme. Lors d’une exécution sans cache, le Toolchain peut également afficher la progression de la compilation sur stderr.
 
-## Code source
+## Choisir une adresse délibérément
 
-- [Déclarations des adresses et points de terminaison](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Address.hpp): analyse numérique, valeurs, ports et identités d’erreur.
-- [Implémentation des adresses](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Address.cpp): analyse et formatage.
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+| Objectif | IPv4 | IPv6 | Effet |
+| --- | --- | --- | --- |
+| Communication locale | `127.0.0.1` | `::1` | Associe ou cible l’interface de boucle locale. |
+| Écoute sur les interfaces admissibles | `0.0.0.0` | `::` | Peut exposer le socket d’écoute au-delà de l’hôte local. |
 
-## Documentation associée
+Une adresse générique sert à l’association locale, pas à désigner un service distant ordinaire. Le système et sa configuration déterminent la disponibilité d’IPv6 et l’éventuelle réception IPv4 par un socket d’écoute IPv6 générique. Ne déduisez pas une accessibilité double pile d’une valeur [`Address`](/docs/reference/network/types/address/) seule.
 
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+[`Address::parse()`](/docs/reference/network/types/address/#parse) n’accepte que du texte numérique. Un suffixe de zone IPv6 doit être un identifiant de portée numérique décimal ; les noms d’interfaces ne sont pas résolus. `display()` peut normaliser l’écriture et n’est pas tenu de reproduire l’entrée. L’égalité compare la famille, les octets et l’identifiant de portée stockés. Un [`Endpoint`](/docs/reference/network/types/endpoint/) possède son adresse et un port de 16 bits. Son accesseur `address()` retourne une référence liée à sa durée de vie. Le port zéro est valide lors de la construction d’une demande d’écoute, mais un [`connect()`](/docs/reference/network/types/provider/#connect) distant exige un port non nul.

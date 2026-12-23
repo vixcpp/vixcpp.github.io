@@ -51,19 +51,3 @@ La création d’une opération ne démarre pas l’action sur le socket. Le dé
 | `Success` | L’opération a atteint sa limite de réussite. Pour `send`, tous les octets fournis ont été acceptés localement ; pour `receive`, examinez le nombre retourné. | Poursuivez selon le protocole applicatif. |
 | `Failure` | Examinez l’`Error` contenue, comme [`timed_out`](/docs/reference/network/errors/timed_out/) ou une erreur native classée. | Déterminez si la ressource reste utile ; ne supposez pas qu’une nouvelle tentative est sans effet. |
 | `Cancelled` | Une demande d’annulation a remporté l’arbitrage de l’issue terminale. | Observez l’achèvement avant de réutiliser les tampons ; les octets déjà acceptés ne sont pas retirés. |
-
-## Code source
-
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
-
-## Documentation associée
-
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)

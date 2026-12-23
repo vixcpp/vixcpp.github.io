@@ -18,18 +18,20 @@ Un échec Network peut être retourné par un `Result` synchrone, placé dans un
 
 L’[exemple d’adresse](/docs/domains/network/addresses-and-endpoints/) vérifie deux identités de validation ; l’[exemple d’échéance](/docs/domains/network/cancellation-and-deadlines/) vérifie `timed_out` et `provider_in_use` sans dépendre du texte accessoire des erreurs système. Conservez les erreurs et l’état des achèvements pour diagnostiquer les autres cas. Un objet connexion peut être valide localement alors que le pair a déjà échoué ; cet échec peut devenir observable lors du transfert suivant.
 
-## Code source
+## Identifier l’étape en échec
 
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+Déterminez d’abord si l’appel retourne un [`Result`](/docs/reference/standard/types/result/) synchrone ou un [`Completion`](/docs/reference/standard/types/completion/) asynchrone. Pour [`run()`](/docs/reference/network/functions/run/), examinez le résultat extérieur avant l’achèvement. Conservez l’identité et le contexte de l’[`Error`](/docs/reference/standard/types/error/). Comparez ensuite l’étape de l’échec au tableau : une connexion TCP réussie ne prouve pas la réussite du protocole applicatif.
 
-## Documentation associée
+| Symptôme et identité | Vérification | Réponse adaptée |
+| --- | --- | --- |
+| L’association échoue avec [`address_in_use`](/docs/reference/network/errors/address_in_use/) ou [`address_unavailable`](/docs/reference/network/errors/address_unavailable/) | Examinez l’adresse et le port locaux choisis ainsi que les sockets d’écoute actifs ; vérifiez l’existence de l’interface. | Libérez le socket en conflit ou choisissez une interface valide. Utilisez le port zéro si un port fixe n’est pas nécessaire. |
+| La connexion échoue avec [`connection_refused`](/docs/reference/network/errors/connection_refused/), [`network_unreachable`](/docs/reference/network/errors/network_unreachable/) ou [`host_unreachable`](/docs/reference/network/errors/host_unreachable/) | Vérifiez adresse, port, route et écoute du service voulu. | Corrigez le point de terminaison ou le déploiement. Toute répétition exige une politique applicative. |
+| Le transfert rapporte [`connection_reset`](/docs/reference/network/errors/connection_reset/), [`connection_aborted`](/docs/reference/network/errors/connection_aborted/) ou [`peer_closed`](/docs/reference/network/errors/peer_closed/) | Examinez l’opération en échec et une éventuelle fermeture ou défaillance antérieure du pair. | Écartez l’enregistrement incomplet ; décidez au niveau du protocole si une nouvelle connexion convient. |
+| L’envoi rapporte [`write_shutdown`](/docs/reference/network/errors/write_shutdown/) | Vérifiez si [`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) a déjà été appelé localement. | N’envoyez plus sur cette connexion ; créez un nouvel échange si le protocole l’exige. |
+| Démarrage ou fermeture rapporte [`operation_in_progress`](/docs/reference/network/errors/operation_in_progress/) | Vérifiez les envois/réceptions dans le même sens, l’acceptation active, l’affinité du fournisseur coopératif et sa réentrance. | Observez l’opération active avant de réutiliser ou fermer la ressource. Une véritable violation de contrat peut terminer le programme au lieu de retourner cette identité. |
+| L’opération rapporte [`provider_stopped`](/docs/reference/network/errors/provider_stopped/) ou l’arrêt rapporte [`provider_in_use`](/docs/reference/network/errors/provider_in_use/) | Vérifiez si le fournisseur est arrêté ou si une connexion, un socket d’écoute ou une opération en dépend encore. | Ne soumettez rien à un fournisseur arrêté ; terminez les dépendances avant l’arrêt. |
+| L’opération TCP rapporte [`transport_owned`](/docs/reference/network/errors/transport_owned/) | Vérifiez si une couche de transport supérieure possède la connexion. | Utilisez l’API de cette couche ; ne manipulez pas simultanément sa connexion TCP sous-jacente. |
+| L’opération échoue avec [`timed_out`](/docs/reference/network/errors/timed_out/) | Vérifiez l’échéance absolue et la progression du fournisseur coopératif. | Distinguez expiration et annulation ; observez l’issue terminale avant de libérer les tampons. |
+| La création de ressources rapporte [`resource_exhausted`](/docs/reference/network/errors/resource_exhausted/) | Examinez le nombre de connexions, les sockets ouverts, les tampons et les limites système. | Appliquez des limites d’admission et de mémoire ; fermez les ressources inactives. Une répétition immédiate n’est pas nécessairement utile. |
 
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+Si l’erreur est un diagnostic de construction ou d’édition des liens du Toolchain plutôt qu’une identité `vix.network`, vérifiez le [composant SDK Network](/docs/domains/network/) dans [`vix.toml`](/docs/toolchain/manifests/vix-toml/) et consultez les [diagnostics Toolchain](/docs/diagnostics/). Une réception TCP plus courte que prévu n’est pas nécessairement une erreur ; la [délimitation](/docs/domains/network/streams-and-framing/) détermine quand un enregistrement est complet.

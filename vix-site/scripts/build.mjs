@@ -4,7 +4,7 @@ import { Marked } from "marked";
 import highlight from "highlight.js/lib/core";
 import { renderHomepage } from "./homepage.mjs";
 import { consoleMarkup, isTerminalFence } from "./terminal-markup.mjs";
-import { formatSymbolReference, formatProcessReference } from "./reference-model.mjs";
+import { formatSymbolReference, formatDomainReference } from "./reference-model.mjs";
 import c from "highlight.js/lib/languages/c";
 import cpp from "highlight.js/lib/languages/cpp";
 import bash from "highlight.js/lib/languages/bash";
@@ -340,6 +340,7 @@ const networkNavigation = [
   ["Addresses and endpoints", `${networkRoute}addresses-and-endpoints/`],
   ["Providers and progress", `${networkRoute}providers-and-progress/`],
   ["Connections and listeners", `${networkRoute}connections-and-listeners/`],
+  ["Client and server", `${networkRoute}client-and-server/`],
   ["Streams and framing", `${networkRoute}streams-and-framing/`],
   ["Operation outcomes", `${networkRoute}operation-outcomes/`],
   ["Cancellation and deadlines", `${networkRoute}cancellation-and-deadlines/`],
@@ -347,6 +348,7 @@ const networkNavigation = [
   ["Shutdown and cleanup", `${networkRoute}shutdown-and-cleanup/`],
   ["Resource limits", `${networkRoute}resource-limits/`],
   ["Security", `${networkRoute}security/`],
+  ["Guarantees and limitations", `${networkRoute}guarantees-and-limitations/`],
   ["Platform support", `${networkRoute}platform-support/`],
   ["Troubleshooting", `${networkRoute}troubleshooting/`],
   ["API reference", `${networkRoute}api-reference/`],
@@ -922,8 +924,8 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
   const referenceDeclaration = reference?.inventory.symbols.find((item) => item.route === route)?.declaration;
   if (reference?.routePrefix === filesReferenceRoute && referenceDeclaration)
     source = formatSymbolReference(source, localeData[locale].ui);
-  if (reference?.routePrefix === "/docs/reference/process/" && referenceDeclaration)
-    source = formatProcessReference(source, localeData[locale].ui);
+  if (["/docs/reference/process/", "/docs/reference/network/"].includes(reference?.routePrefix) && referenceDeclaration)
+    source = formatDomainReference(source, localeData[locale].ui);
   let insideLink = false;
   const markdown = new Marked({
     gfm: true,

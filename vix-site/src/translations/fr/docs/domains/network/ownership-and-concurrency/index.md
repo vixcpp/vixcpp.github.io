@@ -15,18 +15,10 @@
 
 Lorsqu’un composant de transport de niveau supérieur prend la propriété exclusive d’une connexion TCP, les opérations publiques ordinaires sur ce transport réservé peuvent rapporter [`transport_owned`](/docs/reference/network/errors/transport_owned/). Ce mécanisme interne d’emprunt exclusif n’est pas une API d’extension publique. Ne libérez pas un objet connexion ni son fournisseur tant qu’une opération en cours en dépend.
 
-## Code source
+## Vues empruntées et achèvement terminal
 
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+[`send()`](/docs/reference/network/types/tcpconnection/#send) reçoit un `std::span<const std::byte>` : cette vue ne possède pas les octets. Un tableau local reste valide pendant l’attente d’un appel synchrone à [`run()`](/docs/reference/network/functions/run/), si aucun autre thread ne le modifie. Dans une coroutine, le tableau ou vecteur doit vivre dans un cadre ou un objet qui survit à l’opération en attente. Ne redimensionnez pas un vecteur, ne déplacez pas son stockage et ne modifiez pas ses octets avant l’achèvement. Une demande d’annulation ne met pas fin à l’emprunt ; l’observation du [`Completion`](/docs/reference/standard/types/completion/) terminal le fait.
 
-## Documentation associée
+[`receive()`](/docs/reference/network/types/tcpconnection/#receive) emprunte de même un stockage modifiable. L’application évite de le lire, de le modifier, de le réallouer ou de le détruire tant que l’opération peut y écrire. En cas de réussite, examinez seulement le nombre d’octets retourné. En cas d’échec ou d’annulation, ne supposez pas que le tampon contient un message applicatif complet. Une synchronisation C++ reste nécessaire lorsqu’un autre thread observe les données de l’application.
 
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+Un [`Result<TcpConnection>`](/docs/reference/standard/types/result/) ou `Completion<TcpConnection>` possède sa valeur de connexion réussie. `take()` transfère cette valeur vers un objet local non copiable ; examinez chaque état contenant avant le transfert. La connexion locale possède alors le socket et doit survivre aux opérations qui l’utilisent. Un [`Endpoint`](/docs/reference/network/types/endpoint/) copié est indépendant de sa source, tandis que la référence issue de `Endpoint::address()` reste liée à cette valeur particulière.

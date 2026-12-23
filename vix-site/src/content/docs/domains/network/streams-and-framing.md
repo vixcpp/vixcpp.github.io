@@ -41,18 +41,19 @@ while (filled < record.size())
 
 The record buffer stays alive through every `run()` call, including a pending receive. This loop consumes one record; if the peer sent more bytes, they remain in the TCP stream for later receives. A real protocol should also specify how to handle a truncated final record and how to bound any variable-length payload.
 
-## Source code
+## Choose a framing rule
 
-- [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
-- [TCP connection declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.
-- [Network implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): connection, listener and operation behavior.
-- [Engine implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): readiness, deadlines, continuations and shutdown.
+| Rule | How to decide a record is complete | Important boundary |
+| --- | --- | --- |
+| Fixed width | Accumulate exactly the agreed byte count. | EOF before the count is a truncated record. |
+| Delimiter | Retain bytes until a delimiter appears; process any bytes after it as the next record. | Define escaping when payloads can contain the delimiter and cap the accumulated length. |
+| Length prefix | Read the entire prefix, decode its integer using an agreed byte order, validate against a maximum, then read that many payload bytes. | Reject an impossible or oversized length before allocation; preserve any bytes belonging to a later record. |
+| Until EOF | Read successive chunks until a nonempty receive returns zero. | Appropriate only when connection closure itself marks the end of this transfer. It prevents further requests on that sending direction. |
 
-## Related documentation
+These are application protocols built from [`receive()`](/docs/reference/network/types/tcpconnection/#receive), not separate Network APIs. A parser has to retain incomplete state across calls because a receive can contain half a prefix, several records or any other split. For a binary prefix, specify width, signedness and network byte order explicitly. Treat the prefix as untrusted input. A fixed maximum bounds retained payload memory; a buffer capacity alone does not bound the number of fragments an application might accumulate.
 
-- [Network overview](/docs/domains/network/)
-- [Network API reference](/docs/reference/network/)
-- [Vix Standard](/docs/standard/)
-- [Concurrency Domain](/docs/domains/concurrency/)
-- [Platform support](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+## Two directions, separate policies
+
+A [`TcpConnection`](/docs/reference/network/types/tcpconnection/) can have one active send and one active receive at the same time. Each direction carries an independent ordered byte stream. Full duplex does not authorize two simultaneous sends or two simultaneous receives on the same connection. If a request and response protocol waits for a complete response before sending further input, verify that the peer can make progress under that rule. Otherwise both peers may wait for data or for the other side to drain a full socket buffer.
+
+[`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) can signal that the local program will send no more bytes while retaining the receiving side. It is useful for a protocol delimited by EOF, but its success does not prove that the peer read, decoded or accepted the bytes. [Shutdown and cleanup](/docs/domains/network/shutdown-and-cleanup/) explains the resource sequence.

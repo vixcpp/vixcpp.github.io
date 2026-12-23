@@ -69,19 +69,18 @@ export function formatSymbolReference(source, labels) {
   ].filter(Boolean).join("\n\n") + "\n";
 }
 
-// Process uses the same public-reference layout with an older authored
-// header/declaration convention. Normalize it at render time so its stable
-// source routes and member anchors remain intact.
-export function formatProcessReference(source, labels) {
+// Process and Network use the same public-reference layout with their authored
+// header/declaration conventions. Preserve stable routes and member anchors.
+export function formatDomainReference(source, labels) {
   const header = /^\*\*(?:Header:|En-tête :)\*\* `<([^>]+)>`([^\n]*)$/m.exec(source);
   if (!header) return source;
   const introduction = source.slice(0, header.index).trimEnd();
   const tail = source.slice(header.index + header[0].length).trim();
-  const declared = /\n## (?:Declaration|Déclaration)\n/.exec(tail);
+  const declared = /\n## (?:Declaration|Déclaration|Public declaration and members|Déclaration publique et membres)\n/.exec(tail);
   const codeStart = tail.indexOf("```cpp\n", declared ? declared.index : 0);
-  if (codeStart < 0) throw new Error("Process reference declaration is missing");
+  if (codeStart < 0) throw new Error("Domain reference declaration is missing");
   const codeEnd = tail.indexOf("\n```", codeStart + 7);
-  if (codeEnd < 0) throw new Error("Process reference declaration is unterminated");
+  if (codeEnd < 0) throw new Error("Domain reference declaration is unterminated");
   const declaration = tail.slice(codeStart, codeEnd + 4);
   const before = tail.slice(0, declared ? declared.index : codeStart).trim();
   const note = declared ? tail.slice(declared.index + declared[0].length, codeStart).trim() : "";
@@ -96,16 +95,16 @@ export function formatProcessReference(source, labels) {
     remaining = after;
   } else {
     const breakAt = after.indexOf("\n\n");
-    if (breakAt < 0) throw new Error("Process reference description is missing");
+    if (breakAt < 0) throw new Error("Domain reference description is missing");
     summary = after.slice(0, breakAt).trim();
     remaining = after.slice(breakAt).trim();
   }
-  if (!summary || summary.startsWith("#")) throw new Error("Process reference has no description");
+  if (!summary || summary.startsWith("#")) throw new Error("Domain reference has no description");
   const chunks = remaining.split(/\n(?=## )/);
   const prelude = chunks[0].startsWith("## ") ? "" : chunks.shift().trim();
   const sections = chunks.map(chunk => {
     const heading = /^## ([^\n]+)/.exec(chunk)?.[1];
-    if (!heading) throw new Error("Malformed Process reference section");
+    if (!heading) throw new Error("Malformed Domain reference section");
     return { heading, text: chunk.trim() };
   });
   const take = set => {

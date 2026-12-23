@@ -28,19 +28,120 @@ L’utilitaire coopératif `run()` peut faire progresser une opération unique d
 
 `run()` retourne `Result<Completion<T>>`. Un échec extérieur signifie que l’admission ou la préparation par l’exécuteur a échoué, par exemple parce que le fournisseur est arrêté ou que l’appel provient d’un contexte de progression interdit. Un échec intérieur signifie que l’opération a démarré puis a rapporté une erreur de transport ou d’échéance. `run()` bloque l’appelant et n’est pas un planificateur de tâches général ; un pair distant qui ne progresse jamais peut maintenir l’attente, sauf si l’opération dispose d’une échéance ou d’une politique d’annulation effective. Ne l’appelez pas récursivement depuis une continuation du fournisseur.
 
-## Code source
+## Faire progresser deux opérations sur un seul thread
 
-- [Configuration des cibles Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/CMakeLists.txt) : dépendance publique à Standard et sélection du moteur propre à la plateforme.
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+Cet exemple complet utilise un [`Provider`](/docs/reference/network/types/provider/) coopératif. La petite coroutine `Observed<T>` appartient à l’application : Network ne fournit pas de type `Task` général. Son cadre possède le [`Completion<T>`](/docs/reference/standard/types/completion/) retourné et n’est détruit qu’après l’issue terminale. `connect()` et `accept()` démarrent lorsque les deux coroutines atteignent `co_await` ; le thread propriétaire appelle alors [`poll()`](/docs/reference/network/types/provider/#poll) jusqu’à leur achèvement. Une [`Deadline`](/docs/reference/standard/types/deadline/) de cinq secondes borne chaque opération, mais son expiration doit encore être observée par la progression du fournisseur.
 
-## Documentation associée
+Enregistrez ce fichier sous **main.cpp** :
 
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+```cpp
+#include <chrono>
+#include <coroutine>
+#include <exception>
+#include <optional>
+#include <thread>
+#include <utility>
+#include <vix/Deadline.hpp>
+#include <vix/Duration.hpp>
+#include <vix/Print.hpp>
+#include <vix/network/Provider.hpp>
+
+template <class T>
+struct Observed
+{
+    struct promise_type;
+    using Handle = std::coroutine_handle<promise_type>;
+
+    struct promise_type
+    {
+        std::optional<vix::Completion<T>> completion;
+        Observed get_return_object() { return Observed{Handle::from_promise(*this)}; }
+        std::suspend_never initial_suspend() noexcept { return {}; }
+        std::suspend_always final_suspend() noexcept { return {}; }
+        void return_value(vix::Completion<T> value) { completion.emplace(std::move(value)); }
+        void unhandled_exception() { std::terminate(); }
+    };
+
+    Handle handle;
+    explicit Observed(Handle value) : handle(value) {}
+    Observed(const Observed &) = delete;
+    Observed(Observed &&) = delete;
+    ~Observed() { handle.destroy(); }
+    bool done() const { return handle.done(); }
+    vix::Completion<T> take() { return std::move(*handle.promise().completion); }
+};
+
+template <class T>
+Observed<T> observe(vix::network::Operation<T> operation)
+{
+    co_return co_await std::move(operation);
+}
+
+int main()
+{
+    using namespace vix::network;
+    auto address = Address::parse("127.0.0.1");
+    if (!address)
+    {
+        return 1;
+    }
+    auto endpoint = Endpoint::create(address.take(), 0);
+    if (!endpoint)
+    {
+        return 2;
+    }
+    auto created = Provider::create_cooperative();
+    if (!created)
+    {
+        return 3;
+    }
+    auto provider = created.take();
+    auto listening = provider.listen(endpoint.value());
+    if (!listening)
+    {
+        return 4;
+    }
+    auto listener = listening.take();
+    auto local = listener.local_endpoint();
+    if (!local)
+    {
+        return 5;
+    }
+    OperationOptions options;
+    options.deadline = vix::Deadline::after(vix::Duration::seconds(5));
+    auto accepting = observe(listener.accept(options));
+    auto connecting = observe(provider.connect(local.value(), options));
+    while (!accepting.done() || !connecting.done())
+    {
+        auto progress = provider.poll();
+        if (!progress)
+        {
+            // Active awaiters cannot be destroyed before terminal completion.
+            std::terminate();
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    auto accepted = accepting.take();
+    auto connected = connecting.take();
+    if (accepted.status() != vix::CompletionStatus::Success ||
+        connected.status() != vix::CompletionStatus::Success) return 7;
+    auto server = accepted.take();
+    auto client = connected.take();
+    auto a = server.close();
+    auto b = client.close();
+    auto c = listener.close();
+    auto d = provider.shutdown();
+    if (!a || !b || !c || !d)
+    {
+        return 8;
+    }
+    return vix::print("connected and accepted") ? 0 : 9;
+}
+```
+
+```console
+$ vix main.cpp
+connected and accepted
+```
+
+L’exécution sous Linux x86-64 avec Vix 3.0.2 a affiché la ligne ci-dessus et s’est terminée avec le code zéro. L’exemple utilise la boucle locale IPv4 et demande un port choisi par le système. `poll()` retourne un nombre d’actions de progression ; l’achèvement est déterminé par les handles des coroutines, sans supposer qu’un nombre positif signifie que les deux sockets sont prêts. Si `poll()` échoue pendant ces deux opérations, ce programme minimal termine explicitement : le déroulement de la pile détruirait des awaiters incomplets et violerait leur contrat de durée de vie. Un véritable type de coroutine applicatif doit définir sa politique face à cet échec fatal de progression et conserver le stockage emprunté jusqu’à l’achèvement terminal dans les chemins ordinaires.

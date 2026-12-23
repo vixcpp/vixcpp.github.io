@@ -41,18 +41,19 @@ while (filled < record.size())
 
 Le tampon de l’enregistrement reste valide pendant chaque appel à `run()`, y compris lorsqu’une réception est en attente. Cette boucle consomme un enregistrement ; si le pair a envoyé d’autres octets, ils restent dans le flux TCP pour de futures réceptions. Un protocole réel doit aussi préciser le traitement d’un dernier enregistrement tronqué et limiter la taille de toute charge utile variable.
 
-## Code source
+## Choisir une règle de délimitation
 
-- [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
-- [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.
-- [Implémentation de Network](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Network.cpp): comportement des connexions, sockets d’écoute et opérations.
-- [Implémentation du moteur](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp): disponibilité, échéances, continuations et arrêt.
+| Règle | Déterminer qu’un enregistrement est complet | Limite importante |
+| --- | --- | --- |
+| Taille fixe | Accumuler exactement le nombre d’octets convenu. | EOF avant ce nombre indique un enregistrement tronqué. |
+| Délimiteur | Conserver les octets jusqu’au délimiteur ; traiter les octets suivants comme le début de l’enregistrement suivant. | Définir l’échappement si la charge peut contenir le délimiteur et borner la longueur accumulée. |
+| Préfixe de longueur | Lire tout le préfixe, décoder l’entier selon un ordre d’octets convenu, vérifier une taille maximale, puis lire cette quantité d’octets. | Rejeter les longueurs impossibles ou excessives avant allocation et conserver les octets du message suivant. |
+| Jusqu’à EOF | Lire par fragments jusqu’à ce qu’une réception avec un tampon non vide retourne zéro. | Approprié seulement si la fermeture du flux marque la fin du transfert ; ce sens d’envoi ne permet plus de nouvelles requêtes. |
 
-## Documentation associée
+Il s’agit de protocoles applicatifs construits à partir de [`receive()`](/docs/reference/network/types/tcpconnection/#receive), et non d’API Network supplémentaires. L’analyseur conserve son état incomplet entre les appels : une lecture peut contenir la moitié d’un préfixe, plusieurs enregistrements ou tout autre découpage. Pour un préfixe binaire, définissez explicitement la largeur, le signe et l’ordre réseau des octets. Considérez le préfixe comme une entrée non fiable. Une taille maximale borne la charge retenue ; la capacité d’un tampon ne borne pas le nombre de fragments accumulés.
 
-- [Présentation de Network](/docs/domains/network/)
-- [Référence API de Network](/docs/reference/network/)
-- [Standard de Vix](/docs/standard/)
-- [Domaine Concurrency](/docs/domains/concurrency/)
-- [Plateformes prises en charge](/docs/domains/network/platform-support/)
-- [Diagnostics](/docs/diagnostics/)
+## Deux sens, des politiques distinctes
+
+Une [`TcpConnection`](/docs/reference/network/types/tcpconnection/) peut avoir un envoi et une réception actifs en même temps. Chaque sens transporte un flux ordonné indépendant. Le caractère bidirectionnel n’autorise ni deux envois ni deux réceptions simultanés sur la même connexion. Si un protocole requête-réponse attend une réponse complète avant d’envoyer d’autres données, vérifiez que le pair peut progresser ainsi. Sinon, les deux participants peuvent attendre des données ou que l’autre vide un tampon de socket plein.
+
+[`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) peut signaler que le programme local n’enverra plus d’octets tout en conservant la réception. C’est utile pour un protocole délimité par EOF, mais sa réussite ne prouve pas que le pair a lu, décodé ou accepté les octets. [Arrêt et nettoyage](/docs/domains/network/shutdown-and-cleanup/) explique la séquence de libération.

@@ -111,8 +111,8 @@ Ici, `provider` et `endpoint` sont des objets Network existants ; le fragment re
 
 ## Code source
 
-- [Operation.hpp : définition publique du modèle](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/include/vix/network/Operation.hpp#L437)
-- [Engine.cpp : progression et achèvement des opérations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/network/src/Engine.cpp)
+- [Operation.hpp : définition publique du modèle](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Operation.hpp#L437)
+- [Engine.cpp : progression et achèvement des opérations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/src/Engine.cpp)
 
 ## Documentation associée
 
