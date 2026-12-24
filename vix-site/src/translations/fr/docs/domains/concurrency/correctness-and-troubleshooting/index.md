@@ -21,15 +21,49 @@ Les erreurs de `vix::concurrency::errors` sont des valeurs [`ErrorIdentity`](/do
 
 Dans une compilation avec exceptions, une exception lancée par la fonction soumise devient [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/). L’exception d’un rappel de notification est signalée séparément comme [`notification_exception`](/docs/reference/concurrency/errors/notification_exception/). Sans exceptions, les fonctions soumises ne doivent pas en lancer. Une terminaison de processus due à la violation d’un contrat ou à la politique d’allocation ne constitue pas un `Result` récupérable.
 
-## Code source
+## Une fonction en échec après une attente réussie
 
-- [ExecutionResource.hpp : déclarations publiques et mécanisme de soumission en ligne](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp : implémentation des travailleurs, échéances, notifications et de l’arrêt](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+Dans une compilation avec exceptions, une exception interceptable quittant une fonction acceptée devient un [`Completion<int>`](/docs/reference/standard/types/completion/) en échec avec [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/). Le résultat distinct de [`wait()`](/docs/reference/concurrency/types/workhandle/#wait) réussit car la publication terminale a été observée. Ce programme complet a été compilé et exécuté sous Linux x86-64 avec Vix 3.0.2, avec le code de sortie zéro. Il exige les exceptions C++ ; il ne représente pas une compilation sans exceptions.
 
-## Documentation associée
+**main.cpp**
 
-- [Présentation de Concurrency](/docs/domains/concurrency/)
-- [Référence API de Concurrency](/docs/reference/concurrency/)
-- [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
-- [Temps et échéances dans Standard](/docs/standard/time/)
-- [Plateformes prises en charge](/docs/domains/concurrency/platform-support/)
+```cpp
+#include <stdexcept>
+#include <vix/Print.hpp>
+#include <vix/concurrency.hpp>
+
+int main()
+{
+    auto created = vix::concurrency::ExecutionResource::create();
+    if (!created)
+    {
+        return 1;
+    }
+    auto resource = created.take();
+    auto submitted = resource.submit([]() -> int
+    {
+        throw std::runtime_error("example failure");
+    });
+    if (!submitted)
+    {
+        return 2;
+    }
+    auto observed = submitted.value().wait();
+    auto taken = submitted.value().take_completion();
+    auto stopped = resource.shutdown();
+    if (!observed || !taken || !stopped)
+    {
+        return 3;
+    }
+    bool failed = taken.value().status() == vix::CompletionStatus::Failure &&
+                  taken.value().error().identity() == vix::concurrency::errors::worker_exception;
+    return vix::print("wait succeeded:", static_cast<bool>(observed), "worker exception:", failed) ? 0 : 4;
+}
+```
+
+```console
+$ vix main.cpp
+wait succeeded: true worker exception: true
+```
+
+<a id="source-code"></a><a id="related-documentation"></a>

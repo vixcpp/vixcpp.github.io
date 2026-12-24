@@ -67,15 +67,62 @@ L’arrêt est synchrone. Il ne peut pas forcer un appel système bloqué ou une
 
 Une demande d’arrêt peut entrer en concurrence avec l’échéance d’un travail en attente ; son achèvement final peut donc être une annulation ou un échec dû à l’échéance. Ne supposez pas que l’arrêt modifie un résultat déjà terminal.
 
-## Code source
+## Observer sans attendre, puis arrêter
 
-- [ExecutionResource.hpp : déclarations publiques et mécanisme de soumission en ligne](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp : implémentation des travailleurs, échéances, notifications et de l’arrêt](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+Le seul travailleur est retenu par un latch. [`try_take_completion()`](/docs/reference/concurrency/types/workhandle/#try-take-completion) retourne un optional vide tant que ce travail n'est pas terminé. La deuxième soumission est refusée car l'unique place d'admission est occupée ; cette application gère la pression en abandonnant le deuxième travail plutôt qu'en bouclant ou en créant une file illimitée. Après libération du travailleur, le propriétaire externe appelle [`shutdown()`](/docs/reference/concurrency/types/executionresource/#shutdown), puis consomme l'achèvement au travers du handle encore valide. Les latchs établissent l'ordre ; quatre exécutions sous Linux x86-64 avec Vix 3.0.2 ont produit la transcription ci-dessous et retourné le code zéro.
 
-## Documentation associée
+**main.cpp**
 
-- [Présentation de Concurrency](/docs/domains/concurrency/)
-- [Référence API de Concurrency](/docs/reference/concurrency/)
-- [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
-- [Temps et échéances dans Standard](/docs/standard/time/)
-- [Plateformes prises en charge](/docs/domains/concurrency/platform-support/)
+```cpp
+#include <latch>
+#include <vix/Print.hpp>
+#include <vix/concurrency.hpp>
+
+int main()
+{
+    std::latch started(1);
+    std::latch release(1);
+    auto created = vix::concurrency::ExecutionResource::create({1, 0});
+    if (!created)
+    {
+        return 1;
+    }
+    auto resource = created.take();
+    auto first = resource.submit([&]
+    {
+        started.count_down();
+        release.wait();
+        return 21;
+    });
+    if (!first)
+    {
+        return 2;
+    }
+    started.wait();
+    auto observed = first.value().try_take_completion();
+    auto second = resource.submit([]
+    {
+        return 99;
+    });
+    bool not_ready = observed && !observed.value();
+    bool refused = !second && second.error().identity() == vix::concurrency::errors::capacity_exhausted;
+    release.count_down();
+    auto stopped = resource.shutdown();
+    auto completion = first.value().take_completion();
+    if (!stopped || !completion || completion.value().status() != vix::CompletionStatus::Success)
+    {
+        return 3;
+    }
+    return vix::print("not ready:", not_ready, "second refused:", refused,
+                      "after shutdown:", completion.value().take()) ? 0 : 4;
+}
+```
+
+```console
+$ vix main.cpp
+not ready: true second refused: true after shutdown: 21
+```
+
+La première fonction était déjà en cours quand l'arrêt a commencé ; elle a retourné sa propre valeur malgré une éventuelle demande d'arrêt. La fonction refusée n'a pas été invoquée. Un véritable producteur peut plutôt attendre que la demande diminue puis réessayer selon sa propre politique bornée. La disponibilité d'un achèvement ne réserve pas une nouvelle place : un nouvel essai doit encore gérer `capacity_exhausted`.
+
+<a id="source-code"></a><a id="related-documentation"></a>

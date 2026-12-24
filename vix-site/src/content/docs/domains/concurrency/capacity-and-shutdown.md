@@ -67,15 +67,62 @@ The shutdown operation is synchronous. It cannot force a blocked system call or 
 
 A request to shut down can race with a pending item's deadline, so its final completion may be cancellation or deadline failure. Do not assume that shutdown rewrites an already terminal outcome.
 
-## Source code
+## Observe without waiting, then stop
 
-- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+The only worker is held by a latch. [`try_take_completion()`](/docs/reference/concurrency/types/workhandle/#try-take-completion) returns an empty optional while that work is unfinished. The second submission is rejected because the one admission slot is occupied; this application handles pressure by declining the second item instead of spinning or creating an unbounded queue. After releasing the worker, the external owner calls [`shutdown()`](/docs/reference/concurrency/types/executionresource/#shutdown) and then consumes the first completion through its still-valid handle. Latches establish the order; four Linux x86-64 runs with Vix 3.0.2 produced the transcript below and exited with status zero.
 
-## Related documentation
+**main.cpp**
 
-- [Concurrency overview](/docs/domains/concurrency/)
-- [Concurrency API reference](/docs/reference/concurrency/)
-- [Standard completion and cancellation](/docs/standard/completion-cancellation/)
-- [Standard time and deadlines](/docs/standard/time/)
-- [Platform support](/docs/domains/concurrency/platform-support/)
+```cpp
+#include <latch>
+#include <vix/Print.hpp>
+#include <vix/concurrency.hpp>
+
+int main()
+{
+    std::latch started(1);
+    std::latch release(1);
+    auto created = vix::concurrency::ExecutionResource::create({1, 0});
+    if (!created)
+    {
+        return 1;
+    }
+    auto resource = created.take();
+    auto first = resource.submit([&]
+    {
+        started.count_down();
+        release.wait();
+        return 21;
+    });
+    if (!first)
+    {
+        return 2;
+    }
+    started.wait();
+    auto observed = first.value().try_take_completion();
+    auto second = resource.submit([]
+    {
+        return 99;
+    });
+    bool not_ready = observed && !observed.value();
+    bool refused = !second && second.error().identity() == vix::concurrency::errors::capacity_exhausted;
+    release.count_down();
+    auto stopped = resource.shutdown();
+    auto completion = first.value().take_completion();
+    if (!stopped || !completion || completion.value().status() != vix::CompletionStatus::Success)
+    {
+        return 3;
+    }
+    return vix::print("not ready:", not_ready, "second refused:", refused,
+                      "after shutdown:", completion.value().take()) ? 0 : 4;
+}
+```
+
+```console
+$ vix main.cpp
+not ready: true second refused: true after shutdown: 21
+```
+
+The first callable was already running when shutdown began and returned its own value despite any stop request. The rejected callable was not invoked. A real producer may instead wait for demand to fall and retry under its own bounded policy. Completion readiness alone does not reserve a new slot, so a retry must still handle another `capacity_exhausted` result.
+
+<a id="source-code"></a><a id="related-documentation"></a>

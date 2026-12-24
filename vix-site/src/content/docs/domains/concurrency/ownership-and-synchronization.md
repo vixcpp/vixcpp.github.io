@@ -56,15 +56,60 @@ auto submitted = resource.submit([counter]
 
 Check `submitted` before taking its handle. Wait for terminal completion before treating this operation as finished. Another reader must take the same mutex when reading `value` while any worker might still write it.
 
-## Source code
+## A synchronized shared counter
 
-- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+Two workers may execute these functions at the same time. A mutex protects the shared integer during both updates. The main thread consumes both terminal outcomes before reading it, then shuts down the resource. The terminal observations publish each worker's preceding writes, while the mutex prevents a data race during execution. A successful wait alone would not make two simultaneous writes to an unprotected integer safe. The program was compiled and run with Vix 3.0.2 on Linux x86-64.
 
-## Related documentation
+**main.cpp**
 
-- [Concurrency overview](/docs/domains/concurrency/)
-- [Concurrency API reference](/docs/reference/concurrency/)
-- [Standard completion and cancellation](/docs/standard/completion-cancellation/)
-- [Standard time and deadlines](/docs/standard/time/)
-- [Platform support](/docs/domains/concurrency/platform-support/)
+```cpp
+#include <mutex>
+#include <vix/Print.hpp>
+#include <vix/concurrency.hpp>
+
+int main()
+{
+    std::mutex mutex;
+    int total = 0;
+    auto created = vix::concurrency::ExecutionResource::create({2, 0});
+    if (!created)
+    {
+        return 1;
+    }
+    auto resource = created.take();
+    auto first = resource.submit([&]
+    {
+        std::lock_guard lock(mutex);
+        total += 3;
+    });
+    auto second = resource.submit([&]
+    {
+        std::lock_guard lock(mutex);
+        total += 7;
+    });
+    if (!first || !second)
+    {
+        return 2;
+    }
+    auto first_result = first.value().take_completion();
+    auto second_result = second.value().take_completion();
+    auto stopped = resource.shutdown();
+    if (!first_result || !second_result || !stopped ||
+        first_result.value().status() != vix::CompletionStatus::Success ||
+        second_result.value().status() != vix::CompletionStatus::Success)
+    {
+        return 3;
+    }
+    std::lock_guard lock(mutex);
+    return vix::print("total:", total) ? 0 : 4;
+}
+```
+
+```console
+$ vix main.cpp
+total: 10
+```
+
+The order of the additions is unspecified, but their sum is ten. The local mutex and integer remain alive until both callables and shutdown have finished. The `std::lock_guard` is ordinary C++ synchronization; Concurrency does not place a lock around arbitrary captures.
+
+<a id="source-code"></a><a id="related-documentation"></a>

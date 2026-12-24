@@ -4,7 +4,7 @@ import { Marked } from "marked";
 import highlight from "highlight.js/lib/core";
 import { renderHomepage } from "./homepage.mjs";
 import { consoleMarkup, isTerminalFence } from "./terminal-markup.mjs";
-import { formatSymbolReference, formatDomainReference } from "./reference-model.mjs";
+import { formatSymbolReference, formatDomainReference, formatConcurrencyReference } from "./reference-model.mjs";
 import c from "highlight.js/lib/languages/c";
 import cpp from "highlight.js/lib/languages/cpp";
 import bash from "highlight.js/lib/languages/bash";
@@ -270,9 +270,9 @@ const filesNavigation = filesChapters.map(([label, entries]) => [
 const concurrencyRoute = "/docs/domains/concurrency/";
 const concurrencyChapters = [
   ["Introduction", [["Overview", ""], ["Getting started", "getting-started"]]],
-  ["Execution and safety", [["Execution model", "execution-model"], ["Ownership and synchronization", "ownership-and-synchronization"], ["Results and notifications", "results-and-notifications"], ["Cancellation and deadlines", "cancellation-deadlines"]]],
-  ["Resource lifecycle", [["Capacity and shutdown", "capacity-and-shutdown"], ["Correctness and troubleshooting", "correctness-and-troubleshooting"]]],
-  ["Reference", [["Platform support", "platform-support"], ["API reference", "api-reference"]]],
+  ["Execution and work", [["Execution model", "execution-model"], ["Work and results", "work-and-results"], ["Capacity and shutdown", "capacity-and-shutdown"], ["Cancellation and deadlines", "cancellation-deadlines"]]],
+  ["Correctness and resources", [["Notifications", "notifications"], ["Ownership and synchronization", "ownership-and-synchronization"], ["Memory and resources", "memory-and-resources"], ["Correctness and troubleshooting", "correctness-and-troubleshooting"]]],
+  ["Examples and reference", [["Practical examples", "practical-examples"], ["Results and notifications", "results-and-notifications"], ["Guarantees and limitations", "guarantees-and-limitations"], ["Platform support", "platform-support"], ["API reference", "api-reference"]]],
 ];
 const concurrencyNavigation = concurrencyChapters.map(([label, entries]) => [
   label, null, entries.map(([name, slug]) => [name, slug ? `${concurrencyRoute}${slug}/` : concurrencyRoute]),
@@ -926,6 +926,8 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
     source = formatSymbolReference(source, localeData[locale].ui);
   if (["/docs/reference/process/", "/docs/reference/network/"].includes(reference?.routePrefix) && referenceDeclaration)
     source = formatDomainReference(source, localeData[locale].ui);
+  if (reference?.routePrefix === "/docs/reference/concurrency/" && referenceDeclaration)
+    source = formatConcurrencyReference(source, localeData[locale].ui);
   let insideLink = false;
   const markdown = new Marked({
     gfm: true,

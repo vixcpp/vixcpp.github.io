@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
-  "version": "3.0.0-dev",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+  "version": "3.0.2",
   "headerSha256": {
     "vix/concurrency.hpp": "d5eb3e364bd1ac7ac7ce078e26ee0b3112d18d8e525934b50def3a08f7b3b60a",
     "vix/concurrency/ExecutionResource.hpp": "370deab676b5fc2f1e9534376f17d04d043ef6deda8f2284b43a64204bca95e9"
@@ -28,7 +28,7 @@
       "route": "/docs/reference/concurrency/errors/capacity_exhausted/",
       "description": "Total accepted work is bounded by max_concurrency + max_pending; capacity can remain occupied briefly until a completed entry is retired.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -39,7 +39,7 @@
       "route": "/docs/reference/concurrency/errors/completion_already_taken/",
       "description": "Completion<T> is one-shot across all copies of the same WorkHandle<T>.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -50,7 +50,7 @@
       "route": "/docs/reference/concurrency/errors/deadline_expired/",
       "description": "An already-expired admission is rejected without consuming the callable. Pending work may terminalize with this failure; running work receives only a cooperative cancellation request.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -61,7 +61,7 @@
       "route": "/docs/reference/concurrency/errors/execution_unavailable/",
       "description": "Creation is unsupported on platforms such as WASI Preview 2, where no native execution workers are provided.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -72,7 +72,7 @@
       "route": "/docs/reference/concurrency/errors/invalid_configuration/",
       "description": "Reported when max_concurrency is zero, the total requested capacity overflows, or requested sizes exceed supported container limits.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -83,7 +83,7 @@
       "route": "/docs/reference/concurrency/errors/invalid_notification_registration/",
       "description": "For example, take_registration() fails when the work was already ready or the registration has already been taken.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -94,7 +94,7 @@
       "route": "/docs/reference/concurrency/errors/invalid_work_handle/",
       "description": "For example, a default-constructed or moved-from WorkHandle cannot wait for or consume a completion.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -105,7 +105,7 @@
       "route": "/docs/reference/concurrency/errors/notification_already_registered/",
       "description": "Only one callback may be registered for a work item, including across copies of the same WorkHandle; removing it does not reopen the slot.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -116,7 +116,7 @@
       "route": "/docs/reference/concurrency/errors/notification_capacity_exhausted/",
       "description": "Outstanding accepted notifications are bounded by the resource work capacity.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -127,7 +127,7 @@
       "route": "/docs/reference/concurrency/errors/notification_exception/",
       "description": "The notification registration reports this independently of the already-published work Completion<T>.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -138,7 +138,7 @@
       "route": "/docs/reference/concurrency/errors/notification_registration_failed/",
       "description": "Callback construction can fail before the notification is registered.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -149,7 +149,7 @@
       "route": "/docs/reference/concurrency/errors/resource_creation_failed/",
       "description": "For example, native worker creation or a recoverable callable preparation failure may prevent creation or admission.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -160,7 +160,7 @@
       "route": "/docs/reference/concurrency/errors/resource_shutting_down/",
       "description": "Returned when admission has been closed by shutdown(); accepted work can still be finishing.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -171,7 +171,7 @@
       "route": "/docs/reference/concurrency/errors/shutdown_from_cancellation_callback/",
       "description": "Synchronous cancellation callback execution cannot reenter shutdown safely.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -182,7 +182,7 @@
       "route": "/docs/reference/concurrency/errors/shutdown_from_notification_callback/",
       "description": "Shutdown cannot join its own notification execution or cleanup context.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -193,7 +193,7 @@
       "route": "/docs/reference/concurrency/errors/shutdown_from_worker/",
       "description": "Joining the resource from one of its own workers is not permitted.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -204,7 +204,7 @@
       "route": "/docs/reference/concurrency/errors/shutdown_reentrant/",
       "description": "The resource rejects recursive shutdown on the same shutdown thread.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -215,7 +215,7 @@
       "route": "/docs/reference/concurrency/errors/worker_exception/",
       "description": "In exception-enabled builds, catchable exceptions escaping a worker callable become a failed Completion<T>; this is distinct from notification callback failures.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -226,7 +226,7 @@
       "route": "/docs/reference/concurrency/errors/would_deadlock/",
       "description": "Waiting on unfinished work from a worker of the same resource or from a cancellation callback is rejected. Notification self-wait and self-reset also return this identity.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::errors"
     },
     {
@@ -237,7 +237,7 @@
       "route": "/docs/reference/concurrency/types/executionresource-options/",
       "description": "Worker and admission configuration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ExecutionResource::Options::max_concurrency",
@@ -247,7 +247,7 @@
       "route": "/docs/reference/concurrency/types/executionresource-options/#max-concurrency",
       "description": "Number of native work workers. Does not count the private deadline observer.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ExecutionResource::Options"
     },
     {
@@ -258,7 +258,7 @@
       "route": "/docs/reference/concurrency/types/executionresource-options/#max-pending",
       "description": "Additional accepted work slots beyond the worker count. This does not guarantee the slots are already queued at every instant.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ExecutionResource::Options"
     },
     {
@@ -269,7 +269,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/",
       "description": "An explicitly owned bounded native execution resource.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ExecutionResource::ExecutionResource",
@@ -280,7 +280,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/#construction",
       "description": "Create or transfer the public object according to its ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ExecutionResource::create",
@@ -290,7 +290,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/#create",
       "description": "The no-argument overload uses one worker and zero pending slots. Invalid capacity returns `invalid_configuration`; unsupported native execution returns `execution_unavailable`; worker or state construction can return `resource_creation_failed`.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ExecutionResource"
     },
     {
@@ -301,7 +301,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/#is-shutdown",
       "description": "Reports admission closure or moved-from state. Does not prove quiescence.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ExecutionResource"
     },
     {
@@ -313,7 +313,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/#construction",
       "description": "Assign or reject assignment according to the object ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ExecutionResource::shutdown",
@@ -323,7 +323,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/#shutdown",
       "description": "Closes admission, cancels pending work, requests cancellation of running work, drains notifications and joins threads. Concurrent external calls converge. Returns context-specific shutdown errors when called from an unsafe thread or callback. May wait indefinitely for uncooperative user code.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ExecutionResource"
     },
     {
@@ -334,7 +334,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/#submit",
       "description": "Returns `Result<WorkHandle<T>>` on admission. A callable can take `WorkContext&` or no argument and return `T`, `void`, `Result<T>` or `Completion<T>`. The context form wins when both are viable. Rvalue callables move only after successful admission; lvalues may be copied before rejection. Invalid resource, closed admission, full capacity, expired deadline and preparation failures return errors. See the execution model for state and ordering.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ExecutionResource"
     },
     {
@@ -346,7 +346,7 @@
       "route": "/docs/reference/concurrency/types/executionresource/#destruction",
       "description": "Release the object; resource and registration destruction may wait for quiescence.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::NotificationRegistration",
@@ -356,7 +356,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/",
       "description": "Unique owner of a one-shot completion callback.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::NotificationRegistration::NotificationRegistration",
@@ -367,7 +367,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/#construction",
       "description": "Create or transfer the public object according to its ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::NotificationRegistration::deactivate",
@@ -377,7 +377,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/#deactivate",
       "description": "Requests nonblocking deactivation. Prevents a callback that has not begun when possible; an already running callback may finish. Does not make borrowed captures safe to destroy.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::NotificationRegistration"
     },
     {
@@ -389,7 +389,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/#construction",
       "description": "Assign or reject assignment according to the object ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::NotificationRegistration::reset",
@@ -399,7 +399,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/#reset",
       "description": "Deactivates and waits for callback and capture-destructor quiescence, then invalidates this object. Reports callback error or `would_deadlock` if called from its own callback; on self-call it retains the registration.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::NotificationRegistration"
     },
     {
@@ -410,7 +410,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/#valid",
       "description": "True when this object still holds registration state; a completed callback can still leave it valid.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::NotificationRegistration"
     },
     {
@@ -421,7 +421,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/#wait",
       "description": "Waits for dispatch completion or deactivation without itself deactivating. Reports callback failure or `invalid_notification_registration`/`would_deadlock` as applicable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::NotificationRegistration"
     },
     {
@@ -433,7 +433,7 @@
       "route": "/docs/reference/concurrency/types/notificationregistration/#destruction",
       "description": "Release the object; resource and registration destruction may wait for quiescence.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ReadySubscription",
@@ -443,7 +443,7 @@
       "route": "/docs/reference/concurrency/types/readysubscription/",
       "description": "Result of an atomic ready check or registration attempt.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ReadySubscription::ReadySubscription",
@@ -454,7 +454,7 @@
       "route": "/docs/reference/concurrency/types/readysubscription/#construction",
       "description": "Create or transfer the public object according to its ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ReadySubscription::already_ready",
@@ -464,7 +464,7 @@
       "route": "/docs/reference/concurrency/types/readysubscription/#already-ready",
       "description": "True when work was terminal at registration time. False means registration was accepted, not that work is still unfinished now.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ReadySubscription"
     },
     {
@@ -476,7 +476,7 @@
       "route": "/docs/reference/concurrency/types/readysubscription/#construction",
       "description": "Assign or reject assignment according to the object ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::ReadySubscription::take_registration",
@@ -486,7 +486,7 @@
       "route": "/docs/reference/concurrency/types/readysubscription/#take-registration",
       "description": "Transfers the registration once. Returns `invalid_notification_registration` when already ready or previously consumed.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::ReadySubscription"
     },
     {
@@ -497,7 +497,7 @@
       "route": "/docs/reference/concurrency/types/workcontext/",
       "description": "Cancellation view passed to a running callable.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::WorkContext::cancellation_token",
@@ -507,7 +507,7 @@
       "route": "/docs/reference/concurrency/types/workcontext/#cancellation-token",
       "description": "Returns a shared Standard cancellation token for this work item. Its callbacks may run synchronously in the requesting thread.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkContext"
     },
     {
@@ -518,7 +518,7 @@
       "route": "/docs/reference/concurrency/types/workcontext/#stop-requested",
       "description": "Reports whether cancellation was requested. The callable decides how to respond; it may still return success or failure.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkContext"
     },
     {
@@ -529,7 +529,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/",
       "description": "Copyable observer and controller of one accepted work item.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::WorkHandle<T>::WorkHandle",
@@ -540,7 +540,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#construction",
       "description": "Create or transfer the public object according to its ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::WorkHandle<T>::on_ready",
@@ -550,7 +550,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#on-ready",
       "description": "Atomically observes readiness or claims the single callback slot. A ready item does not invoke the callback. Otherwise the no-argument callback returning `void` or `Result<void>` executes once on a resource worker after publication. Callback failure is separate from work completion; capacity and registration failures return errors.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkHandle<T>"
     },
     {
@@ -562,7 +562,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#construction",
       "description": "Assign or reject assignment according to the object ownership contract.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::WorkHandle<T>::ready",
@@ -572,7 +572,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#ready",
       "description": "Nonblocking terminal publication check; false for invalid or unfinished handles. Does not consume completion.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkHandle<T>"
     },
     {
@@ -583,7 +583,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#request-cancel",
       "description": "True only if this call newly recorded cancellation. Pending work may be cancelled without invocation. Running work is cooperative. Synchronous Standard cancellation callbacks can make this call block.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkHandle<T>"
     },
     {
@@ -594,7 +594,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#take-completion",
       "description": "Waits for terminal publication and takes the completion once. Its returned `Result` reports handle errors; the contained `Completion<T>` reports the work outcome.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkHandle<T>"
     },
     {
@@ -605,7 +605,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#try-take-completion",
       "description": "Nonblocking. Empty optional if unfinished, terminal completion if available, or `invalid_work_handle`/`completion_already_taken` error. One-shot across copies.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkHandle<T>"
     },
     {
@@ -616,7 +616,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#valid",
       "description": "True when this handle refers to an accepted work item.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkHandle<T>"
     },
     {
@@ -627,7 +627,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#wait",
       "description": "Blocks until terminal publication without consuming the outcome. Invalid handle returns `invalid_work_handle`; unsafe wait from a worker of the same resource or cancellation callback returns `would_deadlock` when unfinished. A successful wait does not imply successful work.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkHandle<T>"
     },
     {
@@ -639,7 +639,7 @@
       "route": "/docs/reference/concurrency/types/workhandle/#destruction",
       "description": "Release the object; resource and registration destruction may wait for quiescence.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::WorkOptions",
@@ -649,7 +649,7 @@
       "route": "/docs/reference/concurrency/types/workoptions/",
       "description": "Optional constraint supplied with work.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6"
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0"
     },
     {
       "qualifiedName": "vix::concurrency::WorkOptions::deadline",
@@ -659,7 +659,7 @@
       "route": "/docs/reference/concurrency/types/workoptions/#deadline",
       "description": "An absolute `vix::Deadline`; expired admission returns `deadline_expired`, pending expiry publishes a failure, and running expiry requests cancellation.",
       "documentationStatus": "documented",
-      "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
+      "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
       "parent": "vix::concurrency::WorkOptions"
     }
   ]

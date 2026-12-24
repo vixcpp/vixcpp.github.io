@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6",
-  "installedCli": "3.0.0-dev.127227c",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
+  "installedCli": "3.0.2",
   "records": [
     {
       "page": "cancellation-deadlines.md",
@@ -21,10 +21,34 @@
       "transcriptSha256": "8be85ea5cd6c889a426458aaf0dc4f8adb902a5e3ae3ea77b790b50c7478c668"
     },
     {
+      "page": "cancellation-deadlines.md",
+      "block": 4,
+      "sha256": "66d6c8737b9017f13c4126981e0a33ecc2da3cf69e50345f7680a0c18e1b1602",
+      "transcriptSha256": "8c40d73a6a3586deda88cc243e794547804170a2754aa6b193b0d55fa4ef597b"
+    },
+    {
+      "page": "cancellation-deadlines.md",
+      "block": 5,
+      "sha256": "d3ff10bf9d790858246ce4158d53294ddaf5c9926e71350e91b72b394adf3352",
+      "transcriptSha256": "db5f07f455a95f440f1280e49fedb1a9226b8212fc575f994df77942d0989149"
+    },
+    {
       "page": "capacity-and-shutdown.md",
       "block": 1,
       "sha256": "9a14d46fbea8ff4fe2f92332fab7f78e24efacc4ba1d84139dd77b9ff9f181a4",
       "transcriptSha256": "c4710c0f8fe0d60991c0dd30cd047290d839d04dcc3156b512733063234791c6"
+    },
+    {
+      "page": "capacity-and-shutdown.md",
+      "block": 2,
+      "sha256": "456f88c4e7581dae6ab220709100dfe6bcde474371f107b57c6e8028f081ae68",
+      "transcriptSha256": "564bf39fb5c50c45ff3138ddabea241a0e85c091e12dfb3e4ade1a0dfcf78ee3"
+    },
+    {
+      "page": "correctness-and-troubleshooting.md",
+      "block": 1,
+      "sha256": "337cf40a9f013a3875d46a5fe2bc62fadad06d3f2a1ee22664df561aeb3fe9f0",
+      "transcriptSha256": "f1fa64e600677de6bb437a145313f37b7fcf4d3c61be1b87cdbaa772e90084d8"
     },
     {
       "page": "getting-started.md",
@@ -33,10 +57,52 @@
       "transcriptSha256": "990c317ced0bbd49e9390bb657f2780121e44a3122f014499d69698ba1cadeb9"
     },
     {
+      "page": "notifications.md",
+      "block": 1,
+      "sha256": "a6f8c2b147e3fd5697677961f8d3736b17f2d31f5f2bccfdc0b0305812fc7ccc",
+      "transcriptSha256": "bfcb2e95933da7b27728df5fcbf1c63a1a87c2e86dcc45f5a98729ec4d790fe9"
+    },
+    {
+      "page": "ownership-and-synchronization.md",
+      "block": 1,
+      "sha256": "7f0ebc044e6ca62b824243842747a82d690c1c7de4979f3641f4a0475909faf3",
+      "transcriptSha256": "69daee591eab09d5401416be566ff676568ef388cdf4d8eca4307053b766ac6a"
+    },
+    {
+      "page": "practical-examples.md",
+      "block": 1,
+      "sha256": "980049bbf6f1d98af37d467feb95e9ca2c899bf299b505862282e9954878a32a",
+      "transcriptSha256": "02fefd2218de2d78458a52b93550a46ec2d9705f3ac546359d2d062c89b4bba4"
+    },
+    {
+      "page": "practical-examples.md",
+      "block": 2,
+      "sha256": "5ae9eb9ab01921e0e2ecf78779d657b7be2cb7fdeb3ff9b1ce0cca1ecf768078",
+      "transcriptSha256": "ab8283c8903128703bf4297b5cefbd3c5551edbf3ca675d3b7f77ef9f637eedb"
+    },
+    {
+      "page": "practical-examples.md",
+      "block": 3,
+      "sha256": "d921088b95d4f77a28534f8e01b6c8d1692e824198f9ba6530fc25dc7636d90f",
+      "transcriptSha256": "9bc41085fe1ccb7ebbd935ca5570a2a5b03dd943c71256d339de38861ef907f1"
+    },
+    {
+      "page": "practical-examples.md",
+      "block": 4,
+      "sha256": "333cac68ae79cf75626046571d0fab90895baf9d1d61c3815640edaa06cb53d3",
+      "transcriptSha256": "5839d34d3c14cddc6ae58b480b67b3db1b39e600cbae39b36a16dc0cc057f410"
+    },
+    {
       "page": "results-and-notifications.md",
       "block": 1,
       "sha256": "f5be892f125499e6bad86a9539cb1def5205af440713e8baf01bb32878181bcb",
       "transcriptSha256": "1dbc37bbf696ce51e89e919f667478976b0660068e51b809f6837933359f7154"
     }
-  ]
+  ],
+  "nativeProject": {
+    "page": "getting-started.md",
+    "manifestSha256": "3961a084aa1ff067502e88341a06b384e927c394fd58f3881e8c22781f0083fc",
+    "sourceSha256": "eb8c9b7cc3b5adb0f15fc367f225577723fffc9b2fb019b1ceeba76d15d51690",
+    "transcriptSha256": "15ae7d9948f070224bb18fdce2ea2098725befc2a13b7d734d8a8b00a62ee7f5"
+  }
 }

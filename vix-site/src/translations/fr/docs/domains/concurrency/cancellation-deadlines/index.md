@@ -175,15 +175,127 @@ Une première exécution peut afficher la progression de la compilation. `submit
 
 Une échéance et une demande d’annulation sont distinctes : l’échéance est une limite temporelle, tandis que l’annulation est une demande enregistrée dans un état partagé. Aucune des deux ne rétablit l’état antérieur. Ne libérez pas une ressource capturée simplement parce que l’échéance est passée ; attendez l’état terminal du travail et, séparément, la fin des rappels.
 
-## Code source
+## Une échéance expire pendant l'attente du travail
 
-- [ExecutionResource.hpp : déclarations publiques et mécanisme de soumission en ligne](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp : implémentation des travailleurs, échéances, notifications et de l’arrêt](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
+Le seul travailleur attend sur un latch. Le deuxième travail accepté possède une échéance absolue courte ; il peut donc expirer sans invocation. L'observateur privé des échéances publie son échec pendant que le travailleur reste occupé. Le thread principal libère ensuite le premier travailleur et vérifie les deux achèvements. Ce programme a été exécuté quatre fois avec Vix 3.0.2 sous Linux x86-64 ; chaque exécution s'est terminée avec le code zéro et a produit la sortie ci-dessous. Sur un système très retardé, l'échéance pourrait déjà expirer pendant la soumission et produire le refus d'admission distinct décrit plus haut. Les 100 ms sont une contrainte de test, pas une garantie de latence d'observation.
 
-## Documentation associée
+**main.cpp**
 
-- [Présentation de Concurrency](/docs/domains/concurrency/)
-- [Référence API de Concurrency](/docs/reference/concurrency/)
-- [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
-- [Temps et échéances dans Standard](/docs/standard/time/)
-- [Plateformes prises en charge](/docs/domains/concurrency/platform-support/)
+```cpp
+#include <atomic>
+#include <latch>
+#include <vix/Deadline.hpp>
+#include <vix/Duration.hpp>
+#include <vix/Print.hpp>
+#include <vix/concurrency.hpp>
+
+int main()
+{
+    std::latch started(1);
+    std::latch release(1);
+    std::atomic<bool> invoked{false};
+    auto created = vix::concurrency::ExecutionResource::create({1, 1});
+    if (!created)
+    {
+        return 1;
+    }
+    auto resource = created.take();
+    auto first = resource.submit([&]
+    {
+        started.count_down();
+        release.wait();
+    });
+    if (!first)
+    {
+        return 2;
+    }
+    started.wait();
+    vix::concurrency::WorkOptions options;
+    options.deadline = vix::Deadline::after(vix::Duration::milliseconds(100));
+    auto pending = resource.submit(options, [&]
+    {
+        invoked.store(true);
+    });
+    if (!pending)
+    {
+        release.count_down();
+        return 3;
+    }
+    auto outcome = pending.value().take_completion();
+    release.count_down();
+    auto first_outcome = first.value().take_completion();
+    auto stopped = resource.shutdown();
+    if (!outcome || !first_outcome || !stopped)
+    {
+        return 4;
+    }
+    bool expired = outcome.value().status() == vix::CompletionStatus::Failure &&
+                   outcome.value().error().identity() == vix::concurrency::errors::deadline_expired;
+    return vix::print("pending expired:", expired, "invoked:", invoked.load()) ? 0 : 5;
+}
+```
+
+```console
+$ vix main.cpp
+pending expired: true invoked: false
+```
+
+Le `Completion<void>` en échec porte [`deadline_expired`](/docs/reference/concurrency/errors/deadline_expired/). L'indicateur atomique prouve que cette exécution observée n'a pas invoqué la fonction en attente. `release.count_down()` intervient même après la fin du deuxième travail et permet au premier travailleur ainsi qu'à [`shutdown()`](/docs/reference/concurrency/types/executionresource/#shutdown) de terminer.
+
+## Une expiration pendant l'exécution ne remplace pas le retour
+
+La fonction suivante consulte périodiquement son [`WorkContext`](/docs/reference/concurrency/types/workcontext/) pendant l'attente sur une variable de condition C++. Son échéance provoque une demande d'arrêt coopératif, mais elle retourne `17` ; son `Completion<int>` est donc réussi. Quatre exécutions bornées sous Linux x86-64 avec Vix 3.0.2 ont produit le résultat ci-dessous. L'ordonnancement pourrait aussi laisser un travail en attente jusqu'à l'expiration ; son échec est décrit plus haut. L'intervalle de 250 ms est une entrée d'exemple, pas une latence maximale d'annulation.
+
+**main.cpp**
+
+```cpp
+#include <chrono>
+#include <condition_variable>
+#include <mutex>
+#include <vix/Deadline.hpp>
+#include <vix/Duration.hpp>
+#include <vix/Print.hpp>
+#include <vix/concurrency.hpp>
+
+int main()
+{
+    auto created = vix::concurrency::ExecutionResource::create();
+    if (!created)
+    {
+        return 1;
+    }
+    auto resource = created.take();
+    vix::concurrency::WorkOptions options;
+    options.deadline = vix::Deadline::after(vix::Duration::milliseconds(250));
+    auto submitted = resource.submit(options, [](vix::concurrency::WorkContext &context)
+    {
+        std::mutex mutex;
+        std::condition_variable wakeup;
+        std::unique_lock lock(mutex);
+        while (!context.stop_requested())
+        {
+            wakeup.wait_for(lock, std::chrono::milliseconds(5));
+        }
+        return 17;
+    });
+    if (!submitted)
+    {
+        return 2;
+    }
+    auto outcome = submitted.value().take_completion();
+    auto stopped = resource.shutdown();
+    if (!outcome || !stopped)
+    {
+        return 3;
+    }
+    bool succeeded = outcome.value().status() == vix::CompletionStatus::Success;
+    return vix::print("running returned success:", succeeded) ? 0 : 4;
+}
+```
+
+```console
+$ vix main.cpp
+running returned success: true
+```
+
+<a id="source-code"></a><a id="related-documentation"></a>

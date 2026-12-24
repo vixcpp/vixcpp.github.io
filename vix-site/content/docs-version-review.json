@@ -12,10 +12,10 @@
     "/docs/domains/process/",
     "/docs/reference/coverage/",
     "/docs/standard/",
-    "/docs/domains/network/"
+    "/docs/domains/network/",
+    "/docs/domains/concurrency/"
   ],
   "historicalExamples": [
-    "/docs/domains/concurrency/",
     "/docs/domains/tls/",
     "/docs/toolchain/commands/build/",
     "/docs/toolchain/commands/run/"

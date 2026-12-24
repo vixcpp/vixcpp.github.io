@@ -18,9 +18,9 @@ Une soumission réussie constitue une limite de propriété pour une fonction te
 
 ## Exécution et ordre
 
-Les travailleurs prennent le travail accepté dans la file de la ressource. L’implémentation actuelle utilise une file doublement terminée et donne priorité aux rappels de notification prêts par rapport au travail en attente. Ni l’exécution FIFO ni une planification équitable ne font partie du contrat public. Deux fonctions acceptées peuvent s’exécuter simultanément si plusieurs travailleurs existent. Une fonction peut soumettre d’autres travaux, mais attendre un travail inachevé depuis un travailleur de la même ressource retourne [`would_deadlock`](/docs/reference/concurrency/errors/would_deadlock/), même si un autre travailleur pourrait faire progresser ce travail. Organisez les dépendances pour que le travailleur retourne avant qu’une autre opération ne doive être attendue.
+Les travailleurs prennent le travail accepté dans la file de la ressource. Ni l’exécution FIFO ni une planification équitable ne font partie du contrat public. Deux fonctions acceptées peuvent s’exécuter simultanément si plusieurs travailleurs existent. Une fonction peut soumettre d’autres travaux, mais attendre un travail inachevé depuis un travailleur de la même ressource retourne [`would_deadlock`](/docs/reference/concurrency/errors/would_deadlock/), même si un autre travailleur pourrait faire progresser ce travail. Organisez les dépendances pour que le travailleur retourne avant qu’une autre opération ne doive être attendue.
 
-La structure de la file et la priorité actuelle des rappels sont des détails d’implémentation, pas des promesses sur un futur planificateur. En particulier, l’ordre de soumission ne garantit pas l’ordre d’exécution. Une fonction peut se terminer avant que le thread soumetteur observe son handle ; une fonction admise plus tard peut s’exécuter avant la fin d’une fonction antérieure. Utilisez un verrou de synchronisation, un mutex, une variable de condition ou un autre mécanisme explicite lorsque l’ordre importe.
+En particulier, l’ordre de soumission ne garantit pas l’ordre d’exécution. Une fonction peut se terminer avant que le thread soumetteur observe son handle ; une fonction admise plus tard peut s’exécuter avant la fin d’une fonction antérieure. Utilisez un verrou de synchronisation, un mutex, une variable de condition ou un autre mécanisme explicite lorsque l’ordre importe.
 
 Cette API ne prévoit ni suspension ni migration de coroutines. Une fonction s’exécute comme une fonction C++ ordinaire sur le travailleur choisi jusqu’à son retour ou au lancement d’une exception. Un travailleur bloqué dans le code utilisateur ne peut pas exécuter une autre fonction. L’observateur d’échéances distinct demande le traitement des expirations ; il n’exécute pas le corps du travail. La planification et l’observation des expirations ne garantissent aucune latence fixe.
 
@@ -48,15 +48,4 @@ Les travailleurs doivent rester disponibles et le code utilisateur doit retourne
 
 `shutdown()` ferme l’admission, demande l’arrêt du travail accepté et attend que les travailleurs, notifications et l’observateur d’échéances aient cessé toute activité. Une fonction en cours reste responsable de son retour. La destruction de la ressource appelle l’arrêt si nécessaire ; une fonction qui ne coopère pas peut donc aussi bloquer la destruction. Un arrêt explicite permet à un propriétaire externe d’inspecter les erreurs d’un contexte d’appel invalide ; consultez [capacité et arrêt](/docs/domains/concurrency/capacity-and-shutdown/).
 
-## Code source
-
-- [ExecutionResource.hpp : déclarations publiques et mécanisme de soumission en ligne](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp : implémentation des travailleurs, échéances, notifications et de l’arrêt](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
-
-## Documentation associée
-
-- [Présentation de Concurrency](/docs/domains/concurrency/)
-- [Référence API de Concurrency](/docs/reference/concurrency/)
-- [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
-- [Temps et échéances dans Standard](/docs/standard/time/)
-- [Plateformes prises en charge](/docs/domains/concurrency/platform-support/)
+<a id="source-code"></a><a id="related-documentation"></a>

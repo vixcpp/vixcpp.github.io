@@ -18,9 +18,9 @@ Successful submission is an ownership boundary for an rvalue callable: its captu
 
 ## Execution and ordering
 
-Workers take accepted work from the resource queue. The current implementation uses a deque and gives ready notification callbacks priority over queued work. Neither FIFO execution nor fair scheduling is part of the public contract. Two accepted callables can run concurrently when there are multiple workers. A callable may submit further work, but waiting on unfinished work from a worker of the same resource returns [`would_deadlock`](/docs/reference/concurrency/errors/would_deadlock/), even if another worker could happen to make progress. Arrange dependencies so the worker returns before another operation must be waited upon.
+Workers take accepted work from the resource queue. Neither FIFO execution nor fair scheduling is part of the public contract. Two accepted callables can run concurrently when there are multiple workers. A callable may submit further work, but waiting on unfinished work from a worker of the same resource returns [`would_deadlock`](/docs/reference/concurrency/errors/would_deadlock/), even if another worker could happen to make progress. Arrange dependencies so the worker returns before another operation must be waited upon.
 
-The queue data structure and current callback preference are implementation details, not promises about a future scheduler. In particular, submission order is not an execution-order guarantee. A callable can finish before the submitting thread observes its handle, and a later admitted callable can run before an earlier one finishes. Use a latch, mutex, condition variable, or another explicit synchronization mechanism when order matters.
+In particular, submission order is not an execution-order guarantee. A callable can finish before the submitting thread observes its handle, and a later admitted callable can run before an earlier one finishes. Use a latch, mutex, condition variable, or another explicit synchronization mechanism when order matters.
 
 There is no suspension or coroutine migration in this API. A callable runs as an ordinary C++ function on a selected worker until it returns or throws. A worker blocked inside user code cannot execute another callable. The separate deadline observer requests expiry handling; it does not execute the work body. Scheduling and expiry observation have no fixed latency guarantee.
 
@@ -48,15 +48,4 @@ Workers must remain available and user code must return or cooperate. The resour
 
 `shutdown()` closes admission, asks accepted work to stop, and waits for workers, notifications, and the deadline observer to become quiescent. A running callable remains responsible for returning. Destruction of the resource invokes shutdown when needed, so a noncooperative callable can also block destruction. Explicit shutdown lets an external owner inspect errors from an invalid call context; see [capacity and shutdown](/docs/domains/concurrency/capacity-and-shutdown/).
 
-## Source code
-
-- [ExecutionResource.hpp: public declarations and inline submission machinery](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp: worker, deadline, notification and shutdown implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
-
-## Related documentation
-
-- [Concurrency overview](/docs/domains/concurrency/)
-- [Concurrency API reference](/docs/reference/concurrency/)
-- [Standard completion and cancellation](/docs/standard/completion-cancellation/)
-- [Standard time and deadlines](/docs/standard/time/)
-- [Platform support](/docs/domains/concurrency/platform-support/)
+<a id="source-code"></a><a id="related-documentation"></a>

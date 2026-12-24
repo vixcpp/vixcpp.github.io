@@ -1,0 +1,19 @@
+# Mémoire et ressources
+
+[`ExecutionResource::Options`](/docs/reference/concurrency/types/executionresource-options/) borne le nombre de travaux acceptés à la somme vérifiée `max_concurrency + max_pending`. Par défaut, la ressource possède un travailleur et aucun emplacement supplémentaire en attente. Une ressource native possède aussi un thread privé d'observation des échéances. Créer plusieurs ressources indépendantes multiplie donc travailleurs, threads d'observation, objets de synchronisation et files. Choisissez le nombre de travailleurs selon la charge applicative ; aucune valeur optimale ou équité de planification n'est promise.
+
+## La capacité n'est pas un budget mémoire
+
+Chaque travail accepté possède un état et une fonction, y compris ses objets capturés. Un résultat terminal ou une erreur peut rester stocké jusqu'à sa consommation. Les rappels et leurs captures possèdent un état distinct et leur propre quiescence. Une application peut capturer un grand `std::vector`, retourner une autre grande valeur ou garder un handle après shutdown. Dix travaux acceptés ne donnent aucune borne fixe en octets pour ces allocations. Dimensionnez la taille maximale des captures et résultats ainsi que le nombre de handles conservés, en plus de la capacité d'admission.
+
+La préparation de la fonction, la construction de l'état, l'inscription d'un rappel et le contexte d'erreur peuvent allouer. Le domaine ne promet ni absence d'allocation ni opérations lock-free pour la soumission, l'observation, l'annulation ou l'arrêt. Les échecs de préparation récupérables peuvent produire [`resource_creation_failed`](/docs/reference/concurrency/errors/resource_creation_failed/) ou [`notification_registration_failed`](/docs/reference/concurrency/errors/notification_registration_failed/) selon leur contrat ; la politique d'allocation du Standard reste applicable aux épuisements impossibles à représenter par une erreur.
+
+## Travailleurs bloqués et contre-pression
+
+Un travailleur bloqué dans une lecture de fichier, un appel système ou une attente de variable de condition ne peut exécuter un autre travail avant son retour. L'échéance d'un travail en attente ne crée aucun travailleur supplémentaire. Si tous les travailleurs sont bloqués, les travaux et notifications acceptés peuvent attendre. Organisez une progression indépendante quand une fonction attend un autre composant ; n'attendez jamais un travail inachevé depuis un travailleur de la même ressource : [`WorkHandle::wait()`](/docs/reference/concurrency/types/workhandle/#wait) le refuse avec [`would_deadlock`](/docs/reference/concurrency/errors/would_deadlock/).
+
+Lorsque [`submit()`](/docs/reference/concurrency/types/executionresource/#submit) retourne [`capacity_exhausted`](/docs/reference/concurrency/errors/capacity_exhausted/), choisissez une politique applicative : refuser la nouvelle demande, ralentir la production, utiliser une file applicative bornée distincte ou réessayer après le retrait d'un travail. `ready()` indique la publication terminale, pas la libération immédiate d'un emplacement. Une boucle serrée de nouvelles tentatives gaspille du CPU. Le domaine ne fournit ni soumission bloquante, ni file illimitée, ni nouvel essai automatique, ni politique publique de vol de travail.
+
+## Coût de l'arrêt
+
+[`shutdown()`](/docs/reference/concurrency/types/executionresource/#shutdown) ferme l'admission et attend la quiescence des travaux acceptés, des rappels synchrones d'annulation, des notifications et des threads. Il peut attendre indéfiniment si le code utilisateur ne retourne pas. L'échéance d'un travail n'est pas une échéance pour shutdown. Gardez un propriétaire externe, concevez des fonctions bornées ou coopératives et libérez les données empruntées après la frontière appropriée du travail ou de la notification. Le [guide de capacité](/docs/domains/concurrency/capacity-and-shutdown/) précise les transitions d'admission et d'arrêt.

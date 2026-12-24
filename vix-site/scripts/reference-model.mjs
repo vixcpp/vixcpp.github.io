@@ -76,7 +76,7 @@ export function formatDomainReference(source, labels) {
   if (!header) return source;
   const introduction = source.slice(0, header.index).trimEnd();
   const tail = source.slice(header.index + header[0].length).trim();
-  const declared = /\n## (?:Declaration|Déclaration|Public declaration and members|Déclaration publique et membres)\n/.exec(tail);
+  const declared = /\n## (?:Declaration|Déclaration|Public declaration(?: and members)?|Déclaration publique(?: et membres)?)\n/.exec(tail);
   const codeStart = tail.indexOf("```cpp\n", declared ? declared.index : 0);
   if (codeStart < 0) throw new Error("Domain reference declaration is missing");
   const codeEnd = tail.indexOf("\n```", codeStart + 7);
@@ -118,6 +118,7 @@ export function formatDomainReference(source, labels) {
   const returns = take(headings.returns);
   const examples = take(new Set(["Example", "Exemple"]));
   const related = take(headings.related);
+  const sourceSections = take(new Set(["Source code", "Code source", "Source"]));
   return [
     introduction,
     `**${labels.apiHeader}** ` + '`<' + header[1] + '>`' + header[2],
@@ -132,5 +133,20 @@ export function formatDomainReference(source, labels) {
     ...examples.map(section => section.text),
     ...related.map(section => `<a id="related-documentation"></a>\n` +
       section.text.replace(/^## [^\n]+/, `## ${labels.apiSeeAlso}`)),
+    ...sourceSections.map(section => section.text),
   ].filter(Boolean).join("\n\n") + "\n";
+}
+
+// Concurrency's historical pages put the header and summary on one line.
+// Adapt that authoring convention to the same layout used by Process and
+// Network without changing public routes or member heading anchors.
+export function formatConcurrencyReference(source, labels) {
+  const match = /^(?:Declared in|Déclaré dans) `<([^>]+)>`\.\s+([^\n]+)$/m.exec(source);
+  if (!match) return source;
+  const converted = source.slice(0, match.index) +
+    `**${labels.apiHeader === 'Header' ? 'Header:' : 'En-tête :'}** \`<${match[1]}>\`\n\n${match[2]}` +
+    source.slice(match.index + match[0].length);
+  return formatDomainReference(converted, labels).replace(
+    '<a id="declaration"></a>',
+    '<a id="public-declaration"></a>\n<a id="declaration"></a>');
 }

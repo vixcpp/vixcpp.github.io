@@ -87,15 +87,4 @@ $ vix main.cpp
 
 Le travail peut déjà être terminé avant l’enregistrement. Dans ce cas, le rappel est correctement ignoré et `notified` reste faux. Si l’enregistrement est accepté, `wait()` établit la fin du rappel avant la destruction du drapeau local. La compilation initiale peut ajouter des lignes de progression au transcript.
 
-## Code source
-
-- [ExecutionResource.hpp : déclarations publiques et mécanisme de soumission en ligne](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/include/vix/concurrency/ExecutionResource.hpp)
-- [ExecutionResource.cpp : implémentation des travailleurs, échéances, notifications et de l’arrêt](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/concurrency/src/ExecutionResource.cpp)
-
-## Documentation associée
-
-- [Présentation de Concurrency](/docs/domains/concurrency/)
-- [Référence API de Concurrency](/docs/reference/concurrency/)
-- [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
-- [Temps et échéances dans Standard](/docs/standard/time/)
-- [Plateformes prises en charge](/docs/domains/concurrency/platform-support/)
+<a id="source-code"></a><a id="related-documentation"></a>
