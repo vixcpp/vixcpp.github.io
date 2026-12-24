@@ -70,11 +70,15 @@ Jeton vide ou partageant un état.
 
 Observe le drapeau de demande partagé. Cela n’attend pas la fin des rappels et n’établit pas qu’une opération participante s’est arrêtée.
 
+Pour un jeton construit par défaut ou déplacé, le résultat reste `false`. Un jeton conserve l’observation de l’état partagé après la destruction de sa source : une demande antérieure reste visible ; si toutes les sources ont disparu avant toute demande, le jeton survivant ne peut pas en créer une nouvelle. Observer l’indicateur ne prouve rien quant aux effets de bord de l’application ou à l’issue terminale d’une opération.
+
 ### On Cancel
 
 `CancellationRegistration on_cancel(std::function<void()> callback) const`
 
 Enregistre un rappel non vide ; l’enregistrement retourné contrôle sa durée de vie. Si l’annulation s’est déjà produite, le rappel s’exécute immédiatement et l’enregistrement retourné est vide. L’appel peut donc bloquer pendant l’exécution du rappel fourni par l’utilisateur.
+
+Le rappel est vérifié **avant** l’état du jeton. Passer une `std::function<void()>` vide viole le contrat même sur un jeton vide et termine le processus. Un jeton vide associé à un rappel valide retourne un enregistrement vide sans invocation. Avant la demande, un rappel enregistré peut s’exécuter sur le thread qui remporte `request_cancel()` ; son ordre par rapport aux autres rappels n’est pas spécifié. Une exception échappant au rappel termine le processus au lieu de devenir une Error. Gardez les captures valides jusqu’à la fin d’une invocation active, y compris si la destruction de l’enregistrement provient d’un autre rappel d’annulation.
 
 ## Membres spéciaux
 

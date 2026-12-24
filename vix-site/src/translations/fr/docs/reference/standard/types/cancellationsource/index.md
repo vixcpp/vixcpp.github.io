@@ -77,11 +77,15 @@ Fournit à un observateur un jeton partageant l’état.
 
 Enregistre la première demande et invoque les rappels de manière synchrone dans le thread qui la formule. Retourne `true` uniquement pour la première demande. Un observateur concurrent peut voir la demande pendant que les rappels s’exécutent encore : observer `true` ne prouve donc ni leur achèvement ni l’annulation d’une opération.
 
+Le premier appel qui modifie l’état partagé sélectionne les rappels déjà enregistrés, puis les invoque après libération du verrou de cet état. Un appel ultérieur retourne `false` sans attendre la fin de ces invocations. L’ordre des rappels retenus n’est pas spécifié ; une exception échappant à un rappel termine le processus. Cet appel peut donc attendre le code applicatif malgré sa déclaration `noexcept`.
+
 ### Is Cancel Requested
 
 `bool is_cancel_requested() const noexcept`
 
 Indique si une demande a été enregistrée.
+
+Cette observation est synchronisée avec l’indicateur de demande, mais ne constitue pas une barrière d’achèvement de l’opération. Après le déplacement de la source, réaffectez-la avant d’appeler ce membre ; `token()` reste disponible et retourne alors un jeton vide.
 
 ## Membres spéciaux
 

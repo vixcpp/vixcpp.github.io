@@ -478,6 +478,11 @@ const docGroups = [
         ["Guarantees and limitations", "/docs/standard/completion/#guarantees-and-limitations"],
       ]],
       ["Cancellation", "/docs/standard/cancellation/", [
+        ["Request and observation", "/docs/standard/cancellation/#request-and-observation"],
+        ["Cooperative work", "/docs/standard/cancellation/#cooperative-work"],
+        ["Propagation and policy", "/docs/standard/cancellation/#propagation-and-policy"],
+        ["Lifetime and concurrency", "/docs/standard/cancellation/#lifetime-and-concurrency"],
+        ["Cost and limits", "/docs/standard/cancellation/#cost-and-limits"],
         ["Callbacks and lifetime", "/docs/standard/cancellation/#callbacks"],
       ]],
       ["Time", "/docs/standard/time/", [

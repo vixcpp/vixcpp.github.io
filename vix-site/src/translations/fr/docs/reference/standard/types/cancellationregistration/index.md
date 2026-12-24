@@ -68,6 +68,8 @@ CancellationRegistration &operator=(CancellationRegistration &&other) noexcept;
 
 Désenregistre l’ancien rappel et adopte le nouveau. La copie est supprimée.
 
+La destination exécute d’abord son ancien `reset()` : l’affectation par déplacement peut donc attendre la fin de son ancien rappel. La source devient vide. Déplacer un enregistrement transfère la responsabilité du désenregistrement ; cela ne demande pas l’annulation et n’invoque pas le rappel.
+
 ### Destruction
 
 `~CancellationRegistration()`
@@ -79,6 +81,8 @@ Désenregistre le rappel à la destruction.
 `void reset() noexcept`
 
 Empêche toute nouvelle invocation ; attend une invocation en cours en dehors d’un rappel.
+
+Les appels répétés sur un enregistrement vide sont sûrs. Si un rappel a déjà commencé, le chemin ordinaire attend sa fin ; l’appelant peut ensuite libérer les objets capturés. Depuis *n’importe quel* rappel d’annulation sur le thread appelant, `reset()` saute cette attente pour éviter les cycles entre rappels. Un rappel exécuté en parallèle peut alors continuer après le retour de `reset()` ; l’appelant doit conserver ses captures indépendamment. Cette méthode est `noexcept` et n’indique pas si une invocation avait déjà démarré.
 
 ## Exemple
 

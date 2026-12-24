@@ -70,11 +70,15 @@ Empty or shared-state token.
 
 Observe the shared request flag. This does not wait for callbacks to finish or establish that a participating operation has stopped.
 
+For a default or moved-from token, the result is always `false`. A token retains shared observation state after its source is destroyed: an earlier request remains observable; if all sources were destroyed before any request, that state cannot be newly requested through the surviving token. Observing the flag creates no guarantee about application side effects or an operation's terminal result.
+
 ### On Cancel
 
 `CancellationRegistration on_cancel(std::function<void()> callback) const`
 
 Register a nonempty callback; the returned registration controls its lifetime. If cancellation already happened, the callback runs inline and the returned registration is empty. The call can therefore block on user callback code.
+
+The callback is checked for emptiness **before** the token's state is checked. Passing an empty `std::function<void()>` violates the contract even on an empty token and terminates the process. An empty token with a valid callback returns an empty registration without invocation. Before a request, a registered callback may run on the thread that wins `request_cancel()`; its order relative to other callbacks is unspecified. An escaping callback exception terminates rather than becoming an Error. Keep captures valid until an active invocation has finished, including when registration teardown occurs from another cancellation callback.
 
 
 ## Special members

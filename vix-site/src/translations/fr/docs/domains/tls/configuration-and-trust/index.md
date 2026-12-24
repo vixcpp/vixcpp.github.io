@@ -10,6 +10,19 @@
 | [`server_name`](/docs/reference/tls/types/tlsclientoptions/#server-name) | `optional<string>`, absent | Valeur DNS SNI facultative. Prend par défaut la valeur DNS de `expected_peer` ; aucune valeur SNI par défaut pour une identité IP. Ne remplace pas la vérification d’identité. |
 | [`minimum_version`](/docs/reference/tls/types/tlsclientoptions/#minimum-version), [`maximum_version`](/docs/reference/tls/types/tlsclientoptions/#maximum-version) | `TlsVersion`, 1.2 et 1.3 | Bornent la négociation. Une valeur d’énumération invalide ou une plage inversée fait échouer la configuration. |
 
+### Choisir une politique de confiance {#configuration-and-trust--trust-policy}
+
+La politique de confiance détermine quels *émetteurs* peuvent valider une chaîne ; [`expected_peer`](/docs/reference/tls/types/tlsclientoptions/#expected-peer) détermine encore quelle *identité de service* doit figurer dans le certificat terminal. Ces vérifications sont indépendantes.
+
+| `use_system_trust` | `ca_file` | Source de confiance effective | Décision habituelle |
+| --- | --- | --- | --- |
+| `true` | Absent | Emplacements de vérification par défaut d’OpenSSL | Accepter les chaînes rattachées aux racines configurées dans l’environnement. |
+| `true` | Fichier PEM | Emplacements par défaut et fichier | Ajouter une autorité privée choisie volontairement sans retirer les racines par défaut. |
+| `false` | Fichier PEM | Fichier fourni seulement | Limiter la confiance à une autorité privée dont l’origine a été établie indépendamment. |
+| `false` | Absent | Aucune | Rejeté avec [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/) ; cette combinaison ne désactive jamais la vérification. |
+
+« Confiance système » est le nom de l’option ; les véritables emplacements de vérification dépendent de la compilation d’OpenSSL et de son environnement. N’en déduisez pas l’utilisation universelle du magasin natif de Windows ou macOS. Ajouter une autorité élargit l’ensemble des émetteurs acceptés et doit relever d’une décision de déploiement explicite. Le chargement réussi d’un fichier PEM lors de la configuration ne prouve pas que la chaîne et l’identité d’un pair particulier réussiront plus tard la négociation.
+
 Pour un pair identifié par un nom DNS, le client doit fournir ce nom comme identité de référence. Les fragments suivants utilisent `<vix/tls/TlsConfig.hpp>` et supposent que `certs/ca.pem` contient une autorité choisie et jugée fiable par l’application :
 
 ```cpp

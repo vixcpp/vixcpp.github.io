@@ -31,6 +31,17 @@
     {
       "page": "cancellation/callbacks/index.md",
       "block": 1,
+      "sha256": "85ba4ead7b5292e6c29a302450291883368dd6a7cd403b324f4ed4760d3e9649",
+      "transcriptSha256": "1953800bf255afd92632437d50454e86525a8425fefb2a59856202e6d723259b",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "cancellation/callbacks/index.md",
+      "block": 2,
       "sha256": "bcb4bbe3cc58d9b072da6b9d2d88b6340091f339b5d194ed092a698ffc783f38",
       "transcriptSha256": "3aaa118e55b0ca6cd6e0b7bb53327cca4d4b0b0c494555d6b5860cb17136ae94",
       "commands": [
@@ -42,6 +53,17 @@
     {
       "page": "cancellation/index.md",
       "block": 1,
+      "sha256": "8a2bdfe6bb26436277e880d4d5281ad99bc97db8983a2b1f90bca00710d03442",
+      "transcriptSha256": "b06f8d09a84c21bda6138af97c22c4a56b1eefaba1e2a3821c7466f1745aa81b",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "cancellation/index.md",
+      "block": 2,
       "sha256": "9881cfd7bc7c04cb2f065c7b7d4ab335985c9bd9c465cb04bd6ec27335411646",
       "transcriptSha256": "7b3d05398b5811786d3eac9add4ba0603d341e73bf706f349df8aa461848d222",
       "commands": [
