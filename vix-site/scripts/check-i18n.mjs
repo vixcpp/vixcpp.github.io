@@ -76,7 +76,11 @@ for (const page of inventory.pages) {
     assert.ok(searchRoutes[1].has(page.frUrl), `French search gap: ${page.frUrl}`);
   }
   if (page.enSource.endsWith('.md')) {
-    const code = (text) => [...text.matchAll(/^```[^\n]*\n[\s\S]*?^```\s*$/gm)].map((match) => match[0]);
+    // Result and Error teaching diagrams have localized labels; executable and terminal fences remain identical.
+    const code = (text) => [...text.matchAll(/^```[^\n]*\n[\s\S]*?^```\s*$/gm)]
+      .map((match) => match[0]).filter((fence) =>
+        !(page.enUrl.startsWith('/docs/standard/results/') || page.enUrl.startsWith('/docs/standard/errors/') || page.enUrl.startsWith('/docs/standard/completion/')) ||
+        !fence.startsWith('```text\n'));
     assert.deepEqual(code(source), code(await read(page.enSource)), `Code fence changed in translation: ${page.frUrl}`);
   }
   const mainTextNodes = (html) => {

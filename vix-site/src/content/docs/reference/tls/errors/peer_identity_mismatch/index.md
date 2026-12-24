@@ -20,6 +20,14 @@ The network endpoint, SNI name, and expected certificate identity are separate v
 
 This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
 
+## Security considerations and response
+
+The client did not authenticate the intended service. Retire the channel and correct the trusted reference identity or the deployed certificate. SNI is not a substitute for identity verification.
+
+## Platform considerations
+
+The specific identity comparison is performed by the configured provider; other certificate failures can use authentication_failed.
+
 ## Example
 
 After awaiting a TLS operation, `outcome` denotes its `vix::Completion<T>` result:
@@ -36,9 +44,9 @@ Check the intended reference identity and certificate identity; do not replace t
 
 ## Source code
 
-- [Errors.hpp, line 8](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L8) declares the identity.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L376-L389) contains a relevant reporting path.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L158) contains another relevant reporting or classification path.
+- [Errors.hpp, line 8](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L8) declares the identity.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L376-L389) contains a relevant reporting path.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L158) contains another relevant reporting or classification path.
 
 ## Related documentation
 

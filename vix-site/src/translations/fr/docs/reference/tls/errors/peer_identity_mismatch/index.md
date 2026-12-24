@@ -20,6 +20,14 @@ Le point de terminaison réseau, le nom SNI et l’identité de certificat atten
 
 Il s’agit d’une identité d’erreur à l’exécution, pas d’un diagnostic du Toolchain. Vérifiez le statut d’un `Completion` avant d’accéder à son erreur ; l’annulation est un statut distinct. Une échéance d’opération peut plutôt signaler l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’identité de l’erreur ne confirme pas à elle seule l’échange d’une notification de fermeture TLS.
 
+## Sécurité et réaction
+
+Le client n’a pas authentifié le service voulu. Retirez le canal et corrigez l’identité de référence fiable ou le certificat déployé. SNI ne remplace pas la vérification d’identité.
+
+## Considérations de plateforme
+
+La comparaison précise est effectuée par le fournisseur configuré ; d’autres échecs de certificat peuvent produire authentication_failed.
+
 ## Exemple
 
 Après l’attente d’une opération TLS, `outcome` désigne son résultat `vix::Completion<T>` :
@@ -36,9 +44,9 @@ Vérifiez l’identité de référence voulue et l’identité du certificat ; n
 
 ## Code source
 
-- [Errors.hpp, lignes 8](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L8) déclare l’identité.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L376-L389) contient un chemin de signalement pertinent.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L158) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 8](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L8) déclare l’identité.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L376-L389) contient un chemin de signalement pertinent.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L158) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

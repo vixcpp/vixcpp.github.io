@@ -82,13 +82,15 @@ Completion(const Result<T> &result);
 Completion(Result<T> &&result);
 ```
 
-Construct success or failure; conversion from `Result<T>` cannot produce cancellation.
+`const T&` copies a value into Success; `T&&` moves it. `const Error&` copies an operational error into Failure; `Error&&` moves it. The caller retains the original object after a copy; do not rely on the contents of a moved-from source. Constructing an Error can itself allocate and does not mean the operation has already been executed.
+
+`const Result<T>&` copies its successful value or Error. `Result<T>&&` obtains success through the source Result transfer method or moves the Error through its rvalue accessor. A successful Result must be unconsumed; otherwise construction violates the Result contract and terminates. Neither overload produces Cancelled. Copy and move availability, and possible exceptions, follow the active `T` or Error construction. There is no automatic conversion back to Result because Cancelled has no Result counterpart.
 
 ### Cancelled
 
 `static Completion<T> cancelled() noexcept`
 
-Construct cancelled state without value or error.
+Construct a terminal Cancelled outcome with neither `T` nor Error. This `[[nodiscard]]` factory is `noexcept`. It does not request, coordinate, or explain cancellation of existing work.
 
 ### Copy Move
 
@@ -100,13 +102,13 @@ Completion(Completion &&) noexcept(
         std::variant<T, Error, detail::cancelled_completion_tag>>) = default;
 ```
 
-Copy when payload permits, or move; assignment is deleted.
+Copy construction copies the active alternative and the `value_taken_` state; for a move-only `T`, the copy constructor is not usable. Move construction moves the active alternative and copies the consumption state into the destination. Its `noexcept` condition follows the variant's nothrow move constructibility. Moving the whole Completion does not call `take()` or change its status to Cancelled. The moved-from alternative remains subject to the rules of `T` or Error; do not rely on its payload. Neither constructor creates an asynchronous operation.
 
 ### Status
 
 `CompletionStatus status() const noexcept`
 
-Inspect terminal state.
+Return the active terminal alternative without consuming it. Repeated calls are valid, including after `take()`, when Success remains Success. This `[[nodiscard]]` member is `noexcept` and does not provide synchronization or an availability query for a consumed value.
 
 ### Value
 
@@ -116,13 +118,13 @@ Inspect terminal state.
 [[nodiscard]] T &&value() &&;
 ```
 
-Access success payload only.
+`value() &` borrows a mutable `T&`; `value() const &` borrows `const T&`. Neither consumes. Their references are valid only while the containing Completion and active payload remain alive and are not modified incompatibly. `value() &&` marks the payload consumed **before** returning `T&&`; the returned reference still refers to internal storage. It does not itself move-construct a new value. All three require Success and an unconsumed payload. Wrong-state or consumed access terminates through the internal contract-violation path. There is no public query for the consumption flag.
 
 ### Take
 
 `T take() noexcept(std::is_nothrow_move_constructible_v<T>)`
 
-Move success payload out once.
+Require Success and an unconsumed payload. Set the consumption flag, then move-construct a `T` for the caller. The status remains Success, but further `value()` or `take()` calls terminate. `take()` is conditionally `noexcept` when `T` is nothrow move constructible. If `T` throws during the move, the exception can propagate **after** consumption was recorded; the transfer cannot be retried through Completion. The moved-from `T` stays in the active variant until destruction.
 
 ### Error
 
@@ -132,7 +134,7 @@ Move success payload out once.
 [[nodiscard]] Error &&error() &&;
 ```
 
-Access failure error only.
+`error() &` borrows mutable `Error&`; `error() const &` borrows `const Error&`; `error() &&` returns `Error&&` into the active variant. All require Failure; Success and Cancelled accesses terminate. Unlike successful value access, rvalue Error access has no consumption flag. Moving an Error out may alter its payload according to Error's move contract; the Completion still reports Failure. Borrowed references and views into the Error cannot outlive their owner or a mutation that invalidates them.
 
 
 ## Special members

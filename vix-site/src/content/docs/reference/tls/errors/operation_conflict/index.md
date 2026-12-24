@@ -20,6 +20,14 @@ The channel rejects a second handshake, overlapping reads, overlapping writes, a
 
 This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
 
+## Security considerations and response
+
+The conflicting operation is refused; the active operation still needs its terminal completion. Coordinate per-direction calls and lifecycle transitions before retrying. This error alone does not certify the state of the active operation.
+
+## Platform considerations
+
+Concurrency with move, destruction or mutable application buffers needs synchronization even when one read and one write are allowed together.
+
 ## Example
 
 After awaiting a TLS operation, `outcome` denotes its `vix::Completion<T>` result:
@@ -36,9 +44,9 @@ Coordinate operations on the same channel: complete the handshake first, allow a
 
 ## Source code
 
-- [Errors.hpp, line 11](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L11) declares the identity.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1350-L1548) contains a relevant reporting path.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L155-L192) contains another relevant reporting or classification path.
+- [Errors.hpp, line 11](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L11) declares the identity.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1350-L1548) contains a relevant reporting path.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L155-L192) contains another relevant reporting or classification path.
 
 ## Related documentation
 

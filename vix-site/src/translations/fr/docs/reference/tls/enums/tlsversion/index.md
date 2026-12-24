@@ -47,8 +47,8 @@ Cette configuration demande uniquement TLS 1.3. `TlsClientConfig::create()` exig
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 17–57](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L57) déclare les valeurs et les options par défaut.
-- [TlsConfig.cpp, lignes 75–95](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L75-L95) valide et applique les limites.
+- [TlsConfig.hpp, lignes 17–57](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L57) déclare les valeurs et les options par défaut.
+- [TlsConfig.cpp, lignes 75–95](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L75-L95) valide et applique les limites.
 
 ## Documentation associée
 
@@ -59,4 +59,4 @@ Cette configuration demande uniquement TLS 1.3. `TlsClientConfig::create()` exig
 ## Spécifications et références externes
 
 - [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/) décrit la spécification actuelle de TLS 1.3. Cette référence n’implique pas que Vix expose toutes les fonctions du protocole.
-- [TLS 1.2, RFC 5246](https://www.rfc-editor.org/info/rfc5246/) décrit TLS 1.2.
+- [TLS 1.2, RFC 5246](https://www.rfc-editor.org/info/rfc5246/) est la spécification historique de TLS 1.2, remplacée par la RFC 9846. Vix expose toujours TLS 1.2 comme limite de négociation.

@@ -1,10 +1,22 @@
 # Results
 
-An operation that can fail for an expected, actionable reason needs a way to return that reason. [`Result<T>`](/docs/reference/standard/types/result/) contains either a successful `T` or an [`Error`](/docs/reference/standard/types/error/). The caller chooses whether to recover, propagate or present the error. A function returning a bare `T` cannot express this failure in its return value.
+A function that can fail for an ordinary operational reason needs to return both its outcome and, on failure, a reason. A plain `int` cannot distinguish a valid zero from an error code without a separate convention. A sentinel such as `-1` reserves part of the value range; an output parameter separates the data from its status. Both can be appropriate at a C boundary, but the caller must remember the convention.
 
-Use `Result` for ordinary operational outcomes, such as invalid data or unavailable resources. C++ exceptions remain appropriate where an exception-based interface is the established contract. `Result` does not represent an operation still running, cancellation, a process exit code or a programming fault. Use [`Completion`](/docs/standard/completion/) when cancellation is a distinct terminal outcome.
+`std::optional<T>` expresses presence, not *why* a value is absent. C++ exceptions are useful when an API defines exceptional control flow; they need not be replaced everywhere. C++23 [`std::expected<T, E>`](https://en.cppreference.com/cpp/utility/expected) offers a generic choice of error type. [`vix::Result<T>`](/docs/reference/standard/types/result/) is Vix's C++20 outcome type with a fixed [`vix::Error`](/docs/reference/standard/types/error/) failure channel and one-shot value transfer. Choose the model that matches the interface contract.
 
-## Return a value or an error
+```text
+Result<T>
+├── success: T
+└── failure: Error
+```
+
+The result owns exactly one alternative. A successful `Result<bool>` may contain `false`; the result's *status* and its *payload* answer different questions. A success without data uses [`Result<void>`](/docs/reference/standard/types/result-void/). An absent value is not automatically a failure.
+
+<span id="return-a-value-or-an-error"></span>
+
+## First success
+
+This program constructs a successful integer result, checks its status, then borrows its value. It needs no error identity because it never constructs a failure.
 
 **main.cpp**
 
@@ -12,49 +24,36 @@ Use `Result` for ordinary operational outcomes, such as invalid data or unavaila
 #include <vix/Print.hpp>
 #include <vix/Result.hpp>
 
-#include <charconv>
-#include <string_view>
-#include <system_error>
-
-constexpr auto invalid_count =
-    vix::ErrorIdentity::define<"example.count">(1);
-
-vix::Result<int> parse_count(std::string_view text)
-{
-    int count = 0;
-    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), count);
-    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size() || count < 0)
-    {
-        return vix::Error(invalid_count, "count must be a non-negative integer");
-    }
-    return count;
-}
-
 int main()
 {
-    auto accepted = parse_count("12");
-    auto rejected = parse_count("many");
-    if (!accepted || rejected)
+    vix::Result<int> count = 42;
+    if (!count)
     {
-        return 2;
+        return 1;
     }
-    return vix::print(accepted.value()) &&
-           vix::print(rejected.error().message()) ? 0 : 1;
+    return vix::print(count.value()) ? 0 : 2;
 }
 ```
+
+**Terminal**
 
 ```console
 $ vix main.cpp
-12
-count must be a non-negative integer
+42
 ```
 
-The program uses the C++ Standard Library for parsing and a Vix result for its public failure channel. Run it with `vix main.cpp`; see [direct source execution](/docs/toolchain/commands/run/). If a successful operation has no payload, return [`Result<void>::success()`](/docs/reference/standard/types/result-void/#success).
+The conversion in `if (!count)` checks the outcome. [`value()`](/docs/reference/standard/types/result/#value) returns a reference to the contained `int`; it does not consume it. `vix::print()` returns `bool`, so this example also checks whether printing succeeded. See the [command reference](/docs/toolchain/commands/run/) and [Print reference](/docs/reference/standard/functions/print/).
 
-## Observe the active state
+<span id="observe-the-active-state"></span>
 
-The explicit boolean conversion reports success. On success, [`value()`](/docs/reference/standard/types/result/#value) borrows the payload and [`take()`](/docs/reference/standard/types/result/#take) transfers it once. On failure, [`error()`](/docs/reference/standard/types/result/#error) borrows the error. Calling the wrong accessor, or reading a consumed value, violates the contract and terminates in Debug and Release. A result remains *successful* after `take()`, although its payload is unavailable.
+## Choose the right abstraction
 
-The active value is stored in the result. Its exact size depends on `T` and the error representation; there is no general allocation-free or exception-free guarantee. Construction and movement of `T` follow `T`'s behavior. Concurrent const inspection requires the contained type to support it; moving or destroying the same result needs synchronization.
+| Need | Useful representation |
+| --- | --- |
+| Only a value, with no failure in the contract | `T` |
+| Presence or absence, without a failure reason | `std::optional<T>` |
+| Recoverable failure with a Vix identity | `Result<T>` or `Result<void>` |
+| A library contract based on exceptions | Exceptions |
+| A generic error type in a C++23 API | `std::expected<T, E>` |
 
-Continue with [ownership and lifetime](/docs/standard/results/ownership/), [propagation and recovery](/docs/standard/results/error-propagation/) and [C++ interoperability](/docs/standard/results/interoperability/). The [API reference](/docs/reference/standard/types/result/) lists exact overloads.
+A `Result` is already terminal: it has no pending or cancellation state. For a distinct cancellation outcome, see [Completion](/docs/standard/completion/). Read [success and failure](/docs/standard/results/success-and-failure/) next; the [API reference](/docs/reference/standard/types/result/) contains exact declarations.

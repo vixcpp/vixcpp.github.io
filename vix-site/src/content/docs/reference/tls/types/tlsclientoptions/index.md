@@ -81,6 +81,18 @@ This structure owns its strings and may be copied or moved. `TlsClientConfig::cr
 
 The expected identity controls certificate verification. `server_name` controls SNI and must be a valid DNS name when supplied. The default SNI is the expected DNS identity; an IP identity does not automatically become SNI. Disabling system trust requires an explicit CA file. Configuration creation can fail before any transport connection or handshake occurs.
 
+## Security considerations
+
+The defaults enable OpenSSL default trust locations but leave `expected_peer.value` empty, so a default option object cannot form a valid client configuration. Setting `use_system_trust = false` requires `ca_file`; it does not disable verification. An explicit SNI value does not replace the expected identity. Do not load a CA file received from the unauthenticated peer as a repair for verification failure.
+
+## Ownership and thread safety
+
+This value struct owns its optional strings and supports ordinary implicit copy, move and destruction. `create()` takes it by value and builds a separate provider context. Synchronize mutation of the same options object across threads; independent copies can be prepared separately.
+
+## Platform availability
+
+System default verify paths depend on the linked OpenSSL build and host packaging. The selected trust store is not promised to be identical on Linux, macOS and Windows. A load failure is reported at configuration creation.
+
 ## Example
 
 To trust a particular CA file and verify a DNS identity:
@@ -101,8 +113,8 @@ Check `config` before accessing its value. The CA path must refer to trusted mat
 
 ## Source code
 
-- [TlsConfig.hpp, lines 35–49](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L35-L49) declares the fields and defaults.
-- [TlsConfig.cpp, lines 117–168](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L168) validates options and creates the provider context.
+- [TlsConfig.hpp, lines 35–49](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L35-L49) declares the fields and defaults.
+- [TlsConfig.cpp, lines 117–168](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L168) validates options and creates the provider context.
 
 ## Related documentation
 

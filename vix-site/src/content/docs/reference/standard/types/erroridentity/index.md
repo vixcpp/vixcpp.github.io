@@ -1,6 +1,8 @@
 # vix::ErrorIdentity
 
-**Header:** `<vix/ErrorIdentity.hpp>` · **Namespace:** `vix`
+**Header:** `<vix/ErrorIdentity.hpp>` · **Namespace:** `vix` · **Category:** public value type
+
+An operational error identity combines a domain and a nonzero code. The identity contains no success state and no human-readable message.
 
 ## Declaration
 
@@ -15,37 +17,29 @@ public:
 
     [[nodiscard]] constexpr std::string_view domain() const noexcept;
     [[nodiscard]] constexpr std::uint32_t code() const noexcept;
-
-    friend constexpr bool operator==(ErrorIdentity,
-                                     ErrorIdentity) noexcept = default;
-
-private:
-    // Representation and inline definitions omitted from this excerpt.
+    friend constexpr bool operator==(ErrorIdentity, ErrorIdentity) noexcept = default;
 };
 ```
 
-Stable operational error identity: a domain and a code.
-
-The domain is a static string literal; its view remains valid for the program lifetime. There is no default constructor. An empty domain or zero code is rejected in constant evaluation. An identity has no success state.
+The declaration omits private representation. Copy and move construction/assignment remain implicitly available. `ErrorIdentity()` is deleted; no runtime-domain constructor is public.
 
 ## Contract
 
-| Aspect | Behavior |
+| Property | Meaning |
 | --- | --- |
-| Template and parameters | `define<"domain">(code)` takes a nonempty compile-time domain literal and nonzero `std::uint32_t` code. |
-| Return | `domain()` returns a static-lifetime `std::string_view`; `code()` returns the numeric code. |
-| Failure | An empty domain or zero code makes constant evaluation ill-formed. There is no default or success identity. |
-| Comparison | `operator==` compares both domain and code. Codes from different domains are independent. |
-| Ownership | The domain literal has static storage; no dynamic allocation occurs for identity values. |
+| Equality | Both the domain contents and code must match. The domain view is compared as a string, not by pointer identity. |
+| Domain lifetime | The template argument's literal storage persists for the program lifetime. An identity copy does not allocate domain storage. |
+| Stability | A published pair should keep its assigned meaning. Vix cannot detect semantic collisions between independent libraries. |
+| Thread safety | Independent values and immutable shared values may be read concurrently. Synchronize writes to the same object. |
 
 ## Public interface
 
-| Member | Declaration and behavior |
+| Member | Purpose |
 | --- | --- |
-| [`define`](#define) | `template <static_domain_literal Domain> static consteval ErrorIdentity define(std::uint32_t code)`: Create an identity at compile time. |
-| [`domain`](#domain) | `std::string_view domain() const noexcept`: Static-lifetime domain string. |
-| [`code`](#code) | `std::uint32_t code() const noexcept`: Nonzero code, meaningful within its domain. |
-| [`operator_equal`](#operator-equal) | `bool operator==(ErrorIdentity, ErrorIdentity) noexcept`: Compare both domain and code. |
+| [`define`](#define) | Define a compile-time identity. |
+| [`domain`](#domain) | Borrow the static domain string. |
+| [`code`](#code) | Read the code within that domain. |
+| [`operator==`](#operator-equal) | Compare the complete identity. |
 
 ## Member contracts
 
@@ -56,53 +50,57 @@ template <detail::static_domain_literal Domain>
 [[nodiscard]] static consteval ErrorIdentity define(std::uint32_t code);
 ```
 
-Create an identity at compile time.
+`Domain` must be a nonempty static string literal. `code` is converted to `std::uint32_t` by C++ parameter passing and must then be nonzero. The call is evaluated at compile time; a runtime value is ill-formed. The implementation checks only literal length and nonzero converted code. It does not validate a domain naming grammar, detect embedded NUL or reserve names globally. Negative and oversized arguments can convert to another nonzero code: validate the numeric value intended by the library author. An empty domain or converted zero is rejected during compilation. No dynamic allocation is needed for the domain.
 
 ### Domain
 
-`std::string_view domain() const noexcept`
+```cpp
+[[nodiscard]] constexpr std::string_view domain() const noexcept;
+```
 
-Static-lifetime domain string.
+Returns a view of the domain literal. The view itself is a value, and its characters remain valid for the program lifetime, independently of this particular identity object. It may include embedded NUL bytes if the literal did.
 
 ### Code
 
-`std::uint32_t code() const noexcept`
+```cpp
+[[nodiscard]] constexpr std::uint32_t code() const noexcept;
+```
 
-Nonzero code, meaningful within its domain.
+Returns the nonzero stored code. Codes are meaningful only with their domains.
 
 ### Operator Equal
 
-`bool operator==(ErrorIdentity, ErrorIdentity) noexcept`
+```cpp
+friend constexpr bool operator==(ErrorIdentity, ErrorIdentity) noexcept = default;
+```
 
-Compare both domain and code.
-
+Returns true exactly when domain string contents and codes match. C++20 can synthesize `!=` from this equality operator. No ordering or hash operation is provided.
 
 ## Special members
 
 ### Default Construction
 
-`ErrorIdentity() = delete;`
+```cpp
+ErrorIdentity() = delete;
+```
 
-Default construction is deleted; use define().
+An identity cannot represent “not yet chosen.” Copying and assigning an existing identity are available and preserve domain and code.
 
 ## Example
 
 ```cpp
-constexpr auto unavailable =
-    vix::ErrorIdentity::define<"example.operation">(1);
-
-static_assert(unavailable.domain() == "example.operation");
-static_assert(unavailable.code() == 1);
+constexpr auto not_found = vix::ErrorIdentity::define<"example.files">(1);
+static_assert(not_found.domain() == "example.files");
+static_assert(not_found.code() == 1);
 ```
 
-Use the domain and numeric code for program decisions. [Results and errors](/docs/standard/errors/) shows an identity inside an `Error`.
+This is an excerpt with `<vix/ErrorIdentity.hpp>`. See the [complete identity program](/docs/standard/errors/identities/).
 
 ## Source code
 
-- [ErrorIdentity.hpp: public declaration and inline implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/ErrorIdentity.hpp#L80)
+- [Public declaration and inline implementation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/ErrorIdentity.hpp#L80)
 
-## Related documentation
+## See also
 
-- [Standard overview](/docs/standard/)
-- [Standard API reference](/docs/reference/standard/)
-- [Concept and complete example](/docs/standard/errors/)
+- [Error](/docs/reference/standard/types/error/)
+- [Defining domains](/docs/standard/errors/defining-domains/)

@@ -20,6 +20,14 @@ La configuration client exige une identité DNS ou IP attendue valide et une sou
 
 Il s’agit d’une identité d’erreur à l’exécution, pas d’un diagnostic du Toolchain. Vérifiez le statut d’un `Completion` avant d’accéder à son erreur ; l’annulation est un statut distinct. Une échéance d’opération peut plutôt signaler l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’identité de l’erreur ne confirme pas à elle seule l’échange d’une notification de fermeture TLS.
 
+## Sécurité et réaction
+
+Aucune configuration n’a été créée. Corrigez l’entrée ou les identifiants, puis créez une nouvelle configuration ; ne contournez ni la vérification de chaîne ni celle d’identité. Une configuration réussie n’authentifie toujours pas un pair.
+
+## Considérations de plateforme
+
+Les chemins de confiance par défaut d’OpenSSL et la disponibilité des fichiers varient selon le déploiement. Un échec de chargement ne prouve pas que le certificat distant est invalide.
+
 ## Exemple
 
 Dans une fonction qui traite un `vix::Result<T>` en échec provenant de la configuration TLS ou de la création du canal, `result` désigne ce résultat :
@@ -35,9 +43,9 @@ Corrigez l’identité, la source de confiance, les limites de version, la chaî
 
 ## Code source
 
-- [Errors.hpp, lignes 16](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L16) déclare l’identité.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L149) contient un chemin de signalement pertinent.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L171-L195) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 16](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L16) déclare l’identité.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L149) contient un chemin de signalement pertinent.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L195) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

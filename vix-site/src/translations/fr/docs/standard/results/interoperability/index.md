@@ -1,15 +1,80 @@
-# Result et la gestion des erreurs en C++
+# Result : Interopérabilité avec C++
 
-[`Result<T>`](/docs/reference/standard/types/result/) est une interface C++20 dont le type d’échec est fixé à [`vix::Error`](/docs/reference/standard/types/error/). Elle convient au code qui souhaite une identité domaine/code et un traitement explicite par l’appelant. Elle ne remplace ni les exceptions ni [`std::expected`](https://en.cppreference.com/cpp/utility/expected).
+<span id="result-and-c-error-handling"></span>
 
-| Question | `Result<T>` de Vix | `std::expected<T, E>` |
-| --- | --- | --- |
-| Version du langage | Vix Standard cible C++20. | Standardisé en C++23. |
-| Représentation de l’échec | Toujours `vix::Error`. | L’appelant choisit `E`. |
-| Accès invalide à la valeur | Violation du contrat ; termine le programme. | `value()` lance `std::bad_expected_access` lorsque les exceptions sont activées. |
-| Affectation et transformation | Affectation supprimée ; pas de `map` ni de `and_then` intégrés. | Affectation et opérations monadiques C++23. |
-| Transfert de valeur | `take()` consomme une seule fois la valeur réussie. | L’accès suit les règles de catégorie de valeur propres à `expected`. |
+[`Result<T>`](/docs/reference/standard/types/result/) est une interface C++20 dont le type d'échec est fixe : [`vix::Error`](/docs/reference/standard/types/error/). Préservez la signification de l'abstraction source lors d'un passage entre API ; il n'existe pas de conversion intégrée vers ou depuis les autres types de résultat.
 
-Ces contrats diffèrent. Adaptez explicitement l’interface à la frontière et décidez du sort de l’identité, du message et de la cause de l’erreur. Aucune conversion automatique n’existe dans un sens ou dans l’autre. Ne capturez pas toutes les exceptions pour les étiqueter comme erreurs opérationnelles Vix sans définir l’identité et la politique d’échec correspondantes.
+| Interface C++ | Signification et adaptation |
+| --- | --- |
+| `std::optional<T>` | Présence facultative. Un optional vide peut être une *valeur réussie* si l'absence est normale ; créez une Error si l'absence est un échec contractuel. |
+| `std::variant<A, B>` | Plusieurs alternatives choisies par l'application ; aucune identité d'échec Vix intégrée. |
+| `std::unique_ptr<T>` | Un propriétaire uniquement déplaçable peut être une valeur réussie ; `take()` le transfère une fois. |
+| `std::shared_ptr<T>` | Les copies partagent la ressource ; copier Result ne synchronise pas les mutations de cette ressource. |
+| `std::string_view` | Les caractères empruntés exigent une durée de vie indépendante de Result. |
+| `std::error_code` | Associez explicitement les codes utiles à des ErrorIdentity applicatives ; le texte diagnostique n'est pas une identité. |
+| Exceptions C++ | N'interceptez qu'à une couche possédant une politique de traduction ou de récupération ; Result ne les intercepte pas. |
+| `std::expected<T, E>` (C++23) | Type d'erreur générique et règles d'accès et d'affectation distinctes ; adaptez explicitement `E` et la consommation. |
 
-`Result` ne garantit pas non plus une construction sans exception de `T` ni un enrichissement de l’erreur sans allocation. Le [guide de propriété](/docs/standard/results/ownership/) explique la durée de vie de la valeur ; le [guide Error](/docs/standard/errors/) explique le stockage du diagnostic. Si une API tierce utilise déjà `std::expected` ou les exceptions de façon cohérente, vous pouvez conserver cette interface et n’adapter que les frontières où le modèle d’erreur Vix est utile.
+[`std::expected::value()`](https://en.cppreference.com/cpp/utility/expected/value) n'a pas le même comportement d'accès invalide que Result ; ne supposez pas ces types interchangeables. Vix Standard n'impose pas C++23. Si une API tierce utilise de façon cohérente les exceptions ou `std::expected`, conserver ce contrat et adapter à une frontière précise peut être plus simple.
+
+## La présence est un choix distinct
+
+Ce programme complet traite un optional vide comme une réussite dans une API et comme un échec dans une autre. Les deux choix sont valides s'ils sont documentés.
+
+**main.cpp**
+
+```cpp
+#include <vix/Print.hpp>
+#include <vix/Result.hpp>
+
+#include <optional>
+
+constexpr auto missing = vix::ErrorIdentity::define<"example.optional">(1);
+
+vix::Result<int> require_number(std::optional<int> number)
+{
+    if (!number)
+    {
+        return vix::Error(missing, "number is required");
+    }
+    return *number;
+}
+
+int main()
+{
+    vix::Result<std::optional<int>> absent = std::optional<int>{};
+    auto required = require_number(std::nullopt);
+    if (!absent || required || required.error().identity() != missing)
+    {
+        return 1;
+    }
+    return vix::print("optional payload present: ", absent.value().has_value()) &&
+           vix::print("required number: ", required.error().message()) ? 0 : 2;
+}
+```
+
+**Terminal**
+
+```console
+$ vix main.cpp
+optional payload present:  false
+required number:  number is required
+```
+
+La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce programme complet.
+
+## Adapter une valeur facultative
+
+```cpp
+// Fragment: missing is an application-defined ErrorIdentity.
+vix::Result<int> require_number(std::optional<int> number)
+{
+    if (!number)
+    {
+        return vix::Error(missing, "number is required");
+    }
+    return *number;
+}
+```
+
+Cet extrait n'est pas un programme autonome ; il montre le choix sémantique. Pour une API où l'absence est normale, `Result<std::optional<int>>` pourrait au contraire retourner un optional vide comme réussite. Voir [réussite et échec](/docs/standard/results/success-and-failure/).

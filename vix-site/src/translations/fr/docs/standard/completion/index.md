@@ -1,10 +1,19 @@
-# Achèvement
+# Completion
 
-[`Completion<T>`](/docs/reference/standard/types/completion/) enregistre l’issue finale d’une opération qui peut réussir, échouer ou être annulée. [`CompletionStatus`](/docs/reference/standard/enums/completionstatus/) nomme ces trois états terminaux. Un succès possède un `T`, un échec possède une [`Error`](/docs/standard/errors/) et une annulation n’a ni l’un ni l’autre. [`Completion<void>`](/docs/reference/standard/types/completion-void/) exprime un succès sans valeur.
+Une opération susceptible d'échouer possède deux issues terminales : réussite ou échec. Si elle peut être annulée, une troisième issue devient nécessaire : elle peut s'arrêter avant d'atteindre son objectif. [`vix::Completion<T>`](/fr/docs/reference/standard/types/completion/) représente exactement l'une de ces issues. [`vix::Completion<void>`](/fr/docs/reference/standard/types/completion-void/) représente une réussite sans valeur.
 
-Un achèvement n’est ni un future, ni une tâche, ni un handle d’opération, ni un mécanisme d’exécution. Il ne représente pas un travail en attente. Le fournisseur de l’opération décide quand il accepte un travail, comment il l’exécute et quel état terminal il publie. Le Standard fournit seulement la valeur finale.
+```text
+Fin de l'opération
+├── Success   → T (aucune valeur pour Completion<void>)
+├── Failure   → vix::Error
+└── Cancelled → ni valeur ni Error
+```
 
-## Examiner une issue terminale
+Un téléchargement peut échouer parce que la connexion est rompue ou s'arrêter parce que l'utilisateur n'en a plus besoin. Une annulation peut laisser des octets déjà transférés, des ressources utilisées ou d'autres effets. Le contrat de l'opération détermine ce qui a été réalisé avant son arrêt.
+
+`Completion` est une **valeur terminale**. Il ne peut pas être en attente, démarrer un travail, attendre, demander une annulation ni départager des issues concurrentes. Le fournisseur de l'opération assume ces responsabilités et publie la valeur finale. [`CompletionStatus`](/fr/docs/reference/standard/enums/completionstatus/) indique l'issue.
+
+## Première réussite
 
 **main.cpp**
 
@@ -12,57 +21,55 @@ Un achèvement n’est ni un future, ni une tâche, ni un handle d’opération,
 #include <vix/Completion.hpp>
 #include <vix/Print.hpp>
 
-constexpr auto unavailable =
-    vix::ErrorIdentity::define<"example.operation">(1);
-
-vix::Completion<int> finish(int mode)
+vix::Completion<int> calculate()
 {
-    if (mode == 1)
-    {
-        return vix::Error(unavailable, "resource unavailable");
-    }
-    if (mode == 2)
-    {
-        return vix::Completion<int>::cancelled();
-    }
-    return 7;
+    return 42;
 }
 
 int main()
 {
-    for (int mode = 0; mode < 3; ++mode)
+    auto completion = calculate();
+
+    if (completion.status() == vix::CompletionStatus::Success)
     {
-        auto completion = finish(mode);
-        switch (completion.status())
-        {
-        case vix::CompletionStatus::Success:
-            if (!vix::print("Success", completion.take())) return 1;
-            break;
-        case vix::CompletionStatus::Failure:
-            if (!vix::print("Failure", completion.error().message())) return 1;
-            break;
-        case vix::CompletionStatus::Cancelled:
-            if (!vix::print("Cancelled")) return 1;
-            break;
-        }
+        return vix::print(completion.value()) ? 0 : 1;
     }
-    return 0;
+
+    return 1;
 }
 ```
 
+**Terminal**
+
 ```console
 $ vix main.cpp
-Success 7
-Failure resource unavailable
-Cancelled
+42
 ```
 
-La fonction retourne immédiatement une valeur terminale ; elle ne démarre aucun travail asynchrone. Un véritable fournisseur peut accepter une requête, démarrer le travail, observer un [jeton d’annulation](/docs/standard/cancellation/) puis publier un achèvement plus tard. Une requête acceptée ne constitue pas encore un achèvement réussi. Si l’annulation et l’achèvement ordinaire se produisent en concurrence, le contrat du fournisseur choisit l’issue finale. Consultez [Concurrency](/docs/domains/concurrency/), [Network](/docs/domains/network/) ou [Process](/docs/domains/process/) pour leurs contrats d’opération.
+Le constructeur accepte un `T` : l'entier devient la valeur d'une réussite. Le Completion possède cet `int`. L'appelant vérifie [`status()`](/fr/docs/reference/standard/types/completion/#status) avant d'emprunter la valeur avec [`value()`](/fr/docs/reference/standard/types/completion/#value). Le statut décrit l'issue de l'opération, pas la disponibilité ultérieure d'une valeur déplacée.
 
-## Construction et propriété
+## Choisir le bon type
 
-Construisez un succès à partir de `T`, un échec à partir de `Error` ou une annulation avec `Completion<T>::cancelled()`. Un [`Result<T>`](/docs/reference/standard/types/result/) se convertit en Success ou Failure, jamais en Cancelled. La conversion depuis une lvalue copie la valeur ou l’erreur active ; celle depuis une rvalue la transfère. Un résultat source réussi doit encore contenir une valeur non consommée.
+| Contrat | Type |
+| --- | --- |
+| Réussite ou échec, avec valeur | [`Result<T>`](/fr/docs/reference/standard/types/result/) |
+| Réussite ou échec, sans valeur | [`Result<void>`](/fr/docs/reference/standard/types/result-void/) |
+| Réussite, échec ou annulation, avec valeur | `Completion<T>` |
+| Réussite, échec ou annulation, sans valeur | `Completion<void>` |
 
-Examinez `status()` avant d’appeler `value()`, `take()` ou `error()`. Les accesseurs lvalue empruntent l’objet actif ; `take()` déplace une valeur réussie une seule fois. L’état Success demeure après consommation. Un accès au mauvais état ou à une valeur consommée termine le programme. La construction par copie exige une valeur copiable ; l’affectation et la construction par défaut sont supprimées. La construction et le déplacement de `T` suivent son comportement en cas d’exception. La [référence API](/docs/reference/standard/types/completion/) donne les surcharges précises.
+Une API asynchrone n'a pas automatiquement besoin de Completion ; un calcul synchrone peut être annulable. Le choix dépend de la présence d'une annulation comme issue distincte dans le contrat de l'API. Ni `Result` ni `Completion` n'exécutent le travail ou ne représentent une opération en cours.
 
-Pour une opération sans valeur de succès, utilisez `Completion<void>::success()`, `cancelled()` ou construisez Failure à partir de `Error`. Cette spécialisation possède `status()` et `error()`, mais ni `value()` ni `take()`. Un `Completion<Result<U>>` imbriqué peut exprimer une valeur résultat intentionnelle, mais les opérations annulables ordinaires peuvent généralement utiliser directement `Completion<U>`.
+## Parcours de lecture
+
+1. [Issues terminales](/fr/docs/standard/completion/terminal-outcomes/) construit et traite chaque issue.
+2. [Valeurs et propriété](/fr/docs/standard/completion/values-and-ownership/) explique emprunt, transfert et durée de vie.
+3. [Achèvements sans valeur](/fr/docs/standard/completion/without-values/) présente `Completion<void>`.
+4. [Conversion depuis Result](/fr/docs/standard/completion/result-conversion/) explique copies et déplacements.
+5. [Propagation et composition](/fr/docs/standard/completion/propagation/) explicite les décisions de l'application.
+6. [Cycle de vie d'une opération](/fr/docs/standard/completion/operation-lifecycle/) relie les issues à l'annulation, aux échéances et aux Domains.
+7. [Exceptions et contrats](/fr/docs/standard/completion/exceptions-and-contracts/) distingue échec opérationnel, exception C++ et accès invalide.
+8. [Concurrence et coût](/fr/docs/standard/completion/concurrency-and-cost/) traite publication, synchronisation et représentation.
+9. [Modèles pratiques](/fr/docs/standard/completion/practical-patterns/) applique le modèle à des programmes natifs.
+10. [Garanties et limites](/fr/docs/standard/completion/guarantees-and-limitations/) aide à concevoir une API.
+
+Les [références API](/fr/docs/reference/standard/types/completion/) donnent les contrats exacts des surcharges. L'ancienne URL [Completion et annulation](/fr/docs/standard/completion-cancellation/) reste accessible.

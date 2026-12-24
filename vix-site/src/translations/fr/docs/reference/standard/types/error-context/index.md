@@ -1,6 +1,8 @@
 # vix::Error::Context
 
-**En-tête :** `<vix/Error.hpp>` · **Espace de noms :** `vix` · **Type propriétaire :** [`Error`](/docs/reference/standard/types/error/)
+**En-tête :** `<vix/Error.hpp>` · **Espace de noms :** `vix` · **Type propriétaire :** [`vix::Error`](/docs/reference/standard/types/error/)
+
+Enregistrement public d'une paire clé-valeur de diagnostic. Il décrit une circonstance ; aucun de ses champs ne modifie l'identité de l'erreur qui le contient.
 
 ## Déclaration
 
@@ -12,53 +14,56 @@ struct Context
 };
 ```
 
-Contexte de diagnostic possédé sous forme de paire clé-valeur.
-
-Les deux champs publics sont de type `std::string`. Le texte du contexte aide à expliquer un échec, mais ne fait pas partie de l’identité de l’erreur. Il est copié ou déplacé dans `Error::with_context`.
-
-L’enregistrement possède ses chaînes. Une copie dispose d’un stockage indépendant ; un enregistrement après déplacement peut encore être détruit, mais il ne faut pas compter sur le contenu de son texte. Le Standard ne définit aucun vocabulaire universel pour les clés du contexte.
+`Context` est un agrégat dont les deux membres `std::string` possèdent leurs chaînes. Ses opérations implicites de copie et de déplacement sont disponibles. Un enregistrement déplacé reste destructible, mais son texte ne doit pas être supposé inchangé.
 
 ## Contrat
 
-| Aspect | Comportement |
+| Propriété | Comportement |
 | --- | --- |
-| Champs | `key` et `value` sont des champs `std::string` possédés. |
-| Signification | Le contexte est descriptif ; aucun de ses champs ne modifie l’identité de l’erreur qui le contient. |
-| Durée de vie | La vue `span` renvoyée par `Error::contexts()` emprunte les enregistrements possédés par l’erreur. |
-| Sûreté des threads | Les lectures simultanées de chaînes inchangées sont sûres ; la modification d’un même enregistrement exige une synchronisation. |
+| Propriété | Un `Context` autonome possède ses deux chaînes. Le passage à `Error::with_context(Context)` les copie ou les déplace dans une `Error`. |
+| Interprétation | Aucun vocabulaire universel des clés, contrainte d'unicité, typage numérique ou API de recherche. Une clé ou valeur vide n'est pas rejetée ici. |
+| Emprunt | [`Error::contexts()`](/docs/reference/standard/types/error/#contexts) retourne un `span` emprunté des enregistrements stockés. |
+| Sécurité des threads | Les lectures d'enregistrements inchangés sont sûres en concurrence ; synchroniser leur modification partagée. |
 
 ## Interface publique
 
-| Membre | Déclaration et comportement |
-| --- | --- |
-| [`fields`](#fields) | Chaînes `key` et `value` possédées ; le Standard ne définit aucun vocabulaire universel pour les clés. |
+| Membre | Déclaration | Signification |
+| --- | --- | --- |
+| [`key`](#key) | `std::string key;` | Nom descriptif du détail. |
+| [`value`](#value) | `std::string value;` | Valeur textuelle descriptive. |
 
 ## Contrats des membres
 
 ### Fields
 
+Les déclarations suivantes se trouvent dans `struct Context` :
+
 ```cpp
 std::string key;
-
 std::string value;
 ```
 
-Clé et valeur descriptives ; le Standard ne définit aucun vocabulaire universel pour les clés.
+### Key
+
+La clé est une chaîne possédée. Vix n'impose aucun schéma global et n'interdit pas les clés répétées lors de l'ajout de contextes.
+
+### Value
+
+La valeur est une chaîne possédée. L'appelant convertit explicitement les nombres, chemins et autres détails. Error ne masque pas les informations sensibles et ne valide pas l'encodage.
 
 ## Exemple
 
 ```cpp
-vix::Error::Context context{"path", "config.toml"};
+vix::Error::Context context{{"field"}, {"threads"}};
 ```
 
-La clé décrit la valeur associée ; elle ne modifie pas l’identité d’une erreur. Voir [Résultats et erreurs](/docs/standard/errors/) pour un exemple d’erreur qui conserve du contexte.
+Cet extrait suppose `<vix/Error.hpp>`. Le [programme complet](/docs/standard/errors/context-and-causes/) montre l'ajout et le parcours.
 
 ## Code source
 
-- [Error.hpp : définition publique du type imbriqué Context et implémentation d’Error](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Error.hpp#L119)
+- [Structure publique imbriquée](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Error.hpp#L119)
 
-## Documentation associée
+## Voir aussi
 
-- [Présentation du Standard](/docs/standard/)
-- [Référence de l’API Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/errors/)
+- [Error::with_context()](/docs/reference/standard/types/error/#with-context)
+- [Propriété et durée de vie](/docs/standard/errors/ownership-and-lifetime/)

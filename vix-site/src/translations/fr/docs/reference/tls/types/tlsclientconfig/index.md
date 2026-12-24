@@ -78,6 +78,18 @@ Déplace ici un autre handle de contexte partagé.
 
 Les copies partagent le même état de contexte. L’API publique ne permet pas de le modifier. Un handle déplacé reste affectable et destructible, mais ne peut servir à créer un canal avant de recevoir une configuration valide. Affecter un handle pendant qu’un autre thread accède à ce même handle exige une synchronisation applicative. Un canal créé depuis une configuration conserve le contexte du fournisseur nécessaire ; libérer le handle de configuration ne termine pas ce canal. Remplacer les fichiers de confiance n’actualise pas les contextes existants.
 
+## Considérations de sécurité
+
+La création charge les racines configurées et valide la syntaxe, mais n’authentifie aucun pair. Réutilisez une configuration valide pour plusieurs canaux indépendants lorsque la même politique de confiance et d’identité convient. Une copie partage le contexte ; modifier le fichier CA externe ne le modifie pas. Créez une nouvelle configuration pour une rotation de confiance et établissez de nouveaux canaux selon les besoins.
+
+## Propriété et sécurité des threads
+
+Les constructions et affectations par copie et déplacement sont explicitement `noexcept` ; la destruction est implicite. Chaque copie vivante partage un état de contexte immuable. Un canal conserve le contexte nécessaire après la destruction du handle de configuration. Un handle déplacé peut être détruit ou affecté, mais sa création de canal est refusée. Des copies indépendantes peuvent être lues simultanément ; l’affectation d’un handle pendant qu’un autre thread utilise ce même handle exige une synchronisation.
+
+## Disponibilité selon la plateforme
+
+Cette fabrique exige le composant SDK TLS et un fournisseur OpenSSL utilisable. Les chemins de confiance par défaut et l’accessibilité du fichier CA dépendent du déploiement ; une création réussie ne qualifie pas les certificats sur toutes les plateformes.
+
 ## Exemple
 
 Avec des `TlsClientOptions options` configurées, créez un contexte et copiez son handle pour une autre connexion :
@@ -96,8 +108,8 @@ Les deux handles désignent le même état de contexte immuable. La création du
 
 ## Code source
 
-- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
-- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L168)
+- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
+- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L168)
 
 ## Documentation associée
 

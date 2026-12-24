@@ -20,6 +20,14 @@ Cette identité ne précise pas une cause unique sur le réseau. Le fournisseur 
 
 Il s’agit d’une identité d’erreur à l’exécution, pas d’un diagnostic du Toolchain. Vérifiez le statut d’un `Completion` avant d’accéder à son erreur ; l’annulation est un statut distinct. Une échéance d’opération peut plutôt signaler l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’identité de l’erreur ne confirme pas à elle seule l’échange d’une notification de fermeture TLS.
 
+## Sécurité et réaction
+
+L’échange courant ne constitue plus un flux authentifié utilisable après cet échec. Retirez le canal ; ne considérez pas les octets déjà transmis comme une transaction applicative complète sans délimitation ni accusé de réception.
+
+## Considérations de plateforme
+
+Le fournisseur classe les erreurs de protocole ; cette identité ne représente pas une correspondance stable pour toutes les alertes TLS ou erreurs natives.
+
 ## Exemple
 
 Après l’attente d’une opération TLS, `outcome` désigne son résultat `vix::Completion<T>` :
@@ -36,9 +44,9 @@ Libérez le canal concerné, conservez le contexte de l’erreur et examinez la 
 
 ## Code source
 
-- [Errors.hpp, lignes 9](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L9) déclare l’identité.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L346-L389) contient un chemin de signalement pertinent.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1270-L1292) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 9](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L9) déclare l’identité.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L346-L389) contient un chemin de signalement pertinent.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1270-L1292) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

@@ -4,6 +4,32 @@ Cet exemple exécute deux instances indépendantes d’un même programme C++ na
 
 Les fichiers de certificat ci-dessous servent uniquement à apprendre localement. Créez de nouveaux éléments, gardez les clés privées hors du contrôle de version et supprimez-les après usage. Ces étapes ne modifient pas la confiance du système. La cible native demande le composant SDK `TLS` ; les bibliothèques TLS et Network proviennent du SDK Vix choisi.
 
+## Avant le programme complet
+
+Commencez par choisir une politique de confiance. Le client ci-dessous attend le service DNS `peer.example` et n’approuve qu’une autorité locale au projet. Il s’agit d’un **fragment**, pas d’un programme autonome ; la création de la configuration valide et charge l’autorité, sans contacter ni authentifier un serveur.
+
+```cpp
+vix::tls::TlsClientOptions client_options;
+client_options.expected_peer = {vix::tls::PeerIdentityKind::dns_name, "peer.example"};
+client_options.use_system_trust = false;
+client_options.ca_file = "certs/ca.pem";
+auto client_config = vix::tls::TlsClientConfig::create(client_options);
+```
+
+Le serveur charge sa chaîne de certificats et la clé privée correspondante. Sa négociation n’authentifie pas les clients, car cette API ne leur demande pas de certificat.
+
+```cpp
+vix::tls::TlsServerOptions server_options;
+server_options.certificate_chain_file = "certs/server.pem";
+server_options.private_key_file = "certs/server.key";
+auto server_config = vix::tls::TlsServerConfig::create(server_options);
+```
+
+Network établit ensuite TCP. [`create_client()`](/docs/reference/tls/types/tlschannel/#create-client) ou [`create_server()`](/docs/reference/tls/types/tlschannel/#create-server) transfère le transport connecté à TLS. Exécutez le [`handshake()`](/docs/reference/tls/types/tlschannel/#handshake) différé avec [`network::run()`](/docs/reference/network/functions/run/) et examinez le `Result` extérieur et le `Completion` intérieur. Seule une négociation réussie permet les données applicatives. [`send()`](/docs/reference/tls/types/tlschannel/#send) transmet des octets, tandis que [`receive()`](/docs/reference/tls/types/tlschannel/#receive) peut rendre n’importe quel fragment positif. Terminez par [`shutdown()`](/docs/reference/tls/types/tlschannel/#shutdown) pour une fermeture bidirectionnelle authentifiée ou par [`close()`](/docs/reference/tls/types/tlschannel/#close) pour abandonner le canal.
+
+Le programme complet ci-dessous rassemble ces étapes, borne chaque attente et reçoit un nombre fixe d’octets au moyen de lectures répétées. Consultez la [délimitation des messages](/docs/domains/tls/message-framing/) pour d’autres protocoles.
+
+
 ```text
 tls-peer/
 ├── .gitignore
@@ -101,6 +127,7 @@ openssl verify -CAfile certs/ca.pem certs/server.pem
 **src/main.cpp**
 
 ```cpp
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <fstream>
@@ -112,8 +139,13 @@ openssl verify -CAfile certs/ca.pem certs/server.pem
 #include <vix/Deadline.hpp>
 #include <vix/Duration.hpp>
 #include <vix/Print.hpp>
+#include <vix/network/Address.hpp>
+#include <vix/network/Endpoint.hpp>
 #include <vix/network/Provider.hpp>
+#include <vix/network/TcpListener.hpp>
+#include <vix/tls/Errors.hpp>
 #include <vix/tls/TlsChannel.hpp>
+#include <vix/tls/TlsConfig.hpp>
 
 int main(int argc, char** argv)
 {
@@ -175,9 +207,11 @@ int main(int argc, char** argv)
         ready << local.value().port() << '\n';
         ready.close();
     }
+    OperationOptions options;
+    options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
     auto transport = receiver
-        ? run(provider, listener->accept())
-        : run(provider, provider.connect(endpoint.value()));
+        ? run(provider, listener->accept(options))
+        : run(provider, provider.connect(endpoint.value(), options));
     if (!transport || transport.value().status() != vix::CompletionStatus::Success)
     {
         return 7;
@@ -236,7 +270,6 @@ int main(int argc, char** argv)
         }
         return 16;
     };
-    OperationOptions options;
     options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
     auto secured = run(provider, channel.handshake(options));
     if (!secured || secured.value().status() != vix::CompletionStatus::Success)
@@ -271,17 +304,25 @@ int main(int argc, char** argv)
         auto sent = run(provider, channel.send(bytes, options));
         if (!sent || sent.value().status() != vix::CompletionStatus::Success)
         {
-            channel.close();
-            return 10;
+            return retire(10);
         }
     }
-    options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
-    auto received = run(provider, channel.receive(buffer, options));
-    if (!received || received.value().status() != vix::CompletionStatus::Success)
+    const std::string expected = receiver ? "sample" : "ack";
+    std::string text;
+    while (text.size() < expected.size())
     {
-        return retire(11);
+        options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
+        auto remaining = std::span(buffer.data(),
+                                   std::min<std::size_t>(2, expected.size() - text.size()));
+        auto received = run(provider, channel.receive(remaining, options));
+        if (!received || received.value().status() != vix::CompletionStatus::Success ||
+            received.value().value() == 0)
+        {
+            return retire(11);
+        }
+        text.append(reinterpret_cast<const char*>(buffer.data()),
+                    received.value().value());
     }
-    std::string text(reinterpret_cast<const char*>(buffer.data()), received.value().value());
     if (!vix::print(receiver ? "receiver received:" : "sender received:", text))
     {
         return retire(12);
@@ -293,8 +334,7 @@ int main(int argc, char** argv)
         auto sent = run(provider, channel.send(bytes, options));
         if (!sent || sent.value().status() != vix::CompletionStatus::Success)
         {
-            channel.close();
-            return 13;
+            return retire(13);
         }
     }
     options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
@@ -307,7 +347,7 @@ int main(int argc, char** argv)
 }
 ```
 
-Compilez une fois. Dans un terminal, lancez le récepteur et attendez l’apparition de `ready` à la racine du projet. Dans un second terminal, lancez l’émetteur. Le récepteur écrit le port choisi dans `ready` ; aucun port fixe n’est à réserver. Le programme définit une nouvelle échéance de cinq secondes pour chaque opération TLS et traite les résultats en échec avant d’accéder aux valeurs des achèvements.
+Compilez une fois. Dans un terminal, lancez le récepteur et attendez l’apparition de `ready` à la racine du projet. Dans un second terminal, lancez l’émetteur. Le récepteur écrit le port choisi dans `ready` ; aucun port fixe n’est à réserver. Le programme définit une nouvelle échéance de cinq secondes pour l’acceptation ou la connexion Network et pour chaque opération TLS, et traite les résultats en échec avant d’accéder aux valeurs des achèvements. Le format du projet figure dans la [référence `vix.toml`](/docs/toolchain/manifests/vix-toml/) ; consultez [`vix build`](/docs/toolchain/commands/build/) et [`vix run`](/docs/toolchain/commands/run/) pour les commandes.
 
 ```console
 $ openssl verify -CAfile certs/ca.pem certs/server.pem
@@ -329,7 +369,7 @@ $ vix run tls-peer --quiet --diagnostics=off -- sender
 sender received: ack
 ```
 
-Les deux exécutions testées se sont terminées avec un code zéro sous Linux x86-64. La négociation du récepteur prouve la possession de la clé privée correspondant à son certificat configuré ; l’émetteur vérifie en outre la chaîne de l’autorité et le nom DNS attendu. Cet exemple n’authentifie pas l’émetteur auprès du récepteur. Les chaînes `sample` et `ack` sont des octets applicatifs, pas des enregistrements TLS ni une API générale de délimitation des messages.
+Les deux exécutions testées se sont terminées avec un code zéro sous Linux x86-64. L’émetteur vérifie la chaîne de l’autorité et le nom DNS attendu du récepteur. Cet exemple n’authentifie pas l’émetteur auprès du récepteur. Les chaînes `sample` et `ack` sont des messages applicatifs de taille fixe : chaque réception demande au plus deux octets restants et recommence jusqu’à la taille attendue. Cette limite impose plusieurs réceptions réussies, même sur la boucle locale. Un seul appel à `receive()` n’est pas tenu de rendre le message entier. Un véritable protocole doit définir et valider sa délimitation et sa taille maximale.
 
 Pour provoquer un échec d’identité, lancez un nouveau récepteur et transmettez un autre nom attendu à l’émetteur. Celui-ci refuse la négociation ; aucun message applicatif n’est affiché. Un pair en échec doit être libéré et une nouvelle connexion authentifiée établie avant tout réessai. Ne changez pas l’identité attendue simplement pour la faire correspondre à un certificat inattendu.
 
@@ -343,20 +383,12 @@ Le récepteur est démarré séparément, comme ci-dessus, pour ce test d’éch
 
 ## Code source
 
-- [Déclarations de configuration TLS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp): options d’identité, de confiance et d’identification.
-- [Déclarations du canal TLS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp): négociation et opérations sur les flux sécurisés.
-- [Implémentation de la configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): politique et chargement des certificats.
-- [Implémentation du canal](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp): cycle de vie et nettoyage.
+- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp)
 
 ## Documentation associée
 
-- [Présentation de TLS](/docs/domains/tls/)
-- [Configuration et confiance TLS](/docs/domains/tls/configuration-and-trust/)
-- [Certificats et identité TLS](/docs/domains/tls/certificates-and-identity/)
-- [Référence API de TLS](/docs/reference/tls/)
-- [Domaine Network](/docs/domains/network/)
+- [Message framing](/docs/domains/tls/message-framing/)
 
 ## Spécifications et références externes
 
-- [Identité du service dans TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): principes des identités de référence.
-- [Documentation OpenSSL 3.5 sur la vérification](https://docs.openssl.org/3.5/man3/SSL_set1_host/): vérifications d’identité du fournisseur.
+- [RFC 9525](https://www.rfc-editor.org/info/rfc9525/)

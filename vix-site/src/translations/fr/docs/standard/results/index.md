@@ -1,10 +1,22 @@
 # Résultats
 
-Une opération qui peut échouer pour une raison attendue et exploitable doit pouvoir retourner cette raison. [`Result<T>`](/docs/reference/standard/types/result/) contient soit un `T` valide, soit une [`Error`](/docs/reference/standard/types/error/). L’appelant choisit de récupérer, propager ou présenter l’erreur. Une fonction qui retourne seulement `T` ne peut pas exprimer cet échec dans sa valeur de retour.
+Une fonction qui peut échouer pour une raison opérationnelle ordinaire doit communiquer son issue et, en cas d'échec, sa cause. Un simple `int` ne distingue pas un zéro valide d'un code d'erreur sans convention supplémentaire. Une sentinelle comme `-1` réserve une partie des valeurs ; un paramètre de sortie sépare la donnée de l'état. Ces solutions conviennent parfois à une frontière C, mais l'appelant doit connaître la convention.
 
-Utilisez `Result` pour les issues opérationnelles ordinaires, comme des données invalides ou une ressource indisponible. Les exceptions C++ restent appropriées lorsque l’interface établit ce contrat. `Result` ne représente ni un travail en cours, ni l’annulation, ni un code de sortie de processus, ni une erreur de programmation. Utilisez [`Completion`](/docs/standard/completion/) lorsque l’annulation constitue une issue finale distincte.
+`std::optional<T>` exprime la présence, pas la raison de l'absence. Les exceptions C++ conviennent lorsqu'une API définit ce mode de contrôle ; elles ne doivent pas être remplacées partout. [`std::expected<T, E>`](https://en.cppreference.com/cpp/utility/expected) de C++23 permet de choisir le type d'erreur. [`vix::Result<T>`](/docs/reference/standard/types/result/) est le type d'issue C++20 de Vix, avec un canal d'échec fixe [`vix::Error`](/docs/reference/standard/types/error/) et un transfert unique de la valeur. Le bon choix dépend du contrat de l'interface.
 
-## Retourner une valeur ou une erreur
+```text
+Result<T>
+├── réussite : T
+└── échec : Error
+```
+
+Le résultat possède exactement une alternative. Un `Result<bool>` réussi peut contenir `false` : l'*état* du résultat et sa *valeur* répondent à deux questions différentes. Une réussite sans donnée utilise [`Result<void>`](/docs/reference/standard/types/result-void/). L'absence de valeur n'est pas automatiquement un échec.
+
+<span id="return-a-value-or-an-error"></span>
+
+## Première réussite
+
+Ce programme construit un résultat entier réussi, vérifie son état, puis emprunte sa valeur. Aucune identité d'erreur n'est nécessaire puisqu'il ne construit aucun échec.
 
 **main.cpp**
 
@@ -12,49 +24,36 @@ Utilisez `Result` pour les issues opérationnelles ordinaires, comme des donnée
 #include <vix/Print.hpp>
 #include <vix/Result.hpp>
 
-#include <charconv>
-#include <string_view>
-#include <system_error>
-
-constexpr auto invalid_count =
-    vix::ErrorIdentity::define<"example.count">(1);
-
-vix::Result<int> parse_count(std::string_view text)
-{
-    int count = 0;
-    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), count);
-    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size() || count < 0)
-    {
-        return vix::Error(invalid_count, "count must be a non-negative integer");
-    }
-    return count;
-}
-
 int main()
 {
-    auto accepted = parse_count("12");
-    auto rejected = parse_count("many");
-    if (!accepted || rejected)
+    vix::Result<int> count = 42;
+    if (!count)
     {
-        return 2;
+        return 1;
     }
-    return vix::print(accepted.value()) &&
-           vix::print(rejected.error().message()) ? 0 : 1;
+    return vix::print(count.value()) ? 0 : 2;
 }
 ```
+
+**Terminal**
 
 ```console
 $ vix main.cpp
-12
-count must be a non-negative integer
+42
 ```
 
-Le programme emploie la bibliothèque standard C++ pour l’analyse et un résultat Vix pour son canal d’échec public. Exécutez-le avec `vix main.cpp` ; voir l’[exécution directe d’une source](/docs/toolchain/commands/run/). Si une opération réussie ne produit aucune valeur, retournez [`Result<void>::success()`](/docs/reference/standard/types/result-void/#success).
+La conversion dans `if (!count)` vérifie l'issue. [`value()`](/docs/reference/standard/types/result/#value) renvoie une référence vers l'`int` contenu, sans le consommer. `vix::print()` retourne `bool` ; l'exemple vérifie donc aussi l'affichage. Voir la [commande](/docs/toolchain/commands/run/) et la [référence Print](/docs/reference/standard/functions/print/).
 
-## Observer l’état actif
+<span id="observe-the-active-state"></span>
 
-La conversion booléenne explicite indique le succès. En cas de réussite, [`value()`](/docs/reference/standard/types/result/#value) emprunte la valeur et [`take()`](/docs/reference/standard/types/result/#take) la transfère une seule fois. En cas d’échec, [`error()`](/docs/reference/standard/types/result/#error) emprunte l’erreur. Appeler le mauvais accesseur ou relire une valeur consommée viole le contrat et termine le programme en Debug comme en Release. Le résultat reste *réussi* après `take()`, même si sa valeur n’est plus accessible.
+## Choisir la bonne représentation
 
-La valeur active est stockée dans le résultat. Sa taille exacte dépend de `T` et de la représentation de l’erreur ; il n’existe aucune garantie générale d’absence d’allocation ou d’exception. La construction et le déplacement de `T` suivent le comportement de `T`. L’observation constante concurrente exige que le type contenu l’autorise ; déplacer ou détruire le même résultat nécessite une synchronisation.
+| Besoin | Représentation utile |
+| --- | --- |
+| Une valeur sans échec dans le contrat | `T` |
+| Présence ou absence sans motif d'échec | `std::optional<T>` |
+| Échec récupérable avec une identité Vix | `Result<T>` ou `Result<void>` |
+| Contrat de bibliothèque fondé sur les exceptions | Exceptions |
+| Type d'erreur générique dans une API C++23 | `std::expected<T, E>` |
 
-Poursuivez avec la [propriété et la durée de vie](/docs/standard/results/ownership/), la [propagation et la récupération](/docs/standard/results/error-propagation/) et l’[interopérabilité C++](/docs/standard/results/interoperability/). La [référence API](/docs/reference/standard/types/result/) donne les surcharges exactes.
+Un `Result` décrit déjà une issue terminale : il n'a pas d'état en attente ni d'annulation. Pour une issue d'annulation distincte, voir [Completion](/docs/standard/completion/). Poursuivez avec [réussite et échec](/docs/standard/results/success-and-failure/) ; la [référence API](/docs/reference/standard/types/result/) donne les déclarations exactes.

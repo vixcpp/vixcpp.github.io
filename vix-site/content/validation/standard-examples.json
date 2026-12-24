@@ -51,10 +51,142 @@
       "executedWithVix302": true
     },
     {
+      "page": "completion/concurrency-and-cost/index.md",
+      "block": 1,
+      "sha256": "6b00434c5b8d9f2d9b87b363c64a0551ad5e5dbfd4fad448726f6a0b0cf000a3",
+      "transcriptSha256": "990c317ced0bbd49e9390bb657f2780121e44a3122f014499d69698ba1cadeb9",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
       "page": "completion/index.md",
       "block": 1,
-      "sha256": "2c025cf6e733d315b54450755b0ea0808eeb3b25cf46cd4155b400f5b80ef40f",
+      "sha256": "6334029b58075c2fab780fc8ff50847535e6b4ae9c24fa41effa2655a6f59b38",
+      "transcriptSha256": "990c317ced0bbd49e9390bb657f2780121e44a3122f014499d69698ba1cadeb9",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/operation-lifecycle/index.md",
+      "block": 1,
+      "sha256": "5fbfd818dc77576e1d1ab88ab94ad52bb0baaaba3678c836fd7a0c6d0a9753ea",
+      "transcriptSha256": "5e6fb17ee65e3b1deacc8c5ccc236e7afd6b07d28a2e59ed1b122505634cb536",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/practical-patterns/index.md",
+      "block": 1,
+      "sha256": "b1fe022c49a48f167c3b6115398c89eae933f285a560b55628250ecf64115f78",
+      "transcriptSha256": "0df50d2813be0a3de65d535308b00c5840dd3e0885668797e66ee011735f6b93",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/practical-patterns/index.md",
+      "block": 2,
+      "sha256": "76ad5ef94ea5afe96d69809b61179c330d17882367124360d2c42fd0dcadc2a4",
+      "transcriptSha256": "9c2187b9f90780744bd98efd88b4677b6d4a2d36238f39713a9567914c64b8a4",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/propagation/index.md",
+      "block": 1,
+      "sha256": "8434544b0eabbe0e4e885928547aa498c3e5a53d859e317162ba148defadea56",
+      "transcriptSha256": "f2a3d97f56db3e576c34d8fa390ab2d0b004c64b88a07c6a10fd0171bd6ed89a",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/result-conversion/index.md",
+      "block": 1,
+      "sha256": "8b00c649852988574f6030650f02fec5ef41be3854394918c09de55e6334dec2",
+      "transcriptSha256": "8889e6691e97818512cd52f932674e4c8849e7a935743d7ac30eaf5797d61a57",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/terminal-outcomes/index.md",
+      "block": 1,
+      "sha256": "ffea4c77dcc0a71a243392d45346ab35722456102af35aca5ce27c1a75ed7048",
+      "transcriptSha256": "3df91437d2b1502940a7e51152e9c98e651bbf4d81119bb81e59aee284704d89",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/terminal-outcomes/index.md",
+      "block": 2,
+      "sha256": "6964acbc3146fa49b712581e7c2aaec7b07b693c6418a21b215927a71a71755d",
+      "transcriptSha256": "5e6fb17ee65e3b1deacc8c5ccc236e7afd6b07d28a2e59ed1b122505634cb536",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/terminal-outcomes/index.md",
+      "block": 3,
+      "sha256": "0533a94812f9e48d94c7a3f38e42cf76599b5a40becee0bc15e8b6bc09c97b4b",
       "transcriptSha256": "cfa3d0df2726127809423fee9a75410d43ad22182d163d600c6a7d6bdafa2605",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/values-and-ownership/index.md",
+      "block": 1,
+      "sha256": "2db6dbbd80d228d471b59137693194c2ae5d3e7c921e5a228d1da87f23716cdb",
+      "transcriptSha256": "990c317ced0bbd49e9390bb657f2780121e44a3122f014499d69698ba1cadeb9",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/values-and-ownership/index.md",
+      "block": 2,
+      "sha256": "797ba87840d306adc84e1793c834c7623a1e4625ce82f8ec5ccd9bf9a8f1ef70",
+      "transcriptSha256": "3362d059d9000df588917726f5f738cbcbf21c24dc4c3dc91bdfb70abee20d6b",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "completion/without-values/index.md",
+      "block": 1,
+      "sha256": "2bf9230a46279d0ade97fbe9ef760056a0b46ccb8dbc8aa3b57c3b6f1603fdca",
+      "transcriptSha256": "5e6fb17ee65e3b1deacc8c5ccc236e7afd6b07d28a2e59ed1b122505634cb536",
       "commands": [
         "vix main.cpp"
       ],
@@ -64,8 +196,30 @@
     {
       "page": "errors/context-and-causes/index.md",
       "block": 1,
-      "sha256": "c20d388a2a08e0b83c9ddf01b81c3afe7fb97c64f425b9e28b4722dc9b08c4cf",
-      "transcriptSha256": "007fb180578ccebfc8d1e6f90009d721049b063dc4b410c74d8d20072fb81ee9",
+      "sha256": "b66c0edef6c29464ffbbbad82febba0786e65836bd379640e4adb184b9c455b8",
+      "transcriptSha256": "2200fa3073f3fc607e034a3f00e98f9256434e42e7d2b5782b8ec064793566ec",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "errors/context-and-causes/index.md",
+      "block": 2,
+      "sha256": "7851701d3749b1e3f11ce658000bacfb7de3dbbcfcd3c6209ed6cf867b20c19e",
+      "transcriptSha256": "126d6b24949455dd2501f22fdadf00453eef689a6dbc13121d30be85b5e02d5a",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "errors/copying-and-moving/index.md",
+      "block": 1,
+      "sha256": "2df690a265ec6a6118aeeb0bec66a592d19e6921b49e414ad5b0886ab707be53",
+      "transcriptSha256": "636ff046fcccc5e4bf4c028c1c0dbc457150c7f2177ed4695f440fa178e02263",
       "commands": [
         "vix main.cpp"
       ],
@@ -75,8 +229,63 @@
     {
       "page": "errors/identities/index.md",
       "block": 1,
-      "sha256": "7f9192fd1a6499fe8e2d93f56dc23bab4deb9a0a8bed2d0878dc8184a723b09b",
-      "transcriptSha256": "c754ea9b2fa60b2a6aba4f01668dae48d5102652c992f5ce8fba99f76f4f6354",
+      "sha256": "7f715662cc2509fccccddb84c99d6daeeab290671b4ce4cf9426483d98c42c7a",
+      "transcriptSha256": "d819568588c6e266301584825359c3d0881a9c90ae2e3a57de0189fc4396f2e2",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "errors/messages/index.md",
+      "block": 1,
+      "sha256": "8e4ea22d0b718e3d8ba80d84020922c5472b02ff945c546e3ad85f8e841a5cae",
+      "transcriptSha256": "a775121986d4adf9b1c32b7299847a164a94962f1868d2c08c782af957ac8070",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "errors/practical-patterns/index.md",
+      "block": 1,
+      "sha256": "ec334227edbf4f64dc44facea694bd9b7d88b5ac84ef2eb8867b46810362271e",
+      "transcriptSha256": "acba874cae476d806cd80a15edb183e70802b5e19fa1b19353a380bdbf20e1fc",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "errors/propagation-and-enrichment/index.md",
+      "block": 1,
+      "sha256": "2a5be2ab8fe82ba6729c9688181cfedebbb5d71a468c5c94d3aa28cef2459fdf",
+      "transcriptSha256": "0fb77fcf9cb329e8573bd0a6c33673f4011818135ef6831ee022e509de3304eb",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "errors/reporting/index.md",
+      "block": 1,
+      "sha256": "c2d4936f0c71787799202b0d1092cbb80cca6e3afa6a65de87fd41fce40ddcf9",
+      "transcriptSha256": "3c1b7032d73e343f68bdb5c7e18eac2aa7338299e93d6d8aabb58023f02b19f4",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "errors/thread-safety/index.md",
+      "block": 1,
+      "sha256": "ef637c539bb0e560dc03022e7878d7602bad2ddc570a5e43fb337610d6255ac0",
+      "transcriptSha256": "039570f0f06943bb58d8bedc1052982d2c084607a29182de48a898e1fb740cb5",
       "commands": [
         "vix main.cpp"
       ],
@@ -108,10 +317,43 @@
       "executedWithVix302": true
     },
     {
+      "page": "results/composing-operations/index.md",
+      "block": 1,
+      "sha256": "4c863b576fbfcffe360b285fed5b8c1f1e002ed27d3c4bbf18c62bdf14beae50",
+      "transcriptSha256": "9c251bd5492592004351f26338ced22706599d6deb91affc0d1faab557235749",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
       "page": "results/error-propagation/index.md",
       "block": 1,
-      "sha256": "57467705da72d8a0fd7e496d143e07baba3133e206821703f47e965851ee9750",
-      "transcriptSha256": "b5927f61a459684834a461aeb1a47af7eb24bbe3436f249ad3b23e2a0e4dc136",
+      "sha256": "91c69e3d0fb7761948b471f2369ac893c27f0d2fb02f7a55332e5eeb4e15608d",
+      "transcriptSha256": "4fdd1ae63a7dacfea805398b0b86cf65c62e4f862dbfd128b6c0e135619500cc",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/error-propagation/index.md",
+      "block": 2,
+      "sha256": "731648dd8acce90ad7cbaa4981a0e284f9bcaa5a26e24648b807f2ff78754b1b",
+      "transcriptSha256": "02685a1c7803645d0015cb67250af949244f2ad3419ff92fa7fa4b9693c294db",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/exceptions-and-types/index.md",
+      "block": 1,
+      "sha256": "ff2ce4790bf4e3f9824448814ebcf3beb2671adde849860886fd0d1361c81c55",
+      "transcriptSha256": "ea820f16335448a1074ba2bf597fa55d9a39dc97c6d722040cb0b979fb20e7fe",
       "commands": [
         "vix main.cpp"
       ],
@@ -121,8 +363,41 @@
     {
       "page": "results/index.md",
       "block": 1,
-      "sha256": "17fecafeb7d2887c52a241577d4feb5f8358b564c1b5eafb5683bd9aedf6c2f6",
-      "transcriptSha256": "b7054fb38d566ff46b900f03bae7a33ef0f37e8b74416f4c79a16808f7169916",
+      "sha256": "e813877d8e9a8465937dc4b58168d8d1879d2e7b4de987f628520d23fc4d8e02",
+      "transcriptSha256": "990c317ced0bbd49e9390bb657f2780121e44a3122f014499d69698ba1cadeb9",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/interoperability/index.md",
+      "block": 1,
+      "sha256": "5a79526df31ccdf399d8292c1db399c38f206784aefaa5b589cc2a5ba943c76b",
+      "transcriptSha256": "ef94af63373834b512970197c8ba226cf1e2fb440d84919f5bd4bf8c81be75c0",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/memory-and-performance/index.md",
+      "block": 1,
+      "sha256": "231bfe5394befae034b82cd91722610cb026090f71a2be015f9b1b08afafc570",
+      "transcriptSha256": "54511d8e422807102f30271a52547c4f7c800da307dbebddcf570df7ec72fefe",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/moving-and-consuming/index.md",
+      "block": 1,
+      "sha256": "b831ffc89062bcea5b61222f7ceec98a2592903b6baea367eac5d0b0eec9f7c4",
+      "transcriptSha256": "08e26c94c4b0572787851d66137c529c56a4b72bd1628f0c135e78d85bf44d84",
       "commands": [
         "vix main.cpp"
       ],
@@ -132,8 +407,74 @@
     {
       "page": "results/ownership/index.md",
       "block": 1,
-      "sha256": "58de2df3d831bd14e2bae49436960c9caf2b7426f1419a29a68f12478356cb98",
-      "transcriptSha256": "990c317ced0bbd49e9390bb657f2780121e44a3122f014499d69698ba1cadeb9",
+      "sha256": "2e4035de7e1caff8cfc291f42a3c7691d9a239f59b60bc8958d3d1ce3ce20004",
+      "transcriptSha256": "209421d46c54bf567b462dee152ee01c95e377cac8a7f81bc72032aa6a1769ee",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/practical-patterns/index.md",
+      "block": 2,
+      "sha256": "5931c792a5d886309388069e0b137197063f49fca2348cfef1411b3367d7536c",
+      "transcriptSha256": "29d2dab81382ef67f1de9d097e592d5f2a7374a2f4284a18ad2871f4a1178098",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/result-void/index.md",
+      "block": 1,
+      "sha256": "67422c356f9bc8689d6d18e5303de0a3941b36d2aa3bb59e74e7d6c832bb400e",
+      "transcriptSha256": "4afd83ffeb1733ab27448b73fece104314040c62a5eb220fa134d2cce2f81b12",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/returning-results/index.md",
+      "block": 1,
+      "sha256": "91c69e3d0fb7761948b471f2369ac893c27f0d2fb02f7a55332e5eeb4e15608d",
+      "transcriptSha256": "4fdd1ae63a7dacfea805398b0b86cf65c62e4f862dbfd128b6c0e135619500cc",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/returning-results/index.md",
+      "block": 2,
+      "sha256": "13f8197265e711e17faf882b2443cb57abe1a5d05e310d4de3c90be77fdca344",
+      "transcriptSha256": "6ad01c5c89a22adadc502991f676f32c050c1f31e13869570f37eff6c9157557",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/success-and-failure/index.md",
+      "block": 1,
+      "sha256": "a6310156b69d616eecec86cb935a03d78dd12b137e7e0ac7600e508e1cce5f1a",
+      "transcriptSha256": "dd7edd9f1e4956902e64fc606899a2323d7698b8c88e09459384062fa393eeb8",
+      "commands": [
+        "vix main.cpp"
+      ],
+      "compiledAndExecutedWithGcc13": true,
+      "executedWithVix302": true
+    },
+    {
+      "page": "results/thread-safety/index.md",
+      "block": 1,
+      "sha256": "41613e98a48ad7803e618a0c87c6de019fff9c7ab68695803ff8db8b943ab901",
+      "transcriptSha256": "abfdf03c3ff123ea28cca540524ce50d6dc201e69262088328571cd1db12fe31",
       "commands": [
         "vix main.cpp"
       ],

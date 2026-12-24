@@ -11,8 +11,8 @@ For example, a client expecting an IP address certificate identity can select `P
 
 ## Source code
 
-- [TlsConfig.hpp, lines 17–27](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L27) declares both enumerations.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp) validates identity choices and maps version bounds to the provider.
+- [TlsConfig.hpp, lines 17–27](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L27) declares both enumerations.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp) validates identity choices and maps version bounds to the provider.
 
 ## Related documentation
 

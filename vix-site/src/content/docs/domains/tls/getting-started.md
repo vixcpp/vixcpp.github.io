@@ -4,6 +4,32 @@ This example runs two independent instances of one native C++ program. The recei
 
 The certificate files below are for local learning only. Generate fresh material, keep private keys outside version control, and delete it after use. These steps do not change system trust. The native target requests the `TLS` SDK component; TLS and Network libraries come from the selected Vix SDK.
 
+## Before the full program
+
+Start with a trust decision. The client below expects the DNS service `peer.example` and trusts only a project-local CA. This is a **fragment**, not a standalone program; creating the configuration validates and loads the CA but does not contact or authenticate a server.
+
+```cpp
+vix::tls::TlsClientOptions client_options;
+client_options.expected_peer = {vix::tls::PeerIdentityKind::dns_name, "peer.example"};
+client_options.use_system_trust = false;
+client_options.ca_file = "certs/ca.pem";
+auto client_config = vix::tls::TlsClientConfig::create(client_options);
+```
+
+The server instead loads its certificate chain and matching private key. Its handshake will not authenticate clients because this API does not request client certificates.
+
+```cpp
+vix::tls::TlsServerOptions server_options;
+server_options.certificate_chain_file = "certs/server.pem";
+server_options.private_key_file = "certs/server.key";
+auto server_config = vix::tls::TlsServerConfig::create(server_options);
+```
+
+Next, Network establishes TCP. [`create_client()`](/docs/reference/tls/types/tlschannel/#create-client) or [`create_server()`](/docs/reference/tls/types/tlschannel/#create-server) transfers that connected transport to TLS. Drive the lazy [`handshake()`](/docs/reference/tls/types/tlschannel/#handshake) with [`network::run()`](/docs/reference/network/functions/run/) and inspect both the outer `Result` and inner `Completion`. Only a successful handshake permits application data. [`send()`](/docs/reference/tls/types/tlschannel/#send) writes bytes, while [`receive()`](/docs/reference/tls/types/tlschannel/#receive) may yield any positive fragment. Finish with [`shutdown()`](/docs/reference/tls/types/tlschannel/#shutdown) for authenticated bidirectional closure or [`close()`](/docs/reference/tls/types/tlschannel/#close) to abandon the channel.
+
+The complete example below joins those stages, limits each wait, and receives a fixed number of bytes through repeated reads. See [message framing](/docs/domains/tls/message-framing/) for other protocols.
+
+
 ```text
 tls-peer/
 ├── .gitignore
@@ -101,6 +127,7 @@ openssl verify -CAfile certs/ca.pem certs/server.pem
 **src/main.cpp**
 
 ```cpp
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <fstream>
@@ -112,8 +139,13 @@ openssl verify -CAfile certs/ca.pem certs/server.pem
 #include <vix/Deadline.hpp>
 #include <vix/Duration.hpp>
 #include <vix/Print.hpp>
+#include <vix/network/Address.hpp>
+#include <vix/network/Endpoint.hpp>
 #include <vix/network/Provider.hpp>
+#include <vix/network/TcpListener.hpp>
+#include <vix/tls/Errors.hpp>
 #include <vix/tls/TlsChannel.hpp>
+#include <vix/tls/TlsConfig.hpp>
 
 int main(int argc, char** argv)
 {
@@ -175,9 +207,11 @@ int main(int argc, char** argv)
         ready << local.value().port() << '\n';
         ready.close();
     }
+    OperationOptions options;
+    options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
     auto transport = receiver
-        ? run(provider, listener->accept())
-        : run(provider, provider.connect(endpoint.value()));
+        ? run(provider, listener->accept(options))
+        : run(provider, provider.connect(endpoint.value(), options));
     if (!transport || transport.value().status() != vix::CompletionStatus::Success)
     {
         return 7;
@@ -236,7 +270,6 @@ int main(int argc, char** argv)
         }
         return 16;
     };
-    OperationOptions options;
     options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
     auto secured = run(provider, channel.handshake(options));
     if (!secured || secured.value().status() != vix::CompletionStatus::Success)
@@ -271,17 +304,25 @@ int main(int argc, char** argv)
         auto sent = run(provider, channel.send(bytes, options));
         if (!sent || sent.value().status() != vix::CompletionStatus::Success)
         {
-            channel.close();
-            return 10;
+            return retire(10);
         }
     }
-    options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
-    auto received = run(provider, channel.receive(buffer, options));
-    if (!received || received.value().status() != vix::CompletionStatus::Success)
+    const std::string expected = receiver ? "sample" : "ack";
+    std::string text;
+    while (text.size() < expected.size())
     {
-        return retire(11);
+        options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
+        auto remaining = std::span(buffer.data(),
+                                   std::min<std::size_t>(2, expected.size() - text.size()));
+        auto received = run(provider, channel.receive(remaining, options));
+        if (!received || received.value().status() != vix::CompletionStatus::Success ||
+            received.value().value() == 0)
+        {
+            return retire(11);
+        }
+        text.append(reinterpret_cast<const char*>(buffer.data()),
+                    received.value().value());
     }
-    std::string text(reinterpret_cast<const char*>(buffer.data()), received.value().value());
     if (!vix::print(receiver ? "receiver received:" : "sender received:", text))
     {
         return retire(12);
@@ -293,8 +334,7 @@ int main(int argc, char** argv)
         auto sent = run(provider, channel.send(bytes, options));
         if (!sent || sent.value().status() != vix::CompletionStatus::Success)
         {
-            channel.close();
-            return 13;
+            return retire(13);
         }
     }
     options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
@@ -307,7 +347,7 @@ int main(int argc, char** argv)
 }
 ```
 
-Build once. In one terminal run the receiver, then wait until `ready` appears in the project root. In a second terminal run the sender. The receiver writes its chosen port to `ready`, so there is no fixed port to reserve. The program sets a fresh five-second deadline for each TLS operation and handles failed results before accessing completion values.
+Build once. In one terminal run the receiver, then wait until `ready` appears in the project root. In a second terminal run the sender. The receiver writes its chosen port to `ready`, so there is no fixed port to reserve. The program sets a fresh five-second deadline for the Network accept/connect step and each TLS operation, and handles failed results before accessing completion values. The project format is described in the [`vix.toml` reference](/docs/toolchain/manifests/vix-toml/); see [`vix build`](/docs/toolchain/commands/build/) and [`vix run`](/docs/toolchain/commands/run/) for the commands.
 
 ```console
 $ openssl verify -CAfile certs/ca.pem certs/server.pem
@@ -329,7 +369,7 @@ $ vix run tls-peer --quiet --diagnostics=off -- sender
 sender received: ack
 ```
 
-Both tested invocations exited zero on Linux x86-64. The receiver's handshake proves possession of the private key corresponding to its configured certificate; the sender additionally checks the CA chain and expected DNS name. This example does not authenticate the sender to the receiver. The `sample` and `ack` strings are application bytes, not TLS records or a general message-framing API.
+Both tested invocations exited zero on Linux x86-64. The sender checks the receiver's CA chain and expected DNS name. This example does not authenticate the sender to the receiver. The `sample` and `ack` strings are fixed-size application messages: each receive requests at most two remaining bytes and repeats until the expected length is collected. This forces multiple successful receives even on loopback. A single `receive()` is not required to return the whole message. Real protocols must define and validate their own framing and maximum size.
 
 For an identity failure, run a fresh receiver and pass a different expected name to the sender. The sender rejects that handshake; no application message is printed. A failed peer must be retired and a new authenticated connection established before retrying. Do not change the expected identity merely to match an unexpected certificate.
 
@@ -343,20 +383,12 @@ The receiver is started separately as above for that failure test; its exact fai
 
 ## Source code
 
-- [TLS configuration declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp): identity, trust and credential options.
-- [TLS channel declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp): handshake and secure stream operations.
-- [Configuration implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): policy and certificate loading.
-- [Channel implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp): lifecycle and cleanup.
+- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp)
 
 ## Related documentation
 
-- [TLS overview](/docs/domains/tls/)
-- [TLS configuration and trust](/docs/domains/tls/configuration-and-trust/)
-- [TLS certificates and identity](/docs/domains/tls/certificates-and-identity/)
-- [TLS API reference](/docs/reference/tls/)
-- [Network Domain](/docs/domains/network/)
+- [Message framing](/docs/domains/tls/message-framing/)
 
 ## Specifications and external references
 
-- [Service identity in TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): background for reference identities.
-- [OpenSSL 3.5 verification documentation](https://docs.openssl.org/3.5/man3/SSL_set1_host/): provider-level identity checks.
+- [RFC 9525](https://www.rfc-editor.org/info/rfc9525/)

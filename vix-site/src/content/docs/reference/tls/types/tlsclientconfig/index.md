@@ -78,6 +78,18 @@ Moves another shared context handle here.
 
 Copies share the same context state. The public API has no mutator for that state. A moved-from handle remains assignable and destructible but cannot be used to create a channel until assigned a valid configuration. Assignment to one handle while another thread accesses that same handle requires application synchronization. A channel created from a configuration retains the provider context it needs; releasing the configuration handle does not itself terminate that channel. Replacing trust files does not update existing contexts.
 
+## Security considerations
+
+Creation loads the configured roots and validates syntax, but does not authenticate a peer. Reuse one valid configuration for several independent channels when the same trust and identity policy is intended. A copied handle shares the context; changing an external CA file does not change that context. Create a new configuration for trust rotation and establish new channels as appropriate.
+
+## Ownership and thread safety
+
+Copy and move construction and assignment are explicitly `noexcept`; destruction is implicit. Each live copy shares immutable provider context state. A channel retains the context it needs after the config handle is destroyed. A moved-from handle may be destroyed or assigned, but channel creation rejects it as invalid. Independent copies may be read concurrently; mutation of one handle by assignment while another thread uses that same handle needs synchronization.
+
+## Platform availability
+
+This factory requires the TLS SDK component and a usable OpenSSL provider. Default trust paths and CA-file accessibility depend on deployment; successful creation is not a cross-platform certificate qualification.
+
 ## Example
 
 Given configured `TlsClientOptions options`, create a context and copy its handle for another connection:
@@ -96,8 +108,8 @@ Both handles refer to the same immutable context state. Handle creation does not
 
 ## Source code
 
-- [TlsConfig.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
-- [TlsConfig.cpp: configuration creation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L168)
+- [TlsConfig.hpp: public declaration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
+- [TlsConfig.cpp: configuration creation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L168)
 
 ## Related documentation
 

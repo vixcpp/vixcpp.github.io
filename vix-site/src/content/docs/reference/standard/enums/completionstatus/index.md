@@ -15,13 +15,13 @@ enum class CompletionStatus
 
 Terminal outcome classification of a [`Completion<T>`](/docs/reference/standard/types/completion/) or [`Completion<void>`](/docs/reference/standard/types/completion-void/).
 
-Exactly three enumerators are public: `Success`, `Failure`, and `Cancelled`. It is an outcome classification, not a pending-state flag.
+Exactly three enumerators are public: `Success`, `Failure`, and `Cancelled`. This strongly typed classification is not a pending-state flag, process exit code, or stable numeric serialization format. Compare named enumerators or handle all three in a `switch` without a catch-all branch.
 
 ## Contract
 
 | Aspect | Behavior |
 | --- | --- |
-| Values | `Success` means a successful payload or value-free success; `Failure` means an [`Error`](/docs/reference/standard/types/error/); `Cancelled` means neither. |
+| Values | `Success` means the operation succeeded, with a payload in `Completion<T>` before consumption or no payload in `Completion<void>`; `Failure` contains an [`Error`](/docs/reference/standard/types/error/); `Cancelled` contains neither. |
 | Meaning | All states are terminal. The enum does not encode pending work. |
 | Inspection | Returned by `Completion<T>::status()` and `Completion<void>::status()`. |
 
@@ -29,7 +29,7 @@ Exactly three enumerators are public: `Success`, `Failure`, and `Cancelled`. It 
 
 | Member | Declaration and behavior |
 | --- | --- |
-| [`success`](#success) | `CompletionStatus::Success`: A successful value or value-free success is present. |
+| [`success`](#success) | `CompletionStatus::Success`: The operation succeeded; a `Completion<T>` payload may already have been consumed. |
 | [`failure`](#failure) | `CompletionStatus::Failure`: An `Error` is present. |
 | [`cancelled`](#cancelled) | `CompletionStatus::Cancelled`: Neither a value nor an error is present. |
 
@@ -39,19 +39,19 @@ Exactly three enumerators are public: `Success`, `Failure`, and `Cancelled`. It 
 
 `CompletionStatus::Success`
 
-A successful value or value-free success is present.
+A successful operation reached its objective. `Completion<T>` has a payload unless it was subsequently consumed; `Completion<void>` has no payload. The status remains `Success` after `take()`.
 
 ### Failure
 
 `CompletionStatus::Failure`
 
-An `Error` is present.
+An operational [`Error`](/docs/reference/standard/types/error/) is present and can be accessed through `error()`. This status does not describe a C++ exception or contract violation.
 
 ### Cancelled
 
 `CompletionStatus::Cancelled`
 
-Neither a value nor an error is present.
+Neither a value nor an Error is present. The operation's cancellation policy determines which side effects may remain. This enumerator does not request cancellation of running work.
 
 ## Example
 

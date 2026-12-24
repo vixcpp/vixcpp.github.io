@@ -1,24 +1,29 @@
 # Erreurs
 
-[`vix::Error`](/docs/reference/standard/types/error/) représente un échec opérationnel. Elle possède une [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) pour les décisions du programme, et éventuellement un texte, un contexte et une cause pour l’expliquer. Une erreur n’est pas une valeur de succès ; placez-la dans un [`Result`](/docs/standard/results/) ou un [`Completion`](/docs/standard/completion/) lorsqu’une opération retourne une issue.
+Un échec opérationnel exige une identité reconnaissable par le programme et une explication compréhensible par une personne. [`vix::Error`](/docs/reference/standard/types/error/) contient les deux, avec éventuellement un contexte et une cause. [`vix::ErrorIdentity`](/docs/reference/standard/types/erroridentity/) est le couple stable domaine-code. `Error` est une valeur : sa construction ne lance aucune exception et n'affiche aucun diagnostic.
 
-## Identité et présentation
+```text
+Opération → Result<T> → réussite : T
+                      → échec : Error → identité + message + contextes + cause éventuelle
+```
 
-Une identité possède un domaine non vide défini à la compilation et un code non nul. Comparez l’identité complète. Deux erreurs peuvent partager un message tout en signifiant autre chose ; les messages peuvent changer sans modifier leur signification programmatique. Une application ou une bibliothèque réutilisable peut définir son domaine et un ensemble de codes documentés. Vix 3.0.2 ne fournit aucun service global de réservation des domaines. Voir la [définition des identités](/docs/standard/errors/identities/).
+[`Result<T>`](/docs/reference/standard/types/result/) transporte la réussite ou l'échec d'une opération. [`Completion<T>`](/docs/reference/standard/types/completion/) concerne les opérations asynchrones achevées. Aucun ne modifie l'identité de l'`Error` portée. Une `Error` peut aussi exister indépendamment pendant qu'une bibliothèque prépare ou traduit un échec.
 
-Une `Error` peut ne pas avoir de message. Elle possède les chaînes de son message et de son contexte. [`message()`](/docs/reference/standard/types/error/#message) retourne une `std::string_view` empruntée ; [`contexts()`](/docs/reference/standard/types/error/#contexts) retourne une vue empruntée ; [`cause()`](/docs/reference/standard/types/error/#cause) retourne un pointeur emprunté éventuellement nul. Conservez l’erreur vivante et inchangée tant que vous utilisez ces vues.
+## Choisir le bon canal
 
-Utilisez le [contexte et les causes](/docs/standard/errors/context-and-causes/) pour transmettre une erreur entre couches logicielles. L’enrichissement peut allouer. Un épuisement des allocations contrôlées par Vix pendant les opérations de diagnostic termine le programme plutôt que de retourner une erreur partielle. Les copies conservent l’identité, le message, le contexte et une cause immuable partagée. Les lectures constantes concurrentes d’une erreur immuable sont sûres ; modifier ou déplacer le même objet en concurrence exige une synchronisation.
-
-## Choisir le canal d’échec
-
-| Mécanisme | Signification |
+| Mécanisme | Ce qu'il communique |
 | --- | --- |
-| `Error` | Description et identité d’un échec opérationnel. |
-| `Result` en échec | Issue succès ou échec retournée, contenant une `Error`. |
-| Exception C++ | Échec signalé par le mécanisme d’exceptions du langage. Vix ne traduit pas automatiquement les exceptions arbitraires. |
-| Violation de contrat | Usage incorrect d’une API, comme la lecture du mauvais état de `Result` ; peut terminer le programme. |
-| État de sortie du processus | Ce que le processus signale à son parent ou au shell. |
-| [Diagnostic du Toolchain](/docs/diagnostics/) | Message de construction ou d’exécution des outils Vix. |
+| `Error` | Un échec opérationnel doté d'une identité exploitable par le programme. |
+| `Result` échoué | L'alternative d'échec d'une issue retournée. |
+| Exception C++ | Un transfert de contrôle par les exceptions ; les exceptions arbitraires ne sont pas converties automatiquement. |
+| Violation de contrat | Un usage incorrect d'une interface, comme l'accès à la mauvaise alternative de `Result` ; elle peut terminer le processus. |
+| Diagnostic du compilateur ou [du Toolchain](/docs/diagnostics/) | Un problème de construction ou d'exécution du programme. |
+| Code de sortie | Une décision de l'application à sa terminaison. |
 
-Ces canaux peuvent être reliés par une politique applicative, mais ne sont pas interchangeables. Par exemple, une CLI peut examiner une identité d’erreur puis choisir un état de sortie ; l’identité n’est pas cet état. La [référence API](/docs/reference/standard/types/error/) donne les constructeurs et accesseurs exacts.
+L'application peut associer une identité à un code de sortie ou à un diagnostic. L'identité n'est ni une exception ni un état de sortie. Le message destiné à l'humain aide au signalement, mais ne doit pas décider de la récupération.
+
+## Parcours de lecture
+
+Commencez par [comprendre les erreurs](/docs/standard/errors/understanding/), puis étudiez [les identités](/docs/standard/errors/identities/), [la construction](/docs/standard/errors/creating/), [le contexte et les causes](/docs/standard/errors/context-and-causes/) et [la propagation](/docs/standard/errors/propagation-and-enrichment/). [La propriété](/docs/standard/errors/ownership-and-lifetime/) et [les limites](/docs/standard/errors/guarantees-and-limitations/) sont essentielles avant de faire traverser une frontière de composant aux erreurs.
+
+Les références publiques décrivent séparément [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), [`Error`](/docs/reference/standard/types/error/) et [`Error::Context`](/docs/reference/standard/types/error-context/).

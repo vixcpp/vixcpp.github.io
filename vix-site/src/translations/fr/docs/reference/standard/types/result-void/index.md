@@ -1,6 +1,8 @@
 # vix::Result<void>
 
-**En-tête :** `<vix/Result.hpp>` · **Espace de noms :** `vix`
+[Référence Standard](/docs/reference/standard/) / `vix::Result<void>` · **En-tête :** `<vix/Result.hpp>` · **Espace de noms :** `vix`
+
+Représente une opération terminée avec réussite sans valeur, ou échec avec une [`Error`](/docs/reference/standard/types/error/). C'est une spécialisation, pas un `Result<T>` contenant un `T` vide. Voir le [guide sans valeur](/docs/standard/results/result-void/).
 
 ## Déclaration
 
@@ -10,89 +12,81 @@ class Result<void>
 {
 public:
     Result() = delete;
-
     [[nodiscard]] static Result success() noexcept;
-
     Result(const Error &error);
     Result(Error &&error);
-
     Result(const Result &) = default;
     Result(Result &&) noexcept(
         std::is_nothrow_move_constructible_v<
             std::variant<std::monostate, Error>>) = default;
-
     Result &operator=(const Result &) = delete;
     Result &operator=(Result &&) = delete;
     ~Result() = default;
-
     [[nodiscard]] explicit operator bool() const noexcept;
-
     [[nodiscard]] Error &error() &;
     [[nodiscard]] const Error &error() const &;
     [[nodiscard]] Error &&error() &&;
 };
 ```
 
-Réussite sans valeur, ou `Error` opérationnelle.
+<span id="contract"></span>
 
-Il n’existe ni `value()` ni `take()`, ni constructeur par défaut ni affectation. L’erreur ne doit être consultée qu’après une conversion booléenne donnant `false`.
+## Invariants
 
-## Contrat
-
-| Aspect | Comportement |
-| --- | --- |
-| État | `success()` construit une réussite ; une `Error` construit un échec. |
-| Valeur de retour | La conversion booléenne vaut `true` pour une réussite. `error()` emprunte ou déplace l’objet d’échec. |
-| Préconditions | N’appelez `error()` que si le résultat vaut `false`. |
-| Échec | Accéder dans le mauvais état termine le processus ; aucune valeur de réussite ne peut être extraite. |
-| Propriété | Un résultat échoué possède son `Error` ; aucune affectation n’est disponible. |
-| Sûreté entre threads | Les lectures constantes concurrentes d’un résultat stable peuvent observer son issue ; déplacer ou détruire le même objet pendant un autre accès exige une synchronisation. |
+Exactement un marqueur de réussite ou une Error est actif. Aucune valeur ne peut être consommée et il n'existe pas de réussite « consommée ». Construction par défaut et deux affectations sont supprimées.
 
 ## Interface publique
 
-| Membre | Déclaration et comportement |
+| Identité | Fonction |
 | --- | --- |
-| [`success`](#success) | `static Result<void> success() noexcept` : construit une réussite sans valeur. |
-| [`construction`](#construction) | Construit un échec à partir d’une erreur ; la construction par copie et par déplacement est prise en charge. |
-| [`copy_move`](#copy-move) | Copie ou déplace l’issue stockée ; l’affectation est supprimée. |
-| [`operator_bool`](#operator-bool) | `explicit operator bool() const noexcept` : vaut `true` pour une réussite. |
-| [`error`](#error) | Les trois surcharges qualifiées par référence accèdent à l’échec ; un accès en état de réussite termine le processus. |
-
-## Contrats des membres
+| [`success()`](#success) | Crée une réussite sans donnée. |
+| [Constructeurs Error](#construction) | Copient ou déplacent une Error dans l'échec. |
+| [Construction par copie et déplacement](#copy-move) | Crée un objet issue distinct. |
+| [Conversion booléenne](#operator-bool) | Observe l'alternative. |
+| [`error()`](#error) | Accède à l'Error seulement en cas d'échec. |
+| [Affectation](#assignment) | Supprimée. |
+| [Destructeur](#destructor) | Détruit l'alternative active. |
 
 ### Success
 
-`static Result<void> success() noexcept`
+```cpp
+[[nodiscard]] static Result success() noexcept;
+```
 
-Construit une réussite sans valeur.
+Retourne un `Result<void>` réussi sans valeur. C'est la seule fabrique publique de réussite pour la spécialisation. Aucune configuration ni ressource externe n'intervient.
+
+<span id="member-contracts"></span>
 
 ### Construction
 
 ```cpp
+Result() = delete;
 Result(const Error &error);
-
 Result(Error &&error);
 ```
 
-Construit un échec à partir d’une erreur ; la construction par copie et par déplacement est prise en charge.
+Les constructeurs Error sont implicites. Le premier copie, le second déplace. L'argument doit rester valide pendant la construction. La copie suit éventuellement la politique d'allocation diagnostique d'Error. La construction par défaut est interdite car elle ne décrirait aucune issue.
+
+<span id="moved-from-objects"></span>
 
 ### Copy Move
 
 ```cpp
 Result(const Result &) = default;
-
 Result(Result &&) noexcept(
     std::is_nothrow_move_constructible_v<
         std::variant<std::monostate, Error>>) = default;
 ```
 
-La copie duplique l’état actif et son erreur éventuelle. Le déplacement suit le comportement de déplacement de l’alternative stockée.
+La copie duplique la réussite ou l'Error. Le déplacement transfère l'état actif selon le type contenu et possède le `noexcept` conditionnel déclaré. Ne vous fiez pas aux diagnostics d'une Error déplacée. Déplacement ou destruction pendant qu'un autre thread observe l'objet exigent une synchronisation.
 
 ### Operator Bool
 
-`explicit operator bool() const noexcept`
+```cpp
+[[nodiscard]] explicit operator bool() const noexcept;
+```
 
-Vaut `true` pour une réussite.
+Retourne vrai pour une réussite, faux pour une Error. Utilisez `if (result)` ou `if (!result)` ; aucune valeur n'est examinée. Cet appel ne synchronise ni déplacement ni destruction du même objet.
 
 ### Error
 
@@ -102,48 +96,51 @@ Vaut `true` pour une réussite.
 [[nodiscard]] Error &&error() &&;
 ```
 
-Accède à l’échec ; un accès en état de réussite termine le processus.
+**Précondition :** échec. Les surcharges lvalue empruntent Error ; la surcharge rvalue permet son déplacement. Une référence empruntée ne doit pas survivre au Result. Appeler une surcharge sur une réussite invoque `std::terminate()`, sans Error ni exception récupérable. Ne supposez pas que le diagnostic d'une Error déplacée demeure inchangé. Il n'existe ni `value()` ni `take()`.
 
-## Membres spéciaux
+<span id="special-members"></span>
 
-### Affectation
+### Assignment
 
 ```cpp
 Result &operator=(const Result &) = delete;
-
 Result &operator=(Result &&) = delete;
 ```
 
-L’affectation par copie et par déplacement est supprimée.
+Construisez une nouvelle issue au lieu d'affecter une issue existante.
 
-### Destructeur
+### Destructor
 
-`~Result() = default;`
+```cpp
+~Result() = default;
+```
 
-Détruit l’état actif.
+Détruit le marqueur de réussite ou l'Error. Les références empruntées deviennent invalides. Ne détruisez pas l'objet pendant une observation concurrente.
 
-## Objets après déplacement
+## Erreurs, ressources et sécurité concurrente
 
-Un déplacement transfère l’état actif ou l’erreur dans l’objet de destination. Ne dépendez pas du contenu de l’erreur dans le résultat après déplacement ; détruisez cet objet lorsque vous n’en avez plus besoin. L’affectation n’est pas disponible.
+L'Error d'échec est une issue opérationnelle ordinaire ; appeler `error()` sur une réussite est une violation de contrat terminante. Copier Error peut allouer selon sa politique. L'observation constante concurrente d'un objet stable suit les règles de l'Error contenue. Accès mutable à l'erreur, déplacement et destruction exigent une synchronisation. La représentation actuelle `std::variant<std::monostate, Error>` n'est pas une garantie de disposition fixe ni d'ABI.
 
 ## Exemple
 
 ```cpp
-auto result = vix::Result<void>::success();
-if (result)
+vix::Result<void> done = vix::Result<void>::success();
+if (!done)
 {
-    // The operation succeeded without returning a value.
+    // Handle done.error().
 }
 ```
 
-Ce fragment construit une valeur résultat. Il n’exécute pas d’opération ; voir [résultats et erreurs](/docs/standard/results/) pour les formes de propagation.
+Cet extrait est partiel ; le [guide](/docs/standard/results/result-void/) présente un programme complet.
 
-## Code source
+<span id="source-code"></span>
 
-- [Result.hpp : spécialisation publique pour void et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Result.hpp#L442)
+## Source
 
-## Documentation associée
+[Spécialisation Vix 3.0.2](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Result.hpp#L442).
 
-- [Présentation de Standard](/docs/standard/)
-- [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/results/)
+<span id="related-documentation"></span>
+
+## Voir aussi
+
+[`Result<T>`](/docs/reference/standard/types/result/) · [Propagation](/docs/standard/results/error-propagation/) · [Violations de contrat](/docs/standard/results/contract-violations/)

@@ -20,6 +20,14 @@ La construction de la configuration et du canal transforme certains échecs d’
 
 Il s’agit d’une identité d’erreur à l’exécution, pas d’un diagnostic du Toolchain. Vérifiez le statut d’un `Completion` avant d’accéder à son erreur ; l’annulation est un statut distinct. Une échéance d’opération peut plutôt signaler l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’identité de l’erreur ne confirme pas à elle seule l’échange d’une notification de fermeture TLS.
 
+## Sécurité et réaction
+
+Un envoi trop grand refusé n’est pas entré dans le moteur TLS et le canal peut rester utilisable en l’absence d’autre échec. D’autres échecs d’allocation peuvent survenir pendant la configuration, la création ou une opération ; examinez la couche avant de réessayer avec une taille bornée.
+
+## Considérations de plateforme
+
+La limite de 32 Kio concerne chaque envoi non vide, pas la mémoire totale du processus. OpenSSL et l’application réalisent d’autres allocations.
+
 ## Exemple
 
 Dans une fonction qui traite un `vix::Result<T>` en échec provenant de la configuration TLS ou de la création du canal, `result` désigne ce résultat :
@@ -35,9 +43,9 @@ Réduisez si possible la taille ou le nombre d’opérations concurrentes, libé
 
 ## Code source
 
-- [Errors.hpp, lignes 12](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L12) déclare l’identité.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L152-L205) contient un chemin de signalement pertinent.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1270-L1292) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 12](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L12) déclare l’identité.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L152-L205) contient un chemin de signalement pertinent.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1270-L1292) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

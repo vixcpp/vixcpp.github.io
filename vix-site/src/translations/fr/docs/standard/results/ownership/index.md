@@ -1,10 +1,20 @@
-# Propriété et consommation d’un résultat
+# Result : Propriété et durée de vie
 
-Un [`Result<T>`](/docs/reference/standard/types/result/) possède son `T` actif ou son [`Error`](/docs/reference/standard/types/error/). Il convient donc au retour d’une ressource gérée par RAII. `T` n’a pas besoin d’être copiable : un handle de fichier déplaçable ou un `std::unique_ptr` peut être la valeur contenue.
+Un [`Result<T>`](/docs/reference/standard/types/result/) possède directement son `T` ou son [`Error`](/docs/reference/standard/types/error/) actif. Il détruit cet objet à sa propre destruction. Cela ne signifie pas qu'il possède toutes les ressources auxquelles `T` fait référence.
 
-## Emprunter ou transférer
+```text
+Result<std::string>      → possède la chaîne et ses caractères
+Result<std::string_view> → possède la vue ; les caractères appartiennent ailleurs
+Result<int*>             → possède une valeur pointeur ; le pointee relève d'un autre contrat
+Result<unique_ptr<int>>  → possède un propriétaire qui libère son pointee
+```
 
-Sur un résultat lvalue, `value() &` retourne `T&` et `value() const &` retourne `const T&`. La référence obtenue ne doit pas survivre au résultat ni à un déplacement ultérieur de son contenu. La surcharge rvalue `value() &&` retourne `T&&` et marque la valeur consommée. Pour un transfert ordinaire, utilisez `take()` : la valeur est marquée consommée avant son déplacement. Si le déplacement de `T` lance une exception, le transfert ne peut pas être retenté.
+Pour `Result<int>`, l'entier est stocké directement. Pour `Result<std::string>`, la chaîne gère ses caractères. Un `Result<std::string_view>` peut devenir pendant si les caractères disparaissent alors que le Result existe encore : Result ne sécurise pas la mémoire empruntée. Un pointeur nul dans un Result réussi reste une valeur réussie. Un type RAII personnalisé suit ses propres règles de destruction et de déplacement.
+
+<span id="owning-and-consuming-a-result"></span>
+<span id="borrow-or-transfer"></span>
+
+## Transférer une ressource
 
 **main.cpp**
 
@@ -27,19 +37,35 @@ int main()
         return 1;
     }
     auto number = result.take();
-    return vix::print(*number) ? 0 : 1;
+    return vix::print(*number) && vix::print("outcome remains success: ", static_cast<bool>(result)) ? 0 : 2;
 }
 ```
+
+**Terminal**
 
 ```console
 $ vix main.cpp
 42
+outcome remains success:  true
 ```
 
-Le résultat possède ici le pointeur jusqu’à son transfert par `take()`. Le destructeur RAII du pointeur reste responsable de la libération de la ressource. Un résultat réussi se convertit encore en `true` après consommation. N’appelez plus `value()` ni `take()` sur lui.
+La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce programme complet.
+
+Avant `take()`, le Result possède le `unique_ptr`. Après `take()`, `number` le possède. Le Result indique toujours une réussite, mais sa valeur stockée n'est plus accessible par Result. La destruction de `number` libère l'entier. Une référence issue de `value()` est empruntée : elle cesse d'être valide lorsque l'objet contenu est détruit, et son contenu peut avoir changé après déplacement ou consommation. Ne retournez jamais une référence vers la valeur d'un Result local.
+
+## Les données empruntées exigent une durée de vie distincte
+
+```cpp
+// Incorrect: the returned view points into a destroyed local string.
+vix::Result<std::string_view> dangling()
+{
+    std::string local = "temporary";
+    return std::string_view(local);
+}
+```
+
+Cet extrait est volontairement **incorrect** et ne doit pas être exécuté. Retournez `Result<std::string>` si la fonction doit posséder les caractères, ou documentez et respectez la durée de vie d'un buffer externe. Voir [déplacement et consommation](/docs/standard/results/moving-and-consuming/) pour distinguer l'indicateur de consommation du Result et une valeur déplacée.
 
 ## Contraintes de copie et de déplacement
 
-La construction par copie reproduit l’issue active et l’état de consommation si `T` prend en charge la copie. La construction par déplacement suit le comportement du type contenu. Les affectations par copie et déplacement sont supprimées. La construction par défaut est supprimée car un résultat doit déjà contenir une issue. `Result<T>` refuse les références, les types qualifiés cv, les tableaux, `void` et `Error` comme `T` ; utilisez [`Result<void>`](/docs/reference/standard/types/result-void/) pour un succès sans valeur.
-
-Un résultat ne peut pas stocker directement une référence C++ empruntée. Vous pouvez stocker un pointeur ou une vue explicite, mais *votre* interface doit alors définir la durée de vie et la synchronisation de l’objet visé. Voir la [propagation des erreurs](/docs/standard/results/error-propagation/) pour conserver la propriété entre couches.
+La construction par copie est possible seulement si la valeur active est copiable ; un `Result<std::unique_ptr<int>>` peut être déplacé, mais pas copié. Les affectations par copie et déplacement sont supprimées. Le [guide de déplacement et consommation](/docs/standard/results/moving-and-consuming/) explique comment une copie obtient son propre état de consommation et comment une valeur déplacée suit les règles de son type.

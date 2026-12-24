@@ -47,9 +47,9 @@ Le certificat du pair doit contenir une identité d’adresse IP correspondant �
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 23–32](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L23-L32) déclare l’énumération et sa structure conteneur.
-- [TlsConfig.cpp, lignes 117–158](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L158) valide le choix et conserve l’identité attendue.
-- [OpenSslDriver.cpp, lignes 112–127](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L112-L127) configure la vérification d’identité DNS ou IP du fournisseur.
+- [TlsConfig.hpp, lignes 23–32](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L23-L32) déclare l’énumération et sa structure conteneur.
+- [TlsConfig.cpp, lignes 117–158](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L158) valide le choix et conserve l’identité attendue.
+- [OpenSslDriver.cpp, lignes 112–127](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L112-L127) configure la vérification d’identité DNS ou IP du fournisseur.
 
 ## Documentation associée
 

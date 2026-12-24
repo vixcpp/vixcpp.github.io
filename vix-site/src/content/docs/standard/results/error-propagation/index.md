@@ -1,8 +1,8 @@
-# Propagate and recover from errors
+# Result: Error propagation and recovery
 
-A failed [`Result<T>`](/docs/reference/standard/types/result/) is a value. A caller may handle its [`Error`](/docs/reference/standard/types/error/), pass that error to its own caller, or translate it into a higher-level identity. The choice belongs at the layer that understands what the failure means.
+<span id="propagate-and-recover-from-errors"></span>
 
-For example, a data-processing library can reject an invalid record while a command-line application decides whether to skip that record or stop. Returning the original error preserves its identity. Wrap it with a [cause](/docs/standard/errors/context-and-causes/) when a different layer needs a different identity; do not add a cause merely to repeat the same message.
+A lower-level operation may fail for a reason the current function cannot resolve. Check the result first, then return its [`Error`](/docs/reference/standard/types/error/) through the caller's own `Result`. The constructor from `Error` is implicit; no propagation macro is required.
 
 **main.cpp**
 
@@ -10,52 +10,114 @@ For example, a data-processing library can reject an invalid record while a comm
 #include <vix/Print.hpp>
 #include <vix/Result.hpp>
 
-#include <string_view>
+constexpr auto invalid = vix::ErrorIdentity::define<"example.quantity">(1);
 
-constexpr auto missing_field =
-    vix::ErrorIdentity::define<"example.record">(1);
-
-vix::Result<std::string_view> require_name(std::string_view name)
+vix::Result<int> parse_quantity(int value)
 {
-    if (name.empty())
+    if (value < 0)
     {
-        return vix::Error(missing_field, "name is missing");
+        return vix::Error(invalid, "quantity is negative");
     }
-    return name;
+    return value;
 }
 
-vix::Result<void> validate_record(std::string_view name)
+vix::Result<int> double_quantity(int value)
 {
-    auto checked = require_name(name);
-    if (!checked)
+    auto parsed = parse_quantity(value);
+    if (!parsed)
     {
-        return checked.error().with_context({"field", "name"});
+        return parsed.error();
     }
-    return vix::Result<void>::success();
+    return parsed.value() * 2;
 }
 
 int main()
 {
-    auto accepted = validate_record("Ada");
-    if (!accepted || !vix::print("Record accepted"))
+    auto good = double_quantity(4);
+    auto bad = double_quantity(-1);
+    if (!good || bad || bad.error().identity() != invalid)
     {
         return 1;
     }
-    auto rejected = validate_record("");
-    if (!rejected && rejected.error().identity() == missing_field)
-    {
-        return vix::print("Provide a name") ? 0 : 1;
-    }
-    return 2;
+    return vix::print(good.value()) && vix::print(bad.error().message()) ? 0 : 2;
 }
 ```
 
+**Terminal**
+
 ```console
 $ vix main.cpp
-Record accepted
-Provide a name
+8
+quantity is negative
 ```
 
-The `std::string_view` payload borrows its input; the caller must keep the original characters alive. The error instead owns its message and context. A failed `Result<void>` has an error but no value accessor. The example recovers by comparing the complete identity, not the message.
+The [direct source execution command](/docs/toolchain/commands/run/) runs this complete program.
 
-There is no built-in `try` macro, `map` or `and_then` in Vix 3.0.2 `Result`. Write explicit checks or define a helper with its own documented ownership rules. A C++ exception from code you call is not automatically converted into a Vix error. Invalid result access is a contract violation that terminates, not another recoverable error. See [error mechanisms](/docs/standard/errors/) and the [Result API](/docs/reference/standard/types/result/).
+The failed path never multiplies the value. `return parsed.error();` copies the Error and preserves its identity. For a temporary or a Result no longer needed, `return std::move(parsed).error();` can select the rvalue overload and move the Error into the new Result; do not inspect the moved-from error payload. The success path uses a borrowed integer.
+
+## Translate while retaining the cause
+
+A higher-level setup operation can expose its own identity while preserving a lower-level storage failure as the cause. Context adds a diagnostic field without changing the new identity.
+
+**main.cpp**
+
+```cpp
+#include <vix/Print.hpp>
+#include <vix/Result.hpp>
+
+constexpr auto storage_failed = vix::ErrorIdentity::define<"example.storage">(1);
+constexpr auto setup_failed = vix::ErrorIdentity::define<"example.setup">(1);
+
+vix::Result<int> read_storage()
+{
+    return vix::Error(storage_failed, "storage unavailable");
+}
+
+vix::Result<int> initialize()
+{
+    auto read = read_storage();
+    if (!read)
+    {
+        return vix::Error(setup_failed, "initialization failed", read.error())
+            .with_context({"component", "settings"});
+    }
+    return read.take();
+}
+
+int main()
+{
+    auto result = initialize();
+    if (result)
+    {
+        return 1;
+    }
+    const auto &error = result.error();
+    return vix::print("setup failure: ", error.identity() == setup_failed) &&
+           vix::print("storage cause: ", error.cause() && error.cause()->identity() == storage_failed) ? 0 : 2;
+}
+```
+
+**Terminal**
+
+```console
+$ vix main.cpp
+setup failure:  true
+storage cause:  true
+```
+
+## Decide at the responsible layer
+
+- **Propagate** when the caller can decide what to do. Keep the same identity when it remains part of your public contract.
+- **Enrich** with [`with_context()`](/docs/reference/standard/types/error/#with-context) for useful diagnostics such as an input field; identity stays the same.
+- **Translate** at an abstraction boundary when the higher layer owns a different public identity. Preserve the original as a [cause](/docs/standard/errors/context-and-causes/).
+- **Recover locally** when an expected fallback is valid, such as using a default configuration. Do not propagate a failure that you have handled.
+- **Stop** when no safe recovery exists; the entry point can report the error and return a process exit code.
+
+```text
+parse input → Result<int> failure
+                 │ check !result
+                 ├─ recover here → continue with fallback
+                 └─ return Error → caller's Result<U> failure
+```
+
+The diagnostic message is for people; compare [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) values in program logic. An exception thrown before a Result is returned does not pass through this failure channel automatically. See [composing operations](/docs/standard/results/composing-operations/) and [Error context and causes](/docs/standard/errors/context-and-causes/).

@@ -20,6 +20,14 @@ Client configuration requires a valid expected DNS or IP identity and a usable t
 
 This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
 
+## Security considerations and response
+
+No configuration was created. Correct the input or credentials, then create a new configuration; do not bypass chain or identity verification. A successful configuration still does not authenticate a peer.
+
+## Platform considerations
+
+OpenSSL default verify paths and credential-file availability vary by deployment. A failure to load them is not proof that the peer certificate is invalid.
+
 ## Example
 
 In a function handling a failed `vix::Result<T>` from TLS configuration or channel creation, `result` denotes that result:
@@ -35,9 +43,9 @@ Correct the identity, trust source, version bounds, certificate chain, or key ma
 
 ## Source code
 
-- [Errors.hpp, line 16](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L16) declares the identity.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L149) contains a relevant reporting path.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L171-L195) contains another relevant reporting or classification path.
+- [Errors.hpp, line 16](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L16) declares the identity.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L149) contains a relevant reporting path.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L195) contains another relevant reporting or classification path.
 
 ## Related documentation
 

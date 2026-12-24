@@ -81,6 +81,18 @@ Cette structure possède ses chaînes et peut être copiée ou déplacée. `TlsC
 
 L’identité attendue commande la vérification du certificat. `server_name` commande le SNI et doit être un nom DNS valide s’il est fourni. Par défaut, le SNI est l’identité DNS attendue ; une identité IP ne devient pas automatiquement un SNI. Désactiver la confiance système exige un fichier d’autorité explicite. La création de configuration peut échouer avant toute connexion de transport ou négociation.
 
+## Considérations de sécurité
+
+Les valeurs par défaut activent les emplacements de confiance d’OpenSSL, mais laissent `expected_peer.value` vide : une structure d’options par défaut ne forme pas une configuration cliente valide. `use_system_trust = false` exige `ca_file` ; il ne désactive pas la vérification. Un SNI explicite ne remplace pas l’identité attendue. Ne chargez pas un fichier CA reçu du pair non authentifié pour contourner un échec de vérification.
+
+## Propriété et sécurité des threads
+
+Cette structure possède ses chaînes optionnelles et dispose des opérations implicites de copie, déplacement et destruction. `create()` la reçoit par valeur et construit un contexte distinct. Synchronisez toute mutation concurrente du même objet ; des copies indépendantes peuvent être préparées séparément.
+
+## Disponibilité selon la plateforme
+
+Les chemins de vérification par défaut dépendent de la construction OpenSSL liée et de l’empaquetage de l’hôte. Le magasin choisi n’est pas garanti identique sous Linux, macOS et Windows. Un échec de chargement est signalé à la création de la configuration.
+
 ## Exemple
 
 Pour faire confiance à un fichier d’autorité précis et vérifier une identité DNS :
@@ -101,8 +113,8 @@ Vérifiez `config` avant d’accéder à sa valeur. Le chemin de l’autorité d
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 35–49](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L35-L49) déclare les champs et les valeurs par défaut.
-- [TlsConfig.cpp, lignes 117–168](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L117-L168) valide les options et crée le contexte du fournisseur.
+- [TlsConfig.hpp, lignes 35–49](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L35-L49) déclare les champs et les valeurs par défaut.
+- [TlsConfig.cpp, lignes 117–168](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L168) valide les options et crée le contexte du fournisseur.
 
 ## Documentation associée
 

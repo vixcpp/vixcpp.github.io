@@ -1,10 +1,19 @@
 # Completion
 
-[`Completion<T>`](/docs/reference/standard/types/completion/) records the final outcome of an operation that can succeed, fail or be cancelled. [`CompletionStatus`](/docs/reference/standard/enums/completionstatus/) names these three terminal states. A success owns `T`, a failure owns [`Error`](/docs/standard/errors/), and a cancellation has neither. [`Completion<void>`](/docs/reference/standard/types/completion-void/) expresses success without a payload.
+An operation that can fail has two terminal outcomes: success or failure. An operation that permits cancellation needs a third: it may stop without reaching its objective. [`vix::Completion<T>`](/docs/reference/standard/types/completion/) records exactly one of these outcomes. [`vix::Completion<void>`](/docs/reference/standard/types/completion-void/) does the same when success has no value.
 
-A completion is not a future, task, operation handle or execution mechanism. It does not represent pending work. The provider of an operation decides when it accepts work, how it runs, and which terminal state it publishes. The Standard only supplies the final value.
+```text
+Operation finishes
+├── Success   → T (or no value for Completion<void>)
+├── Failure   → vix::Error
+└── Cancelled → neither value nor Error
+```
 
-## Inspect a terminal outcome
+For example, a download can fail because the connection broke or be cancelled because its user no longer needs it. Cancellation may still leave transferred bytes, allocated resources, or other effects. The operation's contract determines what was done before it stopped.
+
+`Completion` is a **terminal value**. It cannot be pending, start work, wait, request cancellation, or choose which of competing outcomes wins. The operation provider does those things and publishes the final value. [`CompletionStatus`](/docs/reference/standard/enums/completionstatus/) identifies the outcome.
+
+## First success
 
 **main.cpp**
 
@@ -12,57 +21,55 @@ A completion is not a future, task, operation handle or execution mechanism. It 
 #include <vix/Completion.hpp>
 #include <vix/Print.hpp>
 
-constexpr auto unavailable =
-    vix::ErrorIdentity::define<"example.operation">(1);
-
-vix::Completion<int> finish(int mode)
+vix::Completion<int> calculate()
 {
-    if (mode == 1)
-    {
-        return vix::Error(unavailable, "resource unavailable");
-    }
-    if (mode == 2)
-    {
-        return vix::Completion<int>::cancelled();
-    }
-    return 7;
+    return 42;
 }
 
 int main()
 {
-    for (int mode = 0; mode < 3; ++mode)
+    auto completion = calculate();
+
+    if (completion.status() == vix::CompletionStatus::Success)
     {
-        auto completion = finish(mode);
-        switch (completion.status())
-        {
-        case vix::CompletionStatus::Success:
-            if (!vix::print("Success", completion.take())) return 1;
-            break;
-        case vix::CompletionStatus::Failure:
-            if (!vix::print("Failure", completion.error().message())) return 1;
-            break;
-        case vix::CompletionStatus::Cancelled:
-            if (!vix::print("Cancelled")) return 1;
-            break;
-        }
+        return vix::print(completion.value()) ? 0 : 1;
     }
-    return 0;
+
+    return 1;
 }
 ```
 
+**Terminal**
+
 ```console
 $ vix main.cpp
-Success 7
-Failure resource unavailable
-Cancelled
+42
 ```
 
-The function returns a terminal value immediately; it does not start asynchronous work. A real provider might accept a request, start work, observe a [cancellation token](/docs/standard/cancellation/), then publish a completion later. An accepted request is not yet a successful completion. If cancellation and ordinary completion race, the provider's own contract selects the final outcome. Consult [Concurrency](/docs/domains/concurrency/), [Network](/docs/domains/network/) or [Process](/docs/domains/process/) for actual operation contracts.
+The constructor accepts a `T`, so the integer becomes a successful completion. The completion owns its `int`. The caller checks [`status()`](/docs/reference/standard/types/completion/#status) before borrowing the value through [`value()`](/docs/reference/standard/types/completion/#value). Status describes the operation's outcome, not whether the value has subsequently been moved out.
 
-## Construction and ownership
+## Choose the right type
 
-Construct success from `T`, failure from `Error`, or cancellation with `Completion<T>::cancelled()`. A [`Result<T>`](/docs/reference/standard/types/result/) converts to Success or Failure, never Cancelled. The lvalue conversion copies the active payload or error; the rvalue conversion transfers it. A successful source result must still have an unconsumed payload.
+| Contract | Type |
+| --- | --- |
+| Success or failure, with a value | [`Result<T>`](/docs/reference/standard/types/result/) |
+| Success or failure, without a value | [`Result<void>`](/docs/reference/standard/types/result-void/) |
+| Success, failure, or cancellation, with a value | `Completion<T>` |
+| Success, failure, or cancellation, without a value | `Completion<void>` |
 
-Inspect `status()` before calling `value()`, `take()` or `error()`. The lvalue accessors borrow the active object; `take()` moves a success value once. The success status remains after consumption. Wrong-state or consumed access terminates. Copy construction requires a copyable payload; assignment and default construction are deleted. Construction and movement of `T` follow its exception behavior. The [API reference](/docs/reference/standard/types/completion/) gives the precise overloads.
+An asynchronous API does not automatically need Completion, and a synchronous calculation may legitimately be cancellable. The deciding question is whether cancellation is a distinct terminal outcome in that API's contract. Neither `Result` nor `Completion` performs the work or represents an operation in progress.
 
-For an operation with no success value, use `Completion<void>::success()`, `cancelled()`, or construct Failure from `Error`. It has `status()` and `error()` but no `value()` or `take()`. A nested `Completion<Result<U>>` can express a deliberate result payload, but ordinary cancellable operations can usually use `Completion<U>` directly.
+## Learning path
+
+1. [Terminal outcomes](/docs/standard/completion/terminal-outcomes/) constructs and handles each outcome.
+2. [Values and ownership](/docs/standard/completion/values-and-ownership/) explains borrowing, transfer, and lifetime.
+3. [Value-free completions](/docs/standard/completion/without-values/) covers `Completion<void>`.
+4. [Result conversion](/docs/standard/completion/result-conversion/) explains copy and move conversion.
+5. [Propagation and composition](/docs/standard/completion/propagation/) makes application decisions explicit.
+6. [Operation lifecycle](/docs/standard/completion/operation-lifecycle/) relates outcomes to cancellation, deadlines, and Domain operations.
+7. [Exceptions and contracts](/docs/standard/completion/exceptions-and-contracts/) separates operational failure from C++ exceptions and invalid access.
+8. [Concurrency and cost](/docs/standard/completion/concurrency-and-cost/) discusses publication, synchronization, and representation.
+9. [Practical patterns](/docs/standard/completion/practical-patterns/) applies the model to native programs.
+10. [Guarantees and limitations](/docs/standard/completion/guarantees-and-limitations/) supports API design decisions.
+
+The [API references](/docs/reference/standard/types/completion/) give exact overload contracts. The existing [Completion and cancellation](/docs/standard/completion-cancellation/) route remains available for older links.

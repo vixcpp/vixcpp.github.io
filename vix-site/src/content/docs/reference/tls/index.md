@@ -1,6 +1,6 @@
 # TLS API reference
 
-This reference covers the public TLS declarations in `<vix/tls/TlsConfig.hpp>`, `<vix/tls/TlsChannel.hpp>`, and `<vix/tls/Errors.hpp>` at audited source revision `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. The installed CLI revision and provider version are recorded separately in the engineering report. Provider driver, context state, and Network transport lease types are internal implementation facilities.
+The Vix 3.0.2 TLS API is declared in `<vix/tls/TlsConfig.hpp>`, `<vix/tls/TlsChannel.hpp>` and `<vix/tls/Errors.hpp>`. It contains six public types, two enumerations and eleven error identities in `vix::tls`. The provider driver, context state and Network transport lease types are internal implementation facilities.
 
 - [Types](/docs/reference/tls/types/)
 - [Enumerations](/docs/reference/tls/enums/)
@@ -10,9 +10,9 @@ The usual sequence is to create a client or server configuration, establish a Ne
 
 ## Source code
 
-- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp) declares identity, version, options, and configuration types.
-- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp) declares channel creation and communication operations.
-- [Errors.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp) declares TLS runtime error identities.
+- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp) declares identity, version, options, and configuration types.
+- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp) declares channel creation and communication operations.
+- [Errors.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp) declares TLS runtime error identities.
 
 ## Related documentation
 

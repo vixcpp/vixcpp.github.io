@@ -20,6 +20,14 @@ L’implémentation actuelle peut notamment rencontrer un échec lors de la cré
 
 Il s’agit d’une identité d’erreur à l’exécution, pas d’un diagnostic du Toolchain. Vérifiez le statut d’un `Completion` avant d’accéder à son erreur ; l’annulation est un statut distinct. Une échéance d’opération peut plutôt signaler l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’identité de l’erreur ne confirme pas à elle seule l’échange d’une notification de fermeture TLS.
 
+## Sécurité et réaction
+
+Cette identité n’établit ni authentification ni fermeture réussies. Si elle survient après l’entrée d’une opération dans le fournisseur, retirez le canal ; conservez le contexte de l’erreur sans journaliser de secrets.
+
+## Considérations de plateforme
+
+Les échecs de préparation, d’entropie, d’allocation et de session varient selon l’hôte et la construction OpenSSL. Aucune correspondance native universelle n’est promise.
+
 ## Exemple
 
 Dans une fonction qui traite un `vix::Result<T>` en échec provenant de la configuration TLS ou de la création du canal, `result` désigne ce résultat :
@@ -35,9 +43,9 @@ Libérez un canal dont l’opération de protocole a échoué et examinez le con
 
 ## Code source
 
-- [Errors.hpp, lignes 15](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L15) déclare l’identité.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L134-L143) contient un chemin de signalement pertinent.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L63-L105) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 15](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L15) déclare l’identité.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L134-L143) contient un chemin de signalement pertinent.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L63-L105) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

@@ -1,6 +1,8 @@
 # vix::Error
 
-**En-tête :** `<vix/Error.hpp>` · **Espace de noms :** `vix`
+**En-tête :** `<vix/Error.hpp>` · **Espace de noms :** `vix` · **Catégorie :** type valeur public
+
+Description possédée d'un échec opérationnel. Chaque instance possède une [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) ; message, contextes et cause directe facultatifs apportent des explications sans définir l'identité.
 
 ## Déclaration
 
@@ -19,162 +21,154 @@ public:
     Error(ErrorIdentity identity, std::string message);
     Error(ErrorIdentity identity, Error cause);
     Error(ErrorIdentity identity, std::string message, Error cause);
-    Error(const Error& other);
-    Error(Error&&) noexcept = default;
-    Error& operator=(const Error& other);
-    Error& operator=(Error&&) noexcept = default;
+    Error(const Error &other);
+    Error(Error &&) noexcept = default;
+    Error &operator=(const Error &other);
+    Error &operator=(Error &&) noexcept = default;
     ~Error() = default;
 
-    [[nodiscard]] constexpr const ErrorIdentity& identity() const noexcept;
+    [[nodiscard]] constexpr const ErrorIdentity &identity() const noexcept;
     [[nodiscard]] std::string_view message() const noexcept;
     [[nodiscard]] bool has_message() const noexcept;
-    [[nodiscard]] const Error* cause() const noexcept;
+    [[nodiscard]] const Error *cause() const noexcept;
     [[nodiscard]] bool has_cause() const noexcept;
     [[nodiscard]] std::span<const Context> contexts() const noexcept;
-    [[nodiscard]] Error with_context(Context context) const&;
+    [[nodiscard]] Error with_context(Context context) const &;
     [[nodiscard]] Error with_context(Context context) &&;
-
-private:
-    // Representation and inline definitions omitted from this excerpt.
 };
 ```
 
-Valeur de diagnostic possédée pour un échec opérationnel récupérable.
-
-Une erreur possède toujours une identité. Les chaînes du message et du contexte sont possédées ; les vues retournées empruntent l’`Error`. Une cause est possédée au moyen d’un pointeur partagé immuable et peut être absente. Une copie partage la cause et copie le message et le contexte. L’épuisement de mémoire lors d’une allocation de diagnostic contrôlée par Vix termine le processus. Les lectures constantes concurrentes sont sûres ; modifier ou déplacer simultanément le même objet exige une synchronisation.
+La déclaration omet la représentation privée. [`Context`](/docs/reference/standard/types/error-context/) est une structure publique imbriquée, pas un domaine d'erreur.
 
 ## Contrat
 
-| Aspect | Comportement |
+| Propriété | Comportement |
 | --- | --- |
-| Construction | Chaque erreur exige une `ErrorIdentity` ; les constructeurs acceptent facultativement un message possédé et une cause imbriquée. |
-| Retour et durée de vie | `identity()` emprunte l’identité ; `message()` et `contexts()` empruntent le stockage de cet objet ; `cause()` est un pointeur pouvant être nul et non propriétaire. |
-| Propriété | Les messages et les contextes sont possédés ; les copies partagent une cause immuable au moyen d’une propriété partagée. |
-| Échecs et exceptions | L’épuisement de mémoire lors d’une allocation de diagnostic contrôlée par Vix termine le processus. La construction des chaînes par l’appelant suit le comportement C++ ordinaire. |
-| Sûreté entre threads | Les lectures constantes concurrentes d’une erreur immuable sont sûres ; déplacer ou modifier le même objet exige une synchronisation. |
-| Comparaison | Examinez l’identité pour la logique du programme. Le texte du message et du contexte est un détail de diagnostic, pas une identité. |
+| Propriété | Les chaînes du message et des contextes sont possédées. Les copies les dupliquent ; la cause immuable est partagée. |
+| Emprunts | `identity()`, `message()`, `contexts()` et `cause()` exposent des accès empruntés. Garder le propriétaire vivant et inchangé pendant leur utilisation. |
+| Sécurité des threads | Les lectures constantes concurrentes d'une erreur inchangée sont sûres. Affectation, déplacement, destruction ou modification concurrente exigent une synchronisation. |
+| Échec d'allocation | Certains `std::bad_alloc` durant les opérations de diagnostic contrôlées par Vix terminent ; ils ne retournent pas une autre `Error`. La construction des arguments par l'appelant échappe à cette garantie. |
 
 ## Interface publique
 
-| Membre | Déclaration et comportement |
+| Membre | Rôle |
 | --- | --- |
-| [`construction`](#construction) | Construit avec une identité, un message facultatif et une cause imbriquée facultative. |
-| [`copy_move`](#copy-move) | Copie ou déplace une erreur et ses données de diagnostic. |
-| [`identity`](#identity) | `const ErrorIdentity& identity() const noexcept` : domaine et code stables. |
-| [`message`](#message) | `std::string_view message() const noexcept` : emprunte le message de diagnostic, qui peut être vide. |
-| [`has_message`](#has-message) | `bool has_message() const noexcept` : indique la présence d’un message non vide. |
-| [`cause`](#cause) | `const Error* cause() const noexcept` : pointeur vers une cause immuable, ou nul. |
-| [`has_cause`](#has-cause) | `bool has_cause() const noexcept` : indique la présence d’une cause imbriquée. |
-| [`contexts`](#contexts) | `std::span<const Context> contexts() const noexcept` : emprunte les enregistrements de contexte ordonnés. |
-| [`with_context`](#with-context) | Retourne une erreur enrichie sans changer son identité ; la surcharge pour lvalue copie cette erreur, celle pour rvalue la consomme. |
+| [`construction`](#construction) | Quatre formes avec identité, message et/ou cause. |
+| [`copy_move`](#copy-move) | Copier, déplacer et affecter une erreur. |
+| [`identity`](#identity) | Emprunter l'identité stable. |
+| [`message`](#message), [`has_message`](#has-message) | Examiner le texte de diagnostic. |
+| [`cause`](#cause), [`has_cause`](#has-cause) | Examiner la cause directe facultative. |
+| [`contexts`](#contexts), [`with_context`](#with-context) | Lire ou ajouter du contexte. |
 
 ## Contrats des membres
 
 ### Construction
 
 ```cpp
+Error() = delete;
 explicit Error(ErrorIdentity identity) noexcept;
-
 Error(ErrorIdentity identity, std::string message);
-
 Error(ErrorIdentity identity, Error cause);
-
 Error(ErrorIdentity identity, std::string message, Error cause);
 ```
 
-Construit avec une identité, un message facultatif et une cause imbriquée facultative.
+Chaque forme exige une identité valide. La forme avec identité seule ne crée ni message, ni contexte, ni cause et c'est le seul constructeur ici déclaré `noexcept`. La forme avec message possède la chaîne reçue. Une forme avec cause conserve une copie ou une `Error` déplacée par propriété partagée immuable et peut allouer. Aucune forme ne produit automatiquement une exception, un diagnostic ou un code de sortie. `Error()` est supprimé.
 
 ### Copy Move
 
 ```cpp
 Error(const Error &other);
-
 Error(Error &&) noexcept = default;
-
 Error &operator=(const Error &other);
-
 Error &operator=(Error &&) noexcept = default;
 ```
 
-Copie ou déplace une erreur et ses données de diagnostic.
+La construction ou l'affectation par copie conserve l'identité et copie message et contextes ; la cause immuable est partagée. L'affectation par copie prépare une copie avant le remplacement : un échec d'allocation dans la partie contrôlée termine plutôt que de laisser une erreur partiellement copiée. Le déplacement transfère les ressources et est `noexcept`. L'objet déplacé reste affectable et destructible ; ne vous fiez pas à son contenu diagnostique. Les vues empruntées antérieurement peuvent être invalidées. Ces opérations ne sécurisent pas la modification concurrente.
 
 ### Identity
 
-`const ErrorIdentity& identity() const noexcept`
+```cpp
+[[nodiscard]] constexpr const ErrorIdentity &identity() const noexcept;
+```
 
-Domaine et code stables.
+Retourne une référence constante au membre d'identité de cette erreur. `with_context()` ne le change pas. Ne conservez pas la référence après la durée de vie du propriétaire ; copiez la valeur d'identité au besoin. Une cause possède sa propre identité, non retournée ici.
 
 ### Message
 
-`std::string_view message() const noexcept`
+```cpp
+[[nodiscard]] std::string_view message() const noexcept;
+```
 
-Emprunte le message de diagnostic, qui peut être vide.
+Retourne une vue empruntée du message possédé par cette erreur, éventuellement vide. Elle ne prolonge pas la durée de vie du propriétaire et peut être invalidée par déplacement, affectation ou destruction. Aucun encodage universel n'est garanti et le texte ne participe pas à la comparaison des identités.
 
 ### Has Message
 
-`bool has_message() const noexcept`
+```cpp
+[[nodiscard]] bool has_message() const noexcept;
+```
 
-Indique la présence d’un message non vide.
+Retourne vrai exactement si la chaîne du message stocké n'est pas vide. Un message explicitement vide retourne faux.
 
 ### Cause
 
-`const Error* cause() const noexcept`
+```cpp
+[[nodiscard]] const Error *cause() const noexcept;
+```
 
-Pointeur vers une cause immuable, ou nul.
+Retourne un pointeur vers la cause directe immuable ou `nullptr`. Ce pointeur est emprunté à l'erreur propriétaire ; ne l'utilisez pas après destruction, affectation ou déplacement de celle-ci. Une copie peut partager le stockage de la cause sans prolonger la durée de vie documentée d'un pointeur obtenu depuis un autre propriétaire. Suivez `cause()` à répétition pour parcourir la chaîne ; aucune recherche ni agrégation automatique n'est fournie.
 
 ### Has Cause
 
-`bool has_cause() const noexcept`
+```cpp
+[[nodiscard]] bool has_cause() const noexcept;
+```
 
-Indique la présence d’une cause imbriquée.
+Retourne vrai si une cause directe est conservée. Ne renseigne pas sur la profondeur de la chaîne.
 
 ### Contexts
 
-`std::span<const Context> contexts() const noexcept`
+```cpp
+[[nodiscard]] std::span<const Context> contexts() const noexcept;
+```
 
-Emprunte les enregistrements de contexte ordonnés.
+Retourne un `span` ordonné et emprunté des entrées de contexte. Il est vide après construction. Les clés répétées et valeurs vides sont conservées ; ce n'est pas une map. Copiez les entrées si elles doivent survivre à l'erreur. L'ajout à une erreur déplaçable, l'affectation, le déplacement ou la destruction peuvent invalider un `span` antérieur.
 
 ### With Context
 
 ```cpp
 [[nodiscard]] Error with_context(Context context) const &;
-
 [[nodiscard]] Error with_context(Context context) &&;
 ```
 
-Retourne une erreur enrichie sans changer son identité.
+La surcharge `const &` retourne une **copie** enrichie et laisse la lvalue inchangée. La surcharge `&&` ajoute à une erreur déplaçable et la retourne par déplacement. Toutes deux conservent identité et cause et ajoutent exactement une entrée dans l'ordre d'insertion. Les chaînes appartiennent à l'erreur retournée. Aucune ne promet l'absence d'allocation ou ne valide clé et valeur. Un `std::bad_alloc` contrôlé par Vix dans leur corps termine ; la construction de l'argument `context` par valeur précède l'entrée et suit les règles C++ ordinaires. N'utilisez pas de vues périmées sur un objet déplacé ou affecté.
 
 ## Membres spéciaux
 
-### Destructeur
+### Destructor
 
-`~Error() = default;`
+```cpp
+~Error() = default;
+```
 
-Détruit le message et les contextes possédés et libère la part de propriété de la cause partagée.
+Détruit message et contextes de cette erreur et libère sa propriété partagée de la cause. Les observations empruntées à ce propriétaire ne sont plus valables.
 
 ## Exemple
 
 ```cpp
-constexpr auto unavailable =
-    vix::ErrorIdentity::define<"example.operation">(1);
-
-const vix::Error failure(unavailable, "operation unavailable");
-const auto detailed = failure.with_context({"operation", "read"});
-
-if (detailed.identity() == unavailable)
-{
-    // Handle the stable identity; display message and context as diagnostics.
-}
+constexpr auto invalid = vix::ErrorIdentity::define<"example.config">(1);
+const vix::Error original(invalid, "invalid configuration");
+const auto detailed = original.with_context({"field", "limit"});
 ```
 
-Pour un programme complet, voir [résultats et erreurs](/docs/standard/errors/).
+Cet extrait suppose `<vix/Error.hpp>`. Le [programme complet sur le contexte](/docs/standard/errors/context-and-causes/) montre les entrées obtenues.
 
 ## Code source
 
-- [Error.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Error.hpp#L95)
+- [Déclaration publique et implémentation dans l'en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/Error.hpp#L95)
+- [Aide interne pour l'échec d'allocation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/detail/AllocationFailure.hpp)
 
-## Documentation associée
+## Voir aussi
 
-- [Présentation de Standard](/docs/standard/)
-- [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/errors/)
+- [ErrorIdentity](/docs/reference/standard/types/erroridentity/)
+- [Error::Context](/docs/reference/standard/types/error-context/)
+- [Propriété et durée de vie](/docs/standard/errors/ownership-and-lifetime/)

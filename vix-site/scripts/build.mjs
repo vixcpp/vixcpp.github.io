@@ -323,13 +323,18 @@ const tlsNavigation = [
   ["Security model", `${tlsRoute}security-model/`],
   ["Configuration and trust", `${tlsRoute}configuration-and-trust/`],
   ["Certificates and identity", `${tlsRoute}certificates-and-identity/`],
+  ["Peer identity and SNI", `${tlsRoute}peer-identity-and-sni/`],
   ["Handshake and lifecycle", `${tlsRoute}handshake-and-lifecycle/`],
   ["Secure streams", `${tlsRoute}secure-streams/`],
+  ["Message framing", `${tlsRoute}message-framing/`],
+  ["Resources and performance", `${tlsRoute}resources-and-performance/`],
   ["Cancellation and deadlines", `${tlsRoute}cancellation-and-deadlines/`],
+  ["Interruption and recovery", `${tlsRoute}interruption-and-recovery/`],
   ["Shutdown and truncation", `${tlsRoute}shutdown-and-truncation/`],
   ["Ownership and concurrency", `${tlsRoute}ownership-and-concurrency/`],
   ["Provider and platform", `${tlsRoute}provider-and-platform/`],
   ["Production considerations", `${tlsRoute}production-considerations/`],
+  ["Guarantees and limitations", `${tlsRoute}guarantees-and-limitations/`],
   ["Troubleshooting", `${tlsRoute}troubleshooting/`],
   ["API reference", `${tlsRoute}api-reference/`],
 ];
@@ -400,15 +405,52 @@ const docGroups = [
     [
       ["Overview", "/docs/standard/"],
       ["Results", "/docs/standard/results/", [
+        ["Success and failure", "/docs/standard/results/success-and-failure/"],
+        ["Returning results", "/docs/standard/results/returning-results/"],
+        ["Inspecting results", "/docs/standard/results/inspecting-results/"],
+        ["Results without values", "/docs/standard/results/result-void/"],
         ["Ownership", "/docs/standard/results/ownership/"],
+        ["Moving and consuming", "/docs/standard/results/moving-and-consuming/"],
         ["Error propagation", "/docs/standard/results/error-propagation/"],
+        ["Composing operations", "/docs/standard/results/composing-operations/"],
+        ["Contract violations", "/docs/standard/results/contract-violations/"],
+        ["Exceptions and types", "/docs/standard/results/exceptions-and-types/"],
         ["C++ interoperability", "/docs/standard/results/interoperability/"],
+        ["Thread safety", "/docs/standard/results/thread-safety/"],
+        ["Memory and performance", "/docs/standard/results/memory-and-performance/"],
+        ["Practical patterns", "/docs/standard/results/practical-patterns/"],
+        ["Guarantees and limitations", "/docs/standard/results/guarantees-and-limitations/"],
       ]],
       ["Errors", "/docs/standard/errors/", [
+        ["Understanding errors", "/docs/standard/errors/understanding/"],
         ["Identities", "/docs/standard/errors/identities/"],
+        ["Defining domains", "/docs/standard/errors/defining-domains/"],
+        ["Creating errors", "/docs/standard/errors/creating/"],
+        ["Comparing and handling", "/docs/standard/errors/handling/"],
+        ["Error messages", "/docs/standard/errors/messages/"],
         ["Context and causes", "/docs/standard/errors/context-and-causes/"],
+        ["Propagation and enrichment", "/docs/standard/errors/propagation-and-enrichment/"],
+        ["Ownership and lifetime", "/docs/standard/errors/ownership-and-lifetime/"],
+        ["Copying and moving", "/docs/standard/errors/copying-and-moving/"],
+        ["Reporting errors", "/docs/standard/errors/reporting/"],
+        ["C++ interoperability", "/docs/standard/errors/interoperability/"],
+        ["Thread safety", "/docs/standard/errors/thread-safety/"],
+        ["Memory and performance", "/docs/standard/errors/memory-and-performance/"],
+        ["Practical patterns", "/docs/standard/errors/practical-patterns/"],
+        ["Guarantees and limitations", "/docs/standard/errors/guarantees-and-limitations/"],
       ]],
-      ["Completion", "/docs/standard/completion/"],
+      ["Completion", "/docs/standard/completion/", [
+        ["Terminal outcomes", "/docs/standard/completion/terminal-outcomes/"],
+        ["Values and ownership", "/docs/standard/completion/values-and-ownership/"],
+        ["Without a value", "/docs/standard/completion/without-values/"],
+        ["Result conversion", "/docs/standard/completion/result-conversion/"],
+        ["Propagation and composition", "/docs/standard/completion/propagation/"],
+        ["Operation lifecycle", "/docs/standard/completion/operation-lifecycle/"],
+        ["Exceptions and contracts", "/docs/standard/completion/exceptions-and-contracts/"],
+        ["Concurrency and cost", "/docs/standard/completion/concurrency-and-cost/"],
+        ["Practical patterns", "/docs/standard/completion/practical-patterns/"],
+        ["Guarantees and limitations", "/docs/standard/completion/guarantees-and-limitations/"],
+      ]],
       ["Cancellation", "/docs/standard/cancellation/", [
         ["Callbacks and lifetime", "/docs/standard/cancellation/callbacks/"],
       ]],
@@ -794,7 +836,7 @@ function shell({
     ? "https://github.com/vixcpp/vix/discussions/categories/general" : null;
   const discussHtml = discussHref ? `<aside class="discussion-invite"><h2>${esc(ui.discuss)}</h2><p>${esc(ui.discussTextBefore)} <a href="${discussHref}">Vix GitHub Discussions</a>. ${esc(ui.discussTextAfter)} <a href="${esc(localizedHref("/community/guidelines/", locale))}">${esc(ui.communityGuidelines)}</a> ${esc(ui.discussTextEnd)}</p></aside>` : "";
   return `<!doctype html>
-<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alternates}<meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_US"}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="${engineeringFeed}"><link rel="alternate" type="application/rss+xml" title="Vix News" href="${newsFeed}">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script id="ui-messages" type="application/json">${uiData}</script><script defer src="/assets/site.js"></script>${sourceRoute === "/downloads/" || /^\/releases\/v\d/.test(sourceRoute) ? '<script type="module" src="/assets/download-recommendation.mjs"></script>' : ''}${/^\/releases\/\d+\/$/.test(sourceRoute) ? '<script type="module" src="/assets/release-history-filter.mjs"></script>' : ''}</head>
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alternates}<meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_US"}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="${engineeringFeed}"><link rel="alternate" type="application/rss+xml" title="Vix News" href="${newsFeed}">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script id="ui-messages" type="application/json">${uiData}</script><script defer src="/assets/site.js"></script>${sourceRoute === "/downloads/" || /^\/releases\/v\d/.test(sourceRoute) ? '<script type="module" src="/assets/download-recommendation.mjs"></script>' : ''}${/^\/releases\/\d+\/$/.test(sourceRoute) ? '<script type="module" src="/assets/release-history-filter.mjs"></script>' : ''}</head>
 <body><a class="skip" href="#main">${esc(ui.skip)}</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="${esc(localizedHref("/", locale))}" aria-label="${esc(ui.home)}"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="${esc(ui.ecosystem)}"><a href="https://registry.vixcpp.com/" class="ecosystem-link">${esc(localeData[locale].navigation.Registry)}${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a>${languageLinks}<button id="theme-toggle" type="button" aria-label="${esc(ui.themeLight)}" title="${esc(ui.themeLight)}">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="${esc(ui.mainNavigation)}"><div class="wrap nav-inner">${links(sourceRoute, locale)}</div></nav></header>
 <div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(sourceRoute, available, locale) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${sourceRoute.startsWith("/releases/") ? " releases" : ""}${sourceRoute.startsWith("/engineering/") ? " engineering" : ""}${sourceRoute === "/engineering/" ? " engineering-landing" : ""}${sourceRoute.startsWith("/news/") ? " news" : ""}"><article class="prose">${localizeContentLinks(articleBody, locale)}</article>${discussHtml}${neighborsHtml}</main></div>
 <aside id="analytics-notice" class="analytics-notice" aria-label="${esc(ui.analyticsSettings)}" hidden><p>${esc(ui.analyticsNotice)} <a href="${esc(localizedHref("/privacy/", locale))}">${esc(ui.privacy)}</a>.</p><div><button id="analytics-allow" type="button">${esc(ui.analyticsAllow)}</button><button id="analytics-decline" type="button">${esc(ui.analyticsDecline)}</button></div></aside>

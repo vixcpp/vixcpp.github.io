@@ -1,10 +1,20 @@
-# Owning and consuming a result
+# Result: Ownership and lifetime
 
-A [`Result<T>`](/docs/reference/standard/types/result/) owns its active `T` or [`Error`](/docs/reference/standard/types/error/). This makes it suitable for returning a resource with RAII ownership. It does not require `T` to be copyable: a move-only file handle or `std::unique_ptr` can be a payload.
+A [`Result<T>`](/docs/reference/standard/types/result/) directly owns its active `T` or [`Error`](/docs/reference/standard/types/error/). It destroys that object when the Result is destroyed. This does not mean it owns every resource to which `T` refers.
 
-## Borrow or transfer
+```text
+Result<std::string>      → owns the string and its character storage
+Result<std::string_view> → owns the view; character storage belongs elsewhere
+Result<int*>             → owns a pointer value; pointee ownership is separate
+Result<unique_ptr<int>>  → owns a pointer owner; the owner deletes its pointee
+```
 
-On an lvalue result, `value() &` returns `T&` and `value() const &` returns `const T&`. A reference obtained this way must not outlive the result or a later move of its contents. The rvalue `value() &&` returns `T&&` and marks the payload consumed. For ordinary transfer, use `take()`: it marks the payload consumed before moving it out. If `T`'s move throws, that transfer cannot be retried.
+For `Result<int>`, an `int` is stored directly. For `Result<std::string>`, the string manages its own character storage. A `Result<std::string_view>` can dangle if the source characters disappear while the Result still exists; Result does not make borrowed memory safe. A null pointer inside a successful Result is still a successful payload. A custom RAII resource type follows its own destructor and move rules.
+
+<span id="owning-and-consuming-a-result"></span>
+<span id="borrow-or-transfer"></span>
+
+## Transfer a resource
 
 **main.cpp**
 
@@ -27,19 +37,35 @@ int main()
         return 1;
     }
     auto number = result.take();
-    return vix::print(*number) ? 0 : 1;
+    return vix::print(*number) && vix::print("outcome remains success: ", static_cast<bool>(result)) ? 0 : 2;
 }
 ```
+
+**Terminal**
 
 ```console
 $ vix main.cpp
 42
+outcome remains success:  true
 ```
 
-Here the result owns the pointer until `take()` transfers it. The pointer's RAII destructor remains responsible for releasing its resource. A successful result still converts to `true` after consumption. Do not call `value()` or `take()` again on it.
+The [direct source execution command](/docs/toolchain/commands/run/) runs this complete program.
+
+Before `take()`, the Result owns the `unique_ptr`. After `take()`, `number` owns it. The Result still reports success, but the stored value cannot be accessed again through Result. Destroying `number` releases the integer. A reference from `value()` is only borrowed: it becomes invalid when the contained object is destroyed, and its contents may have changed after a move or consumption. Never return a reference to a value inside a local Result.
+
+## Borrowed data needs a separate lifetime
+
+```cpp
+// Incorrect: the returned view points into a destroyed local string.
+vix::Result<std::string_view> dangling()
+{
+    std::string local = "temporary";
+    return std::string_view(local);
+}
+```
+
+This fragment is deliberately **not executable guidance**. Return `Result<std::string>` when the function must own the characters, or document and enforce the lifetime of an external buffer. See [moving and consuming](/docs/standard/results/moving-and-consuming/) for the difference between the Result's consumption flag and a moved-from payload.
 
 ## Copy and move constraints
 
-Copy construction copies the active outcome and consumption state when `T` supports copying. Move construction follows the contained type's move behavior. Copy and move assignment are deleted. Default construction is deleted because a result must already contain an outcome. `Result<T>` rejects references, cv-qualified types, arrays, `void` and `Error` as `T`; use [`Result<void>`](/docs/reference/standard/types/result-void/) for a success with no value.
-
-A result cannot store a borrowed C++ reference directly. You can store a pointer or another explicit view, but then *your* interface must define the pointee's lifetime and synchronization. See [error propagation](/docs/standard/results/error-propagation/) for preserving ownership across layers.
+Copy construction is available only when the active payload can be copied; a `Result<std::unique_ptr<int>>` can be moved but not copied. Copy and move assignment are deleted. The [moving and consuming guide](/docs/standard/results/moving-and-consuming/) explains how a copy receives its own consumption state and how a moved-from payload follows its own type's rules.

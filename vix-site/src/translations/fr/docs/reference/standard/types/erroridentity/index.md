@@ -1,6 +1,8 @@
 # vix::ErrorIdentity
 
-**En-tête :** `<vix/ErrorIdentity.hpp>` · **Espace de noms :** `vix`
+**En-tête :** `<vix/ErrorIdentity.hpp>` · **Espace de noms :** `vix` · **Catégorie :** type valeur public
+
+Une identité d'erreur opérationnelle associe un domaine à un code non nul. Elle ne contient ni état de réussite ni message destiné à l'humain.
 
 ## Déclaration
 
@@ -15,37 +17,29 @@ public:
 
     [[nodiscard]] constexpr std::string_view domain() const noexcept;
     [[nodiscard]] constexpr std::uint32_t code() const noexcept;
-
-    friend constexpr bool operator==(ErrorIdentity,
-                                     ErrorIdentity) noexcept = default;
-
-private:
-    // Representation and inline definitions omitted from this excerpt.
+    friend constexpr bool operator==(ErrorIdentity, ErrorIdentity) noexcept = default;
 };
 ```
 
-Identité stable d’une erreur opérationnelle : un domaine et un code.
-
-Le domaine est une chaîne littérale statique ; sa vue reste valide pendant toute la durée du programme. Il n’existe pas de constructeur par défaut. Un domaine vide ou un code zéro est rejeté lors de l’évaluation constante. Une identité ne représente aucun état de réussite.
+La déclaration omet la représentation privée. La construction et l'affectation implicites par copie ou déplacement restent disponibles. `ErrorIdentity()` est supprimé ; aucun constructeur public n'accepte un domaine créé à l'exécution.
 
 ## Contrat
 
-| Aspect | Comportement |
+| Propriété | Signification |
 | --- | --- |
-| Modèle et paramètres | `define<"domain">(code)` accepte un domaine littéral non vide connu à la compilation et un code `std::uint32_t` non nul. |
-| Valeur de retour | `domain()` retourne un `std::string_view` de durée de vie statique ; `code()` retourne le code numérique. |
-| Échec | Un domaine vide ou un code zéro rend l’évaluation constante mal formée. Il n’existe ni identité par défaut ni identité de réussite. |
-| Comparaison | `operator==` compare le domaine et le code. Les codes de domaines différents sont indépendants. |
-| Propriété | Le littéral du domaine possède un stockage statique ; les valeurs d’identité n’entraînent aucune allocation dynamique. |
+| Égalité | Le contenu du domaine et le code doivent tous les deux correspondre. Le domaine est comparé comme chaîne, non par identité du pointeur. |
+| Durée de vie du domaine | Le littéral du paramètre de template vit pendant tout le programme. Copier une identité n'alloue pas de stockage de domaine. |
+| Stabilité | Un couple publié devrait conserver sa signification. Vix ne peut pas détecter les collisions de sens entre bibliothèques indépendantes. |
+| Sécurité des threads | Des valeurs indépendantes ou immuables partagées peuvent être lues concurremment. Synchroniser les écritures sur un même objet. |
 
 ## Interface publique
 
-| Membre | Déclaration et comportement |
+| Membre | Rôle |
 | --- | --- |
-| [`define`](#define) | `template <static_domain_literal Domain> static consteval ErrorIdentity define(std::uint32_t code)` : crée une identité à la compilation. |
-| [`domain`](#domain) | `std::string_view domain() const noexcept` : chaîne du domaine de durée de vie statique. |
-| [`code`](#code) | `std::uint32_t code() const noexcept` : code non nul, dont le sens dépend du domaine. |
-| [`operator_equal`](#operator-equal) | `bool operator==(ErrorIdentity, ErrorIdentity) noexcept` : compare le domaine et le code. |
+| [`define`](#define) | Définir une identité à la compilation. |
+| [`domain`](#domain) | Emprunter le domaine statique. |
+| [`code`](#code) | Lire le code dans ce domaine. |
+| [`operator==`](#operator-equal) | Comparer l'identité entière. |
 
 ## Contrats des membres
 
@@ -56,52 +50,57 @@ template <detail::static_domain_literal Domain>
 [[nodiscard]] static consteval ErrorIdentity define(std::uint32_t code);
 ```
 
-Crée une identité à la compilation.
+`Domain` doit être un littéral statique non vide. `code` est converti en `std::uint32_t` selon les règles C++ de passage de paramètre, puis doit être non nul. L'appel est évalué à la compilation ; une valeur connue seulement à l'exécution est refusée. L'implémentation vérifie seulement la longueur du littéral et le code converti non nul. Elle ne valide pas une grammaire de nommage, ne détecte pas un NUL intégré et ne réserve pas les noms globalement. Les arguments négatifs ou hors plage peuvent devenir un autre code non nul : vérifiez la valeur voulue. Un domaine vide ou un code converti nul provoque un échec de compilation. Le domaine n'exige aucune allocation dynamique.
 
 ### Domain
 
-`std::string_view domain() const noexcept`
+```cpp
+[[nodiscard]] constexpr std::string_view domain() const noexcept;
+```
 
-Chaîne du domaine de durée de vie statique.
+Retourne une vue du littéral de domaine. La vue est une valeur ; ses caractères restent valables pendant toute la durée du programme, indépendamment de cet objet identité. Elle peut contenir un NUL intégré si le littéral en contient un.
 
 ### Code
 
-`std::uint32_t code() const noexcept`
+```cpp
+[[nodiscard]] constexpr std::uint32_t code() const noexcept;
+```
 
-Code non nul, dont le sens dépend du domaine.
+Retourne le code stocké non nul. Un code n'a de sens qu'avec son domaine.
 
 ### Operator Equal
 
-`bool operator==(ErrorIdentity, ErrorIdentity) noexcept`
+```cpp
+friend constexpr bool operator==(ErrorIdentity, ErrorIdentity) noexcept = default;
+```
 
-Compare le domaine et le code.
+Retourne vrai exactement si le contenu des domaines et les codes sont égaux. C++20 peut synthétiser `!=` à partir de cette égalité. Aucun ordre ni hachage n'est fourni.
 
 ## Membres spéciaux
 
-### Construction par défaut
+### Default Construction
 
-`ErrorIdentity() = delete;`
+```cpp
+ErrorIdentity() = delete;
+```
 
-La construction par défaut est supprimée ; utilisez `define()`.
+Une identité ne représente pas « encore indéterminée ». Copier ou affecter une identité existante conserve domaine et code.
 
 ## Exemple
 
 ```cpp
-constexpr auto unavailable =
-    vix::ErrorIdentity::define<"example.operation">(1);
-
-static_assert(unavailable.domain() == "example.operation");
-static_assert(unavailable.code() == 1);
+constexpr auto not_found = vix::ErrorIdentity::define<"example.files">(1);
+static_assert(not_found.domain() == "example.files");
+static_assert(not_found.code() == 1);
 ```
 
-Utilisez le domaine et le code numérique pour prendre des décisions dans le programme. [Résultats et erreurs](/docs/standard/errors/) montre une identité dans une `Error`.
+Cet extrait suppose `<vix/ErrorIdentity.hpp>`. Voir le [programme complet](/docs/standard/errors/identities/).
 
 ## Code source
 
-- [ErrorIdentity.hpp : déclaration publique et implémentation dans l’en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/ErrorIdentity.hpp#L80)
+- [Déclaration publique et implémentation dans l'en-tête](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/standard/include/vix/ErrorIdentity.hpp#L80)
 
-## Documentation associée
+## Voir aussi
 
-- [Présentation de Standard](/docs/standard/)
-- [Référence API de Standard](/docs/reference/standard/)
-- [Concept et exemple complet](/docs/standard/errors/)
+- [Error](/docs/reference/standard/types/error/)
+- [Définir des domaines](/docs/standard/errors/defining-domains/)

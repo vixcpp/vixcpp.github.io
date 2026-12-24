@@ -1,8 +1,8 @@
-# Propager une erreur et récupérer
+# Result : Propagation et récupération des erreurs
 
-Un [`Result<T>`](/docs/reference/standard/types/result/) en échec est une valeur. L’appelant peut traiter son [`Error`](/docs/reference/standard/types/error/), transmettre cette erreur à son propre appelant ou la traduire en une identité de niveau supérieur. Ce choix appartient à la couche qui comprend la signification de l’échec.
+<span id="propagate-and-recover-from-errors"></span>
 
-Par exemple, une bibliothèque de traitement de données peut rejeter un enregistrement invalide, tandis qu’une application en ligne de commande décide de l’ignorer ou de s’arrêter. Retourner l’erreur d’origine préserve son identité. Ajoutez une [cause](/docs/standard/errors/context-and-causes/) lorsqu’une autre couche a besoin d’une autre identité ; n’ajoutez pas une cause pour répéter le même message.
+Une opération de bas niveau peut échouer pour une raison que la fonction courante ne peut pas résoudre. Vérifiez d'abord le résultat, puis retournez son [`Error`](/docs/reference/standard/types/error/) à travers votre propre `Result`. Le constructeur depuis `Error` est implicite ; aucune macro de propagation n'est nécessaire.
 
 **main.cpp**
 
@@ -10,52 +10,114 @@ Par exemple, une bibliothèque de traitement de données peut rejeter un enregis
 #include <vix/Print.hpp>
 #include <vix/Result.hpp>
 
-#include <string_view>
+constexpr auto invalid = vix::ErrorIdentity::define<"example.quantity">(1);
 
-constexpr auto missing_field =
-    vix::ErrorIdentity::define<"example.record">(1);
-
-vix::Result<std::string_view> require_name(std::string_view name)
+vix::Result<int> parse_quantity(int value)
 {
-    if (name.empty())
+    if (value < 0)
     {
-        return vix::Error(missing_field, "name is missing");
+        return vix::Error(invalid, "quantity is negative");
     }
-    return name;
+    return value;
 }
 
-vix::Result<void> validate_record(std::string_view name)
+vix::Result<int> double_quantity(int value)
 {
-    auto checked = require_name(name);
-    if (!checked)
+    auto parsed = parse_quantity(value);
+    if (!parsed)
     {
-        return checked.error().with_context({"field", "name"});
+        return parsed.error();
     }
-    return vix::Result<void>::success();
+    return parsed.value() * 2;
 }
 
 int main()
 {
-    auto accepted = validate_record("Ada");
-    if (!accepted || !vix::print("Record accepted"))
+    auto good = double_quantity(4);
+    auto bad = double_quantity(-1);
+    if (!good || bad || bad.error().identity() != invalid)
     {
         return 1;
     }
-    auto rejected = validate_record("");
-    if (!rejected && rejected.error().identity() == missing_field)
-    {
-        return vix::print("Provide a name") ? 0 : 1;
-    }
-    return 2;
+    return vix::print(good.value()) && vix::print(bad.error().message()) ? 0 : 2;
 }
 ```
 
+**Terminal**
+
 ```console
 $ vix main.cpp
-Record accepted
-Provide a name
+8
+quantity is negative
 ```
 
-La valeur `std::string_view` emprunte son entrée ; l’appelant doit conserver les caractères d’origine. L’erreur possède en revanche son message et son contexte. Un `Result<void>` en échec a une erreur mais aucun accesseur de valeur. L’exemple récupère en comparant l’identité complète, pas le message.
+La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce programme complet.
 
-Il n’existe ni macro `try`, ni `map`, ni `and_then` intégrés au `Result` de Vix 3.0.2. Écrivez des vérifications explicites ou définissez un auxiliaire avec ses propres règles de propriété documentées. Une exception C++ issue du code appelé n’est pas automatiquement convertie en erreur Vix. Un accès invalide au résultat viole le contrat et termine le programme : ce n’est pas une autre erreur récupérable. Voir les [mécanismes d’échec](/docs/standard/errors/) et la [référence Result](/docs/reference/standard/types/result/).
+Le parcours échoué ne multiplie jamais la valeur. `return parsed.error();` copie l'Error et préserve son identité. Pour un résultat temporaire ou devenu inutile, `return std::move(parsed).error();` peut sélectionner la surcharge rvalue et déplacer l'Error dans le nouveau Result ; n'examinez pas ensuite le contenu déplacé. Le parcours réussi utilise un entier emprunté.
+
+## Transformer en conservant la cause
+
+Une opération de configuration de plus haut niveau peut exposer sa propre identité tout en conservant l'échec de stockage comme cause. Le contexte ajoute un champ diagnostique sans modifier la nouvelle identité.
+
+**main.cpp**
+
+```cpp
+#include <vix/Print.hpp>
+#include <vix/Result.hpp>
+
+constexpr auto storage_failed = vix::ErrorIdentity::define<"example.storage">(1);
+constexpr auto setup_failed = vix::ErrorIdentity::define<"example.setup">(1);
+
+vix::Result<int> read_storage()
+{
+    return vix::Error(storage_failed, "storage unavailable");
+}
+
+vix::Result<int> initialize()
+{
+    auto read = read_storage();
+    if (!read)
+    {
+        return vix::Error(setup_failed, "initialization failed", read.error())
+            .with_context({"component", "settings"});
+    }
+    return read.take();
+}
+
+int main()
+{
+    auto result = initialize();
+    if (result)
+    {
+        return 1;
+    }
+    const auto &error = result.error();
+    return vix::print("setup failure: ", error.identity() == setup_failed) &&
+           vix::print("storage cause: ", error.cause() && error.cause()->identity() == storage_failed) ? 0 : 2;
+}
+```
+
+**Terminal**
+
+```console
+$ vix main.cpp
+setup failure:  true
+storage cause:  true
+```
+
+## Décider à la bonne couche
+
+- **Propager** si l'appelant peut décider. Conservez l'identité quand elle fait toujours partie de votre contrat public.
+- **Enrichir** avec [`with_context()`](/docs/reference/standard/types/error/#with-context) pour un diagnostic utile, comme un champ d'entrée ; l'identité reste la même.
+- **Transformer** à une frontière d'abstraction si la couche supérieure possède une autre identité publique. Préservez l'original comme [cause](/docs/standard/errors/context-and-causes/).
+- **Récupérer localement** lorsqu'un repli attendu est valide, comme une configuration par défaut. Ne propagez pas un échec que vous avez traité.
+- **Arrêter** lorsqu'aucune récupération sûre n'existe ; le point d'entrée peut signaler l'erreur et retourner un code de sortie.
+
+```text
+analyser → échec Result<int>
+              │ vérifier !result
+              ├─ récupérer ici → poursuivre avec une valeur de repli
+              └─ retourner Error → échec du Result<U> appelant
+```
+
+Le message diagnostique s'adresse aux humains ; comparez les valeurs [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) dans la logique du programme. Une exception levée avant le retour d'un Result ne passe pas automatiquement par ce canal d'échec. Voir la [composition](/docs/standard/results/composing-operations/) et les [contextes et causes d'Error](/docs/standard/errors/context-and-causes/).

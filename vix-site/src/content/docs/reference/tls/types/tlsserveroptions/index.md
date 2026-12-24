@@ -61,6 +61,14 @@ This value owns its path strings and may be copied or moved. `TlsServerConfig::c
 
 The public server options do not expose client-certificate requirements, client trust configuration, or an encrypted-key password callback. Protect the key file independently; the API does not establish secure erasure of key material.
 
+## Security considerations
+
+Both credential paths default to empty and must name usable files when creating a configuration. The certificate chain must be appropriate for the server identity clients will verify, and the PEM private key must match it. Loading succeeds before any remote client accepts the certificate. The API does not request client certificates and does not expose a key-password callback.
+
+## Ownership and thread safety
+
+The structure owns both path strings and has ordinary implicit value operations. `TlsServerConfig::create()` receives it by value and loads the files synchronously; subsequent changes to the files do not update an existing configuration. Synchronize mutation of one options instance across threads.
+
 ## Example
 
 The server supplies a certificate chain and its matching private key:
@@ -77,8 +85,8 @@ Check `config` before use. The files are loaded when `create()` runs; keep the p
 
 ## Source code
 
-- [TlsConfig.hpp, lines 51–57](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) declares the fields and defaults.
-- [TlsConfig.cpp, lines 171–207](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L171-L207) validates paths, loads credentials, and creates the context.
+- [TlsConfig.hpp, lines 51–57](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) declares the fields and defaults.
+- [TlsConfig.cpp, lines 171–207](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L207) validates paths, loads credentials, and creates the context.
 
 ## Related documentation
 

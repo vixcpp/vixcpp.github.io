@@ -20,6 +20,14 @@ An ordinary TCP end-of-stream is not proof of authenticated TLS closure. This id
 
 This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
 
+## Security considerations and response
+
+No authenticated peer close alert was established. Treat an incomplete frame as incomplete and retire the channel. A preceding successful read does not turn the later TCP closure into authenticated shutdown.
+
+## Platform considerations
+
+TCP FIN and reset can be normalized at the TLS boundary; their native identities are not a portable substitute for this classification.
+
 ## Example
 
 After awaiting a TLS operation, `outcome` denotes its `vix::Completion<T>` result:
@@ -36,9 +44,9 @@ Treat an incomplete application exchange as incomplete, retain any already obser
 
 ## Source code
 
-- [Errors.hpp, line 10](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L10) declares the identity.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L600-L627) contains a relevant reporting path.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L810-L850) contains another relevant reporting or classification path.
+- [Errors.hpp, line 10](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L10) declares the identity.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L600-L627) contains a relevant reporting path.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L810-L850) contains another relevant reporting or classification path.
 
 ## Related documentation
 

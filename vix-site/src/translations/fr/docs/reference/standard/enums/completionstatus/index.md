@@ -15,13 +15,13 @@ enum class CompletionStatus
 
 Classe l’état terminal d’un [`Completion<T>`](/docs/reference/standard/types/completion/) ou d’un [`Completion<void>`](/docs/reference/standard/types/completion-void/).
 
-L’énumération expose exactement trois énumérateurs : `Success`, `Failure` et `Cancelled`. Elle classe l’issue d’une opération, sans représenter un état en attente.
+L’énumération expose exactement trois énumérateurs : `Success`, `Failure` et `Cancelled`. Cette classification fortement typée n'est ni un état en attente, ni un code de sortie de processus, ni un format de sérialisation numérique stable. Comparer les valeurs nommées ou traiter explicitement les trois dans un `switch` sans branche générale.
 
 ## Contrat
 
 | Aspect | Comportement |
 | --- | --- |
-| Valeurs | `Success` indique la présence d’une valeur de réussite ou une réussite sans valeur ; `Failure` indique la présence d’une [`Error`](/docs/reference/standard/types/error/) ; `Cancelled` n’indique ni l’une ni l’autre. |
+| Valeurs | `Success` indique une réussite, avec valeur pour `Completion<T>` avant consommation ou sans valeur pour `Completion<void>` ; `Failure` contient une [`Error`](/fr/docs/reference/standard/types/error/) ; `Cancelled` ne contient ni l'une ni l'autre. |
 | Signification | Tous les états sont terminaux. L’énumération ne représente pas un travail en attente. |
 | Consultation | Renvoyée par `Completion<T>::status()` et `Completion<void>::status()`. |
 
@@ -29,7 +29,7 @@ L’énumération expose exactement trois énumérateurs : `Success`, `Failure` 
 
 | Membre | Déclaration et comportement |
 | --- | --- |
-| [`success`](#success) | `CompletionStatus::Success` : une valeur de réussite ou une réussite sans valeur est présente. |
+| [`success`](#success) | `CompletionStatus::Success` : l'opération a réussi ; la valeur d'un `Completion<T>` peut déjà avoir été consommée. |
 | [`failure`](#failure) | `CompletionStatus::Failure` : une `Error` est présente. |
 | [`cancelled`](#cancelled) | `CompletionStatus::Cancelled` : aucune valeur ni erreur n’est présente. |
 
@@ -39,19 +39,19 @@ L’énumération expose exactement trois énumérateurs : `Success`, `Failure` 
 
 `CompletionStatus::Success`
 
-Une valeur de réussite ou une réussite sans valeur est présente.
+L'opération a atteint son objectif. `Completion<T>` possède une valeur sauf si elle a ensuite été consommée ; `Completion<void>` n'en possède aucune. Le statut reste `Success` après `take()`.
 
 ### Failure
 
 `CompletionStatus::Failure`
 
-Une `Error` est présente.
+Une [`Error`](/fr/docs/reference/standard/types/error/) opérationnelle est présente et accessible par `error()`. Ce statut ne décrit ni une exception C++ ni une violation de contrat.
 
 ### Cancelled
 
 `CompletionStatus::Cancelled`
 
-Il n’y a ni valeur ni erreur.
+Il n'y a ni valeur ni Error. La politique d'annulation de l'opération détermine les éventuels effets de bord conservés. Cet énumérateur ne demande pas l'annulation d'un travail en cours.
 
 ## Exemple
 

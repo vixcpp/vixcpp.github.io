@@ -78,6 +78,18 @@ Moves another shared context handle here.
 
 Copies share the same provider context. The public API has no mutator for it. A moved-from handle remains assignable and destructible but cannot be used to create a channel until assigned a valid configuration. Assignment while another thread accesses the same handle requires application synchronization. Channels retain the provider context they need. Replacing certificate or key files does not rotate an existing context or session.
 
+## Security considerations
+
+The certificate chain and matching private key are loaded during creation. A successful load does not prove that a client trusts the chain or accepts its identity. The public API offers no automatic reload or client-certificate authentication. Rotate credentials by constructing a new configuration and using it for new channels; coordinate retirement of existing sessions separately.
+
+## Ownership and thread safety
+
+Copy and move construction and assignment are explicitly `noexcept`; destruction is implicit. Copies share immutable provider context state; a channel retains what it needs after the config handle is destroyed. A moved-from handle can be destroyed or assigned, but cannot create a channel until restored. Independent copies may be read concurrently; assigning to one handle during use of that same handle requires synchronization.
+
+## Platform availability
+
+Credential loading and permission behavior depend on the host and linked OpenSSL build. The factory requires a TLS-capable native SDK and accessible PEM files.
+
 ## Example
 
 Given `TlsServerOptions options` with a matching PEM certificate chain and key:
@@ -96,8 +108,8 @@ Check a failed result before accepting connections. Copies share the loaded cont
 
 ## Source code
 
-- [TlsConfig.hpp: public declaration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L75-L89)
-- [TlsConfig.cpp: configuration creation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L171-L207)
+- [TlsConfig.hpp: public declaration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L75-L89)
+- [TlsConfig.cpp: configuration creation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L207)
 
 ## Related documentation
 

@@ -59,6 +59,8 @@ static vix::Result<TlsChannel> create_client(vix::network::TcpConnection &&, con
 
 Transfère une connexion TCP établie dans un canal client avec une `TlsClientConfig` valide. Retourne un `Result<TlsChannel>` ; un échec ne laisse aucun canal. La création n’authentifie pas le pair.
 
+**Paramètres et propriété :** Le premier argument est une `TcpConnection` établie transférée par rvalue ; le second est une configuration cliente validée. La création prépare une session OpenSSL, puis revendique la propriété exclusive du transport. Les échecs avant et après cette acquisition ont des effets différents sur la connexion déplacée. L’échec d’acquisition peut conserver une erreur Network ; l’échec d’attachement peut produire [`transport_failure`](/docs/reference/tls/errors/transport_failure/). Ne supposez pas que l’argument déplacé reste utilisable après un échec.
+
 ### Création serveur
 
 ```cpp
@@ -66,6 +68,8 @@ static vix::Result<TlsChannel> create_server(vix::network::TcpConnection &&, con
 ```
 
 Transfère une connexion TCP établie dans un canal serveur avec une `TlsServerConfig` valide. Retourne un `Result<TlsChannel>` ; un échec ne laisse aucun canal. La création ne négocie pas la session serveur.
+
+**Paramètres et propriété :** La connexion est déplacée vers un transport TLS exclusif ; la configuration fournit les identifiants serveur déjà chargés. Une configuration invalide ou déplacée produit [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). La préparation des ressources ou du fournisseur peut échouer avant l’acquisition ; un échec d’attachement après celle-ci ne rend pas une connexion TCP utilisable. Un canal serveur créé n’authentifie pas les clients.
 
 ### Constructeur de déplacement
 
@@ -115,6 +119,8 @@ vix::network::Operation<void> handshake(vix::network::OperationOptions = {});
 
 Retourne une `Operation<void>` paresseuse. Elle commence lorsqu’elle est menée par le modèle d’exécution Network. Une négociation client réussie comprend la validation de la chaîne par le fournisseur et la vérification de l’identité DNS ou IP configurée ; une négociation serveur réussie n’authentifie pas le client.
 
+**Préconditions et résultat :** Le canal ne doit pas avoir été déplacé et la négociation ne doit pas avoir déjà démarré. `OperationOptions` permet de fournir une annulation ou une échéance. Un second démarrage produit [`operation_conflict`](/docs/reference/tls/errors/operation_conflict/) ; un transport indisponible produit [`channel_closed`](/docs/reference/tls/errors/channel_closed/). Un rejet de certificat peut produire [`authentication_failed`](/docs/reference/tls/errors/authentication_failed/) ou [`peer_identity_mismatch`](/docs/reference/tls/errors/peer_identity_mismatch/). Une expiration utilise [`timed_out`](/docs/reference/network/errors/timed_out/) de Network. Après progression du moteur TLS, un achèvement non réussi invalide le canal. Aucune donnée applicative ne doit être utilisée avant la réussite.
+
 ### Réception
 
 ```cpp
@@ -122,6 +128,8 @@ vix::network::Operation<std::size_t> receive(std::span<std::byte>, vix::network:
 ```
 
 Retourne une `Operation<std::size_t>` paresseuse et emprunte la vue de sortie modifiable jusqu’à l’achèvement terminal. La réussite indique le nombre réel d’octets en clair, éventuellement inférieur à la taille de la vue. Une vue vide réussit avec zéro sans lecture. Un `close_notify` du pair est signalé par `peer_closed` ; une fermeture de transport sans alerte par `peer_truncated`.
+
+**Préconditions et résultat :** Une négociation réussie doit précéder toute lecture non vide. Une seule lecture logique peut être active ; une écriture logique peut coexister. Une deuxième lecture produit [`operation_conflict`](/docs/reference/tls/errors/operation_conflict/). Conservez le tampon de sortie vivant et sans accès applicatif concurrent jusqu’à l’achèvement terminal, même après une demande d’annulation. Un nombre positif ne délimite pas un message applicatif. [`peer_closed`](/docs/reference/tls/errors/peer_closed/) et [`peer_truncated`](/docs/reference/tls/errors/peer_truncated/) ont des significations de sécurité différentes. Une réception de longueur nulle rendant zéro ne prouve pas la fermeture du pair.
 
 ### Envoi
 
@@ -131,6 +139,8 @@ vix::network::Operation<void> send(std::span<const std::byte>, vix::network::Ope
 
 Retourne une `Operation<void>` paresseuse et emprunte la vue d’entrée jusqu’à l’achèvement terminal. Une vue vide réussit sans transfert. L’implémentation actuelle refuse avec `resource_limit` une vue d’entrée dépassant 32 KiB. La réussite signifie que TLS a consommé les données en clair et que Network a accepté les données chiffrées émises, sans prouver que l’application du pair les a consommées. Un échec ou une annulation après l’entrée dans le protocole peut invalider le canal ; l’API ne signale aucun compte partiel de données en clair.
 
+**Préconditions et résultat :** Une négociation réussie doit précéder tout envoi non vide. Une seule écriture logique peut être active ; une lecture logique peut coexister. Gardez les octets d’entrée stables jusqu’à l’achèvement terminal. Un envoi non vide trop grand produit [`resource_limit`](/docs/reference/tls/errors/resource_limit/) avant l’entrée dans le moteur TLS. Un envoi interrompu après cette entrée peut avoir transmis des données chiffrées, invalide prudemment le canal et ne doit pas être rejoué aveuglément. Une écriture réussie ne garantit ni réception ni conservation par le pair.
+
 ### Arrêt
 
 ```cpp
@@ -139,6 +149,8 @@ vix::network::Operation<void> shutdown(vix::network::OperationOptions = {});
 
 Retourne une `Operation<void>` paresseuse pour l’échange bidirectionnel TLS de `close_notify`. La réussite exige l’envoi de l’alerte locale et l’observation de celle du pair. Réussite, échec ou annulation libèrent ce canal ; un arrêt interrompu n’établit pas une fermeture authentifiée.
 
+**Préconditions et résultat :** Une négociation réussie est nécessaire ; les lectures ou écritures actives entrent en conflit avec l’arrêt. Le pair peut tarder indéfiniment à envoyer son alerte : fournissez une échéance effective si l’application exige une attente bornée. Une expiration utilise [`timed_out`](/docs/reference/network/errors/timed_out/) de Network ; une fin TCP sans alerte est [`peer_truncated`](/docs/reference/tls/errors/peer_truncated/). L’alerte locale seule ne suffit pas à une fermeture bidirectionnelle réussie. Aucune nouvelle entrée ou sortie applicative n’est possible après l’issue terminale de l’arrêt.
+
 ### Fermeture
 
 ```cpp
@@ -146,6 +158,8 @@ void close() noexcept;
 ```
 
 Demande une fermeture avec abandon, annule les opérations actives et invalide le canal. Aucun `close_notify` TLS n’est échangé. Les opérations démarrées restent conservées jusqu’à l’achèvement terminal de leurs opérations Network enfants.
+
+**Propriété et sécurité des threads :** `close()` est permis sur un handle déplacé et peut être répété. Il n’attend pas synchroniquement la fin des opérations enfants. Coordonnez les accès au même handle avec son déplacement ou sa destruction, puis observez les achèvements terminaux avant de libérer les tampons empruntés ou d’arrêter le fournisseur Network. Il ne prouve ni fermeture authentifiée du pair ni traitement applicatif.
 
 <!-- version-history:tls-http-integration:start -->
 ## Historique des versions
@@ -163,6 +177,26 @@ Le canal possède exclusivement le transport pris en charge. Après le déplacem
 Les opérations Network sont paresseuses. Une opération retournée doit être menée et son `Completion` terminal observé avant de libérer la mémoire d’entrée ou de sortie empruntée. Une demande d’annulation ou une échéance expirée ne rend pas immédiatement un tampon réutilisable. Une lecture et une écriture logiques peuvent se chevaucher ; une seconde opération dans la même direction crée un conflit. L’arrêt entre en conflit avec les opérations actives sur le flux. L’accès concurrent au même handle de canal, notamment son déplacement, sa destruction ou sa fermeture pendant d’autres accès, exige une coordination. Un fournisseur coopératif impose également une affinité avec son thread propriétaire.
 
 Une négociation échouée après l’entrée dans le fournisseur et un envoi interrompu après l’entrée dans le protocole invalident le canal. L’arrêt le libère toujours. Aucune opération ne promet que l’application distante a traité les données envoyées. Utilisez le protocole applicatif pour déterminer la fin d’un message.
+
+## Considérations de sécurité
+
+Seule une négociation cliente réussie selon la politique de confiance et d’identité voulue authentifie le serveur. Le rôle serveur n’authentifie pas les clients. Un `send()` réussi ne prouve pas la réception par le pair ; une alerte locale `close_notify` sans alerte distante ne prouve pas une fermeture bidirectionnelle authentifiée. Retirez un canal en échec au lieu de revenir au texte en clair. Consultez [interruption et reprise](/docs/domains/tls/interruption-and-recovery/) pour les limites de réutilisation selon la phase.
+
+## Propriété et durée de vie
+
+Le canal possède exclusivement son transport TCP acquis. Son constructeur et son affectation par déplacement transfèrent le handle public ; la copie est supprimée. Sa destruction par défaut libère le handle, mais les opérations démarrées peuvent conserver l’état interne. Les vues d’entrée et de sortie empruntées restent valides jusqu’à l’achèvement terminal, y compris pendant l’annulation et le nettoyage Network enfant. Le fournisseur Network doit rester disponible jusqu’au retrait de ces dépendances.
+
+## Sécurité des threads
+
+Après une négociation réussie, le canal permet une lecture logique et une écriture logique actives ensemble. Deux lectures, deux écritures ou l’arrêt pendant une opération de flux active entrent en conflit. Les accès à la session OpenSSL sont sérialisés en interne, mais les accès au même handle déplaçable, sa destruction et les tampons applicatifs exigent une coordination externe. Les fournisseurs Network coopératifs imposent une affinité au thread propriétaire.
+
+## Complexité et ressources
+
+Le pilote actuel prépare les données dans des tampons de 32 Kio et refuse un envoi non vide plus grand. La configuration fixe à 64 Kio la limite de liste des certificats. Aucune de ces limites ne borne toutes les allocations OpenSSL ou applicatives. Négociation et fermeture peuvent attendre le pair ; aucun plafond fixe de CPU, mémoire, débit ou latence n’est promis.
+
+## Disponibilité selon la plateforme
+
+Le composant TLS natif est construit pour les fournisseurs Network Linux, macOS et Windows pris en charge avec une version compatible d’OpenSSL. Android et WASI sont exclus par la construction stable. Consultez le [support du fournisseur et des plateformes](/docs/domains/tls/provider-and-platform/) pour distinguer présence SDK et qualification à l’exécution.
 
 ## Exemple
 
@@ -187,9 +221,9 @@ La négociation exige une progression Network. Consultez l’[échange authentif
 
 Les liens ci-dessous identifient une version antérieure de l’inventaire de référence. L’historique ci-dessus renvoie à l’intégration HTTP publiée avec Vix 3.0.1 ; il ne décrit aucune modification du contrat public du canal TLS.
 
-- [TlsChannel.hpp, lignes 23–65](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp#L23-L65) déclare le canal et les exigences de durée de vie des tampons.
-- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsChannel.cpp) crée les canaux et transmet les opérations publiques.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp) implémente la progression des opérations, l’annulation, la fermeture et la propriété.
+- [TlsChannel.hpp, lignes 23–65](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp#L23-L65) déclare le canal et les exigences de durée de vie des tampons.
+- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsChannel.cpp) crée les canaux et transmet les opérations publiques.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp) implémente la progression des opérations, l’annulation, la fermeture et la propriété.
 
 ## Documentation associée
 

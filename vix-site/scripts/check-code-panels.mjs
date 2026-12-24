@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { Script } from 'node:vm';
 import { consoleMarkup, isTerminalFence } from './terminal-markup.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -16,6 +17,13 @@ const [home, standard, tls, archive, css, js, installation, firstProject, firstP
   read('dist/learn/first-project/index.html'),
   read('dist/learn/first-program/index.html'),
 ]);
+
+for (const [route, html] of [['/', home], ['/docs/standard/results/', standard],
+  ['/docs/domains/tls/getting-started/', tls], ['/downloads/archive/', archive]]) {
+  const themeScript = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(themeScript?.includes("localStorage.getItem('vix-theme')"), `Missing theme initialization: ${route}`);
+  assert.doesNotThrow(() => new Script(themeScript), `Invalid theme initialization: ${route}`);
+}
 
 assert.match(home, /class="code-panel code-panel--source"[\s\S]*?<span class="code-label">main\.cpp<\/span>/);
 assert.match(home, /class="code-panel code-panel--terminal" data-has-commands="true"[\s\S]*?<span class="code-label">Terminal<\/span>/);

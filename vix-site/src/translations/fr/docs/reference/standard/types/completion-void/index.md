@@ -66,13 +66,13 @@ Une réussite ne comporte aucune valeur à consulter. Un échec possède une `Er
 
 `static Completion<void> success() noexcept`
 
-Construit un état de réussite.
+`[[nodiscard]]`, `noexcept`. Construit Success sans aucune valeur. Cette spécialisation n'a ni `value()` ni `take()`. Appeler cette fabrique n'exécute aucune opération.
 
 ### Cancelled
 
 `static Completion<void> cancelled() noexcept`
 
-Construit un état d’annulation.
+`[[nodiscard]]`, `noexcept`. Construit Cancelled sans valeur, Error ou champ de raison. Cette opération ne demande pas l'annulation d'un travail déjà en cours.
 
 ### Construction
 
@@ -83,7 +83,7 @@ Completion(const Result<void> &result);
 Completion(Result<void> &&result);
 ```
 
-Construit un échec ou convertit un résultat.
+`const Error&` copie une Error dans Failure ; `Error&&` la déplace. `const Result<void>&` préserve Success ou copie son Error d'échec ; `Result<void>&&` préserve Success ou déplace cette Error. Aucune conversion ne peut produire Cancelled. La construction ou la copie d'Error peut allouer selon son propre contrat.
 
 ### Copy Move
 
@@ -95,13 +95,13 @@ Completion(Completion &&) noexcept(
         std::variant<success_tag, Error, detail::cancelled_completion_tag>>) = default;
 ```
 
-La copie duplique l’état actif et son erreur éventuelle. Le déplacement suit le comportement de déplacement de l’alternative active.
+La construction par copie duplique l'alternative active, y compris l'éventuelle Error. La construction par déplacement déplace cette alternative ; sa condition `noexcept` dépend du constructeur de déplacement du variant. La source ne devient pas Cancelled du seul fait de son déplacement. L'affectation reste supprimée. L'alternative active est détruite par `~Completion()`.
 
 ### Status
 
 `CompletionStatus status() const noexcept`
 
-Examine l’état final.
+`[[nodiscard]]`, `noexcept`. Retourne Success, Failure ou Cancelled sans consommer de contenu. Plusieurs inspections sont valides, mais ne synchronisent pas d'autres threads et ne renseignent pas sur la progression d'une opération.
 
 ### Error
 
@@ -111,7 +111,7 @@ Examine l’état final.
 [[nodiscard]] Error &&error() &&;
 ```
 
-Accède à l’erreur uniquement dans l’état d’échec ; sinon termine le processus.
+`error() &` emprunte un `Error&` mutable ; `error() const &` emprunte un `const Error&` ; `error() &&` retourne un `Error&&` dans le stockage interne. Les trois exigent Failure. Appeler une surcharge sur Success ou Cancelled termine le processus par violation de contrat, sans retourner d'Error récupérable. La référence empruntée expire avec le Completion propriétaire ou à la suite d'une modification incompatible. Déplacer l'Error depuis la référence rvalue peut modifier son contenu ; le Completion indique toujours Failure.
 
 ## Membres spéciaux
 

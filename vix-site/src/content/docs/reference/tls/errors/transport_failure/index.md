@@ -20,6 +20,14 @@ Channel construction returns this identity when the claimed transport cannot be 
 
 This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
 
+## Security considerations and response
+
+Channel creation produced no usable TLS channel. A transport may have been claimed before attachment failed; do not assume the moved TcpConnection is still usable. Re-establish TCP before another TLS attempt.
+
+## Platform considerations
+
+Native claim failures can retain Network error identities instead. Do not substitute this TLS identity for every transport failure.
+
 ## Example
 
 In a function handling a failed `vix::Result<T>` from TLS configuration or channel creation, `result` denotes that result:
@@ -35,9 +43,9 @@ Inspect the transport state and the returned error context, then establish a new
 
 ## Source code
 
-- [Errors.hpp, line 17](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L17) declares the identity.
-- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsChannel.cpp#L12-L69) contains a relevant reporting path.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1268-L1292) contains another relevant reporting or classification path.
+- [Errors.hpp, line 17](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L17) declares the identity.
+- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsChannel.cpp#L12-L69) contains a relevant reporting path.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1268-L1292) contains another relevant reporting or classification path.
 
 ## Related documentation
 

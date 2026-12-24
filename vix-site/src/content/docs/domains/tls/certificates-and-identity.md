@@ -26,25 +26,30 @@ The fragment requires `<vix/tls/TlsConfig.hpp>` and was syntax-checked with the 
 
 OpenSSL checks validity periods as part of certificate path verification. That depends on a meaningful system clock. This public API does not configure CRLs or OCSP and does not promise certificate revocation checking. A certificate accepted under the configured roots may still be inappropriate for the application's purpose. The application owns root provenance, renewal, key protection and authorization policy. [RFC 5280](https://www.rfc-editor.org/info/rfc5280/) defines PKIX path concepts; [RFC 9525](https://www.rfc-editor.org/info/rfc9525/) describes service identity. Vix implements the narrower DNS/IP checks described above.
 
+## Certificate chain and trust anchor
+
+A server leaf certificate binds a public key to identities and validity constraints. Its issuing intermediate CA certificate can be followed by further intermediates up to a trusted root. The client does **not** trust a root merely because the server sent it; the root must come from the client's selected trust source. Chain validation checks signatures, validity periods and applicable certificate constraints under OpenSSL's policy. Identity validation then compares the configured DNS or IP reference identity with the appropriate SAN. Both checks are required.
+
+```text
+Trusted root CA -> intermediate CA -> server leaf -> expected DNS/IP identity
+```
+
+A certificate signing request (CSR) is material submitted to an issuer, not a certificate accepted by a TLS client. A self-signed certificate can serve as a deliberately installed private trust anchor for development, but receiving one over an unauthenticated connection does not make it trusted. Certificate validity checks need a meaningful host clock. The public Vix options do not expose a CRL, OCSP or pinning policy; do not assume revocation checking from successful path validation.
+
+## Files accepted by Vix
+
+`TlsServerOptions::certificate_chain_file` is loaded by OpenSSL as a PEM certificate chain: leaf first, followed by intermediate CA certificates in chain order. `private_key_file` is loaded as a PEM private key and checked for a match with the certificate. The client `ca_file` is loaded as PEM trust material. Vix does not expose the broader set of OpenSSL file formats, an interactive key-password callback or automatic credential-file reload. Keep private keys access-controlled and outside source control. The [getting-started project](/docs/domains/tls/getting-started/) generates a disposable CA and server certificate locally without adding that CA to system trust.
+
+An expired or not-yet-valid certificate is rejected by provider verification under a meaningful clock. A missing intermediate can prevent path construction. A mismatched server key fails configuration creation with [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). A client can load a trust file successfully yet reject the server at handshake because its chain or reference identity is wrong. In none of these cases should the application disable verification as a repair.
+
 ## Source code
 
-- [TLS configuration declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp): client and server options and context handles.
-- [TLS channel declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp): transport association and secure stream operations.
-- [Configuration implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): validation, trust loading, version bounds and OpenSSL context setup.
-- [Channel implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp): handshake, I/O, cancellation and shutdown orchestration.
-- [OpenSSL driver](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp): provider calls and verification classification.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp)
 
 ## Related documentation
 
-- [TLS overview](/docs/domains/tls/)
-- [TLS API reference](/docs/reference/tls/)
-- [Network Domain](/docs/domains/network/)
-- [Standard results and errors](/docs/standard/results-errors/)
-- [Standard completion and cancellation](/docs/standard/completion-cancellation/)
-- [Diagnostics](/docs/diagnostics/)
+- [Peer identity and sni](/docs/domains/tls/peer-identity-and-sni/)
 
 ## Specifications and external references
 
-- [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/): current TLS 1.3 specification; it supersedes RFC 8446 and RFC 5246.
-- [Service identity in TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): identity concepts; Vix exposes a narrower DNS/IP policy.
-- [OpenSSL 3.5 documentation](https://docs.openssl.org/3.5/): provider behavior. Vix exposes only the configuration documented here.
+- [RFC 5280](https://www.rfc-editor.org/info/rfc5280/)

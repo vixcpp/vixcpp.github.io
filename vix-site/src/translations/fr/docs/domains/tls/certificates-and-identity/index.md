@@ -26,25 +26,30 @@ Ce fragment requiert `<vix/tls/TlsConfig.hpp>` et a été vérifié syntaxiqueme
 
 OpenSSL vérifie les périodes de validité lors de la vérification du chemin de certification. Cela dépend d’une horloge système correcte. L’API publique ne configure ni CRL ni OCSP et ne promet aucune vérification de révocation. Un certificat accepté selon les racines configurées peut encore ne pas convenir à l’objectif de l’application. Celle-ci est responsable de l’origine des racines, de leur renouvellement, de la protection des clés et de sa politique d’autorisation. La [RFC 5280](https://www.rfc-editor.org/info/rfc5280/) définit les concepts de chemins PKIX ; la [RFC 9525](https://www.rfc-editor.org/info/rfc9525/) décrit l’identité de service. Vix implémente les vérifications DNS/IP plus restreintes décrites ci-dessus.
 
+## Chaîne de certification et ancre de confiance
+
+Un certificat terminal serveur associe une clé publique à des identités et des contraintes de validité. Le certificat de son autorité intermédiaire peut être suivi d’autres intermédiaires jusqu’à une racine de confiance. Le client n’approuve **pas** une racine du seul fait que le serveur l’a transmise ; elle doit venir de la source de confiance qu’il a choisie. La validation de la chaîne vérifie signatures, périodes de validité et contraintes applicables selon la politique OpenSSL. La validation de l’identité compare ensuite l’identité DNS ou IP de référence au SAN approprié. Les deux contrôles sont nécessaires.
+
+```text
+Trusted root CA -> intermediate CA -> server leaf -> expected DNS/IP identity
+```
+
+Une demande de signature de certificat (CSR) est transmise à une autorité émettrice ; ce n’est pas un certificat accepté par un client TLS. Un certificat auto-signé peut servir d’ancre privée installée délibérément pour le développement, mais sa réception sur une connexion non authentifiée ne lui confère aucune confiance. Les contrôles de validité exigent une horloge hôte significative. Les options publiques de Vix n’exposent aucune politique CRL, OCSP ou d’épinglage ; ne supposez pas qu’une validation de chaîne réussie prouve une vérification de révocation.
+
+## Fichiers acceptés par Vix
+
+`TlsServerOptions::certificate_chain_file` est chargé par OpenSSL comme une chaîne de certificats PEM : certificat terminal d’abord, puis certificats des autorités intermédiaires dans l’ordre de la chaîne. `private_key_file` est chargé comme une clé privée PEM et comparé au certificat. Côté client, `ca_file` charge du matériel de confiance PEM. Vix n’expose ni tous les formats d’OpenSSL, ni callback interactif de mot de passe pour la clé, ni rechargement automatique des fichiers d’identifiants. Protégez l’accès aux clés privées et gardez-les hors du contrôle de version. Le [projet des premiers pas](/docs/domains/tls/getting-started/) crée localement une autorité et un certificat serveur jetables sans ajouter l’autorité à la confiance du système.
+
+Un certificat expiré ou pas encore valide est refusé par la vérification du fournisseur si l’horloge est correcte. Un intermédiaire absent peut empêcher la construction de la chaîne. Une clé serveur incompatible fait échouer la création de la configuration avec [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). Un client peut charger un fichier de confiance avec succès, puis rejeter le serveur pendant la négociation parce que sa chaîne ou son identité est incorrecte. Dans aucun de ces cas il ne faut désactiver la vérification pour contourner le problème.
+
 ## Code source
 
-- [Déclarations de configuration TLS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp): options client et serveur et handles de contexte.
-- [Déclarations du canal TLS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp): association au transport et opérations sur les flux sécurisés.
-- [Implémentation de la configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): validation, chargement de la confiance, limites de version et configuration du contexte OpenSSL.
-- [Implémentation du canal](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp): orchestration de la négociation, des entrées et sorties, de l’annulation et de l’arrêt.
-- [Pilote OpenSSL](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp): appels au fournisseur et classification des vérifications.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp)
 
 ## Documentation associée
 
-- [Présentation de TLS](/docs/domains/tls/)
-- [Référence API de TLS](/docs/reference/tls/)
-- [Domaine Network](/docs/domains/network/)
-- [Résultats et erreurs de Standard](/docs/standard/results-errors/)
-- [Achèvement et annulation de Standard](/docs/standard/completion-cancellation/)
-- [Diagnostics](/docs/diagnostics/)
+- [Peer identity and sni](/docs/domains/tls/peer-identity-and-sni/)
 
 ## Spécifications et références externes
 
-- [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/): spécification actuelle de TLS 1.3 ; elle remplace les RFC 8446 et 5246.
-- [Identité du service dans TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): concepts d’identité ; Vix expose une politique DNS/IP plus restreinte.
-- [Documentation OpenSSL 3.5](https://docs.openssl.org/3.5/): comportement du fournisseur. Vix n’expose que la configuration décrite ici.
+- [RFC 5280](https://www.rfc-editor.org/info/rfc5280/)

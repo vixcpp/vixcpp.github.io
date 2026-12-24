@@ -66,13 +66,13 @@ Success has no value to access. Failure owns an `Error`; cancellation owns neith
 
 `static Completion<void> success() noexcept`
 
-Construct success.
+`[[nodiscard]]`, `noexcept`. Construct Success without any payload. No `value()` or `take()` exists on this specialization. Calling this factory does not perform an operation.
 
 ### Cancelled
 
 `static Completion<void> cancelled() noexcept`
 
-Construct cancellation.
+`[[nodiscard]]`, `noexcept`. Construct Cancelled without a payload, Error, or reason field. This does not request cancellation of work already running.
 
 ### Construction
 
@@ -83,7 +83,7 @@ Completion(const Result<void> &result);
 Completion(Result<void> &&result);
 ```
 
-Construct failure or convert a result.
+`const Error&` copies an Error into Failure; `Error&&` moves one. `const Result<void>&` preserves Success or copies its Failure Error; `Result<void>&&` preserves Success or moves its Failure Error. Neither conversion can produce Cancelled. Error construction or copying can allocate according to Error's contract.
 
 ### Copy Move
 
@@ -95,13 +95,13 @@ Completion(Completion &&) noexcept(
         std::variant<success_tag, Error, detail::cancelled_completion_tag>>) = default;
 ```
 
-Copying duplicates the active state and its error, if any. Moving follows the active alternative's move behavior.
+Copy construction duplicates the active alternative, including any Error. Move construction moves the active alternative; its `noexcept` condition depends on the variant's move constructor. The source does not become Cancelled merely because it was moved. Assignment remains deleted. The active alternative is destroyed by `~Completion()`.
 
 ### Status
 
 `CompletionStatus status() const noexcept`
 
-Inspect the terminal state.
+`[[nodiscard]]`, `noexcept`. Return Success, Failure, or Cancelled without consuming anything. Repeated inspection is valid, but it is not synchronization with another thread or an operation-progress query.
 
 ### Error
 
@@ -111,7 +111,7 @@ Inspect the terminal state.
 [[nodiscard]] Error &&error() &&;
 ```
 
-Access only in failure state; otherwise terminates.
+`error() &` borrows mutable `Error&`; `error() const &` borrows `const Error&`; `error() &&` returns `Error&&` into internal storage. All three require Failure. Calling any overload on Success or Cancelled terminates by contract violation, not by returning a recoverable Error. The borrowed reference expires with its owning Completion or incompatible mutation. Moving the Error from the rvalue reference may change its contents; the Completion still reports Failure.
 
 
 ## Special members

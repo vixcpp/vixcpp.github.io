@@ -82,13 +82,15 @@ Completion(const Result<T> &result);
 Completion(Result<T> &&result);
 ```
 
-Construit une réussite ou un échec ; la conversion depuis `Result<T>` ne produit pas d’annulation.
+`const T&` copie une valeur dans Success ; `T&&` la déplace. `const Error&` copie une erreur opérationnelle dans Failure ; `Error&&` la déplace. L'appelant conserve l'objet original après une copie ; le contenu d'une source déplacée ne doit pas être présumé. Construire une Error peut effectuer des allocations et ne signifie pas que l'opération a déjà été exécutée.
+
+`const Result<T>&` copie sa valeur réussie ou son Error. `Result<T>&&` obtient la réussite par la méthode de transfert du Result source ou déplace l'Error au moyen de son accès rvalue. Un Result réussi doit posséder une valeur non consommée ; sinon la construction viole le contrat Result et termine le processus. Aucune surcharge ne produit Cancelled. Disponibilité des copies et déplacements, ainsi que leurs exceptions possibles, suivent la construction de `T` ou d'Error. La conversion inverse automatique n'existe pas car Cancelled n'a pas d'équivalent dans Result.
 
 ### Cancelled
 
 `static Completion<T> cancelled() noexcept`
 
-Construit l’état annulé sans valeur ni erreur.
+Construit une issue terminale Cancelled sans `T` ni Error. Cette fabrique `[[nodiscard]]` est `noexcept`. Elle ne demande, ne coordonne et n'explique aucune annulation d'un travail déjà en cours.
 
 ### Copy Move
 
@@ -100,13 +102,13 @@ Completion(Completion &&) noexcept(
         std::variant<T, Error, detail::cancelled_completion_tag>>) = default;
 ```
 
-Copie si le type de valeur le permet, ou déplace ; l’affectation est supprimée.
+La construction par copie copie l'alternative active et l'indicateur `value_taken_` ; pour un `T` non copiable, elle est inutilisable. La construction par déplacement déplace l'alternative active et copie l'état de consommation dans la destination. Sa condition `noexcept` dépend de la possibilité de déplacer le variant sans exception. Déplacer le Completion entier n'appelle pas `take()` et ne change pas son statut en Cancelled. L'alternative source déplacée suit les règles de `T` ou d'Error ; ne pas présumer de son contenu. Ces constructeurs ne créent aucune opération asynchrone.
 
 ### Status
 
 `CompletionStatus status() const noexcept`
 
-Examine l’état final.
+Retourne l'alternative terminale active sans la consommer. Les appels répétés sont valides, y compris après `take()`, lorsque Success reste Success. Ce membre `[[nodiscard]]` est `noexcept` ; il ne synchronise pas les threads et ne renseigne pas sur la disponibilité d'une valeur consommée.
 
 ### Value
 
@@ -116,13 +118,13 @@ Examine l’état final.
 [[nodiscard]] T &&value() &&;
 ```
 
-Accède seulement à la valeur de réussite.
+`value() &` emprunte un `T&` mutable ; `value() const &` emprunte un `const T&`. Aucune ne consomme. Les références sont valides seulement pendant la vie du Completion et de son contenu actif, sous réserve d'absence de modification incompatible. `value() &&` marque la valeur comme consommée **avant** de renvoyer `T&&` ; cette référence désigne toujours le stockage interne. Elle ne construit pas à elle seule une nouvelle valeur. Les trois surcharges exigent Success et une valeur non consommée. Un accès au mauvais état ou à une valeur consommée termine le processus par le chemin interne de violation de contrat. Il n'existe pas d'interrogation publique de l'indicateur de consommation.
 
 ### Take
 
 `T take() noexcept(std::is_nothrow_move_constructible_v<T>)`
 
-Déplace une fois la valeur de réussite.
+Exige Success et une valeur non consommée. Marque la valeur comme consommée, puis construit par déplacement un `T` pour l'appelant. Le statut reste Success, mais un nouvel appel à `value()` ou `take()` termine le processus. `take()` est conditionnellement `noexcept` lorsque le déplacement de `T` l'est. Si `T` lance une exception pendant le déplacement, elle peut se propager **après** l'enregistrement de la consommation ; le transfert ne peut pas être recommencé par Completion. Le `T` déplacé demeure dans l'alternative active jusqu'à sa destruction.
 
 ### Error
 
@@ -132,7 +134,7 @@ Déplace une fois la valeur de réussite.
 [[nodiscard]] Error &&error() &&;
 ```
 
-Accède seulement à l’erreur d’échec.
+`error() &` emprunte un `Error&` mutable ; `error() const &` emprunte un `const Error&` ; `error() &&` retourne un `Error&&` dans l'alternative active. Toutes exigent Failure ; un accès depuis Success ou Cancelled termine le processus. Contrairement à l'accès rvalue de la valeur réussie, celui d'Error ne possède pas d'indicateur de consommation. Déplacer l'Error peut modifier son contenu selon son contrat de déplacement ; le Completion indique toujours Failure. Les références et vues empruntées ne peuvent survivre à leur propriétaire ou à une modification qui les invalide.
 
 ## Membres spéciaux
 

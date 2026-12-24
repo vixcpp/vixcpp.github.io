@@ -20,6 +20,14 @@ A read can report this identity when the peer has already sent close_notify, and
 
 This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
 
+## Security considerations and response
+
+The peer close_notify was observed, but the local close alert and application-level completion are separate. Finish any application framing checks and call shutdown() if a bidirectional authenticated close is required.
+
+## Platform considerations
+
+A zero-length receive succeeds with zero without reading; it is not evidence of peer_closed.
+
 ## Example
 
 After awaiting a TLS operation, `outcome` denotes its `vix::Completion<T>` result:
@@ -36,9 +44,9 @@ Treat further input as finished. Apply the application protocol’s completion r
 
 ## Source code
 
-- [Errors.hpp, line 14](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L14) declares the identity.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L346-L372) contains a relevant reporting path.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1400-L1427) contains another relevant reporting or classification path.
+- [Errors.hpp, line 14](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L14) declares the identity.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L346-L372) contains a relevant reporting path.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1400-L1427) contains another relevant reporting or classification path.
 
 ## Related documentation
 

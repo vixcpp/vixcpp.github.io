@@ -20,6 +20,14 @@ Le canal refuse une deuxième négociation, des lectures chevauchantes, des écr
 
 Il s’agit d’une identité d’erreur à l’exécution, pas d’un diagnostic du Toolchain. Vérifiez le statut d’un `Completion` avant d’accéder à son erreur ; l’annulation est un statut distinct. Une échéance d’opération peut plutôt signaler l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’identité de l’erreur ne confirme pas à elle seule l’échange d’une notification de fermeture TLS.
 
+## Sécurité et réaction
+
+L’opération conflictuelle est refusée ; l’opération active doit encore atteindre son achèvement terminal. Coordonnez les appels par direction et les transitions du cycle de vie avant de réessayer. Cette erreur ne certifie pas à elle seule l’état de l’opération active.
+
+## Considérations de plateforme
+
+Le déplacement, la destruction et les tampons applicatifs mutables exigent une synchronisation même lorsqu’une lecture et une écriture sont permises ensemble.
+
 ## Exemple
 
 Après l’attente d’une opération TLS, `outcome` désigne son résultat `vix::Completion<T>` :
@@ -36,9 +44,9 @@ Coordonnez les opérations sur le même canal : terminez d’abord la négociati
 
 ## Code source
 
-- [Errors.hpp, lignes 11](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L11) déclare l’identité.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1350-L1548) contient un chemin de signalement pertinent.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L155-L192) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 11](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L11) déclare l’identité.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1350-L1548) contient un chemin de signalement pertinent.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L155-L192) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

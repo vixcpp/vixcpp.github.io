@@ -20,6 +20,14 @@ Une fin de flux TCP ordinaire ne prouve pas une fermeture TLS authentifiée. Cet
 
 Il s’agit d’une identité d’erreur à l’exécution, pas d’un diagnostic du Toolchain. Vérifiez le statut d’un `Completion` avant d’accéder à son erreur ; l’annulation est un statut distinct. Une échéance d’opération peut plutôt signaler l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’identité de l’erreur ne confirme pas à elle seule l’échange d’une notification de fermeture TLS.
 
+## Sécurité et réaction
+
+Aucune alerte de fermeture authentifiée du pair n’a été établie. Considérez une trame incomplète comme incomplète et retirez le canal. Une lecture antérieure réussie ne transforme pas la fin TCP ultérieure en fermeture authentifiée.
+
+## Considérations de plateforme
+
+Une fin TCP et une réinitialisation peuvent être normalisées à la frontière TLS ; leurs identités natives ne remplacent pas cette classification de façon portable.
+
 ## Exemple
 
 Après l’attente d’une opération TLS, `outcome` désigne son résultat `vix::Completion<T>` :
@@ -36,9 +44,9 @@ Traitez un échange applicatif incomplet comme incomplet, conservez toute progre
 
 ## Code source
 
-- [Errors.hpp, lignes 10](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L10) déclare l’identité.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L600-L627) contient un chemin de signalement pertinent.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L810-L850) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 10](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L10) déclare l’identité.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L600-L627) contient un chemin de signalement pertinent.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L810-L850) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

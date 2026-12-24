@@ -61,6 +61,14 @@ Cette valeur possède ses chaînes de chemins et peut être copiée ou déplacé
 
 Les options serveur publiques n’exposent ni obligation de certificat client, ni configuration de confiance des clients, ni rappel de mot de passe pour une clé chiffrée. Protégez le fichier de clé séparément ; l’API ne garantit pas l’effacement sécurisé des éléments de clé.
 
+## Considérations de sécurité
+
+Les deux chemins d’identifiants sont vides par défaut et doivent désigner des fichiers utilisables lors de la création. La chaîne de certificats doit convenir à l’identité que les clients vérifieront ; la clé privée PEM doit lui correspondre. Un chargement réussi précède toute acceptation du certificat par un client distant. L’API ne demande pas de certificat client et n’expose pas de callback de mot de passe pour la clé.
+
+## Propriété et sécurité des threads
+
+La structure possède les deux chaînes de chemin et dispose des opérations de valeur implicites. `TlsServerConfig::create()` la reçoit par valeur et charge les fichiers synchroniquement ; une modification ultérieure des fichiers ne met pas à jour la configuration existante. Synchronisez la mutation concurrente d’une même instance.
+
 ## Exemple
 
 Le serveur fournit une chaîne de certificats et la clé privée correspondante :
@@ -77,8 +85,8 @@ Vérifiez `config` avant usage. Les fichiers sont chargés lors de l’appel à 
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 51–57](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) déclare les champs et les valeurs par défaut.
-- [TlsConfig.cpp, lignes 171–207](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L171-L207) valide les chemins, charge les éléments d’identification et crée le contexte.
+- [TlsConfig.hpp, lignes 51–57](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) déclare les champs et les valeurs par défaut.
+- [TlsConfig.cpp, lignes 171–207](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L207) valide les chemins, charge les éléments d’identification et crée le contexte.
 
 ## Documentation associée
 

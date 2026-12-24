@@ -78,6 +78,18 @@ Déplace ici un autre handle de contexte partagé.
 
 Les copies partagent le même contexte du fournisseur. L’API publique ne permet pas de le modifier. Un handle déplacé reste affectable et destructible, mais ne peut servir à créer un canal avant de recevoir une configuration valide. Affecter un handle pendant qu’un autre thread accède au même handle exige une synchronisation applicative. Les canaux conservent le contexte du fournisseur nécessaire. Remplacer les fichiers de certificat ou de clé ne renouvelle pas un contexte ou une session existants.
 
+## Considérations de sécurité
+
+La chaîne de certificats et la clé privée correspondante sont chargées à la création. Un chargement réussi ne prouve pas qu’un client approuve la chaîne ou accepte son identité. L’API publique n’expose ni rechargement automatique ni authentification par certificat client. Faites tourner les identifiants en créant une nouvelle configuration pour les nouveaux canaux ; coordonnez séparément le retrait des sessions existantes.
+
+## Propriété et sécurité des threads
+
+Les constructions et affectations par copie et déplacement sont explicitement `noexcept` ; la destruction est implicite. Les copies partagent un état de contexte immuable ; un canal conserve ce dont il a besoin après la destruction du handle. Un handle déplacé peut être détruit ou affecté, mais ne peut créer de canal avant restauration. Les copies indépendantes peuvent être lues simultanément ; l’affectation d’un handle pendant l’utilisation de ce même handle exige une synchronisation.
+
+## Disponibilité selon la plateforme
+
+Le chargement des identifiants et les permissions dépendent de l’hôte et de la construction OpenSSL liée. La fabrique exige un SDK natif disposant de TLS et des fichiers PEM accessibles.
+
 ## Exemple
 
 Avec des `TlsServerOptions options` contenant une chaîne PEM et une clé correspondantes :
@@ -96,8 +108,8 @@ Vérifiez un résultat en échec avant d’accepter des connexions. Les copies p
 
 ## Code source
 
-- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp#L75-L89)
-- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp#L171-L207)
+- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L75-L89)
+- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L207)
 
 ## Documentation associée
 

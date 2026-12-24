@@ -20,6 +20,14 @@ This identity does not identify a single wire-level cause. The current provider 
 
 This is a runtime error identity, not a Toolchain diagnostic. Check a `Completion` status before accessing its error; cancellation is a distinct status. An operation deadline may instead report the Network [`timed_out`](/docs/reference/network/errors/timed_out/) identity. The error identity does not by itself confirm that a TLS close notification was exchanged.
 
+## Security considerations and response
+
+The current exchange is not a usable authenticated stream after this failure. Retire the channel; do not interpret previously transmitted bytes as a complete application transaction without its framing and acknowledgments.
+
+## Platform considerations
+
+The provider classifies protocol errors; this identity is not a stable mapping of every TLS alert or native error.
+
 ## Example
 
 After awaiting a TLS operation, `outcome` denotes its `vix::Completion<T>` result:
@@ -36,9 +44,9 @@ Retire the affected channel, preserve the error context, and inspect protocol co
 
 ## Source code
 
-- [Errors.hpp, line 9](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp#L9) declares the identity.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/OpenSslDriver.cpp#L346-L389) contains a relevant reporting path.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/PrivateChannel.cpp#L1270-L1292) contains another relevant reporting or classification path.
+- [Errors.hpp, line 9](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L9) declares the identity.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L346-L389) contains a relevant reporting path.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1270-L1292) contains another relevant reporting or classification path.
 
 ## Related documentation
 

@@ -1,6 +1,6 @@
 # Référence API de TLS
 
-Cette référence couvre les déclarations TLS publiques de `<vix/tls/TlsConfig.hpp>`, `<vix/tls/TlsChannel.hpp>` et `<vix/tls/Errors.hpp>` à la révision source examinée `1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6`. La révision du CLI installé et la version du fournisseur sont enregistrées séparément dans le rapport technique. Le pilote du fournisseur, l’état du contexte et les types de bail de transport Network sont des éléments internes de l’implémentation.
+L’API TLS de Vix 3.0.2 est déclarée dans `<vix/tls/TlsConfig.hpp>`, `<vix/tls/TlsChannel.hpp>` et `<vix/tls/Errors.hpp>`. Elle comprend six types publics, deux énumérations et onze identités d’erreur dans `vix::tls`. Le pilote du fournisseur, l’état du contexte et les types privés de propriété du transport Network sont internes à l’implémentation.
 
 - [Types](/docs/reference/tls/types/)
 - [Énumérations](/docs/reference/tls/enums/)
@@ -10,9 +10,9 @@ La séquence habituelle consiste à créer une configuration client ou serveur, 
 
 ## Code source
 
-- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsConfig.hpp) déclare les types d’identité, de version, d’options et de configuration.
-- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/TlsChannel.hpp) déclare les opérations de création du canal et de communication.
-- [Errors.hpp](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/include/vix/tls/Errors.hpp) déclare les identités d’erreur TLS à l’exécution.
+- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp) déclare les types d’identité, de version, d’options et de configuration.
+- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp) déclare les opérations de création du canal et de communication.
+- [Errors.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp) déclare les identités d’erreur TLS à l’exécution.
 
 ## Documentation associée
 

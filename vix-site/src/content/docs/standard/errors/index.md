@@ -1,24 +1,29 @@
 # Errors
 
-[`vix::Error`](/docs/reference/standard/types/error/) represents an operational failure. It has an [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) for program decisions and optional text, context and cause for explanation. An error is not a success value; place it in a [`Result`](/docs/standard/results/) or [`Completion`](/docs/standard/completion/) when an operation returns an outcome.
+An operational failure needs an identity that code can recognize and an explanation a person can understand. [`vix::Error`](/docs/reference/standard/types/error/) holds both, with optional context and a cause. [`vix::ErrorIdentity`](/docs/reference/standard/types/erroridentity/) is the stable pair of domain and code. An `Error` is a value; constructing one neither throws it nor prints a diagnostic.
 
-## Identity and presentation
+```text
+Operation → Result<T> → success: T
+                      → failure: Error → identity + message + contexts + optional cause
+```
 
-An identity has a nonempty compile-time domain and a nonzero code. Compare the complete identity. Two errors can share a message yet mean different things; messages may change without changing programmatic meaning. An application or reusable library can define its own domain and a documented set of codes. Vix 3.0.2 does not provide a global domain reservation service. See [defining identities](/docs/standard/errors/identities/).
+[`Result<T>`](/docs/reference/standard/types/result/) carries an operation's success or failure. [`Completion<T>`](/docs/reference/standard/types/completion/) serves completed asynchronous operations. Neither changes the identity of an `Error` it contains. An `Error` can also exist independently while a library prepares or translates a failure.
 
-An `Error` may have no message. It owns any message and context strings it receives. [`message()`](/docs/reference/standard/types/error/#message) returns a borrowed `std::string_view`; [`contexts()`](/docs/reference/standard/types/error/#contexts) returns a borrowed span; [`cause()`](/docs/reference/standard/types/error/#cause) returns a nullable borrowed pointer. Keep the error alive and unchanged while using these views.
+## Choose the right channel
 
-Use [context and causes](/docs/standard/errors/context-and-causes/) when moving an error through software layers. Enrichment can allocate. Vix-controlled allocation exhaustion during diagnostic operations terminates rather than returning a partial error. Copies preserve identity, message, context and a shared immutable cause. Concurrent const reads of an immutable error are safe; concurrent mutation or movement of the same object requires synchronization.
-
-## Choose the failure channel
-
-| Mechanism | Meaning |
+| Mechanism | What it communicates |
 | --- | --- |
-| `Error` | Description and identity of an operational failure. |
-| Failed `Result` | A returned success-or-failure outcome containing an `Error`. |
-| C++ exception | Failure reported through the language's exception mechanism. Vix does not translate arbitrary exceptions automatically. |
-| Contract violation | Incorrect API use, such as reading the wrong `Result` state; may terminate. |
-| Process exit status | What the process reports to its parent or shell. |
-| [Toolchain diagnostic](/docs/diagnostics/) | A construction or execution message from the Vix tools. |
+| `Error` | An operational failure with a programmatic identity. |
+| Failed `Result` | The failure alternative of a returned outcome. |
+| C++ exception | Control transfer through C++ exception handling; arbitrary exceptions are not converted automatically. |
+| Contract violation | Incorrect use of an interface, such as accessing the wrong `Result` alternative; it may terminate. |
+| Compiler or [Toolchain diagnostic](/docs/diagnostics/) | A problem constructing or running the program. |
+| Process exit code | A decision made by the application when it exits. |
 
-These channels can be connected by application policy, but they are not interchangeable. For example, a CLI can inspect an error identity and then choose an exit status; the identity is not itself that status. The [API reference](/docs/reference/standard/types/error/) gives exact constructors and accessors.
+An application may map an error identity to an exit code or diagnostic. The identity itself is neither an exception nor an exit status. A human-readable message is useful for reporting but must not drive recovery logic.
+
+## Learning path
+
+Start with [understanding errors](/docs/standard/errors/understanding/), then learn [identities](/docs/standard/errors/identities/), [construction](/docs/standard/errors/creating/), [context and causes](/docs/standard/errors/context-and-causes/) and [propagation](/docs/standard/errors/propagation-and-enrichment/). [Ownership](/docs/standard/errors/ownership-and-lifetime/) and [limitations](/docs/standard/errors/guarantees-and-limitations/) matter before errors cross component boundaries.
+
+The public references describe [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), [`Error`](/docs/reference/standard/types/error/) and [`Error::Context`](/docs/reference/standard/types/error-context/) independently.

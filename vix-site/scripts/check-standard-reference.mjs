@@ -71,7 +71,7 @@ for (const file of await walk(chapters)) {
   const text = await readFile(file, 'utf8');
   const page = file.slice(chapters.length + 1).replaceAll('\\', '/');
   let index = 0;
-  for (const match of text.matchAll(/```cpp\n([\s\S]*?)\n```(?:\n\n```console\n([\s\S]*?)\n```)?/g)) {
+  for (const match of text.matchAll(/```cpp\n([\s\S]*?)\n```(?:\n\n(?:\*\*Terminal\*\*\n\n)?```console\n([\s\S]*?)\n```)?/g)) {
     index++;
     if (!match[1].includes('int main(')) continue;
     if (!match[2] || !/^\$ /m.test(match[2]))
