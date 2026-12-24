@@ -9,7 +9,7 @@ const read = (path) => readFile(join(root, path), 'utf8');
 const [home, standard, tls, archive, css, js, installation, firstProject, firstProgram] = await Promise.all([
   read('dist/index.html'),
   read('dist/docs/standard/results/index.html'),
-  read('dist/docs/domains/tls/getting-started/index.html'),
+  read('dist/docs/domains/tls/index.html'),
   read('dist/downloads/archive/index.html'),
   read('dist/assets/site.css'),
   read('dist/assets/site.js'),
@@ -19,7 +19,7 @@ const [home, standard, tls, archive, css, js, installation, firstProject, firstP
 ]);
 
 for (const [route, html] of [['/', home], ['/docs/standard/results/', standard],
-  ['/docs/domains/tls/getting-started/', tls], ['/downloads/archive/', archive]]) {
+  ['/docs/domains/tls/', tls], ['/downloads/archive/', archive]]) {
   const themeScript = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   assert.ok(themeScript?.includes("localStorage.getItem('vix-theme')"), `Missing theme initialization: ${route}`);
   assert.doesNotThrow(() => new Script(themeScript), `Invalid theme initialization: ${route}`);

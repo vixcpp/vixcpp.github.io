@@ -1,4 +1,4 @@
-# Reading files
+## Reading files {#reading-files}
 
 Files provides two functions for reading the complete contents of a file: `read_all()` for binary data and `read_utf8()` for UTF-8 text. Both require a `ReadLimit`. If the application needs to process a file without retaining all of its contents in memory, use `File::read_some()` instead.
 
@@ -18,7 +18,7 @@ The reading functions are declared in `vix::files`:
 
 Both functions open an existing file for reading, manage the lifetime of the open file internally and return an error if the operation fails. They do not create a missing file. A read-only open may follow symbolic links.
 
-## Reading binary data
+### Reading binary data {#reading-files--reading-binary-data}
 
 `read_all()` returns a `std::vector<std::byte>` containing the bytes read from the file. It does not interpret their encoding or assume that the contents represent text. Use it for binary formats, images, serialized data or other inputs where the original byte representation matters.
 
@@ -55,7 +55,7 @@ $ vix main.cpp
 
 An input containing the four bytes `41 00 ff 42` reports four bytes. The zero byte and `ff` are ordinary binary data. The function loads the entire file; use `read_some()` when only a small part is needed.
 
-## Reading UTF-8 text
+### Reading UTF-8 text {#reading-files--reading-utf-8-text}
 
 `read_utf8()` reads the complete file and checks that its contents form a valid UTF-8 byte sequence. It returns a `std::string` on success, or `errors::invalid_utf8` if the encoding is invalid. The function rejects incomplete sequences, invalid continuation bytes, overlong encodings, encoded surrogate code points and values outside the Unicode range.
 
@@ -94,7 +94,7 @@ Files does not convert other encodings to UTF-8. A UTF-8 byte order mark, if pre
 
 Unlike a path constructed with `Path::from_utf8()`, UTF-8 file contents may contain embedded NUL bytes. Use the string's size when passing such contents to another component. An API expecting a NUL-terminated C string may interpret only the portion before the first NUL.
 
-## Choosing a read limit
+### Choosing a read limit {#reading-files--choosing-a-read-limit}
 
 `ReadLimit` is an explicit maximum number of content bytes. It has no default constructor. Its `bytes()` member returns the configured value as a `std::uint64_t`.
 
@@ -111,7 +111,7 @@ A zero limit permits only empty content. An empty file is a successful read and 
 
 The limit counts bytes, not Unicode code points or characters displayed on screen. For example, the UTF-8 representation of `é` occupies two bytes, even though it represents one code point.
 
-### What the limit controls
+#### What the limit controls {#reading-files--what-the-limit-controls}
 
 The implementation reads into a temporary 64 KiB buffer and checks each returned byte count against the remaining limit before adding those bytes to the result. It does not rely on a preliminary file size check. A file that grows during a read can therefore still exceed the limit.
 
@@ -119,15 +119,15 @@ An exceeded limit produces an error, not a vector or string containing the permi
 
 For a file that is both too large and invalid UTF-8, `read_utf8()` checks the size through `read_all()` before validating the encoding. If the read reaches the size limit error first, that error is returned instead of `invalid_utf8`.
 
-## Memory requirements
+### Memory requirements {#reading-files--memory-requirements}
 
 Whole-file reads retain the content in memory. `read_all()` accumulates data in a vector whose capacity can exceed its size. In addition to that vector, it allocates a 64 KiB temporary buffer. `read_utf8()` first obtains the byte vector and then constructs a string, so both representations exist temporarily during conversion and validation.
 
 A read limit is therefore not a memory budget. In particular, allowing 64 MiB of UTF-8 content does not restrict peak process memory to 64 MiB. Allocation failures handled by the Standard's allocation policy terminate the process rather than producing `size_limit_exceeded` or another recoverable Files error.
 
-When the file can be processed incrementally, use a caller-provided buffer. For example, a loop reading 4 KiB at a time does not need to retain previous chunks unless the application chooses to do so. See [Streaming I/O](/docs/domains/files/streaming-io/) for complete transfer loops and [Memory and performance](/docs/domains/files/memory-and-performance/) for the resource costs of each approach.
+When the file can be processed incrementally, use a caller-provided buffer. For example, a loop reading 4 KiB at a time does not need to retain previous chunks unless the application chooses to do so. See [Streaming I/O](/docs/domains/files/#streaming-io) for complete transfer loops and [Memory and performance](/docs/domains/files/#memory-and-performance) for the resource costs of each approach.
 
-## Reading from an open file
+### Reading from an open file {#reading-files--reading-from-an-open-file}
 
 `File::read_some()` is the lower-level reading primitive:
 
@@ -142,9 +142,9 @@ A successful return of zero indicates end-of-file when the buffer is non-empty. 
 
 `read_some()` does not apply a `ReadLimit` or validate UTF-8. When decoding text incrementally, a multi-byte UTF-8 sequence can span two reads. The application must preserve the necessary decoder state across those reads rather than validate each buffer as an independent string.
 
-See [Opening files](/docs/domains/files/opening-files/) for access modes and [File positioning](/docs/domains/files/file-positioning/) for reading from a selected offset.
+See [Opening files](/docs/domains/files/#opening-files) for access modes and [File positioning](/docs/domains/files/#file-positioning) for reading from a selected offset.
 
-## Read failures
+### Read failures {#reading-files--read-failures}
 
 A whole-file read can fail while opening, transferring or closing the file. `read_utf8()` can additionally fail during encoding validation. The returned `Result` contains no partial contents on failure, even if some bytes were successfully read before the error.
 
@@ -160,11 +160,11 @@ Some error identities relevant to reading are:
 | `errors::interrupted` | An operation was interrupted, where translated by the provider. |
 | `errors::resource_exhausted` | A native resource could not be allocated, where translated by the provider. |
 
-This is not an exhaustive set. Native failures may be mapped to more specific identities or to operation-specific fallback errors. The current POSIX implementation reports interrupted reads rather than automatically retrying them. See [Error handling](/docs/domains/files/error-handling/) for recovery and diagnostic handling.
+This is not an exhaustive set. Native failures may be mapped to more specific identities or to operation-specific fallback errors. The current POSIX implementation reports interrupted reads rather than automatically retrying them. See [Error handling](/docs/domains/files/#error-handling) for recovery and diagnostic handling.
 
 On the successful transfer path, `read_all()` explicitly closes the file and propagates a failure of that close. If a transfer or size check fails earlier, the file is released by its destructor; a separate close-time error is not returned alongside the original error.
 
-## Reading a changing file
+### Reading a changing file {#reading-files--reading-a-changing-file}
 
 The reading functions operate on an open native resource, not on an immutable snapshot. If another process changes the contents while a read is in progress, the returned data may reflect those changes. A successful result means the operation reached end-of-file within the given limit and closed successfully; it does not mean the contents were stable throughout the read.
 
@@ -172,15 +172,15 @@ A prior call to `info()` or `exists()` does not change this property. Use the ac
 
 Files is synchronous. A read limit places no upper bound on the time taken to complete an operation, and the API provides no cancellation or deadline for reading. The current POSIX provider can also block while opening certain non-regular filesystem objects before checking their type. Restrict input to suitable files and do not depend on a read limit to enforce an execution-time budget or filesystem isolation.
 
-For more about these conditions, see [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/), [Platform support](/docs/domains/files/platform-support/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/).
+For more about these conditions, see [Concurrency and consistency](/docs/domains/files/#concurrency-and-consistency), [Platform support](/docs/domains/files/#platform-support) and [Guarantees and limitations](/docs/domains/files/#guarantees-and-limitations).
 
-## Source code
+### Source code {#reading-files--source-code}
 
 - [Files.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Files.hpp) declares the whole-file read operations.
 - [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesCommon.cpp) implements binary accumulation and UTF-8 validation.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement native reads.
 
-## Related documentation
+### Related documentation {#reading-files--related-documentation}
 
 - [ReadLimit](/docs/reference/files/types/readlimit/) defines the accepted content bound.
-- [Streaming I/O](/docs/domains/files/streaming-io/) explains incremental reading.
+- [Streaming I/O](/docs/domains/files/#streaming-io) explains incremental reading.

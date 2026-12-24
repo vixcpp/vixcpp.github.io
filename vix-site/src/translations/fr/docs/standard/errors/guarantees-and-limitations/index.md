@@ -1,4 +1,4 @@
-# Garanties et limites des erreurs
+## Garanties et limites des erreurs {#guarantees-and-limitations}
 
 Utilisez l'identité complète pour les décisions du programme ; utilisez messages, contextes et causes pour expliquer l'échec. Cette distinction stabilise le traitement tout en permettant des diagnostics plus riches. Les limites suivantes comptent lors de la conception d'un contrat de bibliothèque.
 

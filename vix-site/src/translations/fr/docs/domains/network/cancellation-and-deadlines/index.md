@@ -1,4 +1,4 @@
-# Annulation et échéances
+## Annulation et échéances {#cancellation-and-deadlines}
 
 [`OperationOptions`](/docs/reference/network/types/operationoptions/) contient un jeton d’annulation du Standard et une échéance monotone facultative. `std::nullopt` signifie qu’aucune échéance n’est fixée. Les opérations démarrées de connexion, d’acceptation, de réception et d’envoi les observent grâce à la progression du fournisseur. Une demande d’annulation peut produire un achèvement `Cancelled`. L’expiration produit `Failure` avec [`timed_out`](/docs/reference/network/errors/timed_out/). Aucune de ces issues n’ordonne la fermeture de la connexion, du socket d’écoute ou du fournisseur, et aucune n’annule un préfixe d’octets déjà accepté.
 

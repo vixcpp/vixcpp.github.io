@@ -32,16 +32,16 @@ L'espace de noms est `vix::concurrency`. Incluez `<vix/concurrency.hpp>` ou `<vi
 <a id="how-to-read-the-contracts"></a><a id="read-this-in-order"></a>
 ## Comprendre le modèle
 
-- [Premiers pas](/docs/domains/concurrency/getting-started/) exécute une fonction et présente un projet natif.
-- [Modèle d'exécution](/docs/domains/concurrency/execution-model/) distingue admission, invocation et publication.
-- [Travail et résultats](/docs/domains/concurrency/work-and-results/) explique les fonctions et les valeurs à consommation unique.
-- [Capacité et arrêt](/docs/domains/concurrency/capacity-and-shutdown/) couvre la saturation et la quiescence.
-- [Annulation et échéances](/docs/domains/concurrency/cancellation-deadlines/) distingue le travail en attente de celui en cours.
-- [Notifications](/docs/domains/concurrency/notifications/) explique les rappels et leur propre frontière de durée de vie.
-- [Propriété et synchronisation](/docs/domains/concurrency/ownership-and-synchronization/) traite des captures et de la sûreté des threads.
-- [Mémoire et ressources](/docs/domains/concurrency/memory-and-resources/) aide à dimensionner la capacité et les travaux bloquants.
-- [Garanties et limites](/docs/domains/concurrency/guarantees-and-limitations/) aide à décider d'une adoption.
-- [Dépannage](/docs/domains/concurrency/correctness-and-troubleshooting/), [plateformes](/docs/domains/concurrency/platform-support/) et [référence API](/docs/reference/concurrency/) apportent des réponses ciblées.
+- [Premiers pas](/docs/domains/concurrency/#getting-started) exécute une fonction et présente un projet natif.
+- [Modèle d'exécution](/docs/domains/concurrency/#execution-model) distingue admission, invocation et publication.
+- [Travail et résultats](/docs/domains/concurrency/#work-and-results) explique les fonctions et les valeurs à consommation unique.
+- [Capacité et arrêt](/docs/domains/concurrency/#capacity-and-shutdown) couvre la saturation et la quiescence.
+- [Annulation et échéances](/docs/domains/concurrency/#cancellation-deadlines) distingue le travail en attente de celui en cours.
+- [Notifications](/docs/domains/concurrency/#notifications) explique les rappels et leur propre frontière de durée de vie.
+- [Propriété et synchronisation](/docs/domains/concurrency/#ownership-and-synchronization) traite des captures et de la sûreté des threads.
+- [Mémoire et ressources](/docs/domains/concurrency/#memory-and-resources) aide à dimensionner la capacité et les travaux bloquants.
+- [Garanties et limites](/docs/domains/concurrency/#guarantees-and-limitations) aide à décider d'une adoption.
+- [Dépannage](/docs/domains/concurrency/#correctness-and-troubleshooting), [plateformes](/docs/domains/concurrency/#platform-support) et [référence API](/docs/reference/concurrency/) apportent des réponses ciblées.
 
 <a id="what-concurrency-does-not-supply"></a>
 Concurrency dépend du Standard, et non de Files, Process ou Network. Une fonction peut utiliser un autre domaine en respectant ses contrats. [Network](/docs/domains/network/) possède son propre modèle de progression ; placer un appel bloquant sur un travailleur ne le rend pas non bloquant.

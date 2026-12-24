@@ -1,4 +1,4 @@
-# Completion terminal outcomes
+## Completion terminal outcomes {#terminal-outcomes}
 
 [`CompletionStatus`](/docs/reference/standard/enums/completionstatus/) is a strongly typed classification. A Completion contains exactly one active alternative. `Success` contains `T` before consumption, `Failure` contains [`Error`](/docs/reference/standard/types/error/), and `Cancelled` contains neither. `status()` can be inspected repeatedly without consuming either alternative. It is not a process exit code, a serialization format, or an indication that work is still pending.
 
@@ -8,7 +8,7 @@
 | `Failure` | Operational error | `error()` |
 | `Cancelled` | Work stopped under its cancellation contract | None |
 
-## Failure
+### Failure {#terminal-outcomes--failure}
 
 An Error can carry an identity, message, context, and cause. Completion owns the Error; it does not interpret or log it.
 
@@ -52,7 +52,7 @@ Division by zero
 
 This small function never produces cancellation; [`Result<int>`](/docs/reference/standard/types/result/) is a better signature if its actual contract has only two outcomes. The example isolates failure construction. An access to `value()` here would violate a programming contract, not return another Error.
 
-## Cancellation
+### Cancellation {#terminal-outcomes--cancellation}
 
 `cancelled()` constructs a terminal outcome. It does not send a request to a worker, thread, socket, or process.
 
@@ -88,7 +88,7 @@ true
 
 Cancellation has no implicit Error or reason field. It does not imply that no side effects occurred. The operation provider must define what an interrupted operation can leave behind.
 
-## Handle all three
+### Handle all three {#terminal-outcomes--handle-all-three}
 
 Unlike Result, Completion has no boolean conversion. `if (completion)` does not compile. A `switch` without a `default` keeps all three public cases visible.
 
@@ -153,4 +153,4 @@ Failure resource unavailable
 Cancelled
 ```
 
-Do not use the numerical representation of `CompletionStatus` as a wire format or durable storage contract. The public contract is the named alternatives. [Values and ownership](/docs/standard/completion/values-and-ownership/) explains why a successful value may subsequently become unavailable while `status()` remains `Success`.
+Do not use the numerical representation of `CompletionStatus` as a wire format or durable storage contract. The public contract is the named alternatives. [Values and ownership](/docs/standard/completion/#values-and-ownership) explains why a successful value may subsequently become unavailable while `status()` remains `Success`.

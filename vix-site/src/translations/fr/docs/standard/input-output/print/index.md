@@ -1,4 +1,4 @@
-# Écrire sur la sortie standard
+## Écrire sur la sortie standard {#print}
 
 [`vix::print(values...)`](/docs/reference/standard/functions/print/) écrit les valeurs prises en charge, séparées par un espace ASCII et suivies d’un saut de ligne. Elle retourne un `bool`. `true` signifie que cet appel a accepté ses octets dans le flux C stdout sans détecter d’erreur pendant l’appel. Cela ne garantit ni un vidage ultérieur, ni une écriture durable, ni la réception par un lecteur en aval. `false` peut être retourné après une écriture partielle. Sur un tube POSIX fermé, la disposition du processus pour `SIGPIPE` peut agir avant qu’une valeur de retour soit observable.
 

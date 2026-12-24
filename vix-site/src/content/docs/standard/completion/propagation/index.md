@@ -1,4 +1,4 @@
-# Propagating Completion outcomes
+## Propagating Completion outcomes {#propagation}
 
 An upper layer should choose what each terminal outcome means for its own work. It can return the successful value, preserve an Error, or propagate cancellation. No automatic `map()`, `and_then()`, `or_else()`, `when_all()`, retry, or rollback is provided by Completion.
 
@@ -114,4 +114,4 @@ Failure processing failed
 Cancelled
 ```
 
-`load()` and `process()` return terminal outcomes. In the last two cases loading has already succeeded; a real loader may have left observable effects. Returning Cancelled from `execute()` does not undo them. If a new high-level Error is needed, construct it with the lower Error as a [cause](/docs/standard/errors/context-and-causes/). Do not relabel a Failure as Cancelled merely to avoid handling it. A deliberate `Completion<Result<U>>` can carry item-level reports in a successful batch, but the outer Success says only that the batch operation reached its own objective.
+`load()` and `process()` return terminal outcomes. In the last two cases loading has already succeeded; a real loader may have left observable effects. Returning Cancelled from `execute()` does not undo them. If a new high-level Error is needed, construct it with the lower Error as a [cause](/docs/standard/errors/#context-and-causes). Do not relabel a Failure as Cancelled merely to avoid handling it. A deliberate `Completion<Result<U>>` can carry item-level reports in a successful batch, but the outer Success says only that the batch operation reached its own objective.

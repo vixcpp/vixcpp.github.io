@@ -1,4 +1,4 @@
-# Premiers pas
+## Premiers pas {#getting-started}
 
 Process lance un programme natif et permet au parent d’observer son issue. Le premier exemple utilise Git, qui doit être installé et accessible dans `PATH` sous Linux, macOS ou Windows. Vérifiez que `git --version` fonctionne dans votre terminal avant d’exécuter le programme.
 
@@ -46,7 +46,7 @@ Git succeeded: true
 
 Il s’agit de la sortie observée sur l’hôte Linux de test ; votre version de Git peut différer. L’enfant hérite de stdout et Git affiche donc lui-même sa version. Le parent affiche le résultat après le retour de [`wait()`](/docs/reference/process/types/process/#wait). [`Executable::search_path()`](/docs/reference/process/types/executable/#search-path) mémorise le nom ; [`ProcessSpec::add_argument()`](/docs/reference/process/types/processspec/#add-argument) mémorise `--version` ; [`spawn()`](/docs/reference/process/functions/spawn/) résout le nom et lance l’enfant. La réussite du lancement et celle de l’enfant sont deux résultats distincts. Le programme retourne un code non nul si la sélection, la configuration, le lancement, l’attente ou l’affichage échoue.
 
-## Deux cibles exécutables
+### Deux cibles exécutables {#getting-started--two-executable-targets}
 
 Pour utiliser un enfant appartenant à votre projet, créez ce projet natif. Le parent reçoit le chemin réel de l’exécutable enfant comme argument ; il ne déduit pas ce chemin de `argv[0]` et ne suppose pas que le répertoire du contexte de compilation porte un nom fixe.
 
@@ -169,21 +169,21 @@ $child = (Get-ChildItem .vix/build -Recurse -Filter child.exe | Select-Object -F
 vix run parent -- $child
 ```
 
-Cette procédure Windows suit les conventions publiées des cibles et de la CLI ; la sortie à l’exécution de cet exemple a été vérifiée sous Linux uniquement. Si plusieurs contextes de compilation existent, sélectionnez explicitement le bon artefact enfant. L’enfant peut se terminer avant que le parent appelle `wait()` ; l’[`ExitStatus`](/docs/reference/process/types/exitstatus/) obtenu permet toujours de distinguer son issue. Pour la communication par tubes, poursuivez avec les [flux standard et les tubes](/docs/domains/process/streams-and-pipes/).
+Cette procédure Windows suit les conventions publiées des cibles et de la CLI ; la sortie à l’exécution de cet exemple a été vérifiée sous Linux uniquement. Si plusieurs contextes de compilation existent, sélectionnez explicitement le bon artefact enfant. L’enfant peut se terminer avant que le parent appelle `wait()` ; l’[`ExitStatus`](/docs/reference/process/types/exitstatus/) obtenu permet toujours de distinguer son issue. Pour la communication par tubes, poursuivez avec les [flux standard et les tubes](/docs/domains/process/#streams-and-pipes).
 
 L’absence du composant SDK dans la cible parent peut produire [`error[L1001]`](/docs/diagnostics/L1001/) à l’édition de liens. Ce diagnostic de la Toolchain est distinct d’une [`Error`](/docs/reference/standard/types/error/) Process retournée à l’exécution.
 
-## Code source
+### Code source {#getting-started--source-code}
 
 - [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Documentation associée
+### Documentation associée {#getting-started--related-documentation}
 
 - [Présentation de Process](/docs/domains/process/)
 - [Référence API de Process](/docs/reference/process/)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
 - [Domaine Files](/docs/domains/files/)
-- [Plateformes prises en charge](/docs/domains/process/platform-security/)
+- [Plateformes prises en charge](/docs/domains/process/#platform-security)

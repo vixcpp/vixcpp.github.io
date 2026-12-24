@@ -1,10 +1,10 @@
-# Security considerations
+## Security considerations {#security}
 
 Files operates with the filesystem authority of the calling process. It does not grant additional permissions, restrict access to an application directory, or distinguish a path supplied by a trusted component from one supplied by an external user. These distinctions belong to the application and its execution environment.
 
 The domain provides several mechanisms that are useful when implementing a security policy: validated path conversion, explicit opening and destination policies, bounded whole-file reads, owning resources, and structured errors. None of these mechanisms is a substitute for authorization or filesystem isolation.
 
-## Path validation and authorization
+### Path validation and authorization {#security--path-validation-and-authorization}
 
 `Path::from_utf8()` checks that its input is valid UTF-8 and contains no embedded NUL characters. A successful conversion means that the input satisfies the representation contract of `Path`. It does not establish that the name is permitted by the filesystem, that the object exists, or that the caller should be allowed to access it.
 
@@ -12,7 +12,7 @@ The domain provides several mechanisms that are useful when implementing a secur
 
 If an application accepts a resource identifier from an external caller, consider mapping that identifier to a path selected by the application instead of accepting an arbitrary filesystem path. The selected directory must itself be controlled by the deployment. A mapping alone cannot prevent another actor with filesystem access from changing the object associated with a name.
 
-### Selecting an application-owned resource
+#### Selecting an application-owned resource {#security--selecting-an-application-owned-resource}
 
 The following program accepts one of two identifiers and reads the corresponding document from a fixed mapping. It does not interpret the argument as a filesystem path. The example assumes that its working directory and the two documents are controlled by the application and cannot be modified by untrusted actors. The operating environment must establish this assumption; the program does not verify it.
 
@@ -80,7 +80,7 @@ The mapping is an application policy, not a Files feature. The caller still need
 
 The example uses a generic failure message. An application that exposes filesystem operations to remote callers should decide separately which diagnostic information belongs in a restricted log and which information may be returned to the caller.
 
-## Filesystem permissions
+### Filesystem permissions {#security--filesystem-permissions}
 
 Access modes such as `FileAccess::read` and `FileAccess::write` describe the access requested for an open file. They do not modify the permissions of the underlying object. The operating system decides whether the request is permitted.
 
@@ -90,7 +90,7 @@ Files has no public interface for assigning an owner, setting a file's permissio
 
 Run services with only the filesystem permissions they need. Where different components have different trust levels, an OS-enforced process boundary or restricted execution environment can limit the resources each component can access.
 
-## Symbolic links and native path resolution
+### Symbolic links and native path resolution {#security--symbolic-links-and-native-path-resolution}
 
 The public Files interface distinguishes operations that follow symbolic links from operations that are intended to act on the final directory entry itself. The following table describes the intended API contracts, not a guarantee of confinement.
 
@@ -108,19 +108,19 @@ The POSIX provider uses a native no-follow opening flag for write-capable opens.
 
 Several path-based operations inspect filesystem state separately from the operation that uses it. If another actor can modify the relevant directory entries, an earlier observation does not guarantee that a later operation affects the same object. The public API does not expose a directory-relative capability or a general identity-preserving resolution mechanism.
 
-Do not use Files alone to enforce filesystem confinement for untrusted paths. Use an independently enforced filesystem boundary appropriate to the deployment. See [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) for the distinction between an observation, a path and an open resource.
+Do not use Files alone to enforce filesystem confinement for untrusted paths. Use an independently enforced filesystem boundary appropriate to the deployment. See [Concurrency and consistency](/docs/domains/files/#concurrency-and-consistency) for the distinction between an observation, a path and an open resource.
 
-## Creation, replacement and removal
+### Creation, replacement and removal {#security--creation-replacement-and-removal}
 
 Prefer the narrowest destination policy that satisfies the application. `OpenOptions::create_new()` and `WriteOptions::create_new()` request exclusive creation instead of checking existence and then choosing a separate creation operation. They prevent ordinary replacement of an existing destination under their native creation semantics, but do not authorize the parent directory or establish confidentiality.
 
 A replacement policy permits modification of an existing destination. A subsequent write failure may leave incomplete contents. Files does not provide a transaction or automatically restore previous data. An error is not evidence that a destructive operation had no effect.
 
-Vix 3.0.1 corrects the documented same-object copy, destination cleanup and POSIX recursive-traversal defects. These operations are still path-based and do not provide a general containment boundary against concurrent changes. Use application-controlled directories and an independent recovery policy where needed. See [Copying and renaming](/docs/domains/files/copying-and-renaming/) and [Removing files and directories](/docs/domains/files/removing/) for the operation contracts and restrictions.
+Vix 3.0.1 corrects the documented same-object copy, destination cleanup and POSIX recursive-traversal defects. These operations are still path-based and do not provide a general containment boundary against concurrent changes. Use application-controlled directories and an independent recovery policy where needed. See [Copying and renaming](/docs/domains/files/#copying-and-renaming) and [Removing files and directories](/docs/domains/files/#removing) for the operation contracts and restrictions.
 
 Removal does not provide secure erasure. Storage devices, filesystem snapshots, backups and other references to an object may retain its contents after a directory entry has been removed.
 
-## Resource limits and untrusted contents
+### Resource limits and untrusted contents {#security--resource-limits-and-untrusted-contents}
 
 `read_all()` and `read_utf8()` require a `ReadLimit`. Choose a limit from the application's expected input size, not from the maximum size representable by the type. A successful `info()` call does not replace that limit because a file can change after its size has been observed.
 
@@ -132,7 +132,7 @@ Files operations are synchronous and do not expose cancellation or deadlines. Th
 
 Directory traversal also consumes resources. An application walking a hierarchy must set its own work and depth limits where necessary. The current recursive removal API does not expose such limits.
 
-## Resource ownership and child processes
+### Resource ownership and child processes {#security--resource-ownership-and-child-processes}
 
 `File` and `DirectoryIterator` manage native resource lifetime through RAII. They do not make the underlying objects exclusive to the application, and they do not themselves establish isolation between processes.
 
@@ -140,28 +140,28 @@ Vix 3.0.1 requests close-on-exec on ordinary POSIX file descriptors where suppor
 
 Do not assume that resources opened by Files are automatically excluded from every child process on every platform. Review the process-launch policy and restrict the authority and inherited resources of child processes. No general cross-domain inheritance guarantee is established here. See the [Process domain](/docs/domains/process/).
 
-## Diagnostics
+### Diagnostics {#security--diagnostics}
 
 Use the identities in `<vix/files/Errors.hpp>` to distinguish operational failures. For example, `errors::permission_denied` must not be treated as proof that a file does not exist. A failed `exists()` call is distinct from a successful result containing `false`.
 
 Diagnostic text and path representations may disclose information about the deployment or the data being processed. `Path::display()` is a diagnostic representation, not an escaping function for every output format. Escape or encode data for the actual destination, such as a structured log or an HTML document, and avoid exposing sensitive filesystem details in public error responses.
 
-Check results before accessing their values and respect the preconditions of owning objects. Contract violations can terminate the process; they are not handled by the ordinary `Result` error path. See [Error handling](/docs/domains/files/error-handling/) for recovery and propagation rules.
+Check results before accessing their values and respect the preconditions of owning objects. Contract violations can terminate the process; they are not handled by the ordinary `Result` error path. See [Error handling](/docs/domains/files/#error-handling) for recovery and propagation rules.
 
-## Restricted execution environments
+### Restricted execution environments {#security--restricted-execution-environments}
 
 WASI Preview 2 filesystem access depends on the capabilities supplied by the host. The Files domain does not create additional filesystem authority beyond that environment.
 
 The host's configuration determines what is accessible. Native application deployments likewise depend on their operating system's permissions and isolation mechanisms. Files does not make native execution equivalent to capability-restricted WASI execution.
 
-Files does not establish a general containment boundary. Windows reparse points and WASI host grants require particular care; see [Platform support](/docs/domains/files/platform-support/) and [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) when evaluating a deployment target.
+Files does not establish a general containment boundary. Windows reparse points and WASI host grants require particular care; see [Platform support](/docs/domains/files/#platform-support) and [Guarantees and limitations](/docs/domains/files/#guarantees-and-limitations) when evaluating a deployment target.
 
-## Source code
+### Source code {#security--source-code}
 
 - [Path.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Path.hpp) declares lexical path operations.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement opening and destructive operations.
 
-## Related documentation
+### Related documentation {#security--related-documentation}
 
 - [Process domain](/docs/domains/process/) covers child process resource ownership.
-- [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) records remaining integrity and containment limits.
+- [Guarantees and limitations](/docs/domains/files/#guarantees-and-limitations) records remaining integrity and containment limits.

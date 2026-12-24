@@ -1,4 +1,4 @@
-# Platform support and limitations
+## Platform support and limitations {#platform-support}
 
 Vix 3.0.2 provides native Concurrency workers on Linux, macOS, Windows and Android ARM64 or x86-64 at API level 21 or later. WASI Preview 2 builds a provider that returns [`execution_unavailable`](/docs/reference/concurrency/errors/execution_unavailable/) from resource creation; it does not emulate workers. Other targets can be rejected by the build configuration. Presence of a provider and successful compilation do not establish identical runtime behavior on every target. The complete examples in this section were run on Linux x86-64 with `vix 3.0.2`; other listed targets were not runtime-tested for this documentation update.
 
@@ -8,7 +8,7 @@ For long-running services, select a finite admission policy, maintain an externa
 
 Concurrency is independent of the Files Domain's synchronous filesystem operations. Network, Process, TLS and HTTP expose their own operation or resource contracts; sharing Standard `Completion`, cancellation or deadline types does not place those operations on this resource's worker pool.
 
-## Target matrix
+### Target matrix {#platform-support--target-matrix}
 
 The [provider selection in the published build](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/concurrency/CMakeLists.txt) establishes which implementation is selected. An installed header or a source provider is not a runtime qualification for a particular compiler, architecture or host.
 
@@ -23,4 +23,4 @@ The [provider selection in the published build](https://github.com/vixcpp/vix/bl
 
 The platform's C++20 library, thread facilities, toolchain and installed SDK must still be available. The private observer thread exists on native providers even if no work deadline is supplied. On WASI, no cooperative fallback, worker or observer is created.
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="platform-support--source-code"></a><a id="platform-support--related-documentation"></a>

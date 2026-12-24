@@ -1,6 +1,6 @@
-# Modèle d’exécution
+## Modèle d’exécution {#execution-model}
 
-## Soumission et admission
+### Soumission et admission {#execution-model--submission-and-admission}
 
 `submit(callable)` et `submit(WorkOptions, callable)` préparent d’abord l’état du travail. Une réservation réussie sous le mutex d’admission de la ressource marque l’acceptation du travail. La capacité est la somme vérifiée des travailleurs `max_concurrency` et des places supplémentaires `max_pending` en attente. Une fois la soumission validée, un travailleur peut commencer à exécuter la fonction avant même que `submit()` retourne son handle.
 
@@ -16,7 +16,7 @@ Un refus dû à la capacité, à l’arrêt ou à une échéance déjà expirée
 
 Une soumission réussie constitue une limite de propriété pour une fonction temporaire : ses captures passent dans l’état du travail accepté. Une capture par référence reste une référence. L’appelant doit conserver chaque objet référencé jusqu’à l’achèvement terminal. Si la fonction doit survivre à la portée d’origine, capturez des valeurs possédées ou une propriété partagée. Déplacer ou détruire le handle ne termine pas un travail accepté ; l’état du travail et la ressource conservent ce qui est nécessaire à son exécution.
 
-## Exécution et ordre
+### Exécution et ordre {#execution-model--execution-and-ordering}
 
 Les travailleurs prennent le travail accepté dans la file de la ressource. Ni l’exécution FIFO ni une planification équitable ne font partie du contrat public. Deux fonctions acceptées peuvent s’exécuter simultanément si plusieurs travailleurs existent. Une fonction peut soumettre d’autres travaux, mais attendre un travail inachevé depuis un travailleur de la même ressource retourne [`would_deadlock`](/docs/reference/concurrency/errors/would_deadlock/), même si un autre travailleur pourrait faire progresser ce travail. Organisez les dépendances pour que le travailleur retourne avant qu’une autre opération ne doive être attendue.
 
@@ -26,7 +26,7 @@ Cette API ne prévoit ni suspension ni migration de coroutines. Une fonction s�
 
 Aucun thread applicatif ne doit faire progresser la file des travailleurs après la création réussie de la ressource : celle-ci possède ses threads. Le corps d’un travail asynchrone reste du C++ synchrone ordinaire pendant que le travailleur l’appelle. Un appel système bloquant dans ce corps occupe ce travailleur. La ressource ne crée pas de travailleur supplémentaire pour chaque élément soumis, et une échéance ne peut pas interrompre de force un code bloquant arbitraire.
 
-## Cycle de vie du travail
+### Cycle de vie du travail {#execution-model--work-lifecycle}
 
 ```text
                  +-> running ---------+
@@ -42,10 +42,10 @@ La publication terminale et l’attente ou l’observation réussie de l’achè
 
 Le statut public est le [`CompletionStatus`](/docs/reference/standard/enums/completionstatus/) à trois états : `Success`, `Failure` ou `Cancelled`. Aucun achèvement public `Pending` n’existe. Un `Result<T>` en échec ou un `Completion<T>` retourné par la fonction détermine le résultat du travail ; une exception du travailleur devient un échec [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/) lorsque les exceptions sont activées.
 
-## Progression
+### Progression {#execution-model--progress}
 
 Les travailleurs doivent rester disponibles et le code utilisateur doit retourner ou coopérer. La ressource ne promet ni absence de famine ni latence bornée. « Accepté » ne signifie pas que le résultat réussira ; l’arrêt peut annuler un travail en attente avant son démarrage. Bloquer tous les travailleurs en attendant d’autres travaux sur la même ressource empêche la progression. Le contrôle de `wait()` détecte l’attente directe d’un travail inachevé par un travailleur, mais ne peut pas détecter tous les cycles de dépendances applicatifs.
 
-`shutdown()` ferme l’admission, demande l’arrêt du travail accepté et attend que les travailleurs, notifications et l’observateur d’échéances aient cessé toute activité. Une fonction en cours reste responsable de son retour. La destruction de la ressource appelle l’arrêt si nécessaire ; une fonction qui ne coopère pas peut donc aussi bloquer la destruction. Un arrêt explicite permet à un propriétaire externe d’inspecter les erreurs d’un contexte d’appel invalide ; consultez [capacité et arrêt](/docs/domains/concurrency/capacity-and-shutdown/).
+`shutdown()` ferme l’admission, demande l’arrêt du travail accepté et attend que les travailleurs, notifications et l’observateur d’échéances aient cessé toute activité. Une fonction en cours reste responsable de son retour. La destruction de la ressource appelle l’arrêt si nécessaire ; une fonction qui ne coopère pas peut donc aussi bloquer la destruction. Un arrêt explicite permet à un propriétaire externe d’inspecter les erreurs d’un contexte d’appel invalide ; consultez [capacité et arrêt](/docs/domains/concurrency/#capacity-and-shutdown).
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="execution-model--source-code"></a><a id="execution-model--related-documentation"></a>

@@ -70,7 +70,10 @@ for (const path of publishedPages) {
   if (!accounted.has(path) && !indexPages.has(path)) errors.push(`orphan reference page ${path}`);
 }
 const built = join(site, 'dist');
-const opening = await readFile(join(built, 'docs/domains/files/opening-files/index.html'), 'utf8').catch(() => '');
+const filesGuide = await readFile(join(built, 'docs/domains/files/index.html'), 'utf8').catch(() => '');
+const openingStart = filesGuide.indexOf('<h2 id="opening-files">');
+const openingEnd = filesGuide.indexOf('<h2', openingStart + 1);
+const opening = openingStart >= 0 ? filesGuide.slice(openingStart, openingEnd >= 0 ? openingEnd : undefined) : '';
 for (const factory of ['existing', 'open_or_create', 'create_new', 'truncate_existing', 'create_or_truncate', 'append_existing', 'append_or_create']) {
   if (!opening.includes(`href="/docs/reference/files/types/openoptions/${factory}/"`))
     errors.push(`opening table does not link OpenOptions::${factory}`);

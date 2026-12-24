@@ -1,4 +1,4 @@
-# Issues des opérations et progression partielle
+## Issues des opérations et progression partielle {#operation-outcomes}
 
 Une opération Network utilisée avec `run()` comporte deux niveaux d’issue : le `Result` extérieur indique si l’exécuteur a pu observer l’opération, tandis que l’[`Completion<T>`](/docs/reference/standard/types/completion/) intérieur indique si l’opération Network a réussi, échoué ou été annulée. Le code coroutine obtient le même achèvement par `co_await`. Vérifiez la valeur extérieure avant de lire l’achèvement. Les erreurs Network sont des identités `vix.network` à l’exécution, pas des codes de diagnostic du Toolchain.
 
@@ -32,7 +32,7 @@ Les branches d’erreur et d’annulation exigent chacune leur propre politique.
 
 Si `send` se termine sans réussir, certains octets peuvent déjà avoir franchi la limite du socket local. L’achèvement ne contient aucun nombre d’octets pour cette progression partielle. Une réception échouée peut aussi avoir interagi avec le socket ; ne traitez pas une nouvelle tentative générique comme une transaction. Le protocole applicatif détermine si et comment une requête peut être répétée.
 
-## Cycle de vie d’une opération
+### Cycle de vie d’une opération {#operation-outcomes--operation-lifecycle}
 
 ```text
 create Operation<T> --move into run()/co_await--> start

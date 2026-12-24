@@ -1,6 +1,6 @@
-# Result : Interopérabilité avec C++
+## Result : Interopérabilité avec C++ {#interoperability}
 
-<span id="result-and-c-error-handling"></span>
+<span id="interoperability--result-and-c-error-handling"></span>
 
 [`Result<T>`](/docs/reference/standard/types/result/) est une interface C++20 dont le type d'échec est fixe : [`vix::Error`](/docs/reference/standard/types/error/). Préservez la signification de l'abstraction source lors d'un passage entre API ; il n'existe pas de conversion intégrée vers ou depuis les autres types de résultat.
 
@@ -17,7 +17,7 @@
 
 [`std::expected::value()`](https://en.cppreference.com/cpp/utility/expected/value) n'a pas le même comportement d'accès invalide que Result ; ne supposez pas ces types interchangeables. Vix Standard n'impose pas C++23. Si une API tierce utilise de façon cohérente les exceptions ou `std::expected`, conserver ce contrat et adapter à une frontière précise peut être plus simple.
 
-## La présence est un choix distinct
+### La présence est un choix distinct {#interoperability--presence-is-a-separate-choice}
 
 Ce programme complet traite un optional vide comme une réussite dans une API et comme un échec dans une autre. Les deux choix sont valides s'ils sont documentés.
 
@@ -63,7 +63,7 @@ required number:  number is required
 
 La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce programme complet.
 
-## Adapter une valeur facultative
+### Adapter une valeur facultative {#interoperability--adapt-an-optional-value}
 
 ```cpp
 // Fragment: missing is an application-defined ErrorIdentity.
@@ -77,4 +77,4 @@ vix::Result<int> require_number(std::optional<int> number)
 }
 ```
 
-Cet extrait n'est pas un programme autonome ; il montre le choix sémantique. Pour une API où l'absence est normale, `Result<std::optional<int>>` pourrait au contraire retourner un optional vide comme réussite. Voir [réussite et échec](/docs/standard/results/success-and-failure/).
+Cet extrait n'est pas un programme autonome ; il montre le choix sémantique. Pour une API où l'absence est normale, `Result<std::optional<int>>` pourrait au contraire retourner un optional vide comme réussite. Voir [réussite et échec](/docs/standard/results/#success-and-failure).

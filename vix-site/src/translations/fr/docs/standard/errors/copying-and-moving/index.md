@@ -1,4 +1,4 @@
-# Copier et déplacer les erreurs
+## Copier et déplacer les erreurs {#copying-and-moving}
 
 `Error` se construit par copie ou déplacement et s'affecte par copie ou déplacement. Son constructeur et son opérateur d'affectation par déplacement sont déclarés `noexcept` ; les opérations de copie ne le sont pas. Contrairement à [`Result<T>`](/docs/reference/standard/types/result/), `Error` prend en charge l'affectation.
 
@@ -39,4 +39,4 @@ first=1 second=2
 
 Le déplacement transfère les ressources disponibles à une autre `Error` ; ne supposez pas que chaque chaîne déplacée devient vide. L'objet déplacé peut encore être détruit et recevoir une nouvelle `Error`, mais ne lisez pas son contenu de diagnostic comme s'il était resté identique. Toute vue obtenue avant une affectation ou un déplacement peut être invalidée. Copier un `Context` copie aussi ses deux chaînes.
 
-La construction et l'affectation par copie peuvent allouer. Les allocations contrôlées par Vix qui échouent avec `std::bad_alloc` terminent le processus ; la construction des arguments par l'appelant et les autres exceptions suivent leurs propres règles. Voir [mémoire et performances](/docs/standard/errors/memory-and-performance/) et [les membres spéciaux](/docs/reference/standard/types/error/#copy-move).
+La construction et l'affectation par copie peuvent allouer. Les allocations contrôlées par Vix qui échouent avec `std::bad_alloc` terminent le processus ; la construction des arguments par l'appelant et les autres exceptions suivent leurs propres règles. Voir [mémoire et performances](/docs/standard/errors/#memory-and-performance) et [les membres spéciaux](/docs/reference/standard/types/error/#copy-move).

@@ -1,4 +1,4 @@
-# Print to standard output
+## Print to standard output {#print}
 
 [`vix::print(values...)`](/docs/reference/standard/functions/print/) writes supported values separated by one ASCII space and followed by a newline. It returns `bool`. A `true` result means that this call accepted its bytes into the C stdout stream without detecting an error during the call. It does not guarantee a future flush, durable storage or downstream consumption. A `false` result may follow a partial write. On a POSIX broken pipe, the process's `SIGPIPE` disposition may act before a return value is observed.
 

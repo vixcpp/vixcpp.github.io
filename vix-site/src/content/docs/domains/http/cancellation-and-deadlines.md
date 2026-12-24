@@ -1,4 +1,4 @@
-# Cancellation, deadlines and interrupted exchanges
+## Cancellation, deadlines and interrupted exchanges {#cancellation-and-deadlines}
 
 HTTP operations carry `network::OperationOptions`, including Standard cancellation and an optional deadline. One-shot exchange and admission are capped at 30 seconds from preparation; persistent receive/send operations receive a fresh 30-second cap each. An earlier caller deadline wins. HTTPS composes this bound across TLS handshake and message work. The deadline is a time boundary observed by child operations, not a real-time scheduler promise. A cooperative Network provider still needs progress from its owner.
 
@@ -31,7 +31,7 @@ A `CancellationSource` supplies the token to an operation, while the source rema
 
 Vix does not automatically retry or roll back an HTTP exchange. The application's retry policy must account for method semantics, idempotency keys or another application-level mechanism as appropriate. Even a nominally idempotent method is not proof that an arbitrary peer implemented it correctly. A new request may need a new connection after interruption; do not reuse a retired session.
 
-## Source code
+### Source code {#cancellation-and-deadlines--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
 - [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
@@ -40,16 +40,16 @@ Vix does not automatically retry or roll back an HTTP exchange. The application'
 - [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
 - [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
-## Related documentation
+### Related documentation {#cancellation-and-deadlines--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 
-## Specifications and external references
+### Specifications and external references {#cancellation-and-deadlines--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.

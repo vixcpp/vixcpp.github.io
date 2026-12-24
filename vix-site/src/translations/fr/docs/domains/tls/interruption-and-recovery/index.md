@@ -1,10 +1,10 @@
-# Interruption et reprise des opérations TLS
+## Interruption et reprise des opérations TLS {#interruption-and-recovery}
 
 Une opération peut se terminer avec succès, par un échec TLS ou Network, ou par un achèvement annulé. Une échéance est une limite monotone vérifiée pendant la progression ; son échec terminal utilise [`timed_out`](/docs/reference/network/errors/timed_out/) de Network, et non une identité TLS propre. Une demande d’annulation peut perdre la course face à une réussite ou à un échec. Ni l’annulation ni l’expiration ne retirent les données déjà transmises au transport.
 
 L’objet Network [`Operation<T>`](/docs/reference/network/types/operation/) retourné par chaque méthode TLS est différé. Sa construction ne démarre pas les entrées et sorties. Exécutez-le avec [`run()`](/docs/reference/network/functions/run/) ou une coroutine possédée correctement, examinez le [`Result<Completion<T>>`](/docs/reference/standard/types/result/) extérieur, puis le [`Completion<T>`](/docs/reference/standard/types/completion/) intérieur. Un échec extérieur concerne l’exécution de l’opération ou l’utilisation du fournisseur ; un achèvement intérieur en échec porte l’erreur terminale de l’opération. L’état intérieur `Cancelled` ne possède pas d’identité d’erreur TLS.
 
-## Décisions de reprise
+### Décisions de reprise {#interruption-and-recovery--recovery-decisions}
 
 | Opération et phase | Effets possibles avant l’achèvement terminal | Décision de reprise |
 | --- | --- | --- |
@@ -20,18 +20,18 @@ Les tampons empruntés pour l’envoi et la réception doivent rester valides ju
 
 Pour les requêtes avec effets de bord, définissez un identifiant de transaction ou un accusé de réception applicatif avant de réessayer. Une erreur TLS décrit l’issue du transport sécurisé ; elle ne peut pas déterminer si l’application distante a validé un changement.
 
-## Code source
+### Code source {#interruption-and-recovery--source-code}
 
 - [Déclarations publiques des opérations TLS](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp).
 - [Progression et retrait du canal](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp).
 
-## Documentation associée
+### Documentation associée {#interruption-and-recovery--related-documentation}
 
-- [Annulation et échéances](/docs/domains/tls/cancellation-and-deadlines/)
-- [Négociation et cycle de vie](/docs/domains/tls/handshake-and-lifecycle/)
-- [Propriété et concurrence](/docs/domains/tls/ownership-and-concurrency/)
-- [Issues des opérations Network](/docs/domains/network/operation-outcomes/)
+- [Annulation et échéances](/docs/domains/tls/#cancellation-and-deadlines)
+- [Négociation et cycle de vie](/docs/domains/tls/#handshake-and-lifecycle)
+- [Propriété et concurrence](/docs/domains/tls/#ownership-and-concurrency)
+- [Issues des opérations Network](/docs/domains/network/#operation-outcomes)
 
-## Spécifications et références externes
+### Spécifications et références externes {#interruption-and-recovery--specifications-and-external-references}
 
 - [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/)

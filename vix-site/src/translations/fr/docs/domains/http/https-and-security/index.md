@@ -1,4 +1,4 @@
-# HTTPS et limites de sécurité
+## HTTPS et limites de sécurité {#https-and-security}
 
 HTTPS transporte HTTP/1.1 sur une session TLS. `https_exchange()` requiert une `TlsClientConfig` explicite ; cette configuration doit contenir l’identité attendue du pair visé et une source d’autorités de certification de confiance. Network atteint un point de terminaison, TLS authentifie le serveur et protège les octets, puis HTTP échange les messages. Une connexion TCP ou un champ `Host` seul n’authentifie pas le pair. L’échec de la négociation TLS est terminal et ne provoque jamais de repli vers HTTP en clair.
 
@@ -16,7 +16,7 @@ if (!config)
 }
 ```
 
-Le fichier de l’autorité de certification doit provenir d’une source à laquelle l’application fait confiance. Ce fragment configure la confiance ; il ne démarre pas de connexion et ne prouve pas qu’un futur pair a été authentifié. L’authentification n’est établie qu’après une négociation réussie avec l’identité attendue. Consultez [Configuration et confiance](/docs/domains/tls/configuration-and-trust/) pour la politique TLS précise.
+Le fichier de l’autorité de certification doit provenir d’une source à laquelle l’application fait confiance. Ce fragment configure la confiance ; il ne démarre pas de connexion et ne prouve pas qu’un futur pair a été authentifié. L’authentification n’est établie qu’après une négociation réussie avec l’identité attendue. Consultez [Configuration et confiance](/docs/domains/tls/#configuration-and-trust) pour la politique TLS précise.
 
 `https_accept()` effectue l’admission TCP et la négociation TLS côté serveur avant de retourner une `HttpsServerSession` limitée à une requête. `https_handshake()` prend au contraire une `TcpConnection` déjà acceptée et appartenant au même fournisseur. Une préparation réussie transfère la propriété ; en cas d’échec de la préparation, la connexion reste à l’appelant. `https_handshake_persistent()` produit une session HTTP persistante séquentielle sur TLS authentifié. Côté serveur, TLS prouve au client qui vérifie le certificat que le serveur possède la clé correspondante ; cette configuration TLS publique n’authentifie pas les clients. HTTP `Authorization` n’est qu’une valeur de champ tant que l’application ne l’a pas validée et n’a pas décidé des permissions.
 
@@ -25,11 +25,11 @@ client: endpoint -> TCP -> TLS chain and expected identity -> HTTP request/respo
 server: listener -> TCP accept -> TLS handshake -> HTTP request/response
 ```
 
-Un échange HTTPS réussi peut fournir confidentialité et intégrité des enregistrements selon la politique TLS configurée, mais il ne valide pas les données applicatives, n’autorise pas les requêtes, n’empêche pas la journalisation de données sensibles et ne prouve pas qu’une application distante a terminé une transaction. L’arrêt TLS et l’achèvement du message HTTP sont des frontières distinctes. Une fermeture TCP inattendue avant la fin d’une réponse délimitée invalide l’échange. Après une réponse délimitée complète, le client HTTPS peut encore retourner cette réponse si le pair ferme ou réinitialise le transport pendant l’arrêt TLS ; cela ne prouve pas une fermeture authentifiée réciproque. Consultez le [contrat d’arrêt TLS](/docs/domains/tls/shutdown-and-truncation/) pour déterminer si la communication sécurisée s’est terminée correctement.
+Un échange HTTPS réussi peut fournir confidentialité et intégrité des enregistrements selon la politique TLS configurée, mais il ne valide pas les données applicatives, n’autorise pas les requêtes, n’empêche pas la journalisation de données sensibles et ne prouve pas qu’une application distante a terminé une transaction. L’arrêt TLS et l’achèvement du message HTTP sont des frontières distinctes. Une fermeture TCP inattendue avant la fin d’une réponse délimitée invalide l’échange. Après une réponse délimitée complète, le client HTTPS peut encore retourner cette réponse si le pair ferme ou réinitialise le transport pendant l’arrêt TLS ; cela ne prouve pas une fermeture authentifiée réciproque. Consultez le [contrat d’arrêt TLS](/docs/domains/tls/#shutdown-and-truncation) pour déterminer si la communication sécurisée s’est terminée correctement.
 
 Le composant HTTP seul lie Network et Standard et peut être construit sans OpenSSL. Le SDK natif installé nomme les composants `HTTP` et `HTTPS` ; ce dernier compose les composants CMake conservés `HTTPSTLSExperimental`, `TLSExperimental` et OpenSSL. Seule une cible qui sélectionne HTTPS a besoin de cette dépendance. L’API publique n’expose ni sélection ALPN, ni HTTP/2, ni HTTP/3, et HTTP ne fournit aucune désactivation de la vérification du certificat. N’affaiblissez pas la vérification TLS pour faire réussir une requête HTTP.
 
-## Code source
+### Code source {#https-and-security--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -38,16 +38,16 @@ Le composant HTTP seul lie Network et Standard et peut être construit sans Open
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#https-and-security--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#https-and-security--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

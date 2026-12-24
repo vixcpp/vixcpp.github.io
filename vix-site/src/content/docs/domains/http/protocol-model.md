@@ -1,4 +1,4 @@
-# HTTP protocol model
+## HTTP protocol model {#protocol-model}
 
 An HTTP exchange is a request followed by a response. The request method and target express the client's intent; the response status describes the server's handling. A successful Network send is only a transport event. A successfully parsed response with status 404 or 500 is still an HTTP response value, not a failed Vix operation. Application interpretation of its status and body belongs to the caller.
 
@@ -28,7 +28,7 @@ GET and HEAD are defined as safe by HTTP semantics, and GET, HEAD, PUT and DELET
 
 The client receives a complete final response or an error. It does not automatically follow redirects, implement an HTTP cache, negotiate content, store cookies, authenticate an `Authorization` field, or interpret an application body. These facilities may be implemented by applications or other libraries using the protocol values, subject to their own contracts.
 
-## Source code
+### Source code {#protocol-model--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
 - [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
@@ -37,16 +37,16 @@ The client receives a complete final response or an error. It does not automatic
 - [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
 - [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
-## Related documentation
+### Related documentation {#protocol-model--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 
-## Specifications and external references
+### Specifications and external references {#protocol-model--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.

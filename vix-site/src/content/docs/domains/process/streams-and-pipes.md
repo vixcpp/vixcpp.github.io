@@ -1,4 +1,4 @@
-# Standard streams and pipes
+## Standard streams and pipes {#streams-and-pipes}
 
 A new [`ProcessSpec`](/docs/reference/process/types/processspec/) inherits stdin, stdout and stderr. Each stream can instead be configured as `null`, a pipe, or a compatible open [`files::File`](/docs/reference/files/types/file/). `StandardError::merge_with_stdout()` sends stderr to the configured stdout destination. These choices are independent except for that explicit merge. They do not rewrite what the child prints or what the parent prints. File-backed policies borrow the `File` until `spawn()` duplicates its native handle; keep it open with the required access through that call. The file's offset and external sharing behavior follow the native handle, and Vix does not truncate a file merely because it is selected as stdout.
 
@@ -10,7 +10,7 @@ A new [`ProcessSpec`](/docs/reference/process/types/processspec/) inherits stdin
 | `from_file()` / `to_file()` | The child receives a duplicate of the supplied open Files handle; the parent retains its `File`. |
 | stderr `merge_with_stdout()` | Both child output streams use the stdout destination. No separate stderr pipe is created. |
 
-## Byte-stream contract
+### Byte-stream contract {#streams-and-pipes--byte-stream-contract}
 
 [`ChildInput::write_some()`](/docs/reference/process/types/childinput/#write-some) and [`ChildOutput::read_some()`](/docs/reference/process/types/childoutput/#read-some) are synchronous byte transfers. A positive result may be smaller than the requested span. A zero-byte read means EOF, after all writers of that pipe are closed. A zero-length span returns zero without performing I/O; do not confuse that with EOF. `write_some()` on a pipe whose reader has closed reports [`broken_pipe`](/docs/reference/process/errors/broken_pipe/) when the provider can classify it; the POSIX provider suppresses only the SIGPIPE caused by that write, preserving a signal already pending for the caller. `close()` explicitly releases an endpoint and reports close-time errors. Repeated close after a prior successful close is a contract fault; a prior close failure is cached.
 
@@ -133,7 +133,7 @@ sample
 
 The successful output is `sample`. Closing stdin is important for a child that reads until EOF. Pipe reads and writes are byte-oriented; a write is not guaranteed to correspond to one read. The loop handles partial writes and reads. It does not impose a general output cap: for untrusted or unbounded child output, count bytes and stop or stream them to a controlled sink under an application policy.
 
-## Capture stdout and stderr separately
+### Capture stdout and stderr separately {#streams-and-pipes--capture-stdout-and-stderr-separately}
 
 Run the next program with [direct source execution](/docs/toolchain/commands/run/). It starts a controlled child that writes one short line to each output stream. The parent requests two pipes with [`StandardOutput::pipe()`](/docs/reference/process/types/standardoutput/#pipe) and [`StandardError::pipe()`](/docs/reference/process/types/standarderror/#pipe), transfers both read endpoints, and displays the bytes after observing EOF and exit. Vix Standard has no stderr printing helper in this example, so the child uses the ordinary C `std::fputs` for its diagnostic.
 
@@ -252,9 +252,9 @@ stdout: result
 stderr: diagnostic
 ```
 
-The program exited with code zero on Linux x86-64 with Vix 3.0.2. Build progress, when emitted, is separate from these two program lines. The parent removes the known final newline from each captured line before printing. It reads stdout before stderr, which is safe for this deliberately bounded output. Do not apply that sequence to an arbitrary child: if stderr fills while the parent is waiting for stdout EOF, both processes can block. Drain both streams independently, merge them with [`StandardError::merge_with_stdout()`](/docs/reference/process/types/standarderror/#merge-with-stdout), or redirect one to a suitable open [`files::File`](/docs/reference/files/types/file/). A file-backed policy borrows the File through launch; create or truncate that file deliberately with [Files open and writing](/docs/domains/files/writing-files/) before handing it to Process.
+The program exited with code zero on Linux x86-64 with Vix 3.0.2. Build progress, when emitted, is separate from these two program lines. The parent removes the known final newline from each captured line before printing. It reads stdout before stderr, which is safe for this deliberately bounded output. Do not apply that sequence to an arbitrary child: if stderr fills while the parent is waiting for stdout EOF, both processes can block. Drain both streams independently, merge them with [`StandardError::merge_with_stdout()`](/docs/reference/process/types/standarderror/#merge-with-stdout), or redirect one to a suitable open [`files::File`](/docs/reference/files/types/file/). A file-backed policy borrows the File through launch; create or truncate that file deliberately with [Files open and writing](/docs/domains/files/#writing-files) before handing it to Process.
 
-## Blocking and deadlock
+### Blocking and deadlock {#streams-and-pipes--blocking-and-deadlock}
 
 ```text
 parent: wait for child exit  <--- child: write to full stdout pipe
@@ -264,17 +264,17 @@ parent: write to stdin      <--- child: wait for parent to drain stdout
 
 Pipe capacity is finite. `wait()` does not drain a pipe. If a child can produce substantial data on both stdout and stderr, drain both concurrently, merge them when separation is unnecessary, or redirect one to a suitable file. When sending substantial stdin while collecting output, arrange independent progress for writing and reading and close the input writer when done. Keeping an extra writer open can prevent EOF. These are application-level communication responsibilities; the Process Domain does not provide a deadlock-proof `communicate()` or full-output collector. A timed wait can stop the parent's wait but does not unblock or terminate the child.
 
-## Source code
+### Source code {#streams-and-pipes--source-code}
 
 - [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Related documentation
+### Related documentation {#streams-and-pipes--related-documentation}
 
 - [Process overview](/docs/domains/process/)
 - [Process API reference](/docs/reference/process/)
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Files Domain](/docs/domains/files/)
-- [Platform support](/docs/domains/process/platform-security/)
+- [Platform support](/docs/domains/process/#platform-security)

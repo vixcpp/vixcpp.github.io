@@ -1,4 +1,4 @@
-# Métadonnées
+## Métadonnées {#metadata}
 
 Utilisez `info()` pour examiner un objet du système de fichiers sans l’ouvrir en lecture ou en écriture. La fonction renvoie le type de l’objet, sa taille lorsqu’elle est disponible et l’heure de sa dernière modification lorsqu’elle est disponible. Utilisez `exists()` si la seule information nécessaire est la présence d’une cible.
 
@@ -15,7 +15,7 @@ Les fonctions sont déclarées dans `vix::files` :
 [[nodiscard]] vix::Result<bool> exists(const Path &path);
 ```
 
-## Examiner un objet du système de fichiers
+### Examiner un objet du système de fichiers {#metadata--inspecting-a-filesystem-object}
 
 `info()` renvoie un `FileInfo` en cas de réussite. Cet objet stocke par valeur les métadonnées observées ; il ne possède aucun descripteur natif et ne propose aucune opération pour actualiser son contenu. Pour obtenir une nouvelle observation, appelez de nouveau `info()`.
 
@@ -120,17 +120,17 @@ Modified: available
 
 La transcription utilise un fichier ordinaire de trois octets. Pour un répertoire, les fournisseurs actuels renvoient `FileType::directory` sans taille. La disponibilité de l’heure de modification dépend du fichier et du fournisseur.
 
-## Taille du fichier
+### Taille du fichier {#metadata--file-size}
 
 La taille d’un fichier ordinaire est exprimée en octets par un entier non signé de 64 bits. Un fichier ordinaire vide peut avoir une taille présente et égale à zéro. Cela diffère de `std::nullopt`, qui signifie qu’aucune taille n’a été obtenue. Les fournisseurs POSIX et Windows actuels ne renvoient pas la taille des répertoires ; n’interprétez pas cette absence comme la somme de leur contenu ni comme une preuve qu’ils sont vides.
 
 La taille signalée est la longueur logique du fichier, pas l’espace occupé physiquement sur le disque. Un fichier creux peut avoir une grande longueur logique tout en n’occupant que peu de blocs de stockage. Files n’expose ni les informations d’allocation des blocs ni la taille récursive des répertoires.
 
-La taille obtenue par `info()` peut servir à l’affichage ou à refuser une entrée déjà plus grande qu’une limite fixée par l’application. Elle ne remplace pas un `ReadLimit` : le fichier peut grandir après la consultation des métadonnées, ou le chemin peut être remplacé avant le début de la lecture. Passez la limite prévue à `read_all()` ou `read_utf8()` même si la taille observée était acceptable. Voir [Lecture des fichiers](/docs/domains/files/reading-files/).
+La taille obtenue par `info()` peut servir à l’affichage ou à refuser une entrée déjà plus grande qu’une limite fixée par l’application. Elle ne remplace pas un `ReadLimit` : le fichier peut grandir après la consultation des métadonnées, ou le chemin peut être remplacé avant le début de la lecture. Passez la limite prévue à `read_all()` ou `read_utf8()` même si la taille observée était acceptable. Voir [Lecture des fichiers](/docs/domains/files/#reading-files).
 
-La taille diffère aussi de la position d’un `File` ouvert. Un déplacement réussi au-delà de la fin courante n’agrandit pas le fichier avant une écriture ultérieure. Voir [Positionnement dans un fichier](/docs/domains/files/file-positioning/).
+La taille diffère aussi de la position d’un `File` ouvert. Un déplacement réussi au-delà de la fin courante n’agrandit pas le fichier avant une écriture ultérieure. Voir [Positionnement dans un fichier](/docs/domains/files/#file-positioning).
 
-## Heure de modification
+### Heure de modification {#metadata--modification-time}
 
 `last_modified()` renvoie un `vix::WallInstant` facultatif, défini par Vix Standard dans `<vix/WallInstant.hpp>`. Il représente l’heure civile au moyen d’un nombre signé de nanosecondes sur 64 bits depuis l’époque Unix. Une valeur négative désigne un instant antérieur à cette époque. Un horodatage présent et égal à zéro est un instant valide, pas une marque d’absence de métadonnée.
 
@@ -197,7 +197,7 @@ Le programme compare deux observations, pas le contenu actuel des fichiers. Des 
 
 L’heure civile n’est pas monotone et ne doit pas servir à mesurer une durée d’exécution ou à appliquer des échéances. L’arithmétique sur `WallInstant` est limitée par la plage représentable ; utilisez `try_add()` et `try_subtract()` pour ajuster une durée lorsque vous devez traiter un résultat non représentable au lieu de terminer le processus.
 
-## Vérifier l’existence
+### Vérifier l’existence {#metadata--checking-existence}
 
 `exists()` a trois issues. Un résultat réussi contenant `true` signifie que la cible a été trouvée ; un résultat réussi contenant `false` signifie qu’elle n’a pas été trouvée. Un résultat échoué indique que la recherche n’a pas pu être terminée. En particulier, une erreur de permission ne doit pas être interprétée comme une preuve d’absence.
 
@@ -223,15 +223,15 @@ Sous POSIX, l’implémentation appelle `stat()` et renvoie `false` pour `ENOENT
 
 Un lien symbolique pendant peut donc produire `false` même si le lien lui-même existe. Ni `exists()` ni `info()` ne proposent d’option empêchant le suivi du lien pour examiner le lien lui-même. Pour créer un fichier seulement s’il n’existe pas, utilisez `OpenOptions::create_new()` ou `WriteOptions::create_new()` plutôt que de vérifier son existence puis de demander sa création séparément.
 
-## Indications de type des entrées de répertoire
+### Indications de type des entrées de répertoire {#metadata--directory-entry-hints}
 
 Pendant le parcours d’un répertoire, `DirectoryEntry::type_hint()` peut fournir une classification légère sans consultation distincte des métadonnées. Son type est `DirectoryEntryTypeHint`, pas `FileType`.
 
 L’indication peut valoir `regular`, `directory`, `symlink`, `other` ou `unknown`. Cette dernière valeur indique que le fournisseur n’a pas pu déterminer le type de l’entrée. Une indication de lien symbolique décrit l’entrée ; un `info(entry.path())` ultérieur décrit plutôt la cible du lien. Les deux classifications peuvent donc différer légitimement même si le répertoire n’a pas changé.
 
-Utilisez ces indications pour l’affichage ou une classification préliminaire. Si les métadonnées actuelles de la cible sont nécessaires, appelez `info()`, traitez son échec et gardez à l’esprit que le résultat peut aussi devenir obsolète. Voir [Répertoires](/docs/domains/files/directories/) pour le parcours et la propriété.
+Utilisez ces indications pour l’affichage ou une classification préliminaire. Si les métadonnées actuelles de la cible sont nécessaires, appelez `info()`, traitez son échec et gardez à l’esprit que le résultat peut aussi devenir obsolète. Voir [Répertoires](/docs/domains/files/#directories) pour le parcours et la propriété.
 
-## Cohérence et différences entre fournisseurs
+### Cohérence et différences entre fournisseurs {#metadata--consistency-and-provider-differences}
 
 Le fournisseur POSIX obtient le type, la taille et l’heure de modification d’un seul résultat `stat()`. Le fournisseur Windows interroge séparément l’état, la taille du fichier ordinaire et l’heure de dernière écriture. Sous Windows, un échec de consultation de l’état ou de la taille est une erreur opérationnelle ; un échec de consultation de l’heure produit plutôt un horodatage absent. Une recherche réussie peut donc contenir des métadonnées incomplètes. Les consultations séparées sous Windows signifient également que les champs ne décrivent pas nécessairement le même état d’un chemin modifié simultanément.
 
@@ -239,16 +239,16 @@ Sous POSIX, la conversion actuelle de l’horodatage vérifie que la partie en s
 
 Aucun des fournisseurs ne fournit d’instantané immuable d’un fichier. En particulier, si un chemin a été renommé ou remplacé depuis l’ouverture d’un `File`, `info(path)` peut décrire un autre objet que celui détenu par ce `File`. L’API actuelle ne propose aucune consultation publique des métadonnées à partir du descripteur de `File`.
 
-Les consultations de métadonnées n’établissent aucune autorisation, ne vérifient pas l’intégrité du contenu et ne garantissent pas la réussite des opérations suivantes. Traitez séparément le résultat de chacune. Voir [Concurrence et cohérence](/docs/domains/files/concurrency-and-consistency/) et [Considérations de sécurité](/docs/domains/files/security/) pour les contraintes correspondantes.
+Les consultations de métadonnées n’établissent aucune autorisation, ne vérifient pas l’intégrité du contenu et ne garantissent pas la réussite des opérations suivantes. Traitez séparément le résultat de chacune. Voir [Concurrence et cohérence](/docs/domains/files/#concurrency-and-consistency) et [Considérations de sécurité](/docs/domains/files/#security) pour les contraintes correspondantes.
 
-`FileInfo` n’expose ni identifiants de propriétaire, ni bits de permission, ni ACL, ni heures de création ou d’accès, ni attributs étendus, ni identités natives des objets, ni tailles d’allocation physique. Les applications qui en ont besoin doivent utiliser des moyens supplémentaires propres à la plateforme. La disponibilité et les échecs dépendent aussi du système de fichiers et de l’hôte ; voir [Plateformes prises en charge](/docs/domains/files/platform-support/) et [Gestion des erreurs](/docs/domains/files/error-handling/).
+`FileInfo` n’expose ni identifiants de propriétaire, ni bits de permission, ni ACL, ni heures de création ou d’accès, ni attributs étendus, ni identités natives des objets, ni tailles d’allocation physique. Les applications qui en ont besoin doivent utiliser des moyens supplémentaires propres à la plateforme. La disponibilité et les échecs dépendent aussi du système de fichiers et de l’hôte ; voir [Plateformes prises en charge](/docs/domains/files/#platform-support) et [Gestion des erreurs](/docs/domains/files/#error-handling).
 
-## Code source
+### Code source {#metadata--source-code}
 
 - [FileInfo.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp) définit les valeurs de métadonnées et les indications de type des entrées.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent les consultations de métadonnées.
 
-## Documentation associée
+### Documentation associée {#metadata--related-documentation}
 
 - [FileInfo](/docs/reference/files/types/fileinfo/) définit les accesseurs des métadonnées.
-- [Répertoires](/docs/domains/files/directories/) explique les indications de type des entrées.
+- [Répertoires](/docs/domains/files/#directories) explique les indications de type des entrées.

@@ -1,8 +1,8 @@
-# Gestion des erreurs
+## Gestion des erreurs {#error-handling}
 
 Les opérations sur les fichiers échouent souvent pour des raisons indépendantes de l’application. Un fichier peut être absent, les permissions peuvent avoir changé ou un périphérique peut ne plus accepter les écritures. Files signale ces échecs opérationnels au moyen de `vix::Result` et utilise le modèle d’erreurs défini par Vix Standard.
 
-## Vérifier une opération
+### Vérifier une opération {#error-handling--checking-an-operation}
 
 Un `Result<T>` contient soit une valeur réussie de type `T`, soit une `vix::Error`. Les opérations sans valeur produite, comme `create_directory()` et `write_utf8()`, renvoient `Result<void>`. Dans les deux cas, la conversion en booléen indique si l’opération a réussi.
 
@@ -40,9 +40,9 @@ Not found
 
 `Found` et `Not found` sont deux résultats normaux dans ce programme. Un chemin inaccessible n’est pas nécessairement absent. De plus, une vérification d’existence réussie ne garantit pas la réussite de l’opération suivante sur le chemin. Si l’application doit ouvrir le fichier, elle doit vérifier indépendamment le résultat de `open()`.
 
-N’accédez à la valeur ou à l’erreur qu’après avoir vérifié le résultat. `value()` sur une lvalue emprunte la valeur réussie ; `take()` la transfère. Un résultat indique encore une réussite après `take()`, mais sa valeur n’est plus accessible. `Result<void>` ne possède aucune valeur à extraire. Voir [Propriété des ressources](/docs/domains/files/resource-ownership/) pour la relation entre les résultats et les ressources ouvertes.
+N’accédez à la valeur ou à l’erreur qu’après avoir vérifié le résultat. `value()` sur une lvalue emprunte la valeur réussie ; `take()` la transfère. Un résultat indique encore une réussite après `take()`, mais sa valeur n’est plus accessible. `Result<void>` ne possède aucune valeur à extraire. Voir [Propriété des ressources](/docs/domains/files/#resource-ownership) pour la relation entre les résultats et les ressources ouvertes.
 
-## Identités d’erreur
+### Identités d’erreur {#error-handling--error-identities}
 
 Une `Error` possède une identité composée d’un domaine et d’un code numérique. Files définit ses identités dans `<vix/files/Errors.hpp>`, sous `vix::files::errors`. Elles appartiennent au domaine `vix.files`. Les identités publiées sont destinées à conserver leur domaine, leur code et leur signification entre versions compatibles.
 
@@ -112,7 +112,7 @@ Exécutez cet exemple dans un répertoire sans `optional.txt`. Il affiche `defau
 
 L’appel à `with_context()` renvoie une erreur enrichie sans changer son identité ni sa cause. Ici, l’application choisit la clé `path` pour ses diagnostics ; Standard ne définit pas un jeu universel de clés de contexte. L’`Error` possède ces chaînes, mais les vues renvoyées par `message()` et `contexts()` ne doivent pas survivre au stockage sous-jacent.
 
-## Erreurs signalées par Files
+### Erreurs signalées par Files {#error-handling--errors-reported-by-files}
 
 Les identités suivantes sont déclarées dans l’en-tête public actuel. Leur présence ne signifie pas que chaque fournisseur peut distinguer toutes les conditions.
 
@@ -148,7 +148,7 @@ Les identités suivantes sont déclarées dans l’en-tête public actuel. Leur 
 | 28 | [`device_failure`](/docs/reference/files/errors/device_failure/) | Un périphérique a signalé un échec. |
 | 29 | [`io_failure`](/docs/reference/files/errors/io_failure/) | Un échec général d’E/S du système de fichiers. |
 
-### Échecs natifs
+#### Échecs natifs {#error-handling--native-failures}
 
 Files traduit les erreurs de ses fournisseurs natifs en ces identités. Lorsqu’il n’existe pas de traduction précise d’une erreur native, le fournisseur utilise une valeur de repli propre à l’opération. Par conséquent, `close()` peut renvoyer une identité autre que `close_failed`, et `copy_file()` peut propager une erreur née pendant l’ouverture, la lecture, l’écriture ou la fermeture.
 
@@ -156,9 +156,9 @@ Par exemple, le fournisseur POSIX actuel associe `EACCES` et `EPERM` à `permiss
 
 Le fournisseur Windows traduit des erreurs de Win32, de la bibliothèque C et de `std::filesystem`. Ses correspondances ne sont pas identiques à celles de POSIX ; le code Windows actuel n’a notamment pas de traduction dédiée pour chaque erreur de stockage ou de périphérique propre à POSIX. Les diagnostics natifs peuvent contenir le nom de l’opération et un message système ou un code d’erreur Windows numérique. Ce sont des détails de diagnostic, pas une interface structurée aux erreurs natives.
 
-Traitez les identités précises pertinentes pour l’application, mais conservez toujours un chemin général d’échec. Les correspondances ci-dessus décrivent l’implémentation actuelle, pas une garantie exhaustive pour toutes les erreurs natives. Voir [Plateformes prises en charge](/docs/domains/files/platform-support/) pour les différences entre plateformes.
+Traitez les identités précises pertinentes pour l’application, mais conservez toujours un chemin général d’échec. Les correspondances ci-dessus décrivent l’implémentation actuelle, pas une garantie exhaustive pour toutes les erreurs natives. Voir [Plateformes prises en charge](/docs/domains/files/#platform-support) pour les différences entre plateformes.
 
-## Propager une erreur
+### Propager une erreur {#error-handling--propagating-an-error}
 
 Une fonction renvoyant `Result<T>` ou `Result<void>` peut renvoyer directement une `Error`. Si une fonction de niveau supérieur expose les échecs Files dans son contrat, préservez l’identité d’origine, comme le fait `load_config()`. Ajoutez du contexte de diagnostic lorsqu’il aide l’appelant à comprendre l’opération échouée.
 
@@ -182,7 +182,7 @@ L’erreur renvoyée porte l’identité `example.config:1`. Sa méthode `cause(
 
 Files utilise lui-même ce mécanisme lorsqu’une copie échoue et que le nettoyage ultérieur de la destination échoue aussi. L’erreur `cleanup_failed` obtenue conserve l’erreur initiale de transfert ou de fermeture comme cause. Toutes les erreurs ne possèdent pas une cause ou un contexte, et l’erreur de nettoyage ne contient pas nécessairement tous les détails natifs de l’échec secondaire.
 
-## Un échec n’implique pas un retour à l’état initial
+### Un échec n’implique pas un retour à l’état initial {#error-handling--failure-does-not-imply-rollback}
 
 Un résultat échoué indique que l’opération ne s’est pas achevée avec succès. Il ne signifie pas, en général, que le système de fichiers est resté inchangé.
 
@@ -196,28 +196,28 @@ Un résultat échoué indique que l’opération ne s’est pas achevée avec su
 | `File::flush()` | La synchronisation a échoué ; le fichier reste ouvert, mais sa persistance n’est pas établie. |
 | `File::close()` | L’objet libère sa propriété même si la fermeture native signale une erreur. |
 
-Vix 3.0.1 corrige les défauts documentés relatifs à l’identité des fichiers lors de la copie, au nettoyage de la destination et au parcours récursif POSIX. Une erreur de copie ou de suppression peut néanmoins avoir des effets partiels, et les modifications concurrentes des chemins restent pertinentes. Voir [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) pour les autres frontières.
+Vix 3.0.1 corrige les défauts documentés relatifs à l’identité des fichiers lors de la copie, au nettoyage de la destination et au parcours récursif POSIX. Une erreur de copie ou de suppression peut néanmoins avoir des effets partiels, et les modifications concurrentes des chemins restent pertinentes. Voir [Garanties et limites](/docs/domains/files/#guarantees-and-limitations) pour les autres frontières.
 
 Les politiques de nouvel essai doivent tenir compte des effets de bord. Répéter une création échouée peut rencontrer l’entrée créée lors du premier essai. Répéter un remplacement peut tronquer de nouveau les données. Une écriture signalant un manque d’espace peut déjà avoir transféré des données ; l’ancien contenu n’est pas restauré. Files ne fournit ni récupération transactionnelle ni politique automatique de nouvel essai.
 
 Si une lecture ou une écriture de niveau supérieur échoue avant sa fermeture explicite finale, la gestion automatique des ressources libère la ressource, mais une erreur de fermeture secondaire n’est pas nécessairement renvoyée. Lorsqu’une opération doit observer séparément la synchronisation et la fermeture, utilisez un `File` propriétaire, vérifiez `flush()` si nécessaire et vérifiez explicitement `close()`. Un `close()` échoué ne rend pas le descripteur initial disponible pour une autre tentative par le même objet ; les appels ultérieurs renvoient l’erreur enregistrée.
 
-## Violations de contrat et échec d’allocation
+### Violations de contrat et échec d’allocation {#error-handling--contract-violations-and-allocation-failure}
 
 Une erreur opérationnelle est distincte d’une faute de programmation. Appeler `error()` sur un résultat réussi, accéder à une valeur échouée ou consommée, lire un fichier fermé ou demander un accès incompatible avec son mode viole un contrat. L’implémentation actuelle appelle `std::terminate()` dans ces cas. Il n’y a ensuite aucun `Result` échoué à examiner.
 
 L’épuisement du tas est également hors du modèle ordinaire d’erreurs de Files. Les allocations protégées par la politique interne de Standard terminent le processus en cas d’échec au lieu de produire une `Error`. Cela diffère de l’épuisement des descripteurs natifs, qui peut être signalé par `resource_exhausted`. Toutes les allocations C++ dans Files ou autour de lui ne sont pas couvertes par cette politique interne : l’interface fondée sur les résultats ne doit donc pas être interprétée comme une garantie universelle qu’aucune exception ne peut se propager ou que tous les échecs de ressources sont récupérables.
 
-Choisissez un `ReadLimit` adapté aux lectures intégrales et utilisez des tampons fournis par l’appelant pour les entrées volumineuses ou imprévisibles. Voir [Mémoire et performances](/docs/domains/files/memory-and-performance/) pour les coûts et les limites de ces approches.
+Choisissez un `ReadLimit` adapté aux lectures intégrales et utilisez des tampons fournis par l’appelant pour les entrées volumineuses ou imprévisibles. Voir [Mémoire et performances](/docs/domains/files/#memory-and-performance) pour les coûts et les limites de ces approches.
 
-Les deux programmes complets de cette page s’exécutent avec Vix 3.0.2 sous Linux x86-64. La fonction d’erreur de l’application est un extrait destiné à la composition ; elle ne constitue pas un programme autonome. La traduction des erreurs natives peut différer entre fournisseurs ; voir [Plateformes prises en charge](/docs/domains/files/platform-support/).
+Les deux programmes complets de cette page s’exécutent avec Vix 3.0.2 sous Linux x86-64. La fonction d’erreur de l’application est un extrait destiné à la composition ; elle ne constitue pas un programme autonome. La traduction des erreurs natives peut différer entre fournisseurs ; voir [Plateformes prises en charge](/docs/domains/files/#platform-support).
 
-## Code source
+### Code source {#error-handling--source-code}
 
 - [Errors.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Errors.hpp) définit les identités d’erreur Files.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) traduisent les échecs natifs.
 
-## Documentation associée
+### Documentation associée {#error-handling--related-documentation}
 
 - [Référence des erreurs Files](/docs/reference/files/errors/) présente chaque identité.
 - [Résultats et erreurs](/docs/standard/results-errors/) explique le modèle commun de Standard.

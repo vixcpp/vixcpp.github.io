@@ -1,4 +1,4 @@
-# Dépannage
+## Dépannage {#troubleshooting}
 
 Les opérations TLS retournent des valeurs Standard `Result` ou `Completion` avec des identités d’erreur `vix.tls` à l’exécution ou des identités Network sous-jacentes. Elles n’émettent pas automatiquement de diagnostic du Toolchain Vix. Vérifiez le statut avant de lire une valeur ou une erreur ; conservez l’identité et le contexte lors du signalement. Une opération échouée peut invalider le canal et des octets peuvent déjà avoir été transférés.
 
@@ -15,16 +15,16 @@ Les opérations TLS retournent des valeurs Standard `Result` ou `Completion` ave
 | L’arrêt ne se termine pas | Le pair n’a pas achevé son échange d’alertes. | Utilisez une échéance et choisissez une politique explicite d’abandon ; une fermeture TCP locale n’est pas un arrêt authentifié du pair. |
 | L’arrêt du fournisseur signale `provider_in_use` | Des dépendances TLS ou Network sont encore en cours de libération. | Observez les opérations terminales, fermez les canaux et sockets d’écoute, puis appliquez une politique de nettoyage bornée. |
 
-Ne réparez pas un échec d’authentification en acceptant un certificat inattendu ou en modifiant `expected_peer` pour correspondre à n’importe quel certificat présenté. Le [modèle de sécurité](/docs/domains/tls/security-model/) explique ce qu’établit une négociation réussie. L’[exemple de premiers pas](/docs/domains/tls/getting-started/) emploie une autorité de certification locale volontairement limitée et une identité DNS vérifiée.
+Ne réparez pas un échec d’authentification en acceptant un certificat inattendu ou en modifiant `expected_peer` pour correspondre à n’importe quel certificat présenté. Le [modèle de sécurité](/docs/domains/tls/#security-model) explique ce qu’établit une négociation réussie. L’[exemple de premiers pas](/docs/domains/tls/#getting-started) emploie une autorité de certification locale volontairement limitée et une identité DNS vérifiée.
 
-## Code source
+### Code source {#troubleshooting--source-code}
 
 - [Errors.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/Errors.hpp)
 
-## Documentation associée
+### Documentation associée {#troubleshooting--related-documentation}
 
 - [Errors](/docs/reference/tls/errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#troubleshooting--specifications-and-external-references}
 
 - [RFC 9525](https://www.rfc-editor.org/info/rfc9525/)

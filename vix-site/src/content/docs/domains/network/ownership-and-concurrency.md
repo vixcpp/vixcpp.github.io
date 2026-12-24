@@ -1,4 +1,4 @@
-# Ownership, lifetime and simultaneous operations
+## Ownership, lifetime and simultaneous operations {#ownership-and-concurrency}
 
 `Address` and `Endpoint` own value data and can be copied. `Endpoint::address()` returns a borrowed reference valid only while the endpoint object remains alive and unmoved. `Provider`, `TcpListener` and `TcpConnection` are move-constructible, noncopyable owning handles; move assignment is unavailable. After a move, the source is not usable for new network I/O. Some cleanup calls on moved-from listeners or connections succeed, but that does not make their other methods valid.
 
@@ -15,7 +15,7 @@
 
 When a higher-level transport component takes exclusive ownership of a TCP connection, ordinary public operations on the claimed transport can report [`transport_owned`](/docs/reference/network/errors/transport_owned/). That internal lease mechanism is not a public extension API. A connection object or its provider must not be released while an outstanding operation still depends on them.
 
-## Borrowed spans and terminal completion
+### Borrowed spans and terminal completion {#ownership-and-concurrency--borrowed-spans-and-terminal-completion}
 
 [`send()`](/docs/reference/network/types/tcpconnection/#send) receives a `std::span<const std::byte>`: the span does not own the bytes. A local array remains safe while a synchronous [`run()`](/docs/reference/network/functions/run/) call waits, provided no other thread changes it. In coroutine code, the array or vector must live in a frame or owner that outlives the pending operation. Do not resize a vector, move its storage or modify its bytes before completion. A request to cancel does not end the borrow; observing the terminal [`Completion`](/docs/reference/standard/types/completion/) does.
 

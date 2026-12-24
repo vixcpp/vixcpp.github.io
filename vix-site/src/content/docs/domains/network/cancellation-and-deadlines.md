@@ -1,4 +1,4 @@
-# Cancellation and deadlines
+## Cancellation and deadlines {#cancellation-and-deadlines}
 
 [`OperationOptions`](/docs/reference/network/types/operationoptions/) contains a Standard cancellation token and an optional monotonic deadline. `std::nullopt` means no deadline. Started connect, accept, receive and send operations observe them through provider progression. A cancellation request can produce a `Cancelled` completion. Expiration produces `Failure` with [`timed_out`](/docs/reference/network/errors/timed_out/). Neither outcome is a command to close the connection, listener or provider, and neither rolls back a previously accepted byte prefix.
 

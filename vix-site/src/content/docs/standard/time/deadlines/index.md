@@ -1,10 +1,10 @@
-# Deadlines and shared time budgets
+## Deadlines and shared time budgets {#deadlines}
 
 A [`Deadline`](/docs/reference/standard/types/deadline/) is a monotonic boundary. Create one with `at(instant)`, `after(start, duration)` or `after(duration)`. The last form reads the monotonic clock itself. A zero or negative duration may create a boundary already reached. `reached(now)` tests a supplied observation; `remaining(now)` returns zero at or after the boundary. Using one observation for both makes a decision internally consistent.
 
 A deadline is a value, not a timer. It does not wake work, request [cancellation](/docs/standard/cancellation/), or create a [completion](/docs/standard/completion/). The operation provider must observe and enforce it.
 
-## Pass one budget through several steps
+### Pass one budget through several steps {#deadlines--pass-one-budget-through-several-steps}
 
 If an overall task has ten seconds, do not give each step a fresh ten-second timeout. Create one deadline and pass it to each step. If the first step takes three seconds and the second takes four, the later steps inherit only the remaining budget.
 
@@ -49,7 +49,7 @@ true
 
 The displayed `true` is from one run; a delay long enough to reach the deadline could produce `false`. The example checks before each step; it does not interrupt a step that is already running. The result of `do_work` is a policy of this example, not a universal timeout outcome. Real providers specify their own response to expiry and cancellation.
 
-## Combine constraints safely
+### Combine constraints safely {#deadlines--combine-constraints-safely}
 
 `try_after(start, duration)` returns `std::nullopt` if the boundary cannot be represented. The unchecked `after` forms terminate on overflow. Represent no deadline with `std::optional<Deadline>`. `earlier(left, right)` chooses the closer of two present deadlines; `earliest(optional_left, optional_right)` also handles absent constraints. Passing the earlier parent/child boundary prevents a child from extending the parent's budget.
 

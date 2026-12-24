@@ -26,20 +26,20 @@ A successful `send()` completion means the entire supplied buffer was accepted b
 
 ## Read the contracts
 
-- [Getting started](/docs/domains/network/getting-started/) runs a complete loopback exchange.
-- [Addresses and endpoints](/docs/domains/network/addresses-and-endpoints/) explains numeric parsing, IPv6 scope and ports.
-- [Providers and progress](/docs/domains/network/providers-and-progress/) covers background, cooperative and synchronous execution.
-- [Connections and listeners](/docs/domains/network/connections-and-listeners/) traces bind, connect and accept.
-- [Client and server](/docs/domains/network/client-and-server/) builds two independent executable targets.
-- [Streams and framing](/docs/domains/network/streams-and-framing/) covers transfer counts and application message boundaries.
-- [Operation outcomes](/docs/domains/network/operation-outcomes/) separates runner failure from network completion and partial progress.
-- [Cancellation and deadlines](/docs/domains/network/cancellation-and-deadlines/) explains termination arbitration and buffer reuse.
-- [Ownership and concurrency](/docs/domains/network/ownership-and-concurrency/) defines per-object lifetime and simultaneous operation restrictions.
-- [Shutdown and cleanup](/docs/domains/network/shutdown-and-cleanup/) covers half-close, resource release and provider dependencies.
-- [Resource limits and long-running programs](/docs/domains/network/resource-limits/) covers backpressure, admission and application policy.
-- [Security boundaries](/docs/domains/network/security/) covers untrusted input, exposure and plaintext transport.
-- [Platform support](/docs/domains/network/platform-support/) separates source, build and runtime evidence.
-- [Troubleshooting](/docs/domains/network/troubleshooting/) maps observed failures to decisions.
-- [Guarantees and limitations](/docs/domains/network/guarantees-and-limitations/) summarizes contract boundaries.
-- [Guarantees and limitations](/docs/domains/network/guarantees-and-limitations/) summarizes contract boundaries.
+- [Getting started](/docs/domains/network/#getting-started) runs a complete loopback exchange.
+- [Addresses and endpoints](/docs/domains/network/#addresses-and-endpoints) explains numeric parsing, IPv6 scope and ports.
+- [Providers and progress](/docs/domains/network/#providers-and-progress) covers background, cooperative and synchronous execution.
+- [Connections and listeners](/docs/domains/network/#connections-and-listeners) traces bind, connect and accept.
+- [Client and server](/docs/domains/network/#client-and-server) builds two independent executable targets.
+- [Streams and framing](/docs/domains/network/#streams-and-framing) covers transfer counts and application message boundaries.
+- [Operation outcomes](/docs/domains/network/#operation-outcomes) separates runner failure from network completion and partial progress.
+- [Cancellation and deadlines](/docs/domains/network/#cancellation-and-deadlines) explains termination arbitration and buffer reuse.
+- [Ownership and concurrency](/docs/domains/network/#ownership-and-concurrency) defines per-object lifetime and simultaneous operation restrictions.
+- [Shutdown and cleanup](/docs/domains/network/#shutdown-and-cleanup) covers half-close, resource release and provider dependencies.
+- [Resource limits and long-running programs](/docs/domains/network/#resource-limits) covers backpressure, admission and application policy.
+- [Security boundaries](/docs/domains/network/#security) covers untrusted input, exposure and plaintext transport.
+- [Platform support](/docs/domains/network/#platform-support) separates source, build and runtime evidence.
+- [Troubleshooting](/docs/domains/network/#troubleshooting) maps observed failures to decisions.
+- [Guarantees and limitations](/docs/domains/network/#guarantees-and-limitations) summarizes contract boundaries.
+- [Guarantees and limitations](/docs/domains/network/#guarantees-and-limitations) summarizes contract boundaries.
 - [API reference](/docs/reference/network/) indexes all public declarations and error identities.

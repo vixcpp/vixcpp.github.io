@@ -1,4 +1,4 @@
-# Completion values and ownership
+## Completion values and ownership {#values-and-ownership}
 
 A successful [`Completion<T>`](/docs/reference/standard/types/completion/) owns its `T` inside its active alternative. The type of `T` determines what else is owned. `Completion<int>` owns an integer; `Completion<std::string>` owns the string and its characters; `Completion<std::string_view>` owns only the view, so the character storage must remain alive independently. `Completion<std::unique_ptr<int>>` owns a pointer that exclusively owns an integer.
 
@@ -9,11 +9,11 @@ Completion<std::unique_ptr<int>> ──owns──> pointer ──owns──> int
 
 Destroying the Completion destroys its active alternative. A reference returned by `value()` or `error()` belongs to that alternative and must not outlive it. Copying a `std::string_view` or a raw pointer does not extend the life of the referred object. Moving the Completion while another reference is used also requires care: do not treat a reference into the source as a reference into the destination.
 
-## Borrow before transfer
+### Borrow before transfer {#values-and-ownership--borrow-before-transfer}
 
 [`value() &`](/docs/reference/standard/types/completion/#value) returns `T&`; its const lvalue overload returns `const T&`. Both require `Success` and an unconsumed payload. `auto value = completion.value()` copies when `T` is copyable; `auto& value = completion.value()` borrows. A mutable reference can modify the stored value. Neither lvalue overload marks it consumed.
 
-## Transfer once
+### Transfer once {#values-and-ownership--transfer-once}
 
 [`take()`](/docs/reference/standard/types/completion/#take) records consumption, then moves `T` out. This is useful for move-only resources.
 
@@ -58,7 +58,7 @@ After take():  Completion → Success, payload consumed
 
 The moved-from `T` remains in Completion's storage until the Completion is destroyed. Its exact moved-from contents follow `T`'s rules. The recorded consumption prevents further access through Completion, even if the moved-from object happens to have a usable state.
 
-## Outcome and availability are different dimensions
+### Outcome and availability are different dimensions {#values-and-ownership--outcome-and-availability-are-different-dimensions}
 
 **main.cpp**
 
@@ -85,7 +85,7 @@ true 42 true
 
 `Success` remains the terminal outcome. Consumption is a separate condition, without a public query or a fourth enum value. A second `status()` check cannot authorize a second `take()`; the application must track where it transferred the value. Copying an already consumed Completion copies that condition too.
 
-## Rvalue access
+### Rvalue access {#values-and-ownership--rvalue-access}
 
 `std::move(completion).value()` selects `value() &&`, which marks the payload consumed before returning `T&&`. It does not itself construct a new `T`. By contrast, `std::move(completion.value())` first selects `value() &` and then casts the borrowed `T&` to `T&&`; Completion's consumption flag stays unchanged. If a subsequent move changes `T`, further access may see a moved-from object. Prefer `take()` for an explicit one-time transfer.
 

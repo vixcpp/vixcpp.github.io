@@ -1,4 +1,4 @@
-# Sécurité des threads
+## Sécurité des threads {#thread-safety}
 
 Une `ErrorIdentity` immuable peut être lue concurremment. Différentes copies d'une `Error` peuvent être observées indépendamment. La lecture constante concurrente d'une même `Error` inchangée, cause immuable comprise, est prise en charge. Cela ne transforme pas `Error` en conteneur mutable synchronisé.
 

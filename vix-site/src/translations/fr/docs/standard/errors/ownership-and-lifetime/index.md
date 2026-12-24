@@ -1,4 +1,4 @@
-# Propriété et durée de vie
+## Propriété et durée de vie {#ownership-and-lifetime}
 
 `Error` possède sa valeur d'identité, la chaîne du message et les enregistrements de contexte. Elle conserve une cause par propriété partagée d'une `Error` immuable. Les accesseurs exposent volontairement des observations **empruntées** : leur résultat ne prolonge pas la durée de vie du propriétaire.
 
@@ -25,4 +25,4 @@ std::string independent_text = std::string(error.message()); // Copies character
 auto borrowed_text = error.message();                         // Does not copy characters.
 ```
 
-Ces extraits supposent que `error` reste en vie. La seconde vue ne doit pas lui survivre. Aucun exemple de vue pendante n'est exécuté : la lire produirait un comportement indéfini en C++. Voir [copie et déplacement](/docs/standard/errors/copying-and-moving/).
+Ces extraits supposent que `error` reste en vie. La seconde vue ne doit pas lui survivre. Aucun exemple de vue pendante n'est exécuté : la lire produirait un comportement indéfini en C++. Voir [copie et déplacement](/docs/standard/errors/#copying-and-moving).

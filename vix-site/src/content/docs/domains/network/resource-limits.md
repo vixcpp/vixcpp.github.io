@@ -1,4 +1,4 @@
-# Resource limits and long-running programs
+## Resource limits and long-running programs {#resource-limits}
 
 Every listener, connection, pending operation, buffer, queued continuation and provider thread consumes resources. The OS imposes socket and backlog limits; `ListenOptions::backlog` is a request, not an exact queue capacity guarantee. The Network API does not expose a global connection cap, per-peer admission rule, message queue limit, bandwidth quota, retry policy, automatic reconnection or connection pool. An application must bound these according to its workload.
 

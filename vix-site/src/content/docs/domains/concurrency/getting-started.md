@@ -1,4 +1,4 @@
-# Getting started
+## Getting started {#getting-started}
 
 A source file can create a resource, submit one callable, take its terminal outcome, and shut the resource down. This uses no global executor or project manifest.
 
@@ -54,7 +54,7 @@ The default resource has one work worker and no extra pending allowance. A secon
 
 `shutdown()` closes admission, asks accepted work to stop, waits for its work and notifications, and joins its threads. Call it from an external owner. A callable that never returns can keep shutdown blocked indefinitely.
 
-## A native project with two workers
+### A native project with two workers {#getting-started--a-native-project-with-two-workers}
 
 The following project declares the published `Concurrency` SDK component in [`[targets.sdk]`](/docs/toolchain/manifests/vix-toml/#field-targets-sdk). Save the manifest and source in this layout:
 
@@ -144,4 +144,4 @@ total: 10
 
 The [`vix build`](/docs/toolchain/commands/build/) and [`vix run`](/docs/toolchain/commands/run/) transcript was observed with the stable distribution. Compilation timings and progress vary by machine; the program's `total: 10` is deterministic. Two workers permit the two sums to run in parallel but do not promise that they actually overlap. Each callable captures its own copy of the four integers; the program takes both terminal results, checks their statuses, and then shuts down the resource. For a library target whose consumers need Concurrency, use the manifest's public SDK visibility instead of this executable's private visibility.
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="getting-started--source-code"></a><a id="getting-started--related-documentation"></a>

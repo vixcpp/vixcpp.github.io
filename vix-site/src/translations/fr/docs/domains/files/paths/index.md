@@ -1,10 +1,10 @@
-# Chemins
+## Chemins {#paths}
 
 `vix::files::Path` représente un chemin du système de fichiers. Il possède sa représentation et peut être copié, déplacé et affecté indépendamment de tout fichier ou répertoire ouvert. Incluez `<vix/files/Path.hpp>` si seules les opérations sur les chemins sont nécessaires, ou `<vix/files/Files.hpp>` si le programme effectue aussi des E/S sur le système de fichiers.
 
 La manipulation des chemins est lexicale. Construire un chemin, joindre deux chemins ou extraire un nom de fichier n’ouvre aucun fichier, ne résout aucun lien symbolique et ne vérifie aucune permission. L’objet désigné par un chemin est déterminé lorsqu’une opération sur le système de fichiers utilise ce chemin.
 
-## Construire un chemin
+### Construire un chemin {#paths--constructing-a-path}
 
 Utilisez `Path::from_utf8()` pour construire un chemin à partir du texte de l’application. `Path` n’a pas de constructeur par défaut.
 
@@ -18,7 +18,7 @@ La fonction copie le texte fourni dans le `Path` renvoyé. La chaîne d’origin
 
 Une chaîne vide est acceptée. `empty()` renvoie `true` pour le chemin obtenu, qui est considéré comme relatif. Un chemin vide est distinct de `.` ; utilisez explicitement `.` pour désigner le répertoire courant.
 
-## Chemins relatifs et absolus
+### Chemins relatifs et absolus {#paths--relative-and-absolute-paths}
 
 `is_absolute()` classe le chemin stocké selon les règles du fournisseur. `is_relative()` est son inverse logique. Aucune de ces fonctions n’accède au système de fichiers ni ne transforme un chemin relatif en chemin absolu.
 
@@ -36,7 +36,7 @@ Sous Windows, la classification de `is_absolute()` n’équivaut pas à exiger u
 
 Les chemins relatifs sont résolus lorsqu’une opération comme `open()` ou `info()` accède au système de fichiers. `Path::from_utf8()` ne capture pas le répertoire de travail. Si ce répertoire change, une opération ultérieure utilisant le même chemin relatif peut désigner un autre objet. Les bibliothèques intégrées dans une application plus vaste doivent tenir compte du répertoire de travail commun au processus lorsqu’elles acceptent des chemins relatifs.
 
-## Joindre et examiner des chemins
+### Joindre et examiner des chemins {#paths--joining-and-inspecting-paths}
 
 `joined()` associe un chemin à un chemin relatif et renvoie un nouveau `Path`. Son argument doit satisfaire `is_relative()` ; passer un chemin absolu viole le contrat et termine le processus. L’opération ne crée aucun répertoire et ne vérifie pas l’existence du résultat.
 
@@ -106,7 +106,7 @@ Les fournisseurs actuels diffèrent dans certains cas limites. Par exemple, l’
 
 Windows délègue aussi la jonction à `std::filesystem::path`. Un opérande relatif à un lecteur peut modifier la racine du résultat au lieu de se comporter comme un simple composant enfant. La précondition `is_relative()` ne promet pas que le résultat reste sous le chemin de base. Les chemins dérivés sous Windows utilisent l’écriture générique des séparateurs `/` ; la construction à partir du texte de l’application conserve l’écriture fournie.
 
-## Normalisation lexicale et égalité
+### Normalisation lexicale et égalité {#paths--lexical-normalization-and-equality}
 
 `lexically_normal()` renvoie un nouveau chemin dont les séparateurs redondants et les composants `.` ou `..` sont simplifiés selon les règles lexicales du fournisseur. Le chemin d’origine reste inchangé.
 
@@ -157,7 +157,7 @@ La normalisation ne préserve pas nécessairement la sémantique d’un accès a
 
 Dans l’implémentation POSIX actuelle, normaliser un chemin vide produit `.`. Windows utilise `std::filesystem::path::lexically_normal()`, qui laisse un chemin vide inchangé. Si cette distinction importe à l’application, vérifiez l’entrée vide avant la normalisation. Les séparateurs finaux et l’écriture des racines peuvent aussi différer entre fournisseurs.
 
-## UTF-8 et sortie de diagnostic
+### UTF-8 et sortie de diagnostic {#paths--utf-8-and-diagnostic-output}
 
 `to_utf8()` renvoie un `Result<std::string>` contenant le chemin stocké sous forme UTF-8 lorsqu’une conversion sans perte est possible. `display()` renvoie une chaîne de diagnostic qui échappe les octets hors de l’ASCII imprimable sous la forme `\xHH`, avec des chiffres hexadécimaux majuscules. Même un nom UTF-8 valide contenant des caractères non ASCII est échappé octet par octet. Les barres obliques inverses imprimables ne sont pas échappées : cette représentation n’est donc pas réversible et ne doit pas servir à reconstruire un chemin.
 
@@ -236,22 +236,22 @@ $ vix main.cpp
 entries/name.txt
 ```
 
-Utilisez systématiquement `display()` si la sortie est destinée à un journal de diagnostic où des octets de contrôle littéraux ou un affichage Unicode ambigu ne sont pas souhaitables. L’ordre des entrées du répertoire n’est pas spécifié. Voir [Répertoires](/docs/domains/files/directories/) pour le cycle de vie de l’itérateur et le comportement en cas d’échec.
+Utilisez systématiquement `display()` si la sortie est destinée à un journal de diagnostic où des octets de contrôle littéraux ou un affichage Unicode ambigu ne sont pas souhaitables. L’ordre des entrées du répertoire n’est pas spécifié. Voir [Répertoires](/docs/domains/files/#directories) pour le cycle de vie de l’itérateur et le comportement en cas d’échec.
 
-## Chemins et accès au système de fichiers
+### Chemins et accès au système de fichiers {#paths--paths-and-filesystem-access}
 
 Un `Path` n’est ni un jeton d’autorisation ni une ressource ouverte. Ni la normalisation ni la jonction ne prouvent qu’une opération sur le système de fichiers reste confinée dans un répertoire donné. Les applications qui acceptent des chemins franchissant leur frontière de confiance ont besoin d’une politique d’accès indépendante et d’une isolation adaptée du système de fichiers. L’interface Files actuelle ne fournit ni capacité relative à un répertoire ni bac à sable.
 
-Les erreurs de conversion d’un chemin décrivent la représentation d’un nom. Les erreurs des opérations ultérieures décrivent ce qui s’est produit lorsque le système a tenté d’utiliser ce nom. Ces vérifications sont indépendantes : un chemin valide peut être absent, inaccessible ou désigner un autre objet ultérieurement. Voir [Ouverture des fichiers](/docs/domains/files/opening-files/) pour le passage d’un chemin à un `File` propriétaire, et [Considérations de sécurité](/docs/domains/files/security/) pour les limites des vérifications fondées sur les chemins.
+Les erreurs de conversion d’un chemin décrivent la représentation d’un nom. Les erreurs des opérations ultérieures décrivent ce qui s’est produit lorsque le système a tenté d’utiliser ce nom. Ces vérifications sont indépendantes : un chemin valide peut être absent, inaccessible ou désigner un autre objet ultérieurement. Voir [Ouverture des fichiers](/docs/domains/files/#opening-files) pour le passage d’un chemin à un `File` propriétaire, et [Considérations de sécurité](/docs/domains/files/#security) pour les limites des vérifications fondées sur les chemins.
 
-Exécutez les exemples complets de cette page avec `vix main.cpp`, comme indiqué dans [Premiers pas](/docs/domains/files/getting-started/). Les différences Windows reposent sur l’examen du code du fournisseur et n’ont pas été vérifiées par une exécution native sous Windows.
+Exécutez les exemples complets de cette page avec `vix main.cpp`, comme indiqué dans [Premiers pas](/docs/domains/files/#getting-started). Les différences Windows reposent sur l’examen du code du fournisseur et n’ont pas été vérifiées par une exécution native sous Windows.
 
-## Code source
+### Code source {#paths--source-code}
 
 - [Path.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Path.hpp) déclare la valeur de chemin propriétaire et les opérations lexicales.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent le comportement des chemins propre à chaque fournisseur.
 
-## Documentation associée
+### Documentation associée {#paths--related-documentation}
 
 - [Référence de Path](/docs/reference/files/types/path/) définit chaque opération.
-- [Considérations de sécurité](/docs/domains/files/security/) explique pourquoi les chemins lexicaux ne garantissent pas le confinement.
+- [Considérations de sécurité](/docs/domains/files/#security) explique pourquoi les chemins lexicaux ne garantissent pas le confinement.

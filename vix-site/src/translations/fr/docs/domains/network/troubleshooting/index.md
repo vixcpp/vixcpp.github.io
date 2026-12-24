@@ -1,4 +1,4 @@
-# Dépannage
+## Dépannage {#troubleshooting}
 
 Un échec Network peut être retourné par un `Result` synchrone, placé dans un `Completion` asynchrone ou survenir au niveau du protocole applicatif. Une violation de contrat, comme l’abandon d’un awaiter démarré mais incomplet ou le lancement d’une seconde opération dans le même sens, peut terminer le processus au lieu de produire une `Error`. L’absence de diagnostic de la CLI ne prouve pas qu’un programme réseau est correct.
 
@@ -16,9 +16,9 @@ Un échec Network peut être retourné par un `Result` synchrone, placé dans un
 | Une opération coopérative semble bloquée | Aucun appel à `poll()` ni tour de `run()` sur le thread propriétaire ne fait progresser le fournisseur. | Appelez `poll()` selon le contrat et respectez ses restrictions de thread et de réentrance. |
 | La mémoire ou le nombre de sockets augmente | L’admission, la délimitation ou l’accumulation des sorties applicatives n’est pas bornée. | Fixez des limites par pair et globales, puis assurez le nettoyage après échec. |
 
-L’[exemple d’adresse](/docs/domains/network/addresses-and-endpoints/) vérifie deux identités de validation ; l’[exemple d’échéance](/docs/domains/network/cancellation-and-deadlines/) vérifie `timed_out` et `provider_in_use` sans dépendre du texte accessoire des erreurs système. Conservez les erreurs et l’état des achèvements pour diagnostiquer les autres cas. Un objet connexion peut être valide localement alors que le pair a déjà échoué ; cet échec peut devenir observable lors du transfert suivant.
+L’[exemple d’adresse](/docs/domains/network/#addresses-and-endpoints) vérifie deux identités de validation ; l’[exemple d’échéance](/docs/domains/network/#cancellation-and-deadlines) vérifie `timed_out` et `provider_in_use` sans dépendre du texte accessoire des erreurs système. Conservez les erreurs et l’état des achèvements pour diagnostiquer les autres cas. Un objet connexion peut être valide localement alors que le pair a déjà échoué ; cet échec peut devenir observable lors du transfert suivant.
 
-## Identifier l’étape en échec
+### Identifier l’étape en échec {#troubleshooting--identify-the-failing-boundary}
 
 Déterminez d’abord si l’appel retourne un [`Result`](/docs/reference/standard/types/result/) synchrone ou un [`Completion`](/docs/reference/standard/types/completion/) asynchrone. Pour [`run()`](/docs/reference/network/functions/run/), examinez le résultat extérieur avant l’achèvement. Conservez l’identité et le contexte de l’[`Error`](/docs/reference/standard/types/error/). Comparez ensuite l’étape de l’échec au tableau : une connexion TCP réussie ne prouve pas la réussite du protocole applicatif.
 
@@ -34,4 +34,4 @@ Déterminez d’abord si l’appel retourne un [`Result`](/docs/reference/standa
 | L’opération échoue avec [`timed_out`](/docs/reference/network/errors/timed_out/) | Vérifiez l’échéance absolue et la progression du fournisseur coopératif. | Distinguez expiration et annulation ; observez l’issue terminale avant de libérer les tampons. |
 | La création de ressources rapporte [`resource_exhausted`](/docs/reference/network/errors/resource_exhausted/) | Examinez le nombre de connexions, les sockets ouverts, les tampons et les limites système. | Appliquez des limites d’admission et de mémoire ; fermez les ressources inactives. Une répétition immédiate n’est pas nécessairement utile. |
 
-Si l’erreur est un diagnostic de construction ou d’édition des liens du Toolchain plutôt qu’une identité `vix.network`, vérifiez le [composant SDK Network](/docs/domains/network/) dans [`vix.toml`](/docs/toolchain/manifests/vix-toml/) et consultez les [diagnostics Toolchain](/docs/diagnostics/). Une réception TCP plus courte que prévu n’est pas nécessairement une erreur ; la [délimitation](/docs/domains/network/streams-and-framing/) détermine quand un enregistrement est complet.
+Si l’erreur est un diagnostic de construction ou d’édition des liens du Toolchain plutôt qu’une identité `vix.network`, vérifiez le [composant SDK Network](/docs/domains/network/) dans [`vix.toml`](/docs/toolchain/manifests/vix-toml/) et consultez les [diagnostics Toolchain](/docs/diagnostics/). Une réception TCP plus courte que prévu n’est pas nécessairement une erreur ; la [délimitation](/docs/domains/network/#streams-and-framing) détermine quand un enregistrement est complet.

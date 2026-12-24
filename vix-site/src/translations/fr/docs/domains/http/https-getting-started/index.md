@@ -1,4 +1,4 @@
-# Un échange HTTP authentifié
+## Un échange HTTP authentifié {#https-getting-started}
 
 Cet exemple utilise le même modèle de requête et de réponse HTTP/1.1 que l’exemple TCP en clair. L’expéditeur se connecte à une adresse IP de bouclage, mais attend l’identité DNS `peer.example` dans le certificat. Un certificat d’autorité de certification jetable est son unique ancre de confiance. `https_exchange()` termine la connexion TCP et la négociation TLS vérifiée avant de transmettre la requête HTTP. Le destinataire utilise son certificat et sa clé privée pour accepter une session HTTPS. Il n’authentifie pas l’expéditeur en tant que client.
 
@@ -309,21 +309,21 @@ sender status: 200 body: OK
 
 L’opération achevée de l’expéditeur comprend la vérification de la chaîne du serveur et du nom attendu selon sa configuration TLS ; le statut HTTP affiché est une valeur protocolaire. Le champ HTTP `Host` ne constitue pas le contrôle de l’identité du certificat. Si la vérification de la confiance ou du nom échoue, n’effectuez aucune nouvelle tentative en clair et n’affaiblissez pas la vérification. Une opération échouée peut laisser le pair distant avec un travail protocolaire partiel ; examinez son résultat réel et mettez fin à la session. Supprimez le fichier `ready` ainsi que les certificats et clés privées générés une fois terminé.
 
-## Code source
+### Code source {#https-getting-started--source-code}
 
 - [Déclarations publiques HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): API des échanges et sessions authentifiés.
 - [Implémentation HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition TLS et cycle de vie.
 - [Configuration TLS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): confiance et identité attendue.
 
-## Documentation associée
+### Documentation associée {#https-getting-started--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
-- [HTTPS et sécurité](/docs/domains/http/https-and-security/)
-- [Configuration et confiance TLS](/docs/domains/tls/configuration-and-trust/)
-- [Identité du pair TLS](/docs/domains/tls/certificates-and-identity/)
+- [HTTPS et sécurité](/docs/domains/http/#https-and-security)
+- [Configuration et confiance TLS](/docs/domains/tls/#configuration-and-trust)
+- [Identité du pair TLS](/docs/domains/tls/#certificates-and-identity)
 - [API HTTPS reference](/docs/reference/http/functions/https_exchange/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#https-getting-started--specifications-and-external-references}
 
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation des messages.
 - [Identité du service dans TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): principes relatifs aux identités de référence.

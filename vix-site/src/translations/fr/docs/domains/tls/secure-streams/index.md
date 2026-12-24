@@ -1,4 +1,4 @@
-# Flux chiffrés et limites des transferts
+## Flux chiffrés et limites des transferts {#secure-streams}
 
 Après une négociation réussie, [`send()`](/docs/reference/tls/types/tlschannel/#send) accepte un `span<const byte>` emprunté et [`receive()`](/docs/reference/tls/types/tlschannel/#receive) accepte une vue modifiable empruntée. Maintenez chaque tampon alloué et inchangé dans la direction concernée jusqu’à l’achèvement terminal. Un envoi vide réussit sans transmettre d’octets applicatifs ; une réception vide réussit avec un compte de zéro et ne renseigne pas sur la fermeture par le pair.
 
@@ -13,14 +13,14 @@ application plaintext -> TLS record processing -> Network ciphertext stream
 application message   -> application-defined framing across any number of reads
 ```
 
-## Code source
+### Code source {#secure-streams--source-code}
 
 - [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp)
 
-## Documentation associée
+### Documentation associée {#secure-streams--related-documentation}
 
-- [Message framing](/docs/domains/tls/message-framing/)
+- [Message framing](/docs/domains/tls/#message-framing)
 
-## Spécifications et références externes
+### Spécifications et références externes {#secure-streams--specifications-and-external-references}
 
 - [RFC 9846](https://www.rfc-editor.org/info/rfc9846/)

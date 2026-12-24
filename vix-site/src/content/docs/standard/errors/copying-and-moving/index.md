@@ -1,4 +1,4 @@
-# Copying and moving errors
+## Copying and moving errors {#copying-and-moving}
 
 `Error` is copy constructible, move constructible, copy assignable and move assignable. Its move constructor and move assignment are declared `noexcept`; its copy operations are not. Unlike [`Result<T>`](/docs/reference/standard/types/result/), `Error` supports assignment.
 
@@ -39,4 +39,4 @@ first=1 second=2
 
 Moving transfers available resources to another `Error`; do not assume that every moved-from string is empty. The moved-from object remains destructible and can be assigned a new `Error`, but do not inspect its diagnostic content as though it were unchanged. Any view obtained from the destination or source before an assignment or move may be invalid afterward. A copy of a `Context` also copies its two strings.
 
-Copy construction and assignment can allocate. Vix's controlled allocations that fail with `std::bad_alloc` terminate; caller-side construction and other exceptions follow their own rules. See [memory and performance](/docs/standard/errors/memory-and-performance/) and the exact [special members](/docs/reference/standard/types/error/#copy-move).
+Copy construction and assignment can allocate. Vix's controlled allocations that fail with `std::bad_alloc` terminate; caller-side construction and other exceptions follow their own rules. See [memory and performance](/docs/standard/errors/#memory-and-performance) and the exact [special members](/docs/reference/standard/types/error/#copy-move).

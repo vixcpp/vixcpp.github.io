@@ -1,4 +1,4 @@
-# Considérations de production
+## Considérations de production {#production-considerations}
 
 Une application qui utilise HTTP en continu a besoin de limites d’admission, d’une propriété définie des connexions, de budgets de requête, d’échéances, d’annulation, d’observation des erreurs et d’une politique d’arrêt. L’objet public `Limits` borne le travail sur chaque message ; il ne borne ni le nombre de sessions, ni les gestionnaires applicatifs, ni les travailleurs du fournisseur, ni les négociations TLS, ni les tampons des sockets du noyau. Une connexion persistante peut retenir des ressources pendant l’inactivité d’un pair. Fournissez une échéance d’inactivité et fermez les sessions que l’application ne souhaite plus servir.
 
@@ -16,7 +16,7 @@ Une requête interrompue peut avoir des effets distants sans réponse complète.
 
 Les échanges documentés sous Linux x86-64 n’établissent ni conformité complète au protocole, ni audit de sécurité, ni garantie de performance, ni qualification universelle pour la production. Réévaluez la prise en charge du fournisseur, la maintenance d’OpenSSL, la configuration de confiance, les limites de ressources et la politique d’échec pour chaque plateforme de déploiement.
 
-## Code source
+### Code source {#production-considerations--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -25,16 +25,16 @@ Les échanges documentés sous Linux x86-64 n’établissent ni conformité comp
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#production-considerations--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#production-considerations--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

@@ -1,4 +1,4 @@
-# Plateformes prises en charge et portabilité
+## Plateformes prises en charge et portabilité {#platform-support}
 
 La construction sélectionne des moteurs source pour Linux, Android ARM64/x86-64 à partir du niveau d’API 21, macOS, Windows et `wasm32-wasip2` avec le fournisseur wasi-libc fixé. La configuration rejette WebAssembly dans le navigateur, WASI Preview 1 et le TCP brut d’Emscripten. La sélection du code source ne signifie pas qu’une construction ou une validation à l’exécution a abouti. Les programmes complets documentés ont été exécutés uniquement sur Linux x86-64.
 
@@ -12,7 +12,7 @@ La construction sélectionne des moteurs source pour Linux, Android ARM64/x86-64
 
 La disponibilité du type IPv6 ne garantit ni une interface IPv6 active sur l’hôte ni un pair accessible. Les identifiants de portée sont numériques. La classification des erreurs, les limites des sockets, l’ordonnancement de la disponibilité et la fermeture peuvent varier selon le système d’exploitation. Ne généralisez pas les délais ou les messages d’échec observés en boucle locale sur Linux à une autre plateforme. La forme publique de `Result` et `Completion` est commune, mais les conditions natives propres à la plateforme peuvent déterminer l’identité et le contexte d’une erreur.
 
-## Code source
+### Code source {#platform-support--source-code}
 
 - [Déclarations publiques du fournisseur et des opérations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Provider.hpp): lancement, progression et exécution synchrone.
 - [Déclarations des connexions TCP](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/TcpConnection.hpp): transfert des flux et fermeture.

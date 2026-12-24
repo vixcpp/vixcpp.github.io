@@ -1,4 +1,4 @@
-# Opening files
+## Opening files {#opening-files}
 
 Use `open()` when an application needs to keep a file open across several operations. Unlike `read_all()` and `write_all()`, which manage the lifetime of a file internally, `open()` returns a `File` that the caller owns. The caller can read, write, seek, flush and close the file according to the selected access mode.
 
@@ -14,7 +14,7 @@ The function is declared in the `vix::files` namespace:
 
 Opening a file requires two decisions: what the application is allowed to do with the open file, and what should happen if the path already exists or is missing. `OpenOptions` represents both decisions. It has no default constructor; use one of its named factory functions.
 
-## Access modes
+### Access modes {#opening-files--access-modes}
 
 `FileAccess` controls whether the returned file can be used for reading, writing or both.
 
@@ -30,7 +30,7 @@ A successful write-only open is not sufficient to call `read_some()`. Calling a 
 
 `File::access()` and `File::disposition()` report the access and disposition used to open a file. Both require an open `File`. They do not query the permissions of the underlying object or indicate whether the object was newly created.
 
-## Opening dispositions
+### Opening dispositions {#opening-files--opening-dispositions}
 
 The disposition specifies what to do with the destination at the time of opening. For an ordinary regular file, the policies are as follows. Permissions, filesystem restrictions and other operational failures may still prevent an otherwise permitted operation.
 
@@ -52,7 +52,7 @@ The options are values. Their `access()` and `disposition()` methods can be insp
 
 Creating a file does not create missing parent directories. Use the directory creation operations separately if the application needs to establish a directory hierarchy.
 
-### Opening without truncation
+#### Opening without truncation {#opening-files--opening-without-truncation}
 
 For a file that must already exist, use `existing()`:
 
@@ -66,7 +66,7 @@ Use `existing(FileAccess::read_write)` when a program needs to inspect and modif
 
 The create-capable factories also accept `FileAccess::read`. This does not express an existing-only read: the options permit creation, and the returned object remains read-only. Creation with this combination was verified on Linux; the native platform and its permissions determine whether it succeeds elsewhere. To read a file without creating it, use `existing(FileAccess::read)`.
 
-### Creating a new file
+#### Creating a new file {#opening-files--creating-a-new-file}
 
 `create_new()` asks the provider to create a file exclusively. It does not require the caller to check `exists()` first. On Linux, an existing ordinary file produces `errors::already_exists`. A separate existence check is not equivalent to exclusive creation, because the filesystem can change between the check and the open.
 
@@ -115,15 +115,15 @@ The first execution in an empty directory exits with status `0` and creates a ze
 
 The exclusive creation policy does not lock the file against subsequent access by other processes. It controls the creation operation, not all future operations on the object.
 
-### Truncating an existing file
+#### Truncating an existing file {#opening-files--truncating-an-existing-file}
 
 Use `truncate_existing()` when the file must already exist and its previous contents are no longer needed. Use `create_or_truncate()` when the same operation should also create an absent file.
 
 Opening with either option is destructive. There is no rollback if opening progresses far enough to truncate the file but a later native validation fails, or if a subsequent write fails. Closing an otherwise unused file opened with truncation does not restore the previous contents.
 
-For whole-file replacement, `write_all()` and `write_utf8()` expose the corresponding destination policies through `WriteOptions`. See [Writing files](/docs/domains/files/writing-files/). None of these policies establishes a transactional update.
+For whole-file replacement, `write_all()` and `write_utf8()` expose the corresponding destination policies through `WriteOptions`. See [Writing files](/docs/domains/files/#writing-files). None of these policies establishes a transactional update.
 
-## Appending
+### Appending {#opening-files--appending}
 
 `append_existing()` and `append_or_create()` preserve the existing contents and direct writes to the end of the file. The first requires the file to exist; the second permits creation.
 
@@ -191,7 +191,7 @@ Append does not establish an application-level record boundary or a portable gua
 
 The example closes the file explicitly but does not call `flush()`. A successful execution does not guarantee that the new entry will survive a power failure.
 
-## Native filesystem behavior
+### Native filesystem behavior {#opening-files--native-filesystem-behavior}
 
 The POSIX provider uses native access and creation flags, including exclusive creation, truncation and append where requested. New files are requested with mode `0666` (read and write permission bits); the effective permissions depend on the process umask and filesystem rules. `OpenOptions` does not expose custom creation permissions.
 
@@ -199,11 +199,11 @@ The Windows provider uses `CreateFileW()` and converts the resulting handle to a
 
 Files is intended to open regular files. On both providers, native opening precedes the final type check. Where available, the POSIX provider uses `O_NONBLOCK` before checking that the opened object is a regular file. It rejects FIFOs and devices after that check without waiting for a peer. There is no public timeout or cancellation parameter for `open()`.
 
-Write-capable opening is intended to reject a final symbolic link; read-only opening may follow links. This is not a general path containment guarantee. Intermediate components, platform-specific link behavior and concurrent changes to the filesystem remain relevant. In the Windows implementation, the final reparse-point and regular-file checks occur after the native opening call. The effects of destructive dispositions in these cases have not been fully validated on Windows. See [Security considerations](/docs/domains/files/security/).
+Write-capable opening is intended to reject a final symbolic link; read-only opening may follow links. This is not a general path containment guarantee. Intermediate components, platform-specific link behavior and concurrent changes to the filesystem remain relevant. In the Windows implementation, the final reparse-point and regular-file checks occur after the native opening call. The effects of destructive dispositions in these cases have not been fully validated on Windows. See [Security considerations](/docs/domains/files/#security).
 
-Where `O_CLOEXEC` is available, Vix 3.0.1 sets close-on-exec at POSIX file opening. Programs launching child processes should still define their process-inheritance policy across platforms. See [Resource ownership](/docs/domains/files/resource-ownership/) for the lifetime and inheritance limitations.
+Where `O_CLOEXEC` is available, Vix 3.0.1 sets close-on-exec at POSIX file opening. Programs launching child processes should still define their process-inheritance policy across platforms. See [Resource ownership](/docs/domains/files/#resource-ownership) for the lifetime and inheritance limitations.
 
-## Opening failures
+### Opening failures {#opening-files--opening-failures}
 
 An unsuccessful `open()` returns an `Error`. Common identities include `errors::not_found`, `errors::already_exists`, `errors::permission_denied`, `errors::not_a_file`, `errors::symlink_not_allowed` and `errors::resource_exhausted`. The precise identity depends on the native failure and the provider's error translation. This is not an exhaustive list or a guarantee that the same failure is classified identically everywhere.
 
@@ -211,17 +211,17 @@ An error does not imply that the filesystem was unchanged. Creation or truncatio
 
 When opening succeeds, the returned `File` owns the native descriptor. Move the value out of the result with `take()` when transferring ownership, or use `value()` to access it through the result. Destroying the owner releases the descriptor; call `close()` explicitly when its result matters.
 
-The dispositions shown here apply to Vix 3.0.2. Their effect still depends on the native provider and filesystem. See [Platform support](/docs/domains/files/platform-support/) for target-specific restrictions.
+The dispositions shown here apply to Vix 3.0.2. Their effect still depends on the native provider and filesystem. See [Platform support](/docs/domains/files/#platform-support) for target-specific restrictions.
 
-See also [Reading files](/docs/domains/files/reading-files/), [Streaming I/O](/docs/domains/files/streaming-io/), [File positioning](/docs/domains/files/file-positioning/) and [Error handling](/docs/domains/files/error-handling/).
+See also [Reading files](/docs/domains/files/#reading-files), [Streaming I/O](/docs/domains/files/#streaming-io), [File positioning](/docs/domains/files/#file-positioning) and [Error handling](/docs/domains/files/#error-handling).
 
-## Source code
+### Source code {#opening-files--source-code}
 
 - [Files.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Files.hpp) declares `open()`.
 - [Options.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp) defines access and disposition policies.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement native opening.
 
-## Related documentation
+### Related documentation {#opening-files--related-documentation}
 
 - [OpenOptions](/docs/reference/files/types/openoptions/) defines each factory and policy.
-- [Resource ownership](/docs/domains/files/resource-ownership/) explains the returned `File` lifetime.
+- [Resource ownership](/docs/domains/files/#resource-ownership) explains the returned `File` lifetime.

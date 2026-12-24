@@ -1,4 +1,4 @@
-# Operation outcomes and partial progress
+## Operation outcomes and partial progress {#operation-outcomes}
 
 A Network operation has two levels of outcome when used with `run()`: the outer `Result` says whether the runner could observe the operation, and the inner [`Completion<T>`](/docs/reference/standard/types/completion/) says whether the Network operation succeeded, failed or was cancelled. Coroutine code obtains the same completion through `co_await`. Check the outer value before reading the completion. Network errors are runtime `vix.network` identities, not Toolchain diagnostic codes.
 
@@ -32,7 +32,7 @@ The error and cancelled branches require their own policy. `count` is a byte cou
 
 If send terminates unsuccessfully, some bytes may already have crossed the local socket boundary. The completion carries no byte count for that partial progress. A failed receive may also have interacted with the socket; do not treat a generic retry as a transaction. Application protocol design determines whether and how a request can be repeated.
 
-## Operation lifecycle
+### Operation lifecycle {#operation-outcomes--operation-lifecycle}
 
 ```text
 create Operation<T> --move into run()/co_await--> start

@@ -1,4 +1,4 @@
-# Executables and arguments
+## Executables and arguments {#executables-and-arguments}
 
 An executable file contains a program; a process is one running instance of it. [`Executable::path()`](/docs/reference/process/types/executable/#path) stores a nonempty `files::Path`. An absolute path identifies a location without `PATH` lookup. A relative path is interpreted against the child working directory when the provider launches it. Neither form proves the target exists at construction time. [`Executable::search_path()`](/docs/reference/process/types/executable/#search-path) stores a UTF-8 name without `/` or `\`; the effective child `PATH` is searched when `spawn()` runs.
 
@@ -32,19 +32,19 @@ The second argument remains one value despite its space. `worker` is only an ill
 
 Direct launch does not parse `|`, `>`, `&&`, `*`, `$NAME` or a shell built-in. Passing any of those strings as an argument gives the child that string. Shell interpretation requires explicitly selecting a trusted shell executable and supplying its own documented arguments. Structured arguments avoid accidental shell expansion, but they do not make an untrusted program or unsafe child-specific option harmless.
 
-The [environment and directory example](/docs/domains/process/environment-and-directory/) passes `"two words"` and an empty argument to a child that prints both boundaries. Its result is produced by the child program, not by a shell parser. A Windows child with a custom command-line parser can interpret `CreateProcessW`'s command-line string differently from the Microsoft CRT convention used by Vix's quoting routine; argument boundaries are verified for a CRT-style receiver, not every possible Windows parser.
+The [environment and directory example](/docs/domains/process/#environment-and-directory) passes `"two words"` and an empty argument to a child that prints both boundaries. Its result is produced by the child program, not by a shell parser. A Windows child with a custom command-line parser can interpret `CreateProcessW`'s command-line string differently from the Microsoft CRT convention used by Vix's quoting routine; argument boundaries are verified for a CRT-style receiver, not every possible Windows parser.
 
-## Source code
+### Source code {#executables-and-arguments--source-code}
 
 - [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Related documentation
+### Related documentation {#executables-and-arguments--related-documentation}
 
 - [Process overview](/docs/domains/process/)
 - [Process API reference](/docs/reference/process/)
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Files Domain](/docs/domains/files/)
-- [Platform support](/docs/domains/process/platform-security/)
+- [Platform support](/docs/domains/process/#platform-security)

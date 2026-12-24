@@ -1,4 +1,4 @@
-# Flux standard et tubes
+## Flux standard et tubes {#streams-and-pipes}
 
 Un nouveau [`ProcessSpec`](/docs/reference/process/types/processspec/) hérite de stdin, stdout et stderr. Chaque flux peut aussi être configuré vers `null`, un tube ou un [`files::File`](/docs/reference/files/types/file/) ouvert avec un accès compatible. `StandardError::merge_with_stdout()` dirige stderr vers la destination configurée pour stdout. Ces choix sont indépendants, sauf fusion explicite. Ils ne modifient pas ce que l’enfant ou le parent affiche. Les politiques fondées sur un fichier empruntent le `File` jusqu’à ce que `spawn()` duplique son handle natif ; gardez-le ouvert avec le mode d’accès requis pendant cet appel. La position du fichier et son partage externe suivent le handle natif. Vix ne tronque pas un fichier simplement parce qu’il est choisi comme stdout.
 
@@ -10,7 +10,7 @@ Un nouveau [`ProcessSpec`](/docs/reference/process/types/processspec/) hérite d
 | `from_file()` / `to_file()` | L’enfant reçoit une copie du handle Files ouvert fourni ; le parent conserve son `File`. |
 | stderr `merge_with_stdout()` | Les deux flux de sortie de l’enfant utilisent la destination stdout. Aucun tube stderr distinct n’est créé. |
 
-## Contrat du flux d’octets
+### Contrat du flux d’octets {#streams-and-pipes--byte-stream-contract}
 
 [`ChildInput::write_some()`](/docs/reference/process/types/childinput/#write-some) et [`ChildOutput::read_some()`](/docs/reference/process/types/childoutput/#read-some) transfèrent des octets de manière synchrone. Un résultat positif peut être inférieur à la taille de la plage demandée. Une lecture de zéro octet signifie la fin de flux après la fermeture de tous les rédacteurs du tube. Une plage de longueur nulle retourne zéro sans entrée-sortie ; ne confondez pas ce résultat avec la fin de flux. Si le lecteur d’un tube est fermé, `write_some()` signale [`broken_pipe`](/docs/reference/process/errors/broken_pipe/) lorsque le fournisseur peut classer l’erreur ; le fournisseur POSIX supprime uniquement le SIGPIPE provoqué par cette écriture et préserve un signal déjà en attente pour l’appelant. `close()` libère explicitement une extrémité et signale les erreurs de fermeture. Répéter la fermeture après une première fermeture réussie viole le contrat ; une erreur de fermeture antérieure est mise en cache.
 
@@ -133,7 +133,7 @@ sample
 
 La sortie réussie est `sample`. Fermer stdin compte lorsque l’enfant lit jusqu’à la fin de flux. Les lectures et écritures des tubes portent sur des octets ; une écriture ne correspond pas nécessairement à une seule lecture. La boucle traite les lectures et écritures partielles. Elle n’impose pas de limite générale à la sortie : pour une sortie d’enfant non fiable ou non bornée, comptez les octets et arrêtez-vous ou envoyez-les vers une destination contrôlée selon la politique de l’application.
 
-## Capturer stdout et stderr séparément
+### Capturer stdout et stderr séparément {#streams-and-pipes--capture-stdout-and-stderr-separately}
 
 Exécutez le programme suivant par [exécution directe du fichier source](/docs/toolchain/commands/run/). Il lance un enfant contrôlé qui écrit une courte ligne sur chacun de ses flux de sortie. Le parent demande deux tubes avec [`StandardOutput::pipe()`](/docs/reference/process/types/standardoutput/#pipe) et [`StandardError::pipe()`](/docs/reference/process/types/standarderror/#pipe), récupère les deux extrémités de lecture et affiche les octets après avoir observé la fin des flux et la sortie de l’enfant. Vix Standard ne fournit pas ici d’aide à l’écriture sur stderr ; l’enfant utilise donc la fonction C ordinaire `std::fputs` pour son diagnostic.
 
@@ -252,9 +252,9 @@ stdout: result
 stderr: diagnostic
 ```
 
-Le programme s’est terminé avec le code zéro sous Linux x86-64 avec Vix 3.0.2. La progression de la compilation, lorsqu’elle apparaît, est distincte de ces deux lignes du programme. Le parent retire le saut de ligne final connu de chaque ligne capturée avant de l’afficher. Il lit stdout avant stderr, ce qui est sûr pour cette sortie volontairement bornée. N’appliquez pas cette séquence à un enfant quelconque : si stderr se remplit pendant que le parent attend la fin de stdout, les deux processus peuvent se bloquer. Consommez les deux flux indépendamment, fusionnez-les avec [`StandardError::merge_with_stdout()`](/docs/reference/process/types/standarderror/#merge-with-stdout) ou redirigez l’un d’eux vers un [`files::File`](/docs/reference/files/types/file/) ouvert. Une politique fondée sur un fichier emprunte le File pendant le lancement ; créez ou tronquez volontairement ce fichier avec les guides [d’ouverture et d’écriture de Files](/docs/domains/files/writing-files/) avant de le confier à Process.
+Le programme s’est terminé avec le code zéro sous Linux x86-64 avec Vix 3.0.2. La progression de la compilation, lorsqu’elle apparaît, est distincte de ces deux lignes du programme. Le parent retire le saut de ligne final connu de chaque ligne capturée avant de l’afficher. Il lit stdout avant stderr, ce qui est sûr pour cette sortie volontairement bornée. N’appliquez pas cette séquence à un enfant quelconque : si stderr se remplit pendant que le parent attend la fin de stdout, les deux processus peuvent se bloquer. Consommez les deux flux indépendamment, fusionnez-les avec [`StandardError::merge_with_stdout()`](/docs/reference/process/types/standarderror/#merge-with-stdout) ou redirigez l’un d’eux vers un [`files::File`](/docs/reference/files/types/file/) ouvert. Une politique fondée sur un fichier emprunte le File pendant le lancement ; créez ou tronquez volontairement ce fichier avec les guides [d’ouverture et d’écriture de Files](/docs/domains/files/#writing-files) avant de le confier à Process.
 
-## Blocage et interblocage
+### Blocage et interblocage {#streams-and-pipes--blocking-and-deadlock}
 
 ```text
 parent: wait for child exit  <--- child: write to full stdout pipe
@@ -264,17 +264,17 @@ parent: write to stdin      <--- child: wait for parent to drain stdout
 
 La capacité des tubes est finie. `wait()` ne vide aucun tube. Si l’enfant peut produire beaucoup de données à la fois sur stdout et stderr, lisez les deux simultanément, fusionnez-les si leur séparation n’est pas nécessaire ou redirigez-en un vers un fichier adapté. Lorsqu’une entrée stdin importante est envoyée pendant la collecte des sorties, organisez une progression indépendante pour l’écriture et la lecture, puis fermez l’extrémité d’écriture une fois l’envoi terminé. Garder une extrémité d’écriture supplémentaire ouverte peut empêcher la fin de flux. Ces tâches de communication relèvent de l’application ; le domaine Process ne fournit ni `communicate()` exempt d’interblocages ni collecteur de sortie complète. Une attente temporisée peut arrêter l’attente du parent, mais ne débloque ni ne termine l’enfant.
 
-## Code source
+### Code source {#streams-and-pipes--source-code}
 
 - [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Documentation associée
+### Documentation associée {#streams-and-pipes--related-documentation}
 
 - [Présentation de Process](/docs/domains/process/)
 - [Référence API de Process](/docs/reference/process/)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
 - [Domaine Files](/docs/domains/files/)
-- [Plateformes prises en charge](/docs/domains/process/platform-security/)
+- [Plateformes prises en charge](/docs/domains/process/#platform-security)

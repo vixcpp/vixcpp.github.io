@@ -1,4 +1,4 @@
-# File positioning
+## File positioning {#file-positioning}
 
 An open `File` has a current byte position. A successful read advances that position by the number of bytes read, and an ordinary write starts at the current position and advances it by the number of bytes written. Use `seek()` to change the position without transferring data and `tell()` to inspect it.
 
@@ -18,7 +18,7 @@ The positioning operations are members of `vix::files::File`:
 
 Both require an open file. They can be used with read-only, write-only and read-write access. Calling either method on a closed or moved-from `File` terminates the process. Native positioning failures are returned as errors.
 
-## Offsets and origins
+### Offsets and origins {#file-positioning--offsets-and-origins}
 
 `SeekOrigin` determines the reference point from which the signed offset is applied.
 
@@ -39,7 +39,7 @@ A negative offset is valid when the resulting position is valid. For example, `s
 
 The signed offset is an `std::int64_t`, while the returned position is an `std::uint64_t`. This distinction allows backward movement without representing successful positions as negative values. The types do not guarantee that every representable offset is supported by the native filesystem. When converting an unsigned offset obtained from metadata or an external file format, check that it fits in `std::int64_t` before passing it to `seek()`. Check arithmetic on offsets and lengths before performing it as well; the native seek cannot detect arithmetic overflow that has already occurred in the calling program.
 
-## Seeking to a position
+### Seeking to a position {#file-positioning--seeking-to-a-position}
 
 The following program seeks two bytes back from the end of `input.txt` and reports the resulting position. Create a five-byte file before running it.
 
@@ -92,7 +92,7 @@ Position: 3
 
 For a five-byte file, the position is 3. Seeking does not read bytes or change the file size. The file can change between seeking and a later read, so the position does not reserve the selected region.
 
-## Updating bytes in place
+### Updating bytes in place {#file-positioning--updating-bytes-in-place}
 
 Opening an existing file with `OpenOptions::existing(FileAccess::write)` or `FileAccess::read_write` does not request truncation. A subsequent write at a selected position replaces bytes at that position; it does not insert bytes or shift the remaining contents. A write that reaches beyond the previous end may extend the file.
 
@@ -161,9 +161,9 @@ AxCDE
 
 The output is `AxCDE`. The file still contains five bytes. After the write, the position of the open file was 2; the following whole-file read opens a separate resource and reads from the beginning.
 
-An in-place update is not transactional. If an error occurs after some bytes have been written, the old field is not restored. If the application requires an atomic or durable update, it needs an appropriate storage protocol rather than a sequence of seeks and writes. See [Writing files](/docs/domains/files/writing-files/) for the distinction between writing, synchronization and closing.
+An in-place update is not transactional. If an error occurs after some bytes have been written, the old field is not restored. If the application requires an atomic or durable update, it needs an appropriate storage protocol rather than a sequence of seeks and writes. See [Writing files](/docs/domains/files/#writing-files) for the distinction between writing, synchronization and closing.
 
-## Seeking beyond the end
+### Seeking beyond the end {#file-positioning--seeking-beyond-the-end}
 
 Seeking beyond the end of a regular file does not by itself change the file size. Reading from that position on an unchanged regular file returns zero bytes when a nonempty buffer is supplied. A subsequent write at that position can extend the file, subject to native limits and available resources.
 
@@ -173,32 +173,32 @@ Files does not expose sparse allocation controls, hole enumeration or a dedicate
 
 The public API uses 64-bit positions. In the POSIX provider, the offset is converted to native `off_t` and passed to `lseek()`; the Windows provider uses `_lseeki64()`. The POSIX implementation does not explicitly check whether the conversion fits a narrower `off_t`. The representable range therefore also depends on the target ABI and filesystem. Positioning and writing beyond 4 GiB have been verified on Linux x86-64; this is not a claim that every configured target or storage format accepts files of that size.
 
-## Positioning in append mode
+### Positioning in append mode {#file-positioning--positioning-in-append-mode}
 
 `OpenOptions::append_existing()` and `OpenOptions::append_or_create()` direct writes to the end of the file. Calling `seek()` on an append-mode file does not disable that policy. A seek to the beginning followed by a write appends the new bytes instead of replacing the first bytes.
 
-The POSIX provider uses `O_APPEND`; the Windows provider configures the C runtime descriptor with `_O_APPEND`. The public append contract does not establish portable atomicity for a series of writes or for a complete application record. Use a non-append opening policy for in-place updates. See [Opening files](/docs/domains/files/opening-files/) for the access and disposition combinations.
+The POSIX provider uses `O_APPEND`; the Windows provider configures the C runtime descriptor with `_O_APPEND`. The public append contract does not establish portable atomicity for a series of writes or for a complete application record. Use a non-append opening policy for in-place updates. See [Opening files](/docs/domains/files/#opening-files) for the access and disposition combinations.
 
-## Positioning and concurrent access
+### Positioning and concurrent access {#file-positioning--positioning-and-concurrent-access}
 
 A position belongs to an open native resource, not to a `Path`. Independently opened files normally have independent positions even when they refer to the same underlying object. Moving a `File` transfers its resource and preserves the current native position.
 
 The current position and the file size are different quantities. `tell()` reports the former; `info()` can report the latter for a path. Seeking to the end can also return an observed end position, but it changes the current position and does not freeze the size. A subsequent write by another process may make that observation obsolete. Metadata queried by path may even refer to a different object from an already-open file if the path has been replaced.
 
-Files does not expose positioned read or write operations that take an absolute offset without changing the current position. If several threads use the same open resource, a seek followed by a read or write must be coordinated as a single application-level sequence. Separate native resources with independent positions do not, by themselves, isolate the underlying file contents. See [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) for these distinctions.
+Files does not expose positioned read or write operations that take an absolute offset without changing the current position. If several threads use the same open resource, a seek followed by a read or write must be coordinated as a single application-level sequence. Separate native resources with independent positions do not, by themselves, isolate the underlying file contents. See [Concurrency and consistency](/docs/domains/files/#concurrency-and-consistency) for these distinctions.
 
-## Positioning failures
+### Positioning failures {#file-positioning--positioning-failures}
 
 The current POSIX and Windows providers translate a failed native seek with `EINVAL` to `errors::invalid_offset`. Other native failures are translated through the respective provider's error mapping, with `errors::io_failure` as the fallback for positioning operations. `tell()` uses the native error mapping without the special `invalid_offset` branch. A failed seek is not a contract violation simply because its offset is invalid; inspect the returned `Result` and do not continue a dependent transfer as if the requested position had been established.
 
-The API provides no guarantee of maximum seek latency and no cancellation or deadline parameter. All positioning operations are synchronous. See [Error handling](/docs/domains/files/error-handling/) for the distinction between operational failures and invalid object use, and [Streaming I/O](/docs/domains/files/streaming-io/) for correct transfer loops.
+The API provides no guarantee of maximum seek latency and no cancellation or deadline parameter. All positioning operations are synchronous. See [Error handling](/docs/domains/files/#error-handling) for the distinction between operational failures and invalid object use, and [Streaming I/O](/docs/domains/files/#streaming-io) for correct transfer loops.
 
-## Source code
+### Source code {#file-positioning--source-code}
 
 - [File.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/File.hpp) declares `seek()` and `tell()`; [Options.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Options.hpp) declares `SeekOrigin`.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement native positioning.
 
-## Related documentation
+### Related documentation {#file-positioning--related-documentation}
 
 - [File](/docs/reference/files/types/file/) defines the complete handle contract.
-- [Streaming I/O](/docs/domains/files/streaming-io/) covers partial transfers after positioning.
+- [Streaming I/O](/docs/domains/files/#streaming-io) covers partial transfers after positioning.

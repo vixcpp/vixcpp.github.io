@@ -31,27 +31,27 @@ The client verifies the certificate chain through OpenSSL and checks the referen
 
 Create a configuration, connect or accept with Network, transfer the TCP connection to a channel, drive and inspect [`handshake()`](/docs/reference/tls/types/tlschannel/#handshake), then exchange application bytes. Finish with authenticated [`shutdown()`](/docs/reference/tls/types/tlschannel/#shutdown) when the protocol requires it or abort with [`close()`](/docs/reference/tls/types/tlschannel/#close). No application plaintext is available before a successful handshake. A successful send does not prove peer processing.
 
-The API has no public client-certificate authentication, ALPN, revocation-policy configuration or DNS resolver. Applications must frame messages, authorize peers, bound connections and buffers, and protect decrypted data. See [guarantees and limitations](/docs/domains/tls/guarantees-and-limitations/) before adopting the domain.
+The API has no public client-certificate authentication, ALPN, revocation-policy configuration or DNS resolver. Applications must frame messages, authorize peers, bound connections and buffers, and protect decrypted data. See [guarantees and limitations](/docs/domains/tls/#guarantees-and-limitations) before adopting the domain.
 
 ## Read the contracts
 
-- [Getting started](/docs/domains/tls/getting-started/) builds a two-process loopback exchange with a disposable CA.
-- [Security model](/docs/domains/tls/security-model/) separates confidentiality, integrity, authentication and application authorization.
-- [Configuration and trust](/docs/domains/tls/configuration-and-trust/) documents defaults, root selection, protocol versions and provider policy.
-- [Certificates and identity](/docs/domains/tls/certificates-and-identity/) explains chain and expected-identity checks.
-- [Peer identity and SNI](/docs/domains/tls/peer-identity-and-sni/) separates routing, authentication and certificate selection.
-- [Handshake and lifecycle](/docs/domains/tls/handshake-and-lifecycle/) traces the transition from TCP to authenticated application data.
-- [Secure streams](/docs/domains/tls/secure-streams/) covers borrowing, transfer boundaries, buffering and partial progress.
-- [Message framing](/docs/domains/tls/message-framing/) builds complete application messages over partial reads.
-- [Resources and performance](/docs/domains/tls/resources-and-performance/) separates per-operation limits from application-wide budgets.
-- [Cancellation and deadlines](/docs/domains/tls/cancellation-and-deadlines/) explains interrupted operations and session reuse.
-- [Interruption and recovery](/docs/domains/tls/interruption-and-recovery/) compares recovery decisions by operation and protocol phase.
-- [Shutdown and truncation](/docs/domains/tls/shutdown-and-truncation/) distinguishes `close_notify` from TCP EOF.
-- [Ownership and concurrency](/docs/domains/tls/ownership-and-concurrency/) documents transport transfer, simultaneous operations and cleanup.
-- [Provider and platform support](/docs/domains/tls/provider-and-platform/) covers OpenSSL, SDK linking and validation limits.
-- [Production considerations](/docs/domains/tls/production-considerations/) covers trust lifecycle and resource policy.
-- [Guarantees and limitations](/docs/domains/tls/guarantees-and-limitations/) summarizes the public boundary before adoption.
-- [Troubleshooting](/docs/domains/tls/troubleshooting/) maps failures to their security meaning.
+- [Getting started](/docs/domains/tls/#getting-started) builds a two-process loopback exchange with a disposable CA.
+- [Security model](/docs/domains/tls/#security-model) separates confidentiality, integrity, authentication and application authorization.
+- [Configuration and trust](/docs/domains/tls/#configuration-and-trust) documents defaults, root selection, protocol versions and provider policy.
+- [Certificates and identity](/docs/domains/tls/#certificates-and-identity) explains chain and expected-identity checks.
+- [Peer identity and SNI](/docs/domains/tls/#peer-identity-and-sni) separates routing, authentication and certificate selection.
+- [Handshake and lifecycle](/docs/domains/tls/#handshake-and-lifecycle) traces the transition from TCP to authenticated application data.
+- [Secure streams](/docs/domains/tls/#secure-streams) covers borrowing, transfer boundaries, buffering and partial progress.
+- [Message framing](/docs/domains/tls/#message-framing) builds complete application messages over partial reads.
+- [Resources and performance](/docs/domains/tls/#resources-and-performance) separates per-operation limits from application-wide budgets.
+- [Cancellation and deadlines](/docs/domains/tls/#cancellation-and-deadlines) explains interrupted operations and session reuse.
+- [Interruption and recovery](/docs/domains/tls/#interruption-and-recovery) compares recovery decisions by operation and protocol phase.
+- [Shutdown and truncation](/docs/domains/tls/#shutdown-and-truncation) distinguishes `close_notify` from TCP EOF.
+- [Ownership and concurrency](/docs/domains/tls/#ownership-and-concurrency) documents transport transfer, simultaneous operations and cleanup.
+- [Provider and platform support](/docs/domains/tls/#provider-and-platform) covers OpenSSL, SDK linking and validation limits.
+- [Production considerations](/docs/domains/tls/#production-considerations) covers trust lifecycle and resource policy.
+- [Guarantees and limitations](/docs/domains/tls/#guarantees-and-limitations) summarizes the public boundary before adoption.
+- [Troubleshooting](/docs/domains/tls/#troubleshooting) maps failures to their security meaning.
 - [API reference](/docs/reference/tls/) indexes every explicit public declaration and error identity.
 
 ## Source code

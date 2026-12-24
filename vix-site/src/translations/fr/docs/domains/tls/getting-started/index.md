@@ -1,10 +1,10 @@
-# Premiers pas avec TLS authentifié
+## Premiers pas avec TLS authentifié {#getting-started}
 
 Cet exemple exécute deux instances indépendantes d’un même programme C++ natif. Le récepteur associe un port de boucle locale attribué par le système d’exploitation et écrit ce port dans un petit fichier `ready` ; l’émetteur le lit, se connecte par IP et vérifie le certificat du récepteur par rapport à l’identité DNS `peer.example`. Une autorité de certification jetable est créée localement et constitue la seule ancre de confiance de l’émetteur. Aucun des pairs n’échange de données applicatives en clair avant la réussite de sa négociation explicite.
 
 Les fichiers de certificat ci-dessous servent uniquement à apprendre localement. Créez de nouveaux éléments, gardez les clés privées hors du contrôle de version et supprimez-les après usage. Ces étapes ne modifient pas la confiance du système. La cible native demande le composant SDK `TLS` ; les bibliothèques TLS et Network proviennent du SDK Vix choisi.
 
-## Avant le programme complet
+### Avant le programme complet {#getting-started--before-the-full-program}
 
 Commencez par choisir une politique de confiance. Le client ci-dessous attend le service DNS `peer.example` et n’approuve qu’une autorité locale au projet. Il s’agit d’un **fragment**, pas d’un programme autonome ; la création de la configuration valide et charge l’autorité, sans contacter ni authentifier un serveur.
 
@@ -27,7 +27,7 @@ auto server_config = vix::tls::TlsServerConfig::create(server_options);
 
 Network établit ensuite TCP. [`create_client()`](/docs/reference/tls/types/tlschannel/#create-client) ou [`create_server()`](/docs/reference/tls/types/tlschannel/#create-server) transfère le transport connecté à TLS. Exécutez le [`handshake()`](/docs/reference/tls/types/tlschannel/#handshake) différé avec [`network::run()`](/docs/reference/network/functions/run/) et examinez le `Result` extérieur et le `Completion` intérieur. Seule une négociation réussie permet les données applicatives. [`send()`](/docs/reference/tls/types/tlschannel/#send) transmet des octets, tandis que [`receive()`](/docs/reference/tls/types/tlschannel/#receive) peut rendre n’importe quel fragment positif. Terminez par [`shutdown()`](/docs/reference/tls/types/tlschannel/#shutdown) pour une fermeture bidirectionnelle authentifiée ou par [`close()`](/docs/reference/tls/types/tlschannel/#close) pour abandonner le canal.
 
-Le programme complet ci-dessous rassemble ces étapes, borne chaque attente et reçoit un nombre fixe d’octets au moyen de lectures répétées. Consultez la [délimitation des messages](/docs/domains/tls/message-framing/) pour d’autres protocoles.
+Le programme complet ci-dessous rassemble ces étapes, borne chaque attente et reçoit un nombre fixe d’octets au moyen de lectures répétées. Consultez la [délimitation des messages](/docs/domains/tls/#message-framing) pour d’autres protocoles.
 
 
 ```text
@@ -381,14 +381,14 @@ program exited with status 9
 
 Le récepteur est démarré séparément, comme ci-dessus, pour ce test d’échec ; la classification exacte de son échec peut dépendre de l’alerte ou de l’événement de transport observé. Supprimez le fichier `ready` et les certificats et clés jetables à la fin. La boucle bornée de nettoyage du fournisseur dans l’exemple traite un résultat transitoire `provider_in_use` après un arrêt réussi du canal ; elle ne promet pas que tous les pairs distants s’arrêtent en cinq secondes.
 
-## Code source
+### Code source {#getting-started--source-code}
 
 - [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp)
 
-## Documentation associée
+### Documentation associée {#getting-started--related-documentation}
 
-- [Message framing](/docs/domains/tls/message-framing/)
+- [Message framing](/docs/domains/tls/#message-framing)
 
-## Spécifications et références externes
+### Spécifications et références externes {#getting-started--specifications-and-external-references}
 
 - [RFC 9525](https://www.rfc-editor.org/info/rfc9525/)

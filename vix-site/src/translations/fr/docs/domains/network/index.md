@@ -26,19 +26,19 @@ Un achèvement réussi de `send()` signifie que le socket local a accepté l’i
 
 ## Lire les contrats
 
-- [Premiers pas](/docs/domains/network/getting-started/) présente un échange complet en boucle locale.
-- [Adresses et points de terminaison](/docs/domains/network/addresses-and-endpoints/) explique l’analyse numérique, la portée IPv6 et les ports.
-- [Fournisseurs et progression](/docs/domains/network/providers-and-progress/) décrit l’exécution en arrière-plan, coopérative et synchrone.
-- [Connexions et sockets d’écoute](/docs/domains/network/connections-and-listeners/) suit l’association, la connexion et l’acceptation.
-- [Client et serveur](/docs/domains/network/client-and-server/) construit deux cibles exécutables indépendantes.
-- [Flux et délimitation](/docs/domains/network/streams-and-framing/) explique les nombres d’octets transférés et les limites des messages applicatifs.
-- [Issues des opérations](/docs/domains/network/operation-outcomes/) distingue l’échec de l’exécuteur, l’achèvement réseau et la progression partielle.
-- [Annulation et échéances](/docs/domains/network/cancellation-and-deadlines/) décrit l’arbitrage des issues terminales et la réutilisation des tampons.
-- [Propriété et concurrence](/docs/domains/network/ownership-and-concurrency/) définit la durée de vie des objets et les restrictions sur les opérations simultanées.
-- [Arrêt et nettoyage](/docs/domains/network/shutdown-and-cleanup/) traite de la fermeture dans un sens, de la libération des ressources et des dépendances du fournisseur.
-- [Limites de ressources et programmes de longue durée](/docs/domains/network/resource-limits/) traite de la contre-pression, de l’admission et des politiques applicatives.
-- [Limites de sécurité](/docs/domains/network/security/) traite des entrées non fiables, de l’exposition et du transport en clair.
-- [Plateformes prises en charge](/docs/domains/network/platform-support/) distingue la disponibilité du code source et les validations de construction et d’exécution.
-- [Dépannage](/docs/domains/network/troubleshooting/) relie les échecs observés aux décisions à prendre.
-- [Garanties et limitations](/docs/domains/network/guarantees-and-limitations/) rassemble les limites du contrat.
+- [Premiers pas](/docs/domains/network/#getting-started) présente un échange complet en boucle locale.
+- [Adresses et points de terminaison](/docs/domains/network/#addresses-and-endpoints) explique l’analyse numérique, la portée IPv6 et les ports.
+- [Fournisseurs et progression](/docs/domains/network/#providers-and-progress) décrit l’exécution en arrière-plan, coopérative et synchrone.
+- [Connexions et sockets d’écoute](/docs/domains/network/#connections-and-listeners) suit l’association, la connexion et l’acceptation.
+- [Client et serveur](/docs/domains/network/#client-and-server) construit deux cibles exécutables indépendantes.
+- [Flux et délimitation](/docs/domains/network/#streams-and-framing) explique les nombres d’octets transférés et les limites des messages applicatifs.
+- [Issues des opérations](/docs/domains/network/#operation-outcomes) distingue l’échec de l’exécuteur, l’achèvement réseau et la progression partielle.
+- [Annulation et échéances](/docs/domains/network/#cancellation-and-deadlines) décrit l’arbitrage des issues terminales et la réutilisation des tampons.
+- [Propriété et concurrence](/docs/domains/network/#ownership-and-concurrency) définit la durée de vie des objets et les restrictions sur les opérations simultanées.
+- [Arrêt et nettoyage](/docs/domains/network/#shutdown-and-cleanup) traite de la fermeture dans un sens, de la libération des ressources et des dépendances du fournisseur.
+- [Limites de ressources et programmes de longue durée](/docs/domains/network/#resource-limits) traite de la contre-pression, de l’admission et des politiques applicatives.
+- [Limites de sécurité](/docs/domains/network/#security) traite des entrées non fiables, de l’exposition et du transport en clair.
+- [Plateformes prises en charge](/docs/domains/network/#platform-support) distingue la disponibilité du code source et les validations de construction et d’exécution.
+- [Dépannage](/docs/domains/network/#troubleshooting) relie les échecs observés aux décisions à prendre.
+- [Garanties et limitations](/docs/domains/network/#guarantees-and-limitations) rassemble les limites du contrat.
 - [Référence API](/docs/reference/network/) répertorie les déclarations publiques et les identités d’erreur.

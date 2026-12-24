@@ -1,4 +1,4 @@
-# Négociation et cycle de vie du canal
+## Négociation et cycle de vie du canal {#handshake-and-lifecycle}
 
 Une connexion TCP Network est nécessaire au préalable. `TlsChannel::create_client(std::move(tcp), config)` ou `create_server(...)` en prend la propriété exclusive et crée une session TLS. La création constitue une préparation synchrone, **pas** la preuve que la négociation est achevée. Une opération TCP ordinaire créée auparavant ne permet pas de contourner cette prise de propriété ; l’utilisation directe en clair d’un transport déjà associé au canal est refusée. Le mécanisme privé de bail est un détail d’implémentation, et non une API publique d’extension du transport.
 
@@ -16,14 +16,14 @@ Une négociation peut nécessiter une alternance de lectures et d’écritures T
 
 L’échec d’une négociation après son entrée dans le moteur TLS invalide et ferme le canal. Une annulation ou une échéance expirée **avant** cette entrée peut permettre une nouvelle tentative, mais l’appelant ne doit pas le déduire d’un échec générique ; aucune méthode publique de consultation d’état n’expose cette phase exacte. Traitez une négociation infructueuse comme inutilisable, sauf si un cas de réessai documenté est établi. Répéter une négociation déjà commencée retourne autrement [`operation_conflict`](/docs/reference/tls/errors/operation_conflict/). `close()` est la voie explicite de libération avec abandon.
 
-## Code source
+### Code source {#handshake-and-lifecycle--source-code}
 
 - [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp)
 
-## Documentation associée
+### Documentation associée {#handshake-and-lifecycle--related-documentation}
 
-- [Interruption and recovery](/docs/domains/tls/interruption-and-recovery/)
+- [Interruption and recovery](/docs/domains/tls/#interruption-and-recovery)
 
-## Spécifications et références externes
+### Spécifications et références externes {#handshake-and-lifecycle--specifications-and-external-references}
 
 - [RFC 9846](https://www.rfc-editor.org/info/rfc9846/)

@@ -1,4 +1,4 @@
-# Getting started
+## Getting started {#getting-started}
 
 Process launches a native program and lets the parent observe its outcome. The first example uses Git, which must be installed and available on `PATH` on Linux, macOS or Windows. Check that `git --version` works in your terminal before running the program.
 
@@ -46,7 +46,7 @@ Git succeeded: true
 
 This is the observed output on the Linux test host; your Git version may differ. The child inherits stdout, so Git prints its own version. The parent prints the result after [`wait()`](/docs/reference/process/types/process/#wait) returns. [`Executable::search_path()`](/docs/reference/process/types/executable/#search-path) stores the name; [`ProcessSpec::add_argument()`](/docs/reference/process/types/processspec/#add-argument) stores `--version`; [`spawn()`](/docs/reference/process/functions/spawn/) resolves and starts the child. A successful launch and a successful child exit are separate results. The program returns a nonzero code if selection, configuration, launch, waiting or printing fails.
 
-## Two executable targets
+### Two executable targets {#getting-started--two-executable-targets}
 
 For a child controlled by your own project, create this native project. The parent receives the child executable's actual path as a program argument; it does not guess a path from `argv[0]` or assume that build contexts have a fixed directory name.
 
@@ -169,21 +169,21 @@ $child = (Get-ChildItem .vix/build -Recurse -Filter child.exe | Select-Object -F
 vix run parent -- $child
 ```
 
-The Windows procedure follows the published target and CLI conventions; this example's runtime output was verified on Linux only. If several build contexts are present, select the intended child artifact explicitly. A child may exit before the parent calls `wait()`; the returned [`ExitStatus`](/docs/reference/process/types/exitstatus/) still distinguishes its outcome. For pipe communication, continue with [standard streams and pipes](/docs/domains/process/streams-and-pipes/).
+The Windows procedure follows the published target and CLI conventions; this example's runtime output was verified on Linux only. If several build contexts are present, select the intended child artifact explicitly. A child may exit before the parent calls `wait()`; the returned [`ExitStatus`](/docs/reference/process/types/exitstatus/) still distinguishes its outcome. For pipe communication, continue with [standard streams and pipes](/docs/domains/process/#streams-and-pipes).
 
 Omitting the SDK component from the parent target can produce [`error[L1001]`](/docs/diagnostics/L1001/) during linking. That Toolchain diagnostic is separate from a Process [`Error`](/docs/reference/standard/types/error/) returned at runtime.
 
-## Source code
+### Source code {#getting-started--source-code}
 
 - [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Related documentation
+### Related documentation {#getting-started--related-documentation}
 
 - [Process overview](/docs/domains/process/)
 - [Process API reference](/docs/reference/process/)
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Files Domain](/docs/domains/files/)
-- [Platform support](/docs/domains/process/platform-security/)
+- [Platform support](/docs/domains/process/#platform-security)

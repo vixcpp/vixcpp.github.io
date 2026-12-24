@@ -1,4 +1,4 @@
-# Comprendre les erreurs
+## Comprendre les erreurs {#understanding}
 
 Un message seul ne permet pas d'identifier fiablement un échec. Il peut être traduit, reformulé ou complété par un chemin. Deux échecs indépendants peuvent même afficher « indisponible ». Analyser ce texte dans le programme crée une dépendance à la formulation, pas à la signification.
 
@@ -21,4 +21,4 @@ Error
 
 L'identité existe même sans message. Le contexte ne la modifie pas. Une nouvelle erreur de niveau supérieur peut, à l'inverse, utiliser sa propre identité et conserver l'ancienne comme cause. L'appelant traite ainsi l'échec public tout en pouvant examiner sa raison sous-jacente.
 
-Pour une construction minimale, poursuivez avec [créer des erreurs](/docs/standard/errors/creating/). Pour les règles de comparaison, consultez [les identités](/docs/standard/errors/identities/).
+Pour une construction minimale, poursuivez avec [créer des erreurs](/docs/standard/errors/#creating). Pour les règles de comparaison, consultez [les identités](/docs/standard/errors/#identities).

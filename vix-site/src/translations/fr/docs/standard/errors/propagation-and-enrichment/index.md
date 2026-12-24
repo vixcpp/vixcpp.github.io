@@ -1,4 +1,4 @@
-# Propagation et enrichissement
+## Propagation et enrichissement {#propagation-and-enrichment}
 
 Supposons qu'un analyseur signale `example.parse:1` et qu'un chargeur de configuration l'appelle. Quatre décisions sont possibles :
 
@@ -74,4 +74,4 @@ parse_limit("many") → Error(example.parse:1)
 load_limit("many")  → Error(example.config:1, cause=erreur de l'analyseur)
 ```
 
-`identity()` ne parcourt jamais la chaîne. Pour trouver l'identité de l'analyseur, l'appelant suit explicitement [`cause()`](/docs/reference/standard/types/error/#cause) en conservant l'erreur propriétaire. Voir [le signalement](/docs/standard/errors/reporting/).
+`identity()` ne parcourt jamais la chaîne. Pour trouver l'identité de l'analyseur, l'appelant suit explicitement [`cause()`](/docs/reference/standard/types/error/#cause) en conservant l'erreur propriétaire. Voir [le signalement](/docs/standard/errors/#reporting).

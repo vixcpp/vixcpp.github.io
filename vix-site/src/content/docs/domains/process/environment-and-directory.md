@@ -1,4 +1,4 @@
-# Environment and working directory
+## Environment and working directory {#environment-and-directory}
 
 [`Environment::inherit()`](/docs/reference/process/types/environment/#inherit) starts from the parent's environment captured when the child is prepared for `spawn()`. [`Environment::empty()`](/docs/reference/process/types/environment/#empty) starts with no inherited variables. [`with(name, value)`](/docs/reference/process/types/environment/#with) and [`without(name)`](/docs/reference/process/types/environment/#without) return new configurations; they do not mutate the original or the parent process. Invalid UTF-8, embedded NUL, an empty name or `=` in a name is rejected. Empty values are valid. POSIX name matching is case-sensitive; Windows matching is case-insensitive. An empty environment also removes inherited `PATH`, so name-based executable lookup requires an explicit usable `PATH`.
 
@@ -174,17 +174,17 @@ The parent reads until EOF and then waits. The single small output is bounded by
 
 The example uses `std::filesystem::absolute(argv[0]).string()` to relaunch itself after changing the child's directory. That path conversion was validated on Linux x86-64. Other platforms may need a platform-appropriate UTF-8 executable-path conversion. Environment variables can carry secrets; use inheritance deliberately and avoid printing sensitive values.
 
-## Source code
+### Source code {#environment-and-directory--source-code}
 
 - [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Related documentation
+### Related documentation {#environment-and-directory--related-documentation}
 
 - [Process overview](/docs/domains/process/)
 - [Process API reference](/docs/reference/process/)
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Files Domain](/docs/domains/files/)
-- [Platform support](/docs/domains/process/platform-security/)
+- [Platform support](/docs/domains/process/#platform-security)

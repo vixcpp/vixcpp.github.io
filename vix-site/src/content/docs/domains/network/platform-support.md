@@ -1,4 +1,4 @@
-# Platform support and portability
+## Platform support and portability {#platform-support}
 
 The build selects source backends for Linux, Android ARM64/x86-64 at API level 21 or newer, macOS, Windows and `wasm32-wasip2` with the pinned wasi-libc provider. Browser WebAssembly, WASI Preview 1 and Emscripten raw TCP are rejected by configuration. Source selection is distinct from a completed build and runtime verification. The documented complete programs ran on Linux x86-64 only.
 
@@ -12,7 +12,7 @@ The build selects source backends for Linux, Android ARM64/x86-64 at API level 2
 
 IPv6 type availability does not guarantee that the host has an enabled IPv6 interface or a reachable peer. Scope IDs are numeric. Error mappings, socket limits, readiness scheduling and shutdown behavior can differ by OS. Do not generalize the observed Linux loopback timings or failure text to another platform. The public `Result` and `Completion` shape is common, but platform-specific native conditions can determine the identity and context of an error.
 
-## Source code
+### Source code {#platform-support--source-code}
 
 - [Public provider and operation declarations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/Provider.hpp): launch, progression and synchronous runner.
 - [TCP connection declarations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/network/include/vix/network/TcpConnection.hpp): stream transfer and closure.

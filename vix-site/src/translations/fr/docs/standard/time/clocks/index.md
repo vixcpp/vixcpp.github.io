@@ -1,4 +1,4 @@
-# Horloges monotone et système
+## Horloges monotone et système {#clocks}
 
 [`MonotonicClock::now()`](/docs/reference/standard/types/monotonicclock/#now) produit un [`MonotonicInstant`](/docs/reference/standard/types/monotonicinstant/) à partir de l’horloge régulière de l’implémentation. Soustrayez deux observations du même domaine d’horloge pour mesurer une [`Duration`](/docs/reference/standard/types/duration/) écoulée. Deux observations successives peuvent être égales. Un instant construit par défaut vaut zéro, et non « maintenant ». Son origine n’est pas une date calendaire portable : ne le sérialisez pas comme horodatage et ne comparez pas des observations issues de contextes de processus et d’horloge sans relation.
 
@@ -29,4 +29,4 @@ $ vix main.cpp
 
 Les deux nombres affichés dépendent de l’exécution ; ce guide ne promet aucune valeur précise. Les deux types d’instant sont volontairement distincts. Les opérations vérifiées `try_add` et `try_subtract` sur les instants retournent `std::nullopt` si le résultat en nanosecondes signées n’est pas représentable. L’arithmétique ordinaire et une différence débordante terminent le programme. Choisissez les formes vérifiées lorsque votre application ne borne pas les entrées.
 
-Pour une limite temporelle, utilisez une [Deadline](/docs/standard/time/deadlines/) monotone plutôt que de comparer régulièrement des horodatages système. Pour l’échange avec du code C++ ordinaire, utilisez les conversions `std::chrono` documentées pour [Duration](/docs/reference/standard/types/duration/) et [WallInstant](/docs/reference/standard/types/wallinstant/).
+Pour une limite temporelle, utilisez une [Deadline](/docs/standard/time/#deadlines) monotone plutôt que de comparer régulièrement des horodatages système. Pour l’échange avec du code C++ ordinaire, utilisez les conversions `std::chrono` documentées pour [Duration](/docs/reference/standard/types/duration/) et [WallInstant](/docs/reference/standard/types/wallinstant/).

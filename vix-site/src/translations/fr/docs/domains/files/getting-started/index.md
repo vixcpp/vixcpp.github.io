@@ -1,9 +1,9 @@
-# Premiers pas
+## Premiers pas {#getting-started}
 
 Créez un répertoire de travail neuf pour cet exemple. Le programme écrit un fichier, le relit et affiche son contenu. Il utilise la création exclusive : un fichier existant n’est jamais remplacé.
 
-<a id="first-program"></a><a id="run-with-the-native-toolchain"></a>
-## Écrire et lire un fichier
+<a id="getting-started--first-program"></a><a id="getting-started--run-with-the-native-toolchain"></a>
+### Écrire et lire un fichier {#getting-started--write-and-read-a-file}
 
 Enregistrez ce programme complet sous le nom **main.cpp**. Exécutez-le par [exécution directe du fichier source](/docs/toolchain/commands/run/) :
 
@@ -50,7 +50,7 @@ Hello from Vix!
 
 [Path::from_utf8()](/docs/reference/files/types/path/from_utf8/) valide l’écriture du chemin. [WriteOptions::create_new()](/docs/reference/files/types/writeoptions/create_new/) choisit la création exclusive ; [write_utf8()](/docs/reference/files/functions/write_utf8/) l’applique. [read_utf8()](/docs/reference/files/functions/read_utf8/) accepte au plus 1 024 octets de contenu et valide UTF-8. [vix::print()](/docs/reference/standard/functions/print/) écrit le texte renvoyé sur la sortie standard.
 
-## Réexécuter le programme
+### Réexécuter le programme {#getting-started--run-it-again}
 
 Le fichier existe maintenant. Une seconde exécution emprunte la branche d’échec et laisse son contenu inchangé :
 
@@ -61,11 +61,11 @@ program exited with status 2
 
 Le diagnostic provient de la CLI Vix après le retour du code 2 par le programme. Celui-ci n’affiche pas lui-même de message d’erreur. Pour répéter la réussite, utilisez un nouveau répertoire d’exemple ou supprimez uniquement son fichier **hello.txt** après en avoir vérifié le contenu. Sous Linux et macOS, inspectez-le avec `cat hello.txt` ; dans Windows PowerShell, utilisez `Get-Content hello.txt`. Une compilation initiale peut aussi afficher séparément des messages de progression variables du Toolchain.
 
-<a id="handle-each-result"></a>
-Pour produire un diagnostic utile dans une application, examinez le [Result](/docs/reference/standard/types/result/) en échec et comparez son [ErrorIdentity](/docs/reference/standard/types/erroridentity/) à [already_exists](/docs/reference/files/errors/already_exists/). Le guide de [gestion des erreurs](/docs/domains/files/error-handling/) développe cette méthode sans comparer le texte des messages. Une écriture échouée peut avoir des effets partiels ; la création exclusive évite de remplacer une destination préexistante, sans rendre chaque échec transactionnel.
+<a id="getting-started--handle-each-result"></a>
+Pour produire un diagnostic utile dans une application, examinez le [Result](/docs/reference/standard/types/result/) en échec et comparez son [ErrorIdentity](/docs/reference/standard/types/erroridentity/) à [already_exists](/docs/reference/files/errors/already_exists/). Le guide de [gestion des erreurs](/docs/domains/files/#error-handling) développe cette méthode sans comparer le texte des messages. Une écriture échouée peut avoir des effets partiels ; la création exclusive évite de remplacer une destination préexistante, sans rendre chaque échec transactionnel.
 
-<a id="use-files-in-a-native-project"></a>
-## Utiliser un projet natif
+<a id="getting-started--use-files-in-a-native-project"></a>
+### Utiliser un projet natif {#getting-started--use-a-native-project}
 
 Placez le même **main.cpp** à côté de ce **vix.toml** :
 
@@ -100,8 +100,8 @@ La sortie vérifiée du programme exécuté par `vix run` est :
 Hello from Vix!
 ```
 
-Les messages de compilation et d’édition de liens dépendent de l’environnement et peuvent apparaître séparément. L’exécution crée le même **hello.txt**. Le [tutoriel de projet](/learn/first-project/) explique les artefacts produits et le parcours natif ; les guides [Chemins](/docs/domains/files/paths/) et [Propriété des ressources](/docs/domains/files/resource-ownership/) poursuivent l’apprentissage de Files.
+Les messages de compilation et d’édition de liens dépendent de l’environnement et peuvent apparaître séparément. L’exécution crée le même **hello.txt**. Le [tutoriel de projet](/learn/first-project/) explique les artefacts produits et le parcours natif ; les guides [Chemins](/docs/domains/files/#paths) et [Propriété des ressources](/docs/domains/files/#resource-ownership) poursuivent l’apprentissage de Files.
 
-`vix::print` n’est pas disponible pour les cibles Android et WASI dans Vix 3.0.2 ; les opérations Files ont leur propre périmètre de [prise en charge des plateformes](/docs/domains/files/platform-support/).
+`vix::print` n’est pas disponible pour les cibles Android et WASI dans Vix 3.0.2 ; les opérations Files ont leur propre périmètre de [prise en charge des plateformes](/docs/domains/files/#platform-support).
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="getting-started--source-code"></a><a id="getting-started--related-documentation"></a>

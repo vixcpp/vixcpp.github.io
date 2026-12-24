@@ -1,4 +1,4 @@
-# Providers and progress
+## Providers and progress {#providers-and-progress}
 
 A [`Provider`](/docs/reference/network/types/provider/) owns the engine that registers sockets, receives readiness events, processes deadlines and cancellation, and schedules operation continuations. The public Network target depends on Vix Standard. It does not link the Concurrency Domain, Process, TLS or HTTP as prerequisites for ordinary TCP use. The current Linux backend uses `epoll` and `eventfd`; macOS selects `kqueue`, Windows selects Winsock polling, and Android uses the Linux-family provider. These are implementation choices, not a promise that applications see identical timing.
 
@@ -28,7 +28,7 @@ The cooperative `run()` helper can drive a single operation for synchronous top-
 
 `run()` returns `Result<Completion<T>>`. Outer failure means runner admission or setup failed, for example a stopped provider or a call from a forbidden progress context. Inner failure means the operation started and reported a transport or deadline error. `run()` blocks the caller and is not a general task scheduler; a remote peer that never makes progress can keep it waiting unless the operation has an effective deadline or cancellation policy. Do not call it recursively from a provider continuation.
 
-## Drive two operations on one thread
+### Drive two operations on one thread {#providers-and-progress--drive-two-operations-on-one-thread}
 
 This complete example uses a cooperative [`Provider`](/docs/reference/network/types/provider/). The small `Observed<T>` coroutine is application code: Network does not provide a general `Task` type. Its frame owns the returned [`Completion<T>`](/docs/reference/standard/types/completion/) and is destroyed only after the operation is terminal. `connect()` and `accept()` start when the two coroutines reach `co_await`; the owner thread then calls [`poll()`](/docs/reference/network/types/provider/#poll) until both complete. A five-second [`Deadline`](/docs/reference/standard/types/deadline/) bounds each operation, but an expired deadline still needs provider progression before it is observed.
 

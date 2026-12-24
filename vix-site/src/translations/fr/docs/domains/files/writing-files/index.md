@@ -1,4 +1,4 @@
-# Écriture des fichiers
+## Écriture des fichiers {#writing-files}
 
 Utilisez `write_all()` pour écrire une séquence complète d’octets et `write_utf8()` pour écrire du texte UTF-8. Les deux fonctions exigent une valeur `WriteOptions` qui précise ce qui doit se passer si la destination existe déjà. Elles ouvrent et ferment le fichier en interne. Si l’application produit sa sortie progressivement ou doit synchroniser un fichier ouvert avant de le fermer, utilisez plutôt `open()` et les opérations de `File`.
 
@@ -22,7 +22,7 @@ Les deux fonctions d’écriture sont déclarées dans `vix::files` :
 
 Le `span` et la vue de chaîne désignent une mémoire possédée par l’appelant. Gardez cette mémoire valide et inchangée pendant tout l’appel. Aucune des fonctions ne conserve de référence aux données après son retour.
 
-## Choisir une politique de destination
+### Choisir une politique de destination {#writing-files--choosing-a-destination-policy}
 
 Il n’existe pas de `WriteOptions` par défaut. L’appelant doit décider si l’opération peut créer un fichier, remplacer son contenu ou faire l’un et l’autre.
 
@@ -42,7 +42,7 @@ En interne, ces trois politiques correspondent respectivement à `OpenOptions::c
 
 Aucune des politiques de remplacement n’ajoute de données en fin de fichier. Toutes deux suppriment le contenu antérieur lors de l’ouverture, avant le transfert des octets fournis.
 
-## Écrire des données binaires
+### Écrire des données binaires {#writing-files--writing-binary-data}
 
 `write_all()` n’interprète pas son entrée. Les octets peuvent représenter du texte, un format binaire ou des données arbitraires, y compris des octets nuls. Le programme suivant crée un fichier de quatre octets et refuse de remplacer une destination existante.
 
@@ -85,7 +85,7 @@ Exécutez le programme dans un répertoire où `sample.bin` n’existe pas encor
 
 Si les octets représentent un format binaire structuré, l’appelant est responsable de la sérialisation, de l’ordre des octets, du remplissage et du versionnement. Files ne sérialise pas les objets C++ et ne définit pas leur représentation portable sur disque.
 
-## Écrire du texte UTF-8
+### Écrire du texte UTF-8 {#writing-files--writing-utf-8-text}
 
 `write_utf8()` vérifie toute la chaîne fournie avant d’ouvrir la destination. Si elle contient un UTF-8 invalide, la fonction renvoie `errors::invalid_utf8` sans créer ni tronquer le fichier. Un texte valide est transmis à `write_all()` sous forme d’octets.
 
@@ -135,7 +135,7 @@ Les octets NUL intégrés sont autorisés dans le contenu UTF-8. Si le `std::str
 
 Un `std::string_view` C++ décrit des octets, pas nécessairement de l’UTF-8. Assurez-vous que la source de la chaîne utilise l’UTF-8 si elle contient des caractères non ASCII.
 
-## Écrire un contenu vide
+### Écrire un contenu vide {#writing-files--writing-empty-content}
 
 Un `span` ou une chaîne vide est une entrée valide. La politique de destination s’applique néanmoins, même si aucun octet n’est transféré. Par exemple :
 
@@ -147,7 +147,7 @@ Si l’opération réussit, le fichier existant a une longueur de zéro. Avec `c
 
 Ne traitez pas une entrée vide comme une demande de laisser le système de fichiers inchangé. Si telle est la politique souhaitée, vérifiez l’entrée avant d’appeler la fonction d’écriture.
 
-## Écrire dans un fichier ouvert
+### Écrire dans un fichier ouvert {#writing-files--writing-through-an-open-file}
 
 L’écriture intégrale est pratique lorsque toute la sortie est déjà disponible. Elle n’impose pas de limite de contenu analogue à `ReadLimit` et n’a pas besoin d’allouer un autre tampon contenant toute la sortie. Si l’application génère des enregistrements, reçoit des blocs ou doit écrire à des décalages précis, elle peut garder un `File` ouvert et transférer les octets au fur et à mesure.
 
@@ -158,11 +158,11 @@ L’écriture intégrale est pratique lorsque toute la sortie est déjà disponi
 
 `File::write_some()` exige un fichier ouvert en écriture ou en lecture et écriture. Il renvoie le nombre d’octets transférés, qui peut être inférieur à la taille du tampon fourni. Pour un tampon non vide, les fournisseurs actuels signalent une erreur si l’écriture native ne progresse pas. Un tampon vide renvoie zéro sans effectuer d’écriture native, mais les préconditions d’accès et de durée de vie s’appliquent toujours.
 
-La fonction de niveau supérieur `write_all()` traite les écritures partielles en interne en passant la partie restante du `span` aux appels successifs à `write_some()`. Elle ne réessaie pas automatiquement après une erreur. Lorsque l’application écrit directement dans un `File`, elle doit elle-même tenir compte des transferts partiels. Voir [E/S en flux](/docs/domains/files/streaming-io/) pour des boucles complètes.
+La fonction de niveau supérieur `write_all()` traite les écritures partielles en interne en passant la partie restante du `span` aux appels successifs à `write_some()`. Elle ne réessaie pas automatiquement après une erreur. Lorsque l’application écrit directement dans un `File`, elle doit elle-même tenir compte des transferts partiels. Voir [E/S en flux](/docs/domains/files/#streaming-io) pour des boucles complètes.
 
-Pour ajouter des données, ouvrez le fichier avec `OpenOptions::append_existing()` ou `OpenOptions::append_or_create()`. `WriteOptions` ne possède pas de politique d’ajout. Avec une disposition d’ajout, ne supposez pas qu’un enregistrement composé de plusieurs appels d’écriture est indivisible vis-à-vis des autres écrivains. Voir [Ouverture des fichiers](/docs/domains/files/opening-files/) et [Concurrence et cohérence](/docs/domains/files/concurrency-and-consistency/).
+Pour ajouter des données, ouvrez le fichier avec `OpenOptions::append_existing()` ou `OpenOptions::append_or_create()`. `WriteOptions` ne possède pas de politique d’ajout. Avec une disposition d’ajout, ne supposez pas qu’un enregistrement composé de plusieurs appels d’écriture est indivisible vis-à-vis des autres écrivains. Voir [Ouverture des fichiers](/docs/domains/files/#opening-files) et [Concurrence et cohérence](/docs/domains/files/#concurrency-and-consistency).
 
-## Erreurs et fichiers partiellement écrits
+### Erreurs et fichiers partiellement écrits {#writing-files--errors-and-partially-written-files}
 
 Une erreur peut survenir pendant l’ouverture de la destination, le transfert des octets ou la fermeture du fichier. `write_utf8()` peut aussi échouer lors de la vérification initiale de l’encodage. Quelques identités pertinentes :
 
@@ -176,7 +176,7 @@ Une erreur peut survenir pendant l’ouverture de la destination, le transfert d
 | `errors::quota_exhausted` | Un quota de stockage est épuisé, si le fournisseur traduit ce cas. |
 | `errors::interrupted` | Une opération native a été interrompue, si le fournisseur traduit ce cas. |
 
-D’autres erreurs sont possibles, notamment les pannes de périphérique et les erreurs propres à l’ouverture, à l’écriture ou à la fermeture. Utilisez l’identité renvoyée au lieu de supposer qu’une écriture échouée produit toujours `errors::write_failed`. Voir [Gestion des erreurs](/docs/domains/files/error-handling/).
+D’autres erreurs sont possibles, notamment les pannes de périphérique et les erreurs propres à l’ouverture, à l’écriture ou à la fermeture. Utilisez l’identité renvoyée au lieu de supposer qu’une écriture échouée produit toujours `errors::write_failed`. Voir [Gestion des erreurs](/docs/domains/files/#error-handling).
 
 Supposons que l’on remplace un fichier de neuf octets par une autre séquence de neuf octets. Si la destination est tronquée avec succès, mais que le périphérique n’accepte que les trois premiers nouveaux octets avant de signaler une erreur, l’ancien contenu est déjà perdu. La destination peut ne contenir que ces trois octets. Un fichier nouvellement créé peut aussi rester présent avec un contenu incomplet après un échec d’écriture.
 
@@ -184,7 +184,7 @@ Supposons que l’on remplace un fichier de neuf octets par une autre séquence 
 
 Ces effets font partie du contrat d’écriture non transactionnelle. Ils diffèrent du refus d’un UTF-8 invalide, qui intervient avant l’ouverture de la destination. Ne recommencez pas aveuglément une écriture destructive après une erreur ; déterminez la récupération adaptée à l’application et à la politique de destination choisie.
 
-## Synchronisation et persistance
+### Synchronisation et persistance {#writing-files--synchronization-and-durability}
 
 Une réussite de `write_all()` ou `write_utf8()` signifie que les octets fournis ont été transférés et que le fichier a été fermé correctement. Aucune des deux fonctions n’appelle `File::flush()`. Les données acceptées par le système d’exploitation peuvent encore être dans un tampon plutôt que dans le stockage persistant.
 
@@ -192,21 +192,21 @@ Lorsque l’application doit demander explicitement une synchronisation, gardez 
 
 Une demande de synchronisation réussie ne constitue pas un protocole complet de récupération après panne. Par exemple, la persistance d’une entrée de répertoire nouvellement créée peut exiger d’autres opérations propres au système de fichiers. Files n’expose ni synchronisation de répertoire ni mise à jour transactionnelle. Si l’ancienne version d’un fichier doit survivre à une mise à jour interrompue, concevez et validez un protocole distinct plutôt que de vous fier à `create_or_replace()` ou `replace_existing()`.
 
-## Chemins de destination et comportement selon la plateforme
+### Chemins de destination et comportement selon la plateforme {#writing-files--destination-paths-and-platform-behavior}
 
 L’écriture suit les permissions et les règles de résolution des chemins de l’environnement natif. Sous POSIX, les nouveaux fichiers demandent le mode `0666`, soumis à l’`umask` du processus et aux autres règles du système de fichiers. `WriteOptions` n’expose aucune politique de permissions ou d’ACL. Sous Windows, le fournisseur demande le partage natif pour la lecture, l’écriture et la suppression ; il n’établit pas d’accès exclusif à un fichier ouvert.
 
 Le contrat public d’écriture refuse un lien symbolique final comme destination. Le fournisseur POSIX demande `O_NOFOLLOW` pour les ouvertures permettant l’écriture. Le fournisseur Windows ouvre en traitant les points de réanalyse, puis vérifie le handle obtenu après l’ouverture native. Ces mécanismes ne garantissent pas le confinement dans un répertoire ni l’impossibilité de modifier les composants intermédiaires du chemin. L’ordre des vérifications et des ouvertures natives destructives sous Windows nécessite encore une validation native.
 
-Remplacer le contenu avec `write_all()` n’est pas la même opération que remplacer une entrée de répertoire avec `rename_replace()`. La distinction importe lorsque d’autres chemins ou ressources ouvertes désignent la destination. Voir [Copie et renommage](/docs/domains/files/copying-and-renaming/) pour cette dernière opération, ainsi que [Considérations de sécurité](/docs/domains/files/security/) et [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) pour les frontières du contrat d’écriture.
+Remplacer le contenu avec `write_all()` n’est pas la même opération que remplacer une entrée de répertoire avec `rename_replace()`. La distinction importe lorsque d’autres chemins ou ressources ouvertes désignent la destination. Voir [Copie et renommage](/docs/domains/files/#copying-and-renaming) pour cette dernière opération, ainsi que [Considérations de sécurité](/docs/domains/files/#security) et [Garanties et limites](/docs/domains/files/#guarantees-and-limitations) pour les frontières du contrat d’écriture.
 
-## Code source
+### Code source {#writing-files--source-code}
 
 - [Files.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Files.hpp) déclare les opérations d’écriture intégrale.
 - [FilesCommon.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesCommon.cpp) implémente l’écriture binaire et la validation UTF-8.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent l’écriture et la synchronisation natives.
 
-## Documentation associée
+### Documentation associée {#writing-files--related-documentation}
 
 - [WriteOptions](/docs/reference/files/types/writeoptions/) définit les politiques de destination.
-- [E/S en flux](/docs/domains/files/streaming-io/) explique les écritures partielles gérées par l’appelant.
+- [E/S en flux](/docs/domains/files/#streaming-io) explique les écritures partielles gérées par l’appelant.

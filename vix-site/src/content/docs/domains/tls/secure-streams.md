@@ -1,4 +1,4 @@
-# Encrypted streams and transfer boundaries
+## Encrypted streams and transfer boundaries {#secure-streams}
 
 After a successful handshake, [`send()`](/docs/reference/tls/types/tlschannel/#send) accepts a borrowed `span<const byte>` and [`receive()`](/docs/reference/tls/types/tlschannel/#receive) accepts a borrowed writable span. Keep either buffer allocated and unchanged in the relevant direction until terminal completion. An empty send succeeds without transmitting application bytes; an empty receive succeeds with count zero and says nothing about peer closure.
 
@@ -13,14 +13,14 @@ application plaintext -> TLS record processing -> Network ciphertext stream
 application message   -> application-defined framing across any number of reads
 ```
 
-## Source code
+### Source code {#secure-streams--source-code}
 
 - [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp)
 
-## Related documentation
+### Related documentation {#secure-streams--related-documentation}
 
-- [Message framing](/docs/domains/tls/message-framing/)
+- [Message framing](/docs/domains/tls/#message-framing)
 
-## Specifications and external references
+### Specifications and external references {#secure-streams--specifications-and-external-references}
 
 - [RFC 9846](https://www.rfc-editor.org/info/rfc9846/)

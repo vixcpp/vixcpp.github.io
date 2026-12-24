@@ -8,4 +8,4 @@ A [source and token](/docs/standard/cancellation/) share request state. A reques
 
 ## Callback lifetime and concurrency
 
-[Callback registrations](/docs/standard/cancellation/callbacks/) control notification and require care when cancellation races with teardown. See the [CancellationRegistration API](/docs/reference/standard/types/cancellationregistration/) for exact members.
+[Callback registrations](/docs/standard/cancellation/#callbacks) control notification and require care when cancellation races with teardown. See the [CancellationRegistration API](/docs/reference/standard/types/cancellationregistration/) for exact members.

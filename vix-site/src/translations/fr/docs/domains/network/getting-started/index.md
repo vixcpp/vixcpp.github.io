@@ -1,10 +1,10 @@
-# Premiers pas
+## Premiers pas {#getting-started}
 
 Une connexion TCP transporte des octets entre deux points de terminaison. Ce premier programme conserve les deux extrémités dans un seul processus et lie le socket d’écoute à la boucle locale IPv4 : il n’ouvre donc pas de service sur les interfaces externes. Il demande au système d’exploitation un port libre au lieu de supposer qu’un port fixe est disponible.
 
 Distinguez les responsabilités avant de lire le code : une [`Address`](/docs/reference/network/types/address/) représente une adresse IP numérique, un [`Endpoint`](/docs/reference/network/types/endpoint/) associe adresse et port, un [`TcpListener`](/docs/reference/network/types/tcplistener/) accepte une connexion, et chaque [`TcpConnection`](/docs/reference/network/types/tcpconnection/) transporte des octets dans un ou deux sens. Le [`Provider`](/docs/reference/network/types/provider/) fait progresser les opérations. Aucun de ces types n’analyse un protocole applicatif à votre place.
 
-## Échanger des octets sur la boucle locale
+### Échanger des octets sur la boucle locale {#getting-started--exchange-bytes-on-loopback}
 
 Enregistrez le programme complet sous `main.cpp`, puis utilisez [l’exécution directe d’un fichier source](/docs/toolchain/commands/run/). Le SDK installé fournit Network pour cette commande.
 
@@ -115,10 +115,10 @@ L’émetteur fournit six octets alors que le tampon de réception n’en contie
 
 L’exécution observée sous Linux x86-64 avec Vix 3.0.2 s’est terminée avec le code zéro et a affiché `sample`. La progression de la compilation peut apparaître séparément sur stderr. Le port n’est pas imprimé car le système d’exploitation le choisit. Chaque connexion et le socket d’écoute sont fermés avant l’arrêt du fournisseur. Chaque appel de nettoyage s’exécute indépendamment : un premier échec de fermeture n’empêche pas les suivants.
 
-## Pour continuer
+### Pour continuer {#getting-started--continue}
 
-- [Adresses et points de terminaison](/docs/domains/network/addresses-and-endpoints/) explique IPv4, IPv6 et le choix des ports.
-- [Fournisseurs et progression](/docs/domains/network/providers-and-progress/) explique l’exécution en arrière-plan et coopérative.
-- [Flux et délimitation](/docs/domains/network/streams-and-framing/) explique comment définir les frontières des messages au-dessus de TCP.
-- [Connexions et sockets d’écoute](/docs/domains/network/connections-and-listeners/) approfondit leur cycle de vie.
-- [Client et serveur](/docs/domains/network/client-and-server/) déplace l’échange vers deux cibles exécutables natives.
+- [Adresses et points de terminaison](/docs/domains/network/#addresses-and-endpoints) explique IPv4, IPv6 et le choix des ports.
+- [Fournisseurs et progression](/docs/domains/network/#providers-and-progress) explique l’exécution en arrière-plan et coopérative.
+- [Flux et délimitation](/docs/domains/network/#streams-and-framing) explique comment définir les frontières des messages au-dessus de TCP.
+- [Connexions et sockets d’écoute](/docs/domains/network/#connections-and-listeners) approfondit leur cycle de vie.
+- [Client et serveur](/docs/domains/network/#client-and-server) déplace l’échange vers deux cibles exécutables natives.

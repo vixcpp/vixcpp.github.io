@@ -1,8 +1,8 @@
-# Propriété et synchronisation
+## Propriété et synchronisation {#ownership-and-synchronization}
 
 Une [`ExecutionResource`](/docs/reference/concurrency/types/executionresource/) possède exclusivement ses travailleurs et son observateur d’échéances. Elle n’est pas copiable ; la construction par déplacement transfère sa propriété. Un [`WorkHandle<T>`](/docs/reference/concurrency/types/workhandle/) est copiable et partage l’état du travail accepté. Détruire un handle n’annule pas le travail. Un propriétaire externe doit conserver la ressource jusqu’à la fin de son arrêt.
 
-## Durée de vie des captures et des résultats
+### Durée de vie des captures et des résultats {#ownership-and-synchronization--captures-and-result-lifetime}
 
 La fonction acceptée appartient au travail. Une valeur temporaire est déplacée après admission ; une valeur nommée est copiée pendant la préparation. Une référence, un pointeur ou une vue capturés empruntent toujours leur objet cible. Conservez celui-ci jusqu’à l’état terminal du travail, même si tous les handles ont été abandonnés. Capturer une variable locale par référence, puis quitter sa portée alors que le travail attend ou s’exécute est dangereux. Capturez par valeur ou utilisez une propriété partagée appropriée si le travail peut survivre à cette portée.
 
@@ -10,13 +10,13 @@ La fonction et ses captures sont détruites avant la publication de l’état te
 
 L’enregistrement d’une notification possède un rappel distinct. [`deactivate()`](/docs/reference/concurrency/types/notificationregistration/#deactivate) n’attend pas un rappel déjà en cours. [`reset()`](/docs/reference/concurrency/types/notificationregistration/#reset), [`wait()`](/docs/reference/concurrency/types/notificationregistration/#wait) ou la destruction externe après l’arrêt de toute activité fixent la limite de durée de vie des captures du rappel et de leur destructeur. La disponibilité du travail ne suffit pas.
 
-## Visibilité et état partagé
+### Visibilité et état partagé {#ownership-and-synchronization--visibility-and-shared-state}
 
 L’achèvement du travail est publié avec synchronisation. Les écritures qui précèdent cette publication deviennent visibles après un `wait()` synchronisé, une observation de disponibilité ou la consommation de l’achèvement. Un rappel de notification démarre après la publication terminale, mais ses propres écritures exigent `NotificationRegistration::wait()` ou un autre point de synchronisation avant qu’un lecteur externe puisse s’y fier. Ces relations de publication ne rendent pas sûrs tous les accès concurrents. Les objets mutables partagés pendant l’exécution du travail requièrent des opérations atomiques, des mutex ou une autre relation *happens-before* valide en C++.
 
 Des instances distinctes de ressource peuvent être utilisées indépendamment. La ressource accepte les soumissions concurrentes et l’annulation externe tant qu’elle est active. Des copies de handle peuvent observer l’état partagé simultanément ; l’achèvement terminal reste consommable une seule fois. Le déplacement ou la destruction du *même objet C++* ne doit pas entrer en concurrence avec l’un de ses appels de membre, même si l’état partagé sous-jacent est synchronisé. `NotificationRegistration` permet les appels concurrents de méthodes d’état sur une instance vivante grâce à son verrou interne, mais le déplacement ou la destruction de cette instance exige un accès exclusif. Des threads externes peuvent appeler l’arrêt simultanément ; ne l’appelez pas depuis un travailleur ou un rappel appartenant à la ressource.
 
-## Règles d’accès par objet
+### Règles d’accès par objet {#ownership-and-synchronization--per-object-access-rules}
 
 Ces règles supposent que l’objet C++ lui-même est encore vivant. Un état interne partagé ne rend pas sûr le déplacement ou la destruction simultanés de cet objet.
 
@@ -31,7 +31,7 @@ Ces règles supposent que l’objet C++ lui-même est encore vivant. Un état in
 
 Aucune opération ne protège les données de l’application capturées par une fonction. Un compteur non atomique écrit par deux travailleurs, par exemple, présente une course de données si aucune synchronisation applicative n’ordonne ces accès. Après une attente terminale réussie, les données écrites par ce travail avant publication peuvent être lues grâce à cette synchronisation, à condition qu’aucun autre auteur ne soit encore en concurrence.
 
-## Interopérabilité avec le C++ ordinaire
+### Interopérabilité avec le C++ ordinaire {#ownership-and-synchronization--ordinary-c-interoperability}
 
 Utilisez `std::atomic`, `std::mutex`, `std::latch`, `std::shared_ptr` et RAII selon leurs règles C++ habituelles. Vix ne remplace pas ces outils et ne crée pas de section critique implicite autour d’une fonction. `std::future` et `std::promise` sont des mécanismes distincts ; le handle et l’achèvement de ce domaine n’implémentent pas leurs interfaces. Un [`CancellationToken`](/docs/reference/standard/types/cancellationtoken/) de Standard peut être transmis à d’autres opérations qui l’acceptent, mais chacune applique une annulation coopérative.
 
@@ -56,7 +56,7 @@ auto submitted = resource.submit([counter]
 
 Vérifiez `submitted` avant d’en extraire le handle. Attendez l’achèvement terminal avant de considérer cette opération terminée. Un autre lecteur doit prendre le même mutex pour lire `value` tant qu’un travailleur peut encore l’écrire.
 
-## Un compteur partagé synchronisé
+### Un compteur partagé synchronisé {#ownership-and-synchronization--a-synchronized-shared-counter}
 
 Deux travailleurs peuvent exécuter ces fonctions simultanément. Un mutex protège l'entier partagé pendant les deux modifications. Le thread principal consomme les deux issues terminales avant sa lecture, puis arrête la ressource. Les observations terminales publient les écritures précédentes des travailleurs, tandis que le mutex évite une course de données pendant l'exécution. Une attente réussie ne rendrait pas sûres deux écritures simultanées sur un entier non protégé. Le programme a été compilé et exécuté avec Vix 3.0.2 sous Linux x86-64.
 
@@ -112,4 +112,4 @@ total: 10
 
 L'ordre des additions n'est pas spécifié, mais leur somme vaut dix. Le mutex et l'entier locaux restent vivants jusqu'à la fin des deux fonctions et de l'arrêt. `std::lock_guard` est une synchronisation C++ ordinaire ; Concurrency ne verrouille pas automatiquement les captures.
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="ownership-and-synchronization--source-code"></a><a id="ownership-and-synchronization--related-documentation"></a>

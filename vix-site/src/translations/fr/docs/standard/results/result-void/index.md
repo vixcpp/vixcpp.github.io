@@ -1,4 +1,4 @@
-# Result : Résultats sans valeur
+## Result : Résultats sans valeur {#result-void}
 
 Initialisation, validation et nettoyage peuvent réussir sans produire de donnée. Un retour `void` n'explique pas un échec ordinaire ; un `bool` peut le signaler sans l'identifier. [`Result<void>`](/docs/reference/standard/types/result-void/) exprime soit une réussite sans valeur, soit un échec avec une [`Error`](/docs/reference/standard/types/error/).
 

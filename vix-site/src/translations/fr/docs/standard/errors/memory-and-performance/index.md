@@ -1,4 +1,4 @@
-# Mémoire et performances des erreurs
+## Mémoire et performances des erreurs {#memory-and-performance}
 
 Une `ErrorIdentity` contient une vue vers un littéral de domaine statique et un code numérique. Une `Error` stocke une identité, un message `std::string` possédé, un vecteur de `Context` possédé et la propriété partagée d'une cause éventuelle. Taille, alignement, optimisation des petites chaînes et comportement des allocations dépendent de la bibliothèque C++ et de la cible ; une mesure locale n'est pas une promesse ABI.
 

@@ -1,4 +1,4 @@
-# Error identities
+## Error identities {#identities}
 
 An [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) is a domain string and a nonzero `std::uint32_t` code. The code has meaning **within** its domain: code `1` in `example.config` is distinct from code `1` in `example.files`. The domain is a compile-time literal, and the identity retains a view of static storage for the program's lifetime.
 
@@ -45,9 +45,9 @@ same=true different_code=false different_domain=false
 
 `same` compares both components; the other comparisons return false. The two identities using code `1` remain distinct. A successful [`vix::print()`](/docs/reference/standard/functions/print/) writes the observed line to stdout.
 
-`ErrorIdentity` has no default constructor and no success state. It can be copied and assigned like an ordinary value. Comparison with `operator==` is `constexpr`; C++20 can also use the synthesized `!=`. The public interface supplies no ordering, hashing or global registry. Library authors should document and preserve each published domain/code meaning. See [defining domains](/docs/standard/errors/defining-domains/) for a library layout.
+`ErrorIdentity` has no default constructor and no success state. It can be copied and assigned like an ordinary value. Comparison with `operator==` is `constexpr`; C++20 can also use the synthesized `!=`. The public interface supplies no ordering, hashing or global registry. Library authors should document and preserve each published domain/code meaning. See [defining domains](/docs/standard/errors/#defining-domains) for a library layout.
 
-## Definitions rejected at compilation
+### Definitions rejected at compilation {#identities--definitions-rejected-at-compilation}
 
 The following are **separate invalid excerpts**, not one runnable program:
 

@@ -1,8 +1,8 @@
-# Projet client et serveur
+## Projet client et serveur {#client-and-server}
 
-Le [premier programme Network](/docs/domains/network/getting-started/) utilise un seul processus. Ce projet contient deux exécutables indépendants. Le serveur écoute sur la boucle locale IPv4 et demande un port disponible au système d’exploitation. Le client reçoit ce port réel comme argument. Les deux programmes utilisent un enregistrement applicatif de quatre octets et lisent jusqu’à obtenir les quatre octets : aucun ne suppose qu’une réception TCP conserve la frontière du message.
+Le [premier programme Network](/docs/domains/network/#getting-started) utilise un seul processus. Ce projet contient deux exécutables indépendants. Le serveur écoute sur la boucle locale IPv4 et demande un port disponible au système d’exploitation. Le client reçoit ce port réel comme argument. Les deux programmes utilisent un enregistrement applicatif de quatre octets et lisent jusqu’à obtenir les quatre octets : aucun ne suppose qu’une réception TCP conserve la frontière du message.
 
-## Créer le projet natif
+### Créer le projet natif {#client-and-server--create-the-native-project}
 
 Créez cette arborescence. Le manifeste [`vix.toml`](/docs/toolchain/manifests/vix-toml/) déclare deux cibles exécutables. Chacune sélectionne le composant SDK Network en dépendance privée ; celui-ci apporte sa dépendance publique au Standard. Enregistrez les fichiers comme indiqué.
 
@@ -220,7 +220,7 @@ int main(int argc, char **argv)
 ```
 
 
-## Construire et exécuter
+### Construire et exécuter {#client-and-server--build-and-run}
 
 À la racine du projet, lancez [`vix build`](/docs/toolchain/commands/build/) pour construire les deux cibles. Démarrez ensuite le serveur avec [`vix run server`](/docs/toolchain/commands/run/) dans un premier terminal. Lisez le port après `Listening on port:` puis, pendant que le serveur attend, exécutez [`vix run client -- PORT`](/docs/toolchain/commands/run/#program-arguments) dans un second terminal, en remplaçant `PORT` par le nombre affiché par votre serveur. Le premier terminal se termine après l’échange.
 
@@ -244,8 +244,8 @@ Client received: pong
 ```
 
 
-## Ce que démontre l’échange
+### Ce que démontre l’échange {#client-and-server--what-the-exchange-establishes}
 
 Le serveur crée un [`TcpListener`](/docs/reference/network/types/tcplistener/) avant la connexion du client. [`local_endpoint()`](/docs/reference/network/types/tcplistener/#local-endpoint) indique le port choisi. Les deux participants utilisent [`run()`](/docs/reference/network/functions/run/) pour consommer les opérations Network et vérifient son [`Result`](/docs/reference/standard/types/result/) extérieur ainsi que le [`Completion`](/docs/reference/standard/types/completion/) terminal. Une seule [`Deadline`](/docs/reference/standard/types/deadline/) absolue est partagée entre les étapes de connexion ou d’acceptation, de réception et d’envoi de chaque programme. La boucle avance du nombre d’octets retourné ; zéro avant quatre octets indique un enregistrement tronqué. Un envoi réussi confirme l’acceptation locale de ses quatre octets, pas leur traitement par l’application distante. Chaque fermeture est appelée séparément avant l’arrêt du fournisseur.
 
-L’exemple utilise `ping` et `pong` de taille fixe pour rendre la règle de délimitation visible. Un véritable protocole doit définir les entrées invalides, les messages multiples, l’authentification si nécessaire, les limites de taille et la reprise après un envoi partiel. Voir [flux et délimitation](/docs/domains/network/streams-and-framing/), [issues des opérations](/docs/domains/network/operation-outcomes/) et [sécurité](/docs/domains/network/security/).
+L’exemple utilise `ping` et `pong` de taille fixe pour rendre la règle de délimitation visible. Un véritable protocole doit définir les entrées invalides, les messages multiples, l’authentification si nécessaire, les limites de taille et la reprise après un envoi partiel. Voir [flux et délimitation](/docs/domains/network/#streams-and-framing), [issues des opérations](/docs/domains/network/#operation-outcomes) et [sécurité](/docs/domains/network/#security).

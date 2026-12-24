@@ -1,8 +1,8 @@
-# Exemples pratiques
+## Exemples pratiques {#practical-examples}
 
 Ces programmes indépendants ont été compilés et exécutés sous Linux x86-64 avec Vix 3.0.2. Enregistrez chacun comme `main.cpp` dans un répertoire distinct, puis utilisez [`vix main.cpp`](/docs/toolchain/commands/run/). Les transcriptions proviennent d'exécutions après compilation ; une première exécution peut aussi afficher la progression du compilateur. Toutes les valeurs affichées ont été observées et chaque exécution s'est terminée avec le code zéro.
 
-## Propriété des valeurs, échec et copie d'un handle
+### Propriété des valeurs, échec et copie d'un handle {#practical-examples--value-ownership-failure-and-a-copied-handle}
 
 La ressource accepte quatre travaux : un entier, un `std::unique_ptr<int>` non copiable, un [`Result<int>`](/docs/reference/standard/types/result/) en échec et un `Result<void>` réussi. La copie de [`WorkHandle<int>`](/docs/reference/concurrency/types/workhandle/) peut observer le travail mais ne peut prendre son achèvement après la première consommation.
 
@@ -84,7 +84,7 @@ void success: true
 
 L'identité d'erreur `sample.concurrent:1` appartient à l'exemple, pas à Vix. Elle représente un échec métier dans un travail accepté ; l'admission externe et l'observation de l'achèvement réussissent. Le statut de chaque `Completion` est examiné avant la prise de sa valeur. La ressource est arrêtée avant l'affichage des valeurs observées.
 
-## Le résultat d'une notification est distinct du travail
+### Le résultat d'une notification est distinct du travail {#practical-examples--notification-result-is-independent-of-work-result}
 
 Un latch fait attendre le travailleur jusqu'à l'inscription de la notification. Son rappel s'exécute, modifie un indicateur atomique puis retourne une erreur applicative. [`NotificationRegistration::wait()`](/docs/reference/concurrency/types/notificationregistration/#wait) observe cette erreur tandis que le [`Completion<int>`](/docs/reference/standard/types/completion/) du travail reste réussi. Une inscription après la publication terminale indique `already_ready()` et n'appelle pas le rappel tardif.
 
@@ -181,9 +181,9 @@ already ready: true
 
 L'indicateur et l'erreur du rappel valent true parce que le rappel a effectivement été exécuté. Le latch établit l'ordre d'inscription sans hypothèse temporelle. Un autre travailleur peut exécuter ce rappel. L'indicateur capturé reste vivant jusqu'à la fin de `wait()` et de l'arrêt de la ressource.
 
-Pour une annulation en attente et une saturation déterministes, consultez les programmes complets dans [annulation et échéances](/docs/domains/concurrency/cancellation-deadlines/) et [capacité et arrêt](/docs/domains/concurrency/capacity-and-shutdown/). Le [projet des premiers pas](/docs/domains/concurrency/getting-started/) traite deux groupes avec des travailleurs distincts. [Travail et résultats](/docs/domains/concurrency/work-and-results/) explique chaque couche de résultat.
+Pour une annulation en attente et une saturation déterministes, consultez les programmes complets dans [annulation et échéances](/docs/domains/concurrency/#cancellation-deadlines) et [capacité et arrêt](/docs/domains/concurrency/#capacity-and-shutdown). Le [projet des premiers pas](/docs/domains/concurrency/#getting-started) traite deux groupes avec des travailleurs distincts. [Travail et résultats](/docs/domains/concurrency/#work-and-results) explique chaque couche de résultat.
 
-## Ressources indépendantes et consommation sans attente
+### Ressources indépendantes et consommation sans attente {#practical-examples--independent-resources-and-nonblocking-consumption}
 
 Ces ressources possèdent des travailleurs et des capacités indépendants. Une fonction retourne un `std::vector<int>`, une autre un [`Completion<void>`](/docs/reference/standard/types/completion/) annulé, et une troisième un `Completion<int>` réussi sur l'autre ressource. [`wait()`](/docs/reference/concurrency/types/workhandle/#wait) observe le travail qui produit le vecteur, puis [`try_take_completion()`](/docs/reference/concurrency/types/workhandle/#try-take-completion) transfère son issue désormais prête sans attendre. Chaque ressource est arrêtée séparément. Ce programme a été exécuté quatre fois avec Vix 3.0.2 sous Linux x86-64 ; chaque exécution a retourné le code zéro.
 
@@ -262,7 +262,7 @@ second resource: 5
 
 L'issue annulée provient du retour de la fonction elle-même, et non d'une demande d'annulation. Le vecteur appartient à son achèvement terminal jusqu'au transfert par `take()`. Les deux ressources ne partagent implicitement ni file ni état d'annulation.
 
-## Lire deux fichiers sur des travailleurs distincts
+### Lire deux fichiers sur des travailleurs distincts {#practical-examples--read-two-files-on-separate-workers}
 
 Enregistrez ce programme comme `main.cpp` dans un nouveau répertoire d'exemple vide. Il utilise [Files](/docs/domains/files/) pour les opérations synchrones sur les fichiers et Concurrency pour deux invocations indépendantes. La première exécution crée `concurrency-left.txt` contenant `alpha` et `concurrency-right.txt` contenant `beta`, sans saut de ligne final. La création est exclusive et ne remplace aucun fichier existant. Les deux issues sont vérifiées avant la prise des chaînes. La deuxième exécution détecte les destinations existantes et retourne le code 2 ; Vix affiche ce diagnostic de sortie. Ces exécutions ont été observées sous Linux x86-64 avec Vix 3.0.2.
 

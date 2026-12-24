@@ -25,6 +25,23 @@ import { loadNews, renderNewsIndex } from "./news.mjs";
 import { loadSchedule, renderCurrentStable, renderSchedule, renderAnnualCycle, renderMaintenanceTimeline, renderCadence } from "./release-schedule.mjs";
 
 const root = resolve(import.meta.dirname, "..");
+const standardMigration = JSON.parse(await readFile(join(root, "content/standard-route-migration.json"), "utf8"));
+if (standardMigration.version !== 1 || !Array.isArray(standardMigration.routes))
+  throw new Error("Invalid Standard route migration map");
+const domainMigration = JSON.parse(await readFile(join(root, "content/domain-route-migration.json"), "utf8"));
+if (domainMigration.version !== 1 || !Array.isArray(domainMigration.routes))
+  throw new Error("Invalid Domain route migration map");
+const learningMigration = [...standardMigration.routes, ...domainMigration.routes];
+const standardFamilyRoutes = new Set([
+  "/docs/standard/results/", "/docs/standard/errors/", "/docs/standard/completion/",
+  "/docs/standard/cancellation/", "/docs/standard/time/",
+  "/docs/standard/input-output/", "/docs/standard/arguments/",
+]);
+const domainUnitRoutes = new Set(['files', 'process', 'network', 'concurrency', 'tls', 'http']
+  .map((domain) => `/docs/domains/${domain}/`));
+const learningUnitRoutes = new Set([...standardFamilyRoutes, ...domainUnitRoutes]);
+const learningChapters = new Map([...learningUnitRoutes].map((route) => [route,
+  learningMigration.filter((entry) => entry.destination.startsWith(`${route}#`))]));
 const localeConfig = JSON.parse(await readFile(join(root, "src/i18n/locales.json"), "utf8"));
 if (localeConfig.default !== "en" || Object.keys(localeConfig.locales).join() !== "en,fr" ||
     localeConfig.locales.en.prefix !== "" || localeConfig.locales.fr.prefix !== "/fr")
@@ -359,6 +376,15 @@ const networkNavigation = [
   ["Troubleshooting", `${networkRoute}troubleshooting/`],
   ["API reference", `${networkRoute}api-reference/`],
 ];
+function domainChapterNavigation(nodes, route) {
+  return nodes.flatMap(([label, href, children = []]) => {
+    if (href === route) return [];
+    const nested = domainChapterNavigation(children, route);
+    const chapter = href && href.startsWith(route) && href !== `${route}api-reference/`
+      ? `${route}#${href.slice(route.length).split('/')[0]}` : href;
+    return [[label, chapter, nested]];
+  });
+}
 function referenceNavigation({ routePrefix, inventory }) {
   return [
     ["Overview", routePrefix],
@@ -405,65 +431,65 @@ const docGroups = [
     [
       ["Overview", "/docs/standard/"],
       ["Results", "/docs/standard/results/", [
-        ["Success and failure", "/docs/standard/results/success-and-failure/"],
-        ["Returning results", "/docs/standard/results/returning-results/"],
-        ["Inspecting results", "/docs/standard/results/inspecting-results/"],
-        ["Results without values", "/docs/standard/results/result-void/"],
-        ["Ownership", "/docs/standard/results/ownership/"],
-        ["Moving and consuming", "/docs/standard/results/moving-and-consuming/"],
-        ["Error propagation", "/docs/standard/results/error-propagation/"],
-        ["Composing operations", "/docs/standard/results/composing-operations/"],
-        ["Contract violations", "/docs/standard/results/contract-violations/"],
-        ["Exceptions and types", "/docs/standard/results/exceptions-and-types/"],
-        ["C++ interoperability", "/docs/standard/results/interoperability/"],
-        ["Thread safety", "/docs/standard/results/thread-safety/"],
-        ["Memory and performance", "/docs/standard/results/memory-and-performance/"],
-        ["Practical patterns", "/docs/standard/results/practical-patterns/"],
-        ["Guarantees and limitations", "/docs/standard/results/guarantees-and-limitations/"],
+        ["Success and failure", "/docs/standard/results/#success-and-failure"],
+        ["Returning results", "/docs/standard/results/#returning-results"],
+        ["Inspecting results", "/docs/standard/results/#inspecting-results"],
+        ["Results without values", "/docs/standard/results/#result-void"],
+        ["Ownership", "/docs/standard/results/#ownership"],
+        ["Moving and consuming", "/docs/standard/results/#moving-and-consuming"],
+        ["Error propagation", "/docs/standard/results/#error-propagation"],
+        ["Composing operations", "/docs/standard/results/#composing-operations"],
+        ["Contract violations", "/docs/standard/results/#contract-violations"],
+        ["Exceptions and types", "/docs/standard/results/#exceptions-and-types"],
+        ["C++ interoperability", "/docs/standard/results/#interoperability"],
+        ["Thread safety", "/docs/standard/results/#thread-safety"],
+        ["Memory and performance", "/docs/standard/results/#memory-and-performance"],
+        ["Practical patterns", "/docs/standard/results/#practical-patterns"],
+        ["Guarantees and limitations", "/docs/standard/results/#guarantees-and-limitations"],
       ]],
       ["Errors", "/docs/standard/errors/", [
-        ["Understanding errors", "/docs/standard/errors/understanding/"],
-        ["Identities", "/docs/standard/errors/identities/"],
-        ["Defining domains", "/docs/standard/errors/defining-domains/"],
-        ["Creating errors", "/docs/standard/errors/creating/"],
-        ["Comparing and handling", "/docs/standard/errors/handling/"],
-        ["Error messages", "/docs/standard/errors/messages/"],
-        ["Context and causes", "/docs/standard/errors/context-and-causes/"],
-        ["Propagation and enrichment", "/docs/standard/errors/propagation-and-enrichment/"],
-        ["Ownership and lifetime", "/docs/standard/errors/ownership-and-lifetime/"],
-        ["Copying and moving", "/docs/standard/errors/copying-and-moving/"],
-        ["Reporting errors", "/docs/standard/errors/reporting/"],
-        ["C++ interoperability", "/docs/standard/errors/interoperability/"],
-        ["Thread safety", "/docs/standard/errors/thread-safety/"],
-        ["Memory and performance", "/docs/standard/errors/memory-and-performance/"],
-        ["Practical patterns", "/docs/standard/errors/practical-patterns/"],
-        ["Guarantees and limitations", "/docs/standard/errors/guarantees-and-limitations/"],
+        ["Understanding errors", "/docs/standard/errors/#understanding"],
+        ["Identities", "/docs/standard/errors/#identities"],
+        ["Defining domains", "/docs/standard/errors/#defining-domains"],
+        ["Creating errors", "/docs/standard/errors/#creating"],
+        ["Comparing and handling", "/docs/standard/errors/#handling"],
+        ["Error messages", "/docs/standard/errors/#messages"],
+        ["Context and causes", "/docs/standard/errors/#context-and-causes"],
+        ["Propagation and enrichment", "/docs/standard/errors/#propagation-and-enrichment"],
+        ["Ownership and lifetime", "/docs/standard/errors/#ownership-and-lifetime"],
+        ["Copying and moving", "/docs/standard/errors/#copying-and-moving"],
+        ["Reporting errors", "/docs/standard/errors/#reporting"],
+        ["C++ interoperability", "/docs/standard/errors/#interoperability"],
+        ["Thread safety", "/docs/standard/errors/#thread-safety"],
+        ["Memory and performance", "/docs/standard/errors/#memory-and-performance"],
+        ["Practical patterns", "/docs/standard/errors/#practical-patterns"],
+        ["Guarantees and limitations", "/docs/standard/errors/#guarantees-and-limitations"],
       ]],
       ["Completion", "/docs/standard/completion/", [
-        ["Terminal outcomes", "/docs/standard/completion/terminal-outcomes/"],
-        ["Values and ownership", "/docs/standard/completion/values-and-ownership/"],
-        ["Without a value", "/docs/standard/completion/without-values/"],
-        ["Result conversion", "/docs/standard/completion/result-conversion/"],
-        ["Propagation and composition", "/docs/standard/completion/propagation/"],
-        ["Operation lifecycle", "/docs/standard/completion/operation-lifecycle/"],
-        ["Exceptions and contracts", "/docs/standard/completion/exceptions-and-contracts/"],
-        ["Concurrency and cost", "/docs/standard/completion/concurrency-and-cost/"],
-        ["Practical patterns", "/docs/standard/completion/practical-patterns/"],
-        ["Guarantees and limitations", "/docs/standard/completion/guarantees-and-limitations/"],
+        ["Terminal outcomes", "/docs/standard/completion/#terminal-outcomes"],
+        ["Values and ownership", "/docs/standard/completion/#values-and-ownership"],
+        ["Without a value", "/docs/standard/completion/#without-values"],
+        ["Result conversion", "/docs/standard/completion/#result-conversion"],
+        ["Propagation and composition", "/docs/standard/completion/#propagation"],
+        ["Operation lifecycle", "/docs/standard/completion/#operation-lifecycle"],
+        ["Exceptions and contracts", "/docs/standard/completion/#exceptions-and-contracts"],
+        ["Concurrency and cost", "/docs/standard/completion/#concurrency-and-cost"],
+        ["Practical patterns", "/docs/standard/completion/#practical-patterns"],
+        ["Guarantees and limitations", "/docs/standard/completion/#guarantees-and-limitations"],
       ]],
       ["Cancellation", "/docs/standard/cancellation/", [
-        ["Callbacks and lifetime", "/docs/standard/cancellation/callbacks/"],
+        ["Callbacks and lifetime", "/docs/standard/cancellation/#callbacks"],
       ]],
       ["Time", "/docs/standard/time/", [
-        ["Clocks", "/docs/standard/time/clocks/"],
-        ["Deadlines", "/docs/standard/time/deadlines/"],
+        ["Clocks", "/docs/standard/time/#clocks"],
+        ["Deadlines", "/docs/standard/time/#deadlines"],
       ]],
       ["Input and output", "/docs/standard/input-output/", [
-        ["Print", "/docs/standard/input-output/print/"],
-        ["Input", "/docs/standard/input-output/input/"],
+        ["Print", "/docs/standard/input-output/#print"],
+        ["Input", "/docs/standard/input-output/#input"],
       ]],
       ["Arguments", "/docs/standard/arguments/", [
-        ["Validation", "/docs/standard/arguments/validation/"],
+        ["Validation", "/docs/standard/arguments/#validation"],
       ]],
     ],
   ],
@@ -471,12 +497,12 @@ const docGroups = [
     "Domains",
     [
       ["Overview", "/docs/domains/"],
-      ["Files", null, filesNavigation],
-      ["Process", null, processNavigation],
-      ["Network", null, networkNavigation],
-      ["Concurrency", null, concurrencyNavigation],
-      ["TLS", null, tlsNavigation],
-      ["HTTP", null, httpNavigation],
+      ["Files", filesRoute, domainChapterNavigation(filesNavigation, filesRoute)],
+      ["Process", processRoute, domainChapterNavigation(processNavigation, processRoute)],
+      ["Network", networkRoute, domainChapterNavigation(networkNavigation, networkRoute)],
+      ["Concurrency", concurrencyRoute, domainChapterNavigation(concurrencyNavigation, concurrencyRoute)],
+      ["TLS", tlsRoute, domainChapterNavigation(tlsNavigation, tlsRoute)],
+      ["HTTP", httpRoute, domainChapterNavigation(httpNavigation, httpRoute)],
     ],
   ],
   [
@@ -580,6 +606,14 @@ const plainInline = (value) => plainHtml(metadataMarkdown.parseInline(String(val
 const plain = (value) => plainHtml(metadataMarkdown.parse(
   String(value).replace(/```[\s\S]*?```/g, " "),
 ));
+function searchSections(html, headings) {
+  const matches = [...html.matchAll(/<h([2-4])\b[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<\/h\1>/g)];
+  return matches.map((match, index) => ({
+    id: match[2],
+    label: headings.find((heading) => heading.id === match[2])?.label || plainHtml(match[0]).replace(/\s*#$/, ""),
+    text: plainHtml(html.slice(match.index + match[0].length, matches[index + 1]?.index ?? html.length)).slice(0, 8000),
+  }));
+}
 function descriptionOf(source) {
   const value = plain(source.replace(/^#\s+.+$/m, ""));
   if (value.length <= 180) return value;
@@ -638,6 +672,19 @@ async function collectPages() {
     try { await readFile(file, "utf8"); }
     catch { throw new Error(`Missing published documentation source: ${source}`); }
     register(docsRoute(file), file);
+  }
+  for (const entry of learningMigration) {
+    const base = entry.destination.split('#')[0];
+    if (!learningUnitRoutes.has(base) || !entry.source.startsWith(base) ||
+        !validSourcePath(entry.englishSource, '.md') ||
+        !validSourcePath(entry.frenchSource, '.md'))
+      throw new Error(`Invalid learning chapter source: ${entry.source}`);
+    const file = join(docsRoot, entry.englishSource);
+    if (docsRoute(file) !== entry.source || publishedSources.has(file))
+      throw new Error(`Learning chapter is also a published page or has the wrong route: ${entry.source}`);
+    publishedSources.add(file);
+    try { await readFile(file, 'utf8'); }
+    catch { throw new Error(`Missing learning chapter source: ${entry.englishSource}`); }
   }
   const referenceTrees = new Set();
   for (const { sourceTree, inventory } of publication.references) {
@@ -726,7 +773,8 @@ function docItems(available) {
       : [];
     const candidates = [...(children ?? []), ...diagnosticGroups];
     const nested = candidates.map(filter).filter(Boolean);
-    const visibleHref = href && available.has(href) ? href : null;
+    const visibleHref = href && (available.has(href) ||
+      (learningUnitRoutes.has(href.split('#', 1)[0]) && available.has(href.split('#', 1)[0]))) ? href : null;
     return visibleHref || nested.length ? [label, visibleHref, nested] : null;
   };
   return docGroups
@@ -743,7 +791,8 @@ function navigationSequence(groups) {
     ...(href ? [[label, href]] : []),
     ...children.flatMap(flatten),
   ];
-  const sequence = groups.flatMap(([, items]) => items.flatMap(flatten));
+  const sequence = groups.flatMap(([, items]) => items.flatMap(flatten))
+    .filter(([, route]) => !route.includes('#') && !/^\/docs\/domains\/[^/]+\/api-reference\/$/.test(route));
   const seen = new Set();
   for (const [, route] of sequence) {
     if (seen.has(route)) throw new Error(`Duplicate navigation route: ${route}`);
@@ -813,6 +862,11 @@ function shell({
   const engineeringFeed = locale === "fr" && frenchRoutes.has("/engineering/") ? "/fr/engineering/feed.xml" : "/engineering/feed.xml";
   const newsFeed = locale === "fr" && frenchRoutes.has("/news/") ? "/fr/news/feed.xml" : "/news/feed.xml";
   const articlePublication = engineeringPublication || newsPublication;
+  const legacyChapters = learningUnitRoutes.has(sourceRoute)
+    ? Object.fromEntries(learningMigration.filter((entry) => entry.destination.startsWith(`${sourceRoute}#`))
+      .map((entry) => [entry.destination.split('#')[1], entry.fragments])) : null;
+  const legacyChapterData = legacyChapters
+    ? `<script id="learning-legacy-map" type="application/json">${JSON.stringify(legacyChapters).replaceAll('<', '\\u003c')}</script>` : '';
   const structuredData = articlePublication ? `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": newsPublication ? "NewsArticle" : "TechArticle",
@@ -824,7 +878,7 @@ function shell({
     articleSection: publicationLabel(engineeringPublication?.topic || newsPublication.category, locale),
     mainEntityOfPage: canonical,
   }).replaceAll("<", "\\u003c")}</script>` : "";
-  const tocHtml = isDocs && sourceRoute !== "/docs/" && toc.length
+  const tocHtml = isDocs && sourceRoute !== "/docs/" && !learningUnitRoutes.has(sourceRoute) && toc.length
     ? `<details class="inline-toc"><summary>${esc(ui.onThisPage)}</summary><nav aria-label="${esc(ui.onThisPage)}">${toc.map(({ id, label, depth }) => `<a class="toc-depth-${depth}" href="#${esc(id)}">${esc(label)}</a>`).join("")}</nav></details>`
     : "";
   const articleBody = tocHtml ? body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, `$1${tocHtml}`) : body;
@@ -836,9 +890,9 @@ function shell({
     ? "https://github.com/vixcpp/vix/discussions/categories/general" : null;
   const discussHtml = discussHref ? `<aside class="discussion-invite"><h2>${esc(ui.discuss)}</h2><p>${esc(ui.discussTextBefore)} <a href="${discussHref}">Vix GitHub Discussions</a>. ${esc(ui.discussTextAfter)} <a href="${esc(localizedHref("/community/guidelines/", locale))}">${esc(ui.communityGuidelines)}</a> ${esc(ui.discussTextEnd)}</p></aside>` : "";
   return `<!doctype html>
-<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alternates}<meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_US"}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="${engineeringFeed}"><link rel="alternate" type="application/rss+xml" title="Vix News" href="${newsFeed}">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script id="ui-messages" type="application/json">${uiData}</script><script defer src="/assets/site.js"></script>${sourceRoute === "/downloads/" || /^\/releases\/v\d/.test(sourceRoute) ? '<script type="module" src="/assets/download-recommendation.mjs"></script>' : ''}${/^\/releases\/\d+\/$/.test(sourceRoute) ? '<script type="module" src="/assets/release-history-filter.mjs"></script>' : ''}</head>
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alternates}<meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_US"}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="${engineeringFeed}"><link rel="alternate" type="application/rss+xml" title="Vix News" href="${newsFeed}">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script id="ui-messages" type="application/json">${uiData}</script>${legacyChapterData}<script defer src="/assets/site.js"></script>${sourceRoute === "/downloads/" || /^\/releases\/v\d/.test(sourceRoute) ? '<script type="module" src="/assets/download-recommendation.mjs"></script>' : ''}${/^\/releases\/\d+\/$/.test(sourceRoute) ? '<script type="module" src="/assets/release-history-filter.mjs"></script>' : ''}</head>
 <body><a class="skip" href="#main">${esc(ui.skip)}</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="${esc(localizedHref("/", locale))}" aria-label="${esc(ui.home)}"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="${esc(ui.ecosystem)}"><a href="https://registry.vixcpp.com/" class="ecosystem-link">${esc(localeData[locale].navigation.Registry)}${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a>${languageLinks}<button id="theme-toggle" type="button" aria-label="${esc(ui.themeLight)}" title="${esc(ui.themeLight)}">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="${esc(ui.mainNavigation)}"><div class="wrap nav-inner">${links(sourceRoute, locale)}</div></nav></header>
-<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(sourceRoute, available, locale) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${sourceRoute.startsWith("/releases/") ? " releases" : ""}${sourceRoute.startsWith("/engineering/") ? " engineering" : ""}${sourceRoute === "/engineering/" ? " engineering-landing" : ""}${sourceRoute.startsWith("/news/") ? " news" : ""}"><article class="prose">${localizeContentLinks(articleBody, locale)}</article>${discussHtml}${neighborsHtml}</main></div>
+<div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(sourceRoute, available, locale) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${learningUnitRoutes.has(sourceRoute) ? " learning-unit" : ""}${sourceRoute.startsWith("/releases/") ? " releases" : ""}${sourceRoute.startsWith("/engineering/") ? " engineering" : ""}${sourceRoute === "/engineering/" ? " engineering-landing" : ""}${sourceRoute.startsWith("/news/") ? " news" : ""}"><article class="prose">${localizeContentLinks(articleBody, locale)}</article>${discussHtml}${neighborsHtml}</main></div>
 <aside id="analytics-notice" class="analytics-notice" aria-label="${esc(ui.analyticsSettings)}" hidden><p>${esc(ui.analyticsNotice)} <a href="${esc(localizedHref("/privacy/", locale))}">${esc(ui.privacy)}</a>.</p><div><button id="analytics-allow" type="button">${esc(ui.analyticsAllow)}</button><button id="analytics-decline" type="button">${esc(ui.analyticsDecline)}</button></div></aside>
 <footer class="site-footer"><div class="wrap"><p>${esc(ui.footerDescription)}</p><nav aria-label="${esc(ui.footer)}"><a href="${esc(localizedHref("/docs/", locale))}">${esc(localeData[locale].navigation.Documentation)}</a><a href="${esc(localizedHref("/downloads/", locale))}">${esc(localeData[locale].navigation.Downloads)}</a><a href="${esc(localizedHref("/releases/", locale))}">${esc(localeData[locale].navigation.Releases)}</a><a href="${esc(localizedHref("/community/", locale))}">${esc(localeData[locale].navigation.Community)}</a><a href="${esc(localizedHref("/privacy/", locale))}">${esc(ui.privacy)}</a><button id="analytics-settings" type="button">${esc(ui.analyticsSettings)}</button><a href="https://registry.vixcpp.com">Registry</a><a href="https://github.com/vixcpp/vix/blob/main/LICENSE">${esc(localeData[locale].navigation.License)}</a></nav></div></footer></body></html>`;
 }
@@ -899,6 +953,10 @@ const referenceSequences = new Map(references.map((reference) => [
     : pageFiles.filter((page) => page.route.startsWith(reference.routePrefix)).map((page) => [page.title, page.route]),
 ]));
 const available = new Set(pageFiles.map(({ route }) => route));
+for (const migration of learningMigration) {
+  available.add(migration.source);
+  frenchRoutes.add(migration.source);
+}
 for (const page of releasePages) available.add(page.route);
 const technicalStatusData = await loadTechnicalStatus(root, downloadPages.catalog, available);
 const technicalStatusHtml = renderTechnicalStatus(technicalStatusData);
@@ -949,6 +1007,12 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
   const insertion = insertions[route];
   let source = insertion ? pageSource.replace(...insertion) : pageSource;
   if (insertion && source === pageSource) throw new Error(`Missing insertion point: ${route}`);
+  for (const chapter of learningChapters.get(route) || []) {
+    const path = locale === 'fr'
+      ? join(root, 'src/translations/fr/docs', chapter.frenchSource)
+      : join(docsRoot, chapter.englishSource);
+    source += `\n\n${(await readFile(path, 'utf8')).trim()}\n`;
+  }
   if (route === "/releases/schedule/") {
     if (!source.includes("<!-- CURRENT_STABLE_RELEASE -->")) throw new Error("Missing current stable release insertion point");
     source = source.replace("<!-- CURRENT_STABLE_RELEASE -->", locale === "fr" ? frenchCurrentStableHtml : currentStableHtml);
@@ -1010,7 +1074,9 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
         return target ? `<a href="${esc(target)}">${code}</a>` : code;
       },
       heading({ tokens, depth }) {
-        const html = this.parser.parseInline(tokens);
+        let html = this.parser.parseInline(tokens);
+        const explicitId = html.match(/\s*\{#([a-z][a-z0-9_-]*)\}\s*$/)?.[1] || null;
+        if (explicitId) html = html.replace(/\s*\{#[a-z][a-z0-9_-]*\}\s*$/, "");
         const anchorLabel = html
           .replace(/<[^>]+>/g, "")
           .replaceAll("&amp;", "&")
@@ -1023,12 +1089,15 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
             .normalize("NFKD")
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "") || "section";
-        let id = base;
+        let id = explicitId || base;
         let suffix = 2;
-        while (usedIds.has(id)) id = `${base}-${suffix++}`;
+        if (explicitId && usedIds.has(id)) throw new Error(`Duplicate explicit heading ID: ${route}#${id}`);
+        while (!explicitId && usedIds.has(id)) id = `${base}-${suffix++}`;
         if (locale === "fr") {
           const englishId = headingIdsByRoute.get(route)?.[headingIndex];
           if (!englishId) throw new Error(`French heading count exceeds English page: ${route}`);
+          if (explicitId && explicitId !== englishId)
+            throw new Error(`Translated explicit heading ID differs: ${route}#${explicitId}`);
           id = englishId;
         } else {
           if (!headingIdsByRoute.has(route)) headingIdsByRoute.set(route, []);
@@ -1041,7 +1110,9 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
         const display = symbolHeading
           ? html.split(/(<[^>]+>)/g).map((part, index) => index % 2 ? part : part.replaceAll("::", "::<wbr>")).join("")
           : html;
-        return `<h${depth}${symbolHeading ? ' class="symbol-heading"' : ""} id="${id}">${display}</h${depth}>`;
+        const permalink = learningUnitRoutes.has(route) && depth >= 2 && depth <= 4
+          ? ` <a class="heading-permalink" href="#${id}" aria-label="${esc(localeData[locale].ui.permalink)}: ${esc(label)}">#</a>` : "";
+        return `<h${depth}${symbolHeading ? ' class="symbol-heading"' : ""} id="${id}">${display}${permalink}</h${depth}>`;
       },
       code({ text, lang }) {
         const requestedLanguage = (lang || "").split(/\s+/)[0].toLowerCase();
@@ -1249,11 +1320,31 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
     title,
     description,
     headings,
+    ...(learningUnitRoutes.has(route)
+      ? { sections: searchSections(body, headings) } : {}),
     text: (route === "/"
       ? plainHtml(body.replace(/<svg\b[\s\S]*?<\/svg>/g, "")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       : plain(source)).slice(0, 20000),
   });
 }
+}
+for (const migration of learningMigration) {
+  if (!/^\/docs\/(?:standard|domains)\/[a-z-]+\/[a-z-]+\/$/.test(migration.source) ||
+      !/^\/docs\/(?:standard|domains)\/[a-z-]+\/#(?:[a-z-]+)$/.test(migration.destination) ||
+      !learningUnitRoutes.has(migration.destination.split('#')[0]))
+    throw new Error(`Invalid learning migration route: ${migration.source}`);
+  for (const locale of ['en', 'fr']) {
+    const oldRoute = localizedRoute(migration.source, locale);
+    const destination = localizedRoute(migration.destination, locale);
+    const [base, chapter] = destination.split('#');
+    const fragments = JSON.stringify(migration.fragments || {}).replaceAll('<', '\\u003c');
+    const heading = locale === 'fr' ? 'Cette page a été déplacée' : 'This page has moved';
+    const follow = locale === 'fr' ? 'Ouvrir le chapitre' : 'Open the chapter';
+    const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading} · ${esc(migration.source)}</title><link rel="canonical" href="${origin}${base}"><script>const fragments=${fragments};const old=decodeURIComponent(location.hash.slice(1));location.replace(${JSON.stringify(base)}+'#'+(fragments[old]||${JSON.stringify(chapter)}));</script><meta http-equiv="refresh" content="0;url=${esc(destination)}"></head><body><main><h1>${heading}</h1><p><a href="${esc(destination)}">${follow}</a></p></main></body></html>`;
+    const target = join(out, oldRoute.slice(1), 'index.html');
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, html);
+  }
 }
 for (const page of technicalStatusPages) {
   for (const locale of ["en", "fr"]) {

@@ -58,18 +58,3 @@ Le constructeur accepte un `T` : l'entier devient la valeur d'une réussite. Le 
 | Réussite, échec ou annulation, sans valeur | `Completion<void>` |
 
 Une API asynchrone n'a pas automatiquement besoin de Completion ; un calcul synchrone peut être annulable. Le choix dépend de la présence d'une annulation comme issue distincte dans le contrat de l'API. Ni `Result` ni `Completion` n'exécutent le travail ou ne représentent une opération en cours.
-
-## Parcours de lecture
-
-1. [Issues terminales](/fr/docs/standard/completion/terminal-outcomes/) construit et traite chaque issue.
-2. [Valeurs et propriété](/fr/docs/standard/completion/values-and-ownership/) explique emprunt, transfert et durée de vie.
-3. [Achèvements sans valeur](/fr/docs/standard/completion/without-values/) présente `Completion<void>`.
-4. [Conversion depuis Result](/fr/docs/standard/completion/result-conversion/) explique copies et déplacements.
-5. [Propagation et composition](/fr/docs/standard/completion/propagation/) explicite les décisions de l'application.
-6. [Cycle de vie d'une opération](/fr/docs/standard/completion/operation-lifecycle/) relie les issues à l'annulation, aux échéances et aux Domains.
-7. [Exceptions et contrats](/fr/docs/standard/completion/exceptions-and-contracts/) distingue échec opérationnel, exception C++ et accès invalide.
-8. [Concurrence et coût](/fr/docs/standard/completion/concurrency-and-cost/) traite publication, synchronisation et représentation.
-9. [Modèles pratiques](/fr/docs/standard/completion/practical-patterns/) applique le modèle à des programmes natifs.
-10. [Garanties et limites](/fr/docs/standard/completion/guarantees-and-limitations/) aide à concevoir une API.
-
-Les [références API](/fr/docs/reference/standard/types/completion/) donnent les contrats exacts des surcharges. L'ancienne URL [Completion et annulation](/fr/docs/standard/completion-cancellation/) reste accessible.

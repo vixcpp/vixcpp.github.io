@@ -1,4 +1,4 @@
-# Identités d'erreur
+## Identités d'erreur {#identities}
 
 Une [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) associe une chaîne de domaine à un code `std::uint32_t` non nul. Le code a un sens **dans** son domaine : le code `1` de `example.config` diffère du code `1` de `example.files`. Le domaine est un littéral connu à la compilation et l'identité conserve une vue vers un stockage valable pendant toute la durée du programme.
 
@@ -45,9 +45,9 @@ same=true different_code=false different_domain=false
 
 `same` compare les deux composantes ; les autres comparaisons sont fausses. Les deux identités de code `1` restent distinctes. [`vix::print()`](/docs/reference/standard/functions/print/) écrit la ligne observée sur stdout si l'écriture réussit.
 
-`ErrorIdentity` n'a ni constructeur par défaut ni état de réussite. Elle se copie et s'affecte comme une valeur ordinaire. `operator==` est `constexpr` ; C++20 permet aussi `!=` synthétisé. L'interface publique ne fournit ni ordre, ni hachage, ni registre global. L'auteur d'une bibliothèque doit documenter et conserver la signification de chaque couple publié. Voir [définir des domaines](/docs/standard/errors/defining-domains/).
+`ErrorIdentity` n'a ni constructeur par défaut ni état de réussite. Elle se copie et s'affecte comme une valeur ordinaire. `operator==` est `constexpr` ; C++20 permet aussi `!=` synthétisé. L'interface publique ne fournit ni ordre, ni hachage, ni registre global. L'auteur d'une bibliothèque doit documenter et conserver la signification de chaque couple publié. Voir [définir des domaines](/docs/standard/errors/#defining-domains).
 
-## Définitions refusées à la compilation
+### Définitions refusées à la compilation {#identities--definitions-rejected-at-compilation}
 
 Les lignes suivantes sont des **extraits invalides indépendants**, pas un programme exécutable unique :
 

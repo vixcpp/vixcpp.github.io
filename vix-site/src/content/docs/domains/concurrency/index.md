@@ -32,16 +32,16 @@ The namespace is `vix::concurrency`. Include `<vix/concurrency.hpp>` or `<vix/co
 <a id="how-to-read-the-contracts"></a><a id="read-this-in-order"></a>
 ## Learn the model
 
-- [Getting started](/docs/domains/concurrency/getting-started/) runs a callable and introduces a native project.
-- [Execution model](/docs/domains/concurrency/execution-model/) separates admission, invocation and publication.
-- [Work and results](/docs/domains/concurrency/work-and-results/) explains callable forms and one-shot values.
-- [Capacity and shutdown](/docs/domains/concurrency/capacity-and-shutdown/) covers saturation and quiescence.
-- [Cancellation and deadlines](/docs/domains/concurrency/cancellation-deadlines/) distinguishes pending and running work.
-- [Notifications](/docs/domains/concurrency/notifications/) explains callbacks and their own lifetime boundary.
-- [Ownership and synchronization](/docs/domains/concurrency/ownership-and-synchronization/) covers captures and thread safety.
-- [Memory and resources](/docs/domains/concurrency/memory-and-resources/) helps plan capacity and blocking workloads.
-- [Guarantees and limitations](/docs/domains/concurrency/guarantees-and-limitations/) supports adoption decisions.
-- [Troubleshooting](/docs/domains/concurrency/correctness-and-troubleshooting/), [platform support](/docs/domains/concurrency/platform-support/) and the [API reference](/docs/reference/concurrency/) provide focused answers.
+- [Getting started](/docs/domains/concurrency/#getting-started) runs a callable and introduces a native project.
+- [Execution model](/docs/domains/concurrency/#execution-model) separates admission, invocation and publication.
+- [Work and results](/docs/domains/concurrency/#work-and-results) explains callable forms and one-shot values.
+- [Capacity and shutdown](/docs/domains/concurrency/#capacity-and-shutdown) covers saturation and quiescence.
+- [Cancellation and deadlines](/docs/domains/concurrency/#cancellation-deadlines) distinguishes pending and running work.
+- [Notifications](/docs/domains/concurrency/#notifications) explains callbacks and their own lifetime boundary.
+- [Ownership and synchronization](/docs/domains/concurrency/#ownership-and-synchronization) covers captures and thread safety.
+- [Memory and resources](/docs/domains/concurrency/#memory-and-resources) helps plan capacity and blocking workloads.
+- [Guarantees and limitations](/docs/domains/concurrency/#guarantees-and-limitations) supports adoption decisions.
+- [Troubleshooting](/docs/domains/concurrency/#correctness-and-troubleshooting), [platform support](/docs/domains/concurrency/#platform-support) and the [API reference](/docs/reference/concurrency/) provide focused answers.
 
 <a id="what-concurrency-does-not-supply"></a>
 Concurrency depends on Standard, not on Files, Process or Network. A callable may use another domain under that domain's own contracts. [Network](/docs/domains/network/) has its own progress model; putting a blocking call on a worker does not make that call nonblocking.

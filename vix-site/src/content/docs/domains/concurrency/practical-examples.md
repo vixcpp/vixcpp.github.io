@@ -1,8 +1,8 @@
-# Practical examples
+## Practical examples {#practical-examples}
 
 These independent programs were compiled and executed on Linux x86-64 with Vix 3.0.2. Save each as `main.cpp` in a separate directory and run it with [`vix main.cpp`](/docs/toolchain/commands/run/). The transcripts show cached runs after compilation; a first run may also display compiler progress. Every printed value below was observed, and each run exited with status zero.
 
-## Value ownership, failure and a copied handle
+### Value ownership, failure and a copied handle {#practical-examples--value-ownership-failure-and-a-copied-handle}
 
 The resource admits four items: an integer, a noncopyable `std::unique_ptr<int>`, a failed [`Result<int>`](/docs/reference/standard/types/result/), and a successful `Result<void>`. The copied [`WorkHandle<int>`](/docs/reference/concurrency/types/workhandle/) can observe the work but cannot take its completion after the first copy has consumed it.
 
@@ -84,7 +84,7 @@ void success: true
 
 The error identity `sample.concurrent:1` belongs to this example, not to Vix. It demonstrates a business failure inside the accepted work; the outer admission and completion-observation results succeed. Each `Completion` status is checked before its value is taken. The resource is shut down before the program prints the observed values.
 
-## Notification result is independent of work result
+### Notification result is independent of work result {#practical-examples--notification-result-is-independent-of-work-result}
 
 A latch makes the worker wait until the notification has been registered. Its callback executes, sets an atomic flag and returns an application error. [`NotificationRegistration::wait()`](/docs/reference/concurrency/types/notificationregistration/#wait) observes that error, while the work's [`Completion<int>`](/docs/reference/standard/types/completion/) remains successful. Registering after terminal publication reports `already_ready()` and does not call the late callback.
 
@@ -181,9 +181,9 @@ already ready: true
 
 The callback flag and error are both true because the callback actually ran. The latch establishes registration order; it is not a timing guess. A different worker may execute the callback. Its captured flag remains alive through registration `wait()` and resource shutdown.
 
-For deterministic pending cancellation and saturation, use the complete programs in [cancellation and deadlines](/docs/domains/concurrency/cancellation-deadlines/) and [capacity and shutdown](/docs/domains/concurrency/capacity-and-shutdown/). The [getting started project](/docs/domains/concurrency/getting-started/) processes two chunks with separate workers. [Work and results](/docs/domains/concurrency/work-and-results/) explains each result layer.
+For deterministic pending cancellation and saturation, use the complete programs in [cancellation and deadlines](/docs/domains/concurrency/#cancellation-deadlines) and [capacity and shutdown](/docs/domains/concurrency/#capacity-and-shutdown). The [getting started project](/docs/domains/concurrency/#getting-started) processes two chunks with separate workers. [Work and results](/docs/domains/concurrency/#work-and-results) explains each result layer.
 
-## Independent resources and nonblocking consumption
+### Independent resources and nonblocking consumption {#practical-examples--independent-resources-and-nonblocking-consumption}
 
 These resources have independent workers and capacity. One callable returns a `std::vector<int>`, another returns a cancelled [`Completion<void>`](/docs/reference/standard/types/completion/), and a third returns a successful `Completion<int>` on the other resource. [`wait()`](/docs/reference/concurrency/types/workhandle/#wait) observes the vector work, then [`try_take_completion()`](/docs/reference/concurrency/types/workhandle/#try-take-completion) transfers its now-ready outcome without waiting. Each resource is shut down separately. This program was run four times with Vix 3.0.2 on Linux x86-64; each run exited with status zero.
 
@@ -262,7 +262,7 @@ second resource: 5
 
 The cancelled outcome comes from the callable's own return, not from a cancellation request. The vector is owned by its terminal completion until `take()` transfers it. The two resources share no implicit queue or cancellation state.
 
-## Read two files on separate workers
+### Read two files on separate workers {#practical-examples--read-two-files-on-separate-workers}
 
 Save this program as `main.cpp` in a new, empty example directory. It uses [Files](/docs/domains/files/) for synchronous file operations and Concurrency for two independent worker invocations. The first run creates `concurrency-left.txt` containing `alpha` and `concurrency-right.txt` containing `beta`, with no trailing newline. It uses exclusive creation and does not overwrite existing files. Both outcomes are checked before taking the strings. The second run detects existing destinations and exits with status 2; Vix prints that exit diagnostic. These runs were observed on Linux x86-64 with Vix 3.0.2.
 

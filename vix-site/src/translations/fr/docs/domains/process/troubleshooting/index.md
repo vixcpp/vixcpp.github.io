@@ -1,4 +1,4 @@
-# Dépannage
+## Dépannage {#troubleshooting}
 
 Un échec Process prend généralement la forme d’un [`Result`](/docs/reference/standard/types/result/) ou d’un [`Completion`](/docs/reference/standard/types/completion/) en échec, portant une [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) du domaine `vix.process`. Les flux stdout et stderr de l’enfant sont des données distinctes des erreurs Vix ; ses codes de sortie suivent le contrat de l’enfant. La [référence des erreurs](/docs/reference/process/errors/) répertorie les 20 identités et les opérations qui les produisent. Aucune de ces erreurs d’exécution n’implique un code de diagnostic du Toolchain.
 
@@ -14,7 +14,7 @@ Un échec Process prend généralement la forme d’un [`Result`](/docs/referenc
 | Une sortie volumineuse consomme de la mémoire | `read_some()` n’impose aucune limite à la collecte ; l’accumulation par l’application croît. | Traitez la sortie progressivement ou imposez une limite en octets. |
 | Un descendant subsiste après la terminaison | `terminate()` vise un seul enfant géré. | Appliquez une politique de hiérarchie propre à l’application ; Vix n’expose aucune API d’arborescence de processus. |
 
-## Examiner une erreur Process
+### Examiner une erreur Process {#troubleshooting--check-a-process-error}
 
 Comparez l’[`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) avant de choisir une stratégie de récupération. Une même condition native ne produit pas nécessairement la même identité Process sur tous les fournisseurs ; consultez la référence liée et le contexte de l’erreur lorsqu’il est disponible.
 
@@ -112,17 +112,17 @@ Les quatre valeurs `true` correspondent à [`invalid_argument`](/docs/reference/
 
 Le système d’exploitation peut refuser la création d’un processus pour des raisons de permissions ou de ressources, même avec une spécification valide. Un programme peut échouer après le lancement si ses dépendances d’exécution sont indisponibles. La réussite répétée de tests ne prouve pas la sûreté de tous les entrelacements possibles entre l’enfant et le parent. Traitez séparément les décisions liées au lancement, à la communication, à l’attente et à l’issue de l’enfant lors de la gestion des erreurs.
 
-## Code source
+### Code source {#troubleshooting--source-code}
 
 - [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Documentation associée
+### Documentation associée {#troubleshooting--related-documentation}
 
 - [Présentation de Process](/docs/domains/process/)
 - [Référence API de Process](/docs/reference/process/)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
 - [Domaine Files](/docs/domains/files/)
-- [Plateformes prises en charge](/docs/domains/process/platform-security/)
+- [Plateformes prises en charge](/docs/domains/process/#platform-security)

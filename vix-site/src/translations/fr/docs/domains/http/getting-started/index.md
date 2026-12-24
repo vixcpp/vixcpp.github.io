@@ -1,6 +1,6 @@
-# Premiers pas avec un échange HTTP
+## Premiers pas avec un échange HTTP {#getting-started}
 
-Ce projet exécute un programme dans deux rôles. Le destinataire écoute sur un port de bouclage attribué par le système d’exploitation et écrit ce port dans un fichier `ready`. L’expéditeur lit le port, envoie une requête `GET /sample` et reçoit une `Response` qui possède ses données. Ici, HTTP fonctionne sur TCP en clair ; utilisez la [composition HTTPS](/docs/domains/http/https-and-security/) distincte lorsque la confidentialité et l’authentification du serveur sont nécessaires. Dans cet exemple, le champ `Host` est une métadonnée HTTP, non un contrôle de l’identité TLS.
+Ce projet exécute un programme dans deux rôles. Le destinataire écoute sur un port de bouclage attribué par le système d’exploitation et écrit ce port dans un fichier `ready`. L’expéditeur lit le port, envoie une requête `GET /sample` et reçoit une `Response` qui possède ses données. Ici, HTTP fonctionne sur TCP en clair ; utilisez la [composition HTTPS](/docs/domains/http/#https-and-security) distincte lorsque la confidentialité et l’authentification du serveur sont nécessaires. Dans cet exemple, le champ `Host` est une métadonnée HTTP, non un contrôle de l’identité TLS.
 
 ```text
 http-peer/
@@ -225,23 +225,23 @@ sender status: 200 body: OK
 
 L’expéditeur définit explicitement le champ `Host` HTTP/1.1. S’il l’omet, `exchange()` rejette la requête pendant la préparation avec [`invalid_message`](/docs/reference/http/errors/invalid_message/) avant d’envoyer un octet. Cette validation est distincte de la connexion au point de terminaison choisi.
 
-Supprimez le fichier `ready` généré après utilisation. Le port et l’ordonnancement relatif des deux processus peuvent varier ; le message protocolaire et les valeurs affichées sont fixes pour cet exemple. La page [Interopérabilité et prise en charge des plateformes](/docs/domains/http/interoperability-and-platform/) décrit séparément la validation avec un pair indépendant.
+Supprimez le fichier `ready` généré après utilisation. Le port et l’ordonnancement relatif des deux processus peuvent varier ; le message protocolaire et les valeurs affichées sont fixes pour cet exemple. La page [Interopérabilité et prise en charge des plateformes](/docs/domains/http/#interoperability-and-platform) décrit séparément la validation avec un pair indépendant.
 
-## Code source
+### Code source {#getting-started--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): valeurs des messages et opérations d’échange et de session.
 - [API HTTP implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): validation, copies et progression des opérations ponctuelles.
 - [Analyseur HTTP/1](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): syntaxe et délimitation.
 
-## Documentation associée
+### Documentation associée {#getting-started--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
-- [Messages et en-têtes](/docs/domains/http/messages-and-headers/)
-- [Sessions et exécution](/docs/domains/http/sessions-and-execution/)
+- [Messages et en-têtes](/docs/domains/http/#messages-and-headers)
+- [Sessions et exécution](/docs/domains/http/#sessions-and-execution)
 - [Référence API de HTTP](/docs/reference/http/)
 - [Domaine Network](/docs/domains/network/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#getting-started--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des requêtes et des réponses.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): messages sur le réseau et délimitation.

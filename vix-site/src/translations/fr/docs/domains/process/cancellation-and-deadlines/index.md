@@ -1,4 +1,4 @@
-# Annulation et échéances
+## Annulation et échéances {#cancellation-and-deadlines}
 
 [`WaitOptions`](/docs/reference/process/types/waitoptions/) applique un [`CancellationToken`](/docs/reference/standard/types/cancellationtoken/) de Standard ou une [`Deadline`](/docs/reference/standard/types/deadline/) monotone facultative à **une seule opération d’attente**. Aucune de ces options ne limite la durée d’exécution de l’enfant. Elles n’annulent ni la lecture ni l’écriture d’un tube, n’interrompent pas un enfant bloqué, n’envoient pas de signal et ne ferment pas le handle de processus.
 
@@ -124,17 +124,17 @@ Sur l’hôte Linux testé, la construction et les deux exécutions se sont term
 
 Une `CancellationSource` peut demander l’annulation d’une attente depuis un autre thread. La demande n’a aucune autorité sur l’enfant lui-même. L’appelant doit conserver le `Process`, décider d’attendre à nouveau ou de le terminer et gérer séparément la durée de vie des extrémités des tubes. Annuler une attente n’efface pas les effets déjà produits par l’enfant.
 
-## Code source
+### Code source {#cancellation-and-deadlines--source-code}
 
 - [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Documentation associée
+### Documentation associée {#cancellation-and-deadlines--related-documentation}
 
 - [Présentation de Process](/docs/domains/process/)
 - [Référence API de Process](/docs/reference/process/)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
 - [Domaine Files](/docs/domains/files/)
-- [Plateformes prises en charge](/docs/domains/process/platform-security/)
+- [Plateformes prises en charge](/docs/domains/process/#platform-security)

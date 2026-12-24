@@ -1,4 +1,4 @@
-# Premiers pas
+## Premiers pas {#getting-started}
 
 Un fichier source peut créer une ressource, soumettre une fonction, consommer son résultat terminal et arrêter la ressource. Aucun exécuteur global ni manifeste de projet n’est nécessaire.
 
@@ -54,7 +54,7 @@ Par défaut, la ressource a un travailleur et aucune place supplémentaire en at
 
 `shutdown()` ferme l’admission, demande l’arrêt du travail accepté, attend sa fin et celle de ses notifications, puis attend la fin de ses threads. Appelez-le depuis un propriétaire externe. Une fonction qui ne retourne jamais peut bloquer l’arrêt indéfiniment.
 
-## Un projet natif avec deux travailleurs
+### Un projet natif avec deux travailleurs {#getting-started--a-native-project-with-two-workers}
 
 Ce projet déclare le composant SDK publié `Concurrency` dans [`[targets.sdk]`](/docs/toolchain/manifests/vix-toml/#field-targets-sdk). Enregistrez le manifeste et la source ainsi :
 
@@ -144,4 +144,4 @@ total: 10
 
 La transcription de [`vix build`](/docs/toolchain/commands/build/) et [`vix run`](/docs/toolchain/commands/run/) a été observée avec la distribution stable. Les durées et messages de compilation varient selon la machine ; `total: 10` est déterministe. Deux travailleurs permettent une exécution parallèle des sommes sans garantir qu'elles se chevauchent effectivement. Chaque fonction capture sa propre copie des quatre entiers ; le programme prend les deux résultats terminaux, vérifie leurs statuts puis arrête la ressource. Pour une cible de bibliothèque dont les consommateurs ont besoin de Concurrency, utilisez la visibilité SDK publique du manifeste plutôt que la visibilité privée de cet exécutable.
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="getting-started--source-code"></a><a id="getting-started--related-documentation"></a>

@@ -1,4 +1,4 @@
-# Error messages
+## Error messages {#messages}
 
 The identity lets code select a response; a message gives a human an explanation. [`message()`](/docs/reference/standard/types/error/#message) returns a borrowed `std::string_view`. [`has_message()`](/docs/reference/standard/types/error/#has-message) is true **only when the stored string is nonempty**. An error constructed with `""` is observably the same as one without a message for this predicate.
 
@@ -34,4 +34,4 @@ value is missing
 
 The three errors could all have the same identity. Do not branch on message text: a future release can improve wording without changing the failure meaning. No universal UTF-8 validation or localization is imposed on the stored string. The caller decides what is appropriate for its audience.
 
-The error owns the message storage. A copied `std::string_view` still borrows that storage; it does not copy the characters. Destroying, assigning or moving the owning `Error` can invalidate a previously obtained view. Copy the characters into an independent `std::string` if the text must outlive the error. See [ownership and lifetime](/docs/standard/errors/ownership-and-lifetime/).
+The error owns the message storage. A copied `std::string_view` still borrows that storage; it does not copy the characters. Destroying, assigning or moving the owning `Error` can invalidate a previously obtained view. Copy the characters into an independent `std::string` if the text must outlive the error. See [ownership and lifetime](/docs/standard/errors/#ownership-and-lifetime).

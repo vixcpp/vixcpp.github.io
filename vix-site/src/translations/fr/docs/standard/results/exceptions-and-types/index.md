@@ -1,10 +1,10 @@
-# Result : Exceptions et types acceptés
+## Result : Exceptions et types acceptés {#exceptions-and-types}
 
 `Result` rend l'échec *opérationnel* explicite ; il n'abolit ni les exceptions C++, ni les diagnostics du compilateur, ni la terminaison du processus. Si une fonction lève avant de retourner son Result, aucun Result n'est produit. Si la copie ou le déplacement de `T` lève pendant la construction, celle-ci échoue par exception et non par une nouvelle `Error`. `take()` est `noexcept` seulement lorsque `T` se construit par déplacement sans exception ; sinon un déplacement qui lève laisse la valeur marquée consommée et ne peut pas être réessayé. Le constructeur de déplacement de Result est conditionnellement `noexcept` selon `std::variant<T, Error>`.
 
 Le type Error possède une politique d'allocation distincte : l'épuisement des allocations diagnostiques contrôlées par Vix termine le processus au lieu de devenir une Error. Le travail effectué par l'appelant avant l'entrée dans une API Vix suit les règles C++ ordinaires. Ne promettez pas qu'une opération Result est universellement sans exception ou sans allocation.
 
-## Déplacement qui lève
+### Déplacement qui lève {#exceptions-and-types--a-throwing-move}
 
 Cet exemple exige les exceptions C++. Le premier déplacement lève avant qu'un Result existe. Le second lève pendant `take()` ; le Result indique toujours une réussite, mais sa valeur a été marquée consommée. Ne réessayez pas `take()`.
 
@@ -71,7 +71,7 @@ take threw; outcome success:  true
 
 La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce programme complet.
 
-## Exigences du type
+### Exigences du type {#exceptions-and-types--type-requirements}
 
 | `T` | Résultat dans Vix 3.0.2 |
 | --- | --- |
@@ -85,7 +85,7 @@ La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce pro
 
 Un `T` copiable permet la copie d'un Result non consommé. Le constructeur de copie est défini par défaut ; il peut être indisponible ou lever selon `T`. Il n'existe ni affectation par copie ni affectation par déplacement. Cette règle évite de remplacer une alternative active par une affectation qui pourrait rompre l'invariant à deux états si une construction lève.
 
-## Canaux d'échec distincts
+### Canaux d'échec distincts {#exceptions-and-types--different-failure-channels}
 
 | Événement | Ce que l'appelant observe |
 | --- | --- |
@@ -95,4 +95,4 @@ Un `T` copiable permet la copie d'un Result non consommé. Le constructeur de co
 | `Result<T>` interdit ou affectation supprimée | Diagnostic du compilateur ; pas de programme. |
 | `main()` retourne une valeur non nulle | Code de sortie choisi par l'application. |
 
-Le Standard stable compile aussi un contrôle de contrat Result avec les exceptions désactivées. Cela ne rend pas utilisable un `T` qui lève dans une telle compilation. Voir les [violations de contrat](/docs/standard/results/contract-violations/).
+Le Standard stable compile aussi un contrôle de contrat Result avec les exceptions désactivées. Cela ne rend pas utilisable un `T` qui lève dans une telle compilation. Voir les [violations de contrat](/docs/standard/results/#contract-violations).

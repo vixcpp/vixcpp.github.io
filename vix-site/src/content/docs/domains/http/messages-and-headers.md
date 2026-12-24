@@ -1,4 +1,4 @@
-# Messages, headers and targets
+## Messages, headers and targets {#messages-and-headers}
 
 [`Request`](/docs/reference/http/types/request/) and [`Response`](/docs/reference/http/types/response/) own their strings, header vectors, body bytes and trailer vectors. They are ordinary mutable C++ values. Construction only establishes their defaults; it does not validate every field. Client `exchange()` and server `send_response()` validate and snapshot the supplied value before returning the lazy operation. A caller may then edit or destroy the original. Received values own their parsed data. Ordinary vector and string invalidation rules apply to references into their members.
 
@@ -23,7 +23,7 @@ The target is not a full URI parser or routing interface. Origin-form paths such
 
 A body is bytes; text encoding and content interpretation belong to the application. The full buffered body must fit the operation's limits and the one-shot implementation ceiling. A `Content-Type` field does not cause automatic content decoding. Treat received headers and bodies as untrusted input, validate their meaning, and avoid logging sensitive fields such as credentials or cookies.
 
-## Source code
+### Source code {#messages-and-headers--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
 - [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
@@ -32,16 +32,16 @@ A body is bytes; text encoding and content interpretation belong to the applicat
 - [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
 - [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
-## Related documentation
+### Related documentation {#messages-and-headers--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 
-## Specifications and external references
+### Specifications and external references {#messages-and-headers--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.

@@ -1,10 +1,10 @@
-# Paths
+## Paths {#paths}
 
 `vix::files::Path` represents a filesystem path. It owns its representation and can be copied, moved and assigned independently of any open file or directory. Include `<vix/files/Path.hpp>` when only path operations are needed, or `<vix/files/Files.hpp>` when the program also performs filesystem I/O.
 
 Path manipulation is lexical. Constructing a path, joining two paths or extracting a filename does not open a file, resolve symbolic links or check permissions. The object named by a path is determined when a filesystem operation uses it.
 
-## Constructing a path
+### Constructing a path {#paths--constructing-a-path}
 
 Use `Path::from_utf8()` to construct a path from application text. `Path` has no default constructor.
 
@@ -18,7 +18,7 @@ The function copies the supplied text into the returned `Path`. The original str
 
 An empty string is accepted. `empty()` returns `true` for the resulting path, which is considered relative. An empty path is not the same as `.`; use `.` explicitly when referring to the current directory.
 
-## Relative and absolute paths
+### Relative and absolute paths {#paths--relative-and-absolute-paths}
 
 `is_absolute()` classifies the stored path according to the provider's rules. `is_relative()` is its logical inverse. Neither function accesses the filesystem or converts a relative path into an absolute one.
 
@@ -36,7 +36,7 @@ On Windows, the classification used by `is_absolute()` is not equivalent to requ
 
 Relative paths are resolved when an operation such as `open()` or `info()` accesses the filesystem. `Path::from_utf8()` does not capture the working directory. If that directory changes, a subsequent operation using the same relative path may refer to a different object. Libraries used inside a larger application should account for the process-wide working directory when accepting relative paths.
 
-## Joining and inspecting paths
+### Joining and inspecting paths {#paths--joining-and-inspecting-paths}
 
 `joined()` combines a path with a relative path and returns a new `Path`. Its argument must satisfy `is_relative()`; passing an absolute path is a contract violation and terminates the process. The operation does not create directories or check whether the result exists.
 
@@ -106,7 +106,7 @@ The current providers differ on some edge cases. For example, the POSIX implemen
 
 Windows also delegates joining to `std::filesystem::path`. A drive-relative operand can affect the root of the result instead of behaving like an ordinary child component. The `is_relative()` precondition does not promise that the result stays under the base path. Derived Windows paths use generic `/` separator spelling; construction from application text retains the supplied spelling.
 
-## Lexical normalization and equality
+### Lexical normalization and equality {#paths--lexical-normalization-and-equality}
 
 `lexically_normal()` returns a new path with redundant separators and `.` or `..` components simplified according to the provider's lexical rules. It does not modify the original path.
 
@@ -157,7 +157,7 @@ Normalization is not necessarily semantics-preserving for filesystem access. The
 
 In the current POSIX implementation, normalization of an empty path produces `.`. Windows uses `std::filesystem::path::lexically_normal()`, which leaves an empty path empty. Check an empty input before normalization if the distinction matters to the application. Trailing separators and root spellings can also differ between providers.
 
-## UTF-8 and diagnostic output
+### UTF-8 and diagnostic output {#paths--utf-8-and-diagnostic-output}
 
 `to_utf8()` returns a `Result<std::string>` containing the stored path as UTF-8 when lossless conversion is possible. `display()` returns a diagnostic string, escaping bytes outside printable ASCII as `\xHH` using uppercase hexadecimal digits. Even a valid non-ASCII UTF-8 name is escaped byte by byte. Printable backslashes are not escaped, so this representation is not reversible and should not be used to reconstruct a path.
 
@@ -236,22 +236,22 @@ $ vix main.cpp
 entries/name.txt
 ```
 
-Use `display()` consistently instead if the output is intended for a diagnostic log where literal control bytes or ambiguous Unicode rendering are undesirable. Directory entry order is unspecified. See [Directories](/docs/domains/files/directories/) for the iterator's lifecycle and failure behavior.
+Use `display()` consistently instead if the output is intended for a diagnostic log where literal control bytes or ambiguous Unicode rendering are undesirable. Directory entry order is unspecified. See [Directories](/docs/domains/files/#directories) for the iterator's lifecycle and failure behavior.
 
-## Paths and filesystem access
+### Paths and filesystem access {#paths--paths-and-filesystem-access}
 
 A `Path` is not an authorization token or an open resource. Neither normalization nor joining proves that a filesystem operation is confined to a particular directory. Applications accepting paths from outside their trust boundary need an independent access policy and suitable filesystem isolation. The current Files interface does not provide a directory-relative capability or a sandbox.
 
-Path conversion errors describe the representation of a name. Errors from subsequent operations describe what happened when the system attempted to use that name. These checks are independent: a valid path can be absent, inaccessible or refer to a different object at a later time. See [Opening files](/docs/domains/files/opening-files/) for the transition from a path to an owning `File`, and [Security considerations](/docs/domains/files/security/) for the limits of path-based checks.
+Path conversion errors describe the representation of a name. Errors from subsequent operations describe what happened when the system attempted to use that name. These checks are independent: a valid path can be absent, inaccessible or refer to a different object at a later time. See [Opening files](/docs/domains/files/#opening-files) for the transition from a path to an owning `File`, and [Security considerations](/docs/domains/files/#security) for the limits of path-based checks.
 
-Run complete examples on this page with `vix main.cpp` as described in [Getting started](/docs/domains/files/getting-started/). The Windows distinctions are based on provider source inspection and remain unverified by a native Windows run.
+Run complete examples on this page with `vix main.cpp` as described in [Getting started](/docs/domains/files/#getting-started). The Windows distinctions are based on provider source inspection and remain unverified by a native Windows run.
 
-## Source code
+### Source code {#paths--source-code}
 
 - [Path.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Path.hpp) declares the owning path value and lexical operations.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement provider-specific path behavior.
 
-## Related documentation
+### Related documentation {#paths--related-documentation}
 
 - [Path reference](/docs/reference/files/types/path/) defines each operation.
-- [Security considerations](/docs/domains/files/security/) explains why lexical paths do not establish containment.
+- [Security considerations](/docs/domains/files/#security) explains why lexical paths do not establish containment.

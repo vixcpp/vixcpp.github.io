@@ -5,6 +5,8 @@ import { loadStatuses, statusLabel } from './status-system.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const data = JSON.parse(await readFile(join(root, 'content/public-version-histories.json'), 'utf8'));
+const domainMigration = JSON.parse(await readFile(join(root, 'content/domain-route-migration.json'), 'utf8'));
+const migratedDomains = new Map(domainMigration.routes.map((entry) => [entry.source, entry]));
 const statuses = await loadStatuses(root);
 assert.equal(data.version, 2);
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -62,14 +64,20 @@ export async function syncHistories(write = false) {
       const original = await readFile(actualPath, 'utf8');
       const start = `<!-- version-history:${history.id}:start -->`;
       const end = `<!-- version-history:${history.id}:end -->`;
-      const block = `${start}\n${renderHistory(history, history.id)}\n${end}\n\n`;
+      const migrated = migratedDomains.get(route);
+      const historyHeading = migrated ? `### Version history {#${migrated.fragments['version-history']}}` : '## Version history';
+      const rendered = renderHistory(history, history.id).replace(/^## Version history/, historyHeading);
+      const block = `${start}\n${rendered}\n${end}\n\n`;
       let updated;
       if (original.includes(start)) {
         const first = original.indexOf(start), last = original.indexOf(end, first);
         assert.ok(last > first && original.indexOf(start, first + start.length) === -1);
         updated = original.slice(0, first) + block + original.slice(last + end.length).replace(/^\n*/, '');
       } else {
-        const index = original.indexOf(before);
+        const beforeHeading = migrated
+          ? `### ${before.slice(3)} {#${migrated.fragments[before.slice(3).toLowerCase().replace(/[^a-z0-9]+/g, '-')]}}`
+          : before;
+        const index = original.indexOf(beforeHeading);
         assert.ok(index >= 0, `Missing insertion point in ${route}`);
         updated = original.slice(0, index) + block + original.slice(index);
       }

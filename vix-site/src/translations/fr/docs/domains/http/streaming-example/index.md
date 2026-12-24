@@ -1,4 +1,4 @@
-# Envoyer une réponse en flux
+## Envoyer une réponse en flux {#streaming-example}
 
 Une session serveur persistante peut exposer l’en-tête d’une requête avant la mise en tampon du corps et envoyer une réponse par fragments bornés. Cet exemple traite une requête, lit son corps vide jusqu’à la fin et envoie `OK` avec une délimitation HTTP/1.1 par fragments. Le client utilise l’API ponctuelle `exchange()` avec tampon ; le choix du traitement en flux côté serveur est indépendant de la manière dont le client reçoit la réponse complète.
 
@@ -266,19 +266,19 @@ sender body: OK
 
 `receive_request_head()` retourne avant l’achèvement du corps. L’appel `read_request_body()` suivant signale `end = true` et zéro octet pour cette requête vide. L’en-tête de réponse choisit une délimitation par fragments, car `begin_response()` ne reçoit pas de longueur connue pour le corps. `write_response_body()` copie les deux octets fournis, puis `finish_response()` émet la délimitation terminale. Le serveur demande la fermeture de la connexion après cette réponse ; il n’entre donc pas dans un autre cycle de requête. La session traite une opération à la fois ; le traitement en flux ne rend pas le corps illimité et n’autorise pas les échanges concurrents. Supprimez `ready` après utilisation.
 
-## Code source
+### Code source {#streaming-example--source-code}
 
 - [Déclarations des sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): opérations en flux et valeurs de résultat.
 - [Implémentation des sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): progression de l’état et des fragments.
 - [Analyseur et sérialiseur HTTP/1](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): délimitation du corps et des fragments.
 
-## Documentation associée
+### Documentation associée {#streaming-example--related-documentation}
 
-- [Persistance et traitement en flux](/docs/domains/http/persistence-and-streaming/)
-- [Délimitation et limites](/docs/domains/http/framing-and-limits/)
+- [Persistance et traitement en flux](/docs/domains/http/#persistence-and-streaming)
+- [Délimitation et limites](/docs/domains/http/#framing-and-limits)
 - [API de PersistentServerSession](/docs/reference/http/types/persistentserversession/)
 - [Domaine Network](/docs/domains/network/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#streaming-example--specifications-and-external-references}
 
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): codage de transfert par fragments et persistance.

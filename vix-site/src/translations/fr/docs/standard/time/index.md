@@ -38,4 +38,4 @@ $ vix main.cpp
 9250000000
 ```
 
-Il s’agit d’une arithmétique sur des intervalles, sans lecture d’horloge. Pour les observations et leur portée de validité, voir [les deux horloges](/docs/standard/time/clocks/). Pour transmettre la même limite temporelle à plusieurs fonctions, voir [échéances et budgets](/docs/standard/time/deadlines/). La [référence API temporelle](/docs/reference/standard/types/) contient les surcharges et comparaisons exactes.
+Il s’agit d’une arithmétique sur des intervalles, sans lecture d’horloge. Pour les observations et leur portée de validité, voir [les deux horloges](/docs/standard/time/#clocks). Pour transmettre la même limite temporelle à plusieurs fonctions, voir [échéances et budgets](/docs/standard/time/#deadlines). La [référence API temporelle](/docs/reference/standard/types/) contient les surcharges et comparaisons exactes.

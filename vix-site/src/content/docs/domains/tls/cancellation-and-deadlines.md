@@ -1,4 +1,4 @@
-# Cancellation and deadlines
+## Cancellation and deadlines {#cancellation-and-deadlines}
 
 Every public channel operation accepts [`network::OperationOptions`](/docs/reference/network/types/operationoptions/): a Standard cancellation token and optional monotonic deadline. The operation remains lazy until started. A winning cancellation request produces a `Cancelled` completion; deadline expiry produces `Failure` with Network's [`timed_out`](/docs/reference/network/errors/timed_out/) identity. Cancellation is a request observed during provider progress, not forced thread or process termination. A cooperative provider must be polled to observe it.
 
@@ -20,18 +20,18 @@ options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
 auto outcome = vix::network::run(provider, channel.handshake(options));
 ```
 
-This fragment requires `<vix/Deadline.hpp>`, `<vix/Duration.hpp>`, `<vix/network/Provider.hpp>` and `<vix/tls/TlsChannel.hpp>`. It was syntax-checked with the installed SDK. A failed or cancelled handshake requires the lifecycle decision described in [Handshake and channel lifecycle](/docs/domains/tls/handshake-and-lifecycle/).
+This fragment requires `<vix/Deadline.hpp>`, `<vix/Duration.hpp>`, `<vix/network/Provider.hpp>` and `<vix/tls/TlsChannel.hpp>`. It was syntax-checked with the installed SDK. A failed or cancelled handshake requires the lifecycle decision described in [Handshake and channel lifecycle](/docs/domains/tls/#handshake-and-lifecycle).
 
 The application should set operation-specific deadlines according to its protocol, avoid treating timeout as a peer acknowledgment, and coordinate cancellation with its own shutdown sequence. Timing races can select a native outcome, cancellation or deadline. Do not assume that an observed cancellation means the peer saw no data.
 
-## Source code
+### Source code {#cancellation-and-deadlines--source-code}
 
 - [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp)
 
-## Related documentation
+### Related documentation {#cancellation-and-deadlines--related-documentation}
 
-- [Interruption and recovery](/docs/domains/tls/interruption-and-recovery/)
+- [Interruption and recovery](/docs/domains/tls/#interruption-and-recovery)
 
-## Specifications and external references
+### Specifications and external references {#cancellation-and-deadlines--specifications-and-external-references}
 
 - [RFC 9846](https://www.rfc-editor.org/info/rfc9846/)

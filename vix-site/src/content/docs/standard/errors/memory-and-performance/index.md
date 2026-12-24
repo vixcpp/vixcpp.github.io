@@ -1,4 +1,4 @@
-# Error memory and performance
+## Error memory and performance {#memory-and-performance}
 
 An `ErrorIdentity` contains a view of a static domain literal and a numeric code. An `Error` stores an identity, an owned `std::string` message, an owned vector of `Context` records, and shared ownership of an optional cause. Object size, alignment, small-string optimization and allocation behavior vary by C++ implementation and target; do not treat measurements on one host as an ABI promise.
 

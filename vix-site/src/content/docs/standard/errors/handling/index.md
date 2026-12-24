@@ -1,4 +1,4 @@
-# Comparing and handling errors
+## Comparing and handling errors {#handling}
 
 To choose a recovery path, inspect [`error.identity()`](/docs/reference/standard/types/error/#identity) and compare the **whole** [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/#operator-equal). Two components may both assign code `1`; comparing only [`code()`](/docs/reference/standard/types/erroridentity/#code) would treat unrelated failures alike.
 

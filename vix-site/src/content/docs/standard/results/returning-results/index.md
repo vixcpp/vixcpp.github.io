@@ -1,4 +1,4 @@
-# Result: Returning results
+## Result: Returning results {#returning-results}
 
 Give the function a return type that expresses its contract. For a nonnegative quantity, zero is a valid `int`; using a negative number as an error sentinel would force every caller to remember that convention. `Result<int>` carries a real `int` on success and an `Error` on failure.
 
@@ -51,9 +51,9 @@ quantity is negative
 
 The [direct source execution command](/docs/toolchain/commands/run/) runs this complete program.
 
-`parse_quantity()` returns either an integer or an error. `double_quantity()` checks the first result before accessing either alternative. The final program prints `8` for the successful path and the diagnostic for the failed path. The error identity survives the extra call unchanged. This example also introduces [propagation](/docs/standard/results/error-propagation/); start with the first function if this is your first Result program.
+`parse_quantity()` returns either an integer or an error. `double_quantity()` checks the first result before accessing either alternative. The final program prints `8` for the successful path and the diagnostic for the failed path. The error identity survives the extra call unchanged. This example also introduces [propagation](/docs/standard/results/#error-propagation); start with the first function if this is your first Result program.
 
-## More return types
+### More return types {#returning-results--more-return-types}
 
 A string, a custom structure and a move-only owner can each be the successful `T`. The caller borrows the first two and transfers the last.
 
@@ -113,8 +113,8 @@ Ada 3
 9
 ```
 
-## Choose a payload
+### Choose a payload {#returning-results--choose-a-payload}
 
-`Result<std::string>` owns the string; `Result<MyRecord>` owns a custom value. A resource-owning class with a move constructor can be returned as `Result<MyResource>` when its required construction is supported. A `std::unique_ptr<T>` is an explicit ownership handle and is also move-only. A borrowed `std::string_view` can be returned, but its characters need a separate lifetime guarantee. See [ownership](/docs/standard/results/ownership/).
+`Result<std::string>` owns the string; `Result<MyRecord>` owns a custom value. A resource-owning class with a move constructor can be returned as `Result<MyResource>` when its required construction is supported. A `std::unique_ptr<T>` is an explicit ownership handle and is also move-only. A borrowed `std::string_view` can be returned, but its characters need a separate lifetime guarantee. See [ownership](/docs/standard/results/#ownership).
 
 The success constructors accept exactly `const T&` and `T&&`; the error constructors accept `const Error&` and `Error&&`. An lvalue generally copies, an rvalue can move. `std::move` only changes value category; the selected constructor performs the actual move. `Result` has no factory such as `ok()` or `failure()`. Return an `Error` directly, or use [`Result<void>::success()`](/docs/reference/standard/types/result-void/#success) when no value is produced. Construction can still throw if `T`'s constructor throws; Result does not convert that exception into an Error.

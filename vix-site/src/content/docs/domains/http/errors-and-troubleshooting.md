@@ -1,4 +1,4 @@
-# Errors and troubleshooting
+## Errors and troubleshooting {#errors-and-troubleshooting}
 
 A public HTTP operation can fail during preparation or after being started. Preparation returns `Result<Operation<...>>`; a failed preparation has no operation to run. A running operation completes with a value, an error, or cancellation. Inspect `CompletionStatus` before reading the value or error. Some failures propagate a Network or TLS identity instead of `vix.http`. An HTTP status such as 404 is a valid parsed response, not an operation error. These are runtime values, distinct from Vix Toolchain diagnostics.
 
@@ -33,7 +33,7 @@ A connection can succeed but HTTP parsing fail because transport reachability do
 
 The parser and one-shot exchange also have internal `vix.http` classifications for malformed responses, unsupported response framing and an excessive number of informational responses; those constants are not installed in the public header. Callers should preserve the returned `Error` and handle its message and identity rather than assuming that all failures are among the five public constants. Never turn a parser failure into a fabricated HTTP status code.
 
-## Source code
+### Source code {#errors-and-troubleshooting--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
 - [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
@@ -42,16 +42,16 @@ The parser and one-shot exchange also have internal `vix.http` classifications f
 - [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
 - [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
-## Related documentation
+### Related documentation {#errors-and-troubleshooting--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 
-## Specifications and external references
+### Specifications and external references {#errors-and-troubleshooting--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.

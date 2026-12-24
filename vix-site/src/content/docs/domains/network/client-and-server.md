@@ -1,8 +1,8 @@
-# Client and server project
+## Client and server project {#client-and-server}
 
-The [first Network program](/docs/domains/network/getting-started/) uses one process. This project has two independent executables. The server listens on IPv4 loopback and asks the operating system for a free port. The client receives that actual port as an argument. Both programs use a four-byte application record and keep reading until all four bytes arrive, so neither relies on a single TCP receive preserving a message boundary.
+The [first Network program](/docs/domains/network/#getting-started) uses one process. This project has two independent executables. The server listens on IPv4 loopback and asks the operating system for a free port. The client receives that actual port as an argument. Both programs use a four-byte application record and keep reading until all four bytes arrive, so neither relies on a single TCP receive preserving a message boundary.
 
-## Create the native project
+### Create the native project {#client-and-server--create-the-native-project}
 
 Create this directory structure. The [`vix.toml`](/docs/toolchain/manifests/vix-toml/) manifest declares two executable targets. Each target selects the Network SDK component privately; the component brings its public Standard dependency. Save the files exactly as shown.
 
@@ -220,7 +220,7 @@ int main(int argc, char **argv)
 ```
 
 
-## Build and run
+### Build and run {#client-and-server--build-and-run}
 
 From the project root, run [`vix build`](/docs/toolchain/commands/build/) to build both targets. Then start the server with [`vix run server`](/docs/toolchain/commands/run/) in one terminal. Read the port after `Listening on port:` and, while the server is waiting, run [`vix run client -- PORT`](/docs/toolchain/commands/run/#program-arguments) in a second terminal, replacing `PORT` with the number printed by your server. The first terminal finishes after the client exchanges data.
 
@@ -244,8 +244,8 @@ Client received: pong
 ```
 
 
-## What the exchange establishes
+### What the exchange establishes {#client-and-server--what-the-exchange-establishes}
 
 The server creates a [`TcpListener`](/docs/reference/network/types/tcplistener/) before the client connects. [`local_endpoint()`](/docs/reference/network/types/tcplistener/#local-endpoint) reveals the chosen port. Both sides call [`run()`](/docs/reference/network/functions/run/) to consume Network operations and check both its outer [`Result`](/docs/reference/standard/types/result/) and the terminal [`Completion`](/docs/reference/standard/types/completion/). A single absolute [`Deadline`](/docs/reference/standard/types/deadline/) is shared across each program's connect or accept, receive and send steps. The loop advances by the returned byte count; zero before four bytes means a truncated record. A successful send confirms local acceptance of its four bytes, not remote application processing. Each close is invoked separately before provider shutdown.
 
-This example uses fixed-width `ping` and `pong` only to make the framing rule visible. A real protocol must define invalid input, multiple messages, authentication where needed, size limits and recovery after partial sends. See [streams and framing](/docs/domains/network/streams-and-framing/), [operation outcomes](/docs/domains/network/operation-outcomes/) and [security](/docs/domains/network/security/).
+This example uses fixed-width `ping` and `pong` only to make the framing rule visible. A real protocol must define invalid input, multiple messages, authentication where needed, size limits and recovery after partial sends. See [streams and framing](/docs/domains/network/#streams-and-framing), [operation outcomes](/docs/domains/network/#operation-outcomes) and [security](/docs/domains/network/#security).

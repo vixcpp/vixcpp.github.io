@@ -1,4 +1,4 @@
-# Erreurs et dépannage
+## Erreurs et dépannage {#errors-and-troubleshooting}
 
 Une opération HTTP publique peut échouer pendant la préparation ou après son démarrage. La préparation retourne `Result<Operation<...>>` ; en cas d’échec, aucune opération ne peut être exécutée. Une opération démarrée s’achève avec une valeur, une erreur ou une annulation. Examinez `CompletionStatus` avant de lire la valeur ou l’erreur. Certains échecs propagent une identité Network ou TLS au lieu de `vix.http`. Un statut HTTP tel que 404 représente une réponse analysée valide, non une erreur d’opération. Ces valeurs à l’exécution sont distinctes des diagnostics de la Toolchain Vix.
 
@@ -33,7 +33,7 @@ Une connexion peut réussir alors que l’analyse HTTP échoue, car l’accessib
 
 L’analyseur et l’échange ponctuel possèdent aussi des classifications `vix.http` internes pour les réponses mal formées, les délimitations de réponse non prises en charge et un nombre excessif de réponses informatives ; ces constantes ne figurent pas dans l’en-tête public. Les appelants doivent conserver l’`Error` retournée et traiter son message et son identité sans supposer que tous les échecs appartiennent aux cinq constantes publiques. Ne transformez jamais un échec d’analyse en statut HTTP fabriqué.
 
-## Code source
+### Code source {#errors-and-troubleshooting--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -42,16 +42,16 @@ L’analyseur et l’échange ponctuel possèdent aussi des classifications `vix
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#errors-and-troubleshooting--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#errors-and-troubleshooting--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

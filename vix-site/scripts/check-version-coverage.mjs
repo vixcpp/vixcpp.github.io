@@ -12,6 +12,8 @@ const [coverage, details, publicHistories, filesHistories, statuses] = await Pro
   load('version-history-coverage.json'), load('release-details.json'),
   load('public-version-histories.json'), load('files-version-history.json'), loadStatuses(root),
 ]);
+const domainMigration = JSON.parse(await readFile(join(root, 'content/domain-route-migration.json'), 'utf8'));
+const migratedRoutes = new Map(domainMigration.routes.map((entry) => [entry.source, entry.destination.split('#')[0]]));
 assert.equal(coverage.version, 2);
 assert.ok(Array.isArray(coverage.releases) && coverage.releases.length);
 assert.deepEqual(await syncHistories(false), [], 'Generated version histories differ from canonical data');
@@ -57,7 +59,7 @@ for (const release of coverage.releases) {
     }
     for (const route of [...change.history, ...change.guides]) {
       assert.match(route, /^\/docs\/[a-z0-9_/-]+\/$/);
-      const html = await readFile(join(root, 'dist', route.slice(1), 'index.html'), 'utf8');
+      const html = await readFile(join(root, 'dist', (migratedRoutes.get(route) || route).slice(1), 'index.html'), 'utf8');
       assert.ok(html.includes('<main'), `${route}: missing generated page`);
       if (!change.history.includes(route)) continue;
       assert.ok(html.includes('version-history-table') &&

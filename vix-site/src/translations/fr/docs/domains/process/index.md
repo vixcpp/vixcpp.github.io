@@ -32,9 +32,9 @@ Le parent et l’enfant disposent d’environnements et de répertoires de trava
 <a id="contract-categories"></a>
 ## Périmètre et limites
 
-Process lance directement un enfant avec des arguments séparés. Il peut configurer son environnement, son répertoire de travail et ses flux standard, transférer les extrémités des tubes, observer la terminaison et demander une terminaison forcée. Il n’analyse pas les commandes d’un shell et ne collecte pas automatiquement toute la sortie. La page [Garanties et limites](/docs/domains/process/guarantees-and-limitations/) précise cette frontière, notamment pour les opérations bloquantes, les échéances d’attente et la gestion des arbres de processus.
+Process lance directement un enfant avec des arguments séparés. Il peut configurer son environnement, son répertoire de travail et ses flux standard, transférer les extrémités des tubes, observer la terminaison et demander une terminaison forcée. Il n’analyse pas les commandes d’un shell et ne collecte pas automatiquement toute la sortie. La page [Garanties et limites](/docs/domains/process/#guarantees-and-limitations) précise cette frontière, notamment pour les opérations bloquantes, les échéances d’attente et la gestion des arbres de processus.
 
-Le parent sélectionne des exécutables fiables, limite le nombre d’enfants et le volume de données conservées, ferme les extrémités de tubes inutilisées et attend lorsqu’une terminaison confirmée est nécessaire. Une échéance ou un jeton d’annulation peut arrêter une attente ; aucun des deux n’arrête l’enfant. Les plateformes et les différences natives sont décrites dans [Plateformes et sécurité](/docs/domains/process/platform-security/).
+Le parent sélectionne des exécutables fiables, limite le nombre d’enfants et le volume de données conservées, ferme les extrémités de tubes inutilisées et attend lorsqu’une terminaison confirmée est nécessaire. Une échéance ou un jeton d’annulation peut arrêter une attente ; aucun des deux n’arrête l’enfant. Les plateformes et les différences natives sont décrites dans [Plateformes et sécurité](/docs/domains/process/#platform-security).
 
 ## Relation avec le C++ ordinaire
 
@@ -51,17 +51,17 @@ L’API publique utilise [`files::Path`](/docs/reference/files/types/path/) pour
 
 ## Comprendre le modèle
 
-- [Premiers pas](/docs/domains/process/getting-started/) lance un enfant et observe sa sortie.
-- [Exécutables et arguments](/docs/domains/process/executables-and-arguments/) distingue l’exécution directe de la syntaxe du shell et explique la recherche.
-- [Environnement et répertoire de travail](/docs/domains/process/environment-and-directory/) montre une configuration contrôlée de l’enfant.
-- [Flux standard et tubes](/docs/domains/process/streams-and-pipes/) présente le transfert d’octets, la propriété, la fin de flux et les interblocages.
-- [Attente et issues](/docs/domains/process/waiting-and-outcomes/) distingue l’état du processus des erreurs d’opération de Process.
-- [Annulation et échéances](/docs/domains/process/cancellation-and-deadlines/) explique pourquoi arrêter une attente laisse l’enfant en cours d’exécution.
-- [Terminaison et nettoyage](/docs/domains/process/termination-and-cleanup/) traite de la terminaison forcée, de la collecte et de la libération des ressources.
-- [Propriété et sûreté entre threads](/docs/domains/process/ownership-and-thread-safety/) donne les règles propres à chaque objet.
-- [Plateformes et sécurité](/docs/domains/process/platform-security/) décrit les différences entre systèmes d’exploitation et les frontières de confiance.
-- [Garanties et limites](/docs/domains/process/guarantees-and-limitations/) rassemble les frontières des contrats Process.
-- [Dépannage](/docs/domains/process/troubleshooting/) associe les échecs courants aux corrections.
+- [Premiers pas](/docs/domains/process/#getting-started) lance un enfant et observe sa sortie.
+- [Exécutables et arguments](/docs/domains/process/#executables-and-arguments) distingue l’exécution directe de la syntaxe du shell et explique la recherche.
+- [Environnement et répertoire de travail](/docs/domains/process/#environment-and-directory) montre une configuration contrôlée de l’enfant.
+- [Flux standard et tubes](/docs/domains/process/#streams-and-pipes) présente le transfert d’octets, la propriété, la fin de flux et les interblocages.
+- [Attente et issues](/docs/domains/process/#waiting-and-outcomes) distingue l’état du processus des erreurs d’opération de Process.
+- [Annulation et échéances](/docs/domains/process/#cancellation-and-deadlines) explique pourquoi arrêter une attente laisse l’enfant en cours d’exécution.
+- [Terminaison et nettoyage](/docs/domains/process/#termination-and-cleanup) traite de la terminaison forcée, de la collecte et de la libération des ressources.
+- [Propriété et sûreté entre threads](/docs/domains/process/#ownership-and-thread-safety) donne les règles propres à chaque objet.
+- [Plateformes et sécurité](/docs/domains/process/#platform-security) décrit les différences entre systèmes d’exploitation et les frontières de confiance.
+- [Garanties et limites](/docs/domains/process/#guarantees-and-limitations) rassemble les frontières des contrats Process.
+- [Dépannage](/docs/domains/process/#troubleshooting) associe les échecs courants aux corrections.
 - [Référence API](/docs/domains/process/api-reference/) répertorie chaque déclaration publique et identité d’erreur.
 
 ## Code source
@@ -77,4 +77,4 @@ L’API publique utilise [`files::Path`](/docs/reference/files/types/path/) pour
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
 - [Domaine Files](/docs/domains/files/)
-- [Plateformes prises en charge](/docs/domains/process/platform-security/)
+- [Plateformes prises en charge](/docs/domains/process/#platform-security)

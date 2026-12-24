@@ -1,4 +1,4 @@
-# Interoperability with C++
+## Interoperability with C++ {#interoperability}
 
 `vix::Error` is a value with a Vix [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/). It is not a `std::exception`, `std::error_code`, `std::error_condition` or `std::error_category`. `std::system_error` carries a `std::error_code` through C++ exceptions; a Vix `Error` does not inherit from it. A system call's `errno` is likewise a separate, transient facility.
 
@@ -14,4 +14,4 @@ failure = std::move(failure).with_context({"native_code", std::to_string(native_
 
 This excerpt assumes `native_code` is a valid captured integer and includes `<vix/Error.hpp>`, `<string>` and `<utility>`. A numeric native code is diagnostic context here, not automatically a stable Vix identity. Preserve platform information if the caller needs to interpret it.
 
-[`Result<T>`](/docs/reference/standard/types/result/) carries `Error` as its failure alternative in C++20. `std::expected<T, E>` is a separate C++23 facility; adapting between it and Vix requires explicit code and a policy for `E`. An exception-catching boundary can also construct an `Error`, but only if that translation preserves the needed information and does not mislabel an unknown exception. See [Result interoperability](/docs/standard/results/interoperability/) for outcome-level differences.
+[`Result<T>`](/docs/reference/standard/types/result/) carries `Error` as its failure alternative in C++20. `std::expected<T, E>` is a separate C++23 facility; adapting between it and Vix requires explicit code and a policy for `E`. An exception-catching boundary can also construct an `Error`, but only if that translation preserves the needed information and does not mislabel an unknown exception. See [Result interoperability](/docs/standard/results/#interoperability) for outcome-level differences.

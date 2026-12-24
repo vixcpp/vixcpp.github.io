@@ -1,8 +1,8 @@
-# Result: Thread safety
+## Result: Thread safety {#thread-safety}
 
 `Result` is an outcome container, not a synchronization primitive. A Result local to one thread needs no extra lock solely because it is a Result. Transferring a Result to another thread transfers its contained value according to ordinary C++ move or copy rules; the transfer itself must be synchronized by the surrounding mechanism.
 
-## Synchronized observation
+### Synchronized observation {#thread-safety--synchronized-observation}
 
 The two threads read the same stable result while holding a mutex. The main thread joins both before printing, so the output order is deterministic. The lock also makes room for later mutable operations under the same policy.
 
@@ -56,4 +56,4 @@ The [direct source execution command](/docs/toolchain/commands/run/) runs this c
 
 For example, place the Result behind a `std::mutex` if several threads must coordinate access to the same instance. Hold the lock while inspecting the state and extracting or copying the value. If the value itself is mutable and shared after extraction, apply the appropriate lock or atomics to that value as well.
 
-A synchronization operation can publish a completed Result to another thread, but Result does not create that happens-before relation by itself. Avoid using a data race as a demonstration; C++ gives such a program undefined behavior. See [ownership](/docs/standard/results/ownership/) for borrowed references and [moving](/docs/standard/results/moving-and-consuming/) for single consumption.
+A synchronization operation can publish a completed Result to another thread, but Result does not create that happens-before relation by itself. Avoid using a data race as a demonstration; C++ gives such a program undefined behavior. See [ownership](/docs/standard/results/#ownership) for borrowed references and [moving](/docs/standard/results/#moving-and-consuming) for single consumption.

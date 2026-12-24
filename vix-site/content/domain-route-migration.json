@@ -1,0 +1,1231 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "source": "/docs/domains/files/getting-started/",
+      "destination": "/docs/domains/files/#getting-started",
+      "englishSource": "domains/files/getting-started.md",
+      "frenchSource": "domains/files/getting-started/index.md",
+      "fragments": {
+        "getting-started": "getting-started",
+        "write-and-read-a-file": "getting-started--write-and-read-a-file",
+        "run-it-again": "getting-started--run-it-again",
+        "use-a-native-project": "getting-started--use-a-native-project",
+        "first-program": "getting-started--first-program",
+        "run-with-the-native-toolchain": "getting-started--run-with-the-native-toolchain",
+        "handle-each-result": "getting-started--handle-each-result",
+        "use-files-in-a-native-project": "getting-started--use-files-in-a-native-project",
+        "source-code": "getting-started--source-code",
+        "related-documentation": "getting-started--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/paths/",
+      "destination": "/docs/domains/files/#paths",
+      "englishSource": "domains/files/paths.md",
+      "frenchSource": "domains/files/paths/index.md",
+      "fragments": {
+        "paths": "paths",
+        "constructing-a-path": "paths--constructing-a-path",
+        "relative-and-absolute-paths": "paths--relative-and-absolute-paths",
+        "joining-and-inspecting-paths": "paths--joining-and-inspecting-paths",
+        "lexical-normalization-and-equality": "paths--lexical-normalization-and-equality",
+        "utf-8-and-diagnostic-output": "paths--utf-8-and-diagnostic-output",
+        "paths-and-filesystem-access": "paths--paths-and-filesystem-access",
+        "source-code": "paths--source-code",
+        "related-documentation": "paths--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/resource-ownership/",
+      "destination": "/docs/domains/files/#resource-ownership",
+      "englishSource": "domains/files/resource-ownership.md",
+      "frenchSource": "domains/files/resource-ownership/index.md",
+      "fragments": {
+        "resource-ownership": "resource-ownership",
+        "obtaining-a-resource": "resource-ownership--obtaining-a-resource",
+        "transferring-ownership": "resource-ownership--transferring-ownership",
+        "closing-a-file": "resource-ownership--closing-a-file",
+        "directory-traversal-lifetime": "resource-ownership--directory-traversal-lifetime",
+        "valid-operations-after-closing-or-moving": "resource-ownership--valid-operations-after-closing-or-moving",
+        "ownership-and-the-filesystem": "resource-ownership--ownership-and-the-filesystem",
+        "source-code": "resource-ownership--source-code",
+        "related-documentation": "resource-ownership--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/error-handling/",
+      "destination": "/docs/domains/files/#error-handling",
+      "englishSource": "domains/files/error-handling.md",
+      "frenchSource": "domains/files/error-handling/index.md",
+      "fragments": {
+        "error-handling": "error-handling",
+        "checking-an-operation": "error-handling--checking-an-operation",
+        "error-identities": "error-handling--error-identities",
+        "errors-reported-by-files": "error-handling--errors-reported-by-files",
+        "native-failures": "error-handling--native-failures",
+        "propagating-an-error": "error-handling--propagating-an-error",
+        "failure-does-not-imply-rollback": "error-handling--failure-does-not-imply-rollback",
+        "contract-violations-and-allocation-failure": "error-handling--contract-violations-and-allocation-failure",
+        "source-code": "error-handling--source-code",
+        "related-documentation": "error-handling--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/opening-files/",
+      "destination": "/docs/domains/files/#opening-files",
+      "englishSource": "domains/files/opening-files.md",
+      "frenchSource": "domains/files/opening-files/index.md",
+      "fragments": {
+        "opening-files": "opening-files",
+        "access-modes": "opening-files--access-modes",
+        "opening-dispositions": "opening-files--opening-dispositions",
+        "opening-without-truncation": "opening-files--opening-without-truncation",
+        "creating-a-new-file": "opening-files--creating-a-new-file",
+        "truncating-an-existing-file": "opening-files--truncating-an-existing-file",
+        "appending": "opening-files--appending",
+        "native-filesystem-behavior": "opening-files--native-filesystem-behavior",
+        "opening-failures": "opening-files--opening-failures",
+        "source-code": "opening-files--source-code",
+        "related-documentation": "opening-files--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/reading-files/",
+      "destination": "/docs/domains/files/#reading-files",
+      "englishSource": "domains/files/reading-files.md",
+      "frenchSource": "domains/files/reading-files/index.md",
+      "fragments": {
+        "reading-files": "reading-files",
+        "reading-binary-data": "reading-files--reading-binary-data",
+        "reading-utf-8-text": "reading-files--reading-utf-8-text",
+        "choosing-a-read-limit": "reading-files--choosing-a-read-limit",
+        "what-the-limit-controls": "reading-files--what-the-limit-controls",
+        "memory-requirements": "reading-files--memory-requirements",
+        "reading-from-an-open-file": "reading-files--reading-from-an-open-file",
+        "read-failures": "reading-files--read-failures",
+        "reading-a-changing-file": "reading-files--reading-a-changing-file",
+        "source-code": "reading-files--source-code",
+        "related-documentation": "reading-files--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/writing-files/",
+      "destination": "/docs/domains/files/#writing-files",
+      "englishSource": "domains/files/writing-files.md",
+      "frenchSource": "domains/files/writing-files/index.md",
+      "fragments": {
+        "writing-files": "writing-files",
+        "choosing-a-destination-policy": "writing-files--choosing-a-destination-policy",
+        "writing-binary-data": "writing-files--writing-binary-data",
+        "writing-utf-8-text": "writing-files--writing-utf-8-text",
+        "writing-empty-content": "writing-files--writing-empty-content",
+        "writing-through-an-open-file": "writing-files--writing-through-an-open-file",
+        "errors-and-partially-written-files": "writing-files--errors-and-partially-written-files",
+        "synchronization-and-durability": "writing-files--synchronization-and-durability",
+        "destination-paths-and-platform-behavior": "writing-files--destination-paths-and-platform-behavior",
+        "source-code": "writing-files--source-code",
+        "related-documentation": "writing-files--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/streaming-io/",
+      "destination": "/docs/domains/files/#streaming-io",
+      "englishSource": "domains/files/streaming-io.md",
+      "frenchSource": "domains/files/streaming-io/index.md",
+      "fragments": {
+        "streaming-i-o": "streaming-io",
+        "reading-into-a-reusable-buffer": "streaming-io--reading-into-a-reusable-buffer",
+        "end-of-file-and-short-reads": "streaming-io--end-of-file-and-short-reads",
+        "completing-a-partial-write": "streaming-io--completing-a-partial-write",
+        "transferring-between-two-files": "streaming-io--transferring-between-two-files",
+        "processing-data-across-buffer-boundaries": "streaming-io--processing-data-across-buffer-boundaries",
+        "memory-limits-and-blocking-behavior": "streaming-io--memory-limits-and-blocking-behavior",
+        "transfer-failures-and-completion": "streaming-io--transfer-failures-and-completion",
+        "source-code": "streaming-io--source-code",
+        "related-documentation": "streaming-io--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/file-positioning/",
+      "destination": "/docs/domains/files/#file-positioning",
+      "englishSource": "domains/files/file-positioning.md",
+      "frenchSource": "domains/files/file-positioning/index.md",
+      "fragments": {
+        "file-positioning": "file-positioning",
+        "offsets-and-origins": "file-positioning--offsets-and-origins",
+        "seeking-to-a-position": "file-positioning--seeking-to-a-position",
+        "updating-bytes-in-place": "file-positioning--updating-bytes-in-place",
+        "seeking-beyond-the-end": "file-positioning--seeking-beyond-the-end",
+        "positioning-in-append-mode": "file-positioning--positioning-in-append-mode",
+        "positioning-and-concurrent-access": "file-positioning--positioning-and-concurrent-access",
+        "positioning-failures": "file-positioning--positioning-failures",
+        "source-code": "file-positioning--source-code",
+        "related-documentation": "file-positioning--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/metadata/",
+      "destination": "/docs/domains/files/#metadata",
+      "englishSource": "domains/files/metadata.md",
+      "frenchSource": "domains/files/metadata/index.md",
+      "fragments": {
+        "metadata": "metadata",
+        "inspecting-a-filesystem-object": "metadata--inspecting-a-filesystem-object",
+        "file-size": "metadata--file-size",
+        "modification-time": "metadata--modification-time",
+        "checking-existence": "metadata--checking-existence",
+        "directory-entry-hints": "metadata--directory-entry-hints",
+        "consistency-and-provider-differences": "metadata--consistency-and-provider-differences",
+        "source-code": "metadata--source-code",
+        "related-documentation": "metadata--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/directories/",
+      "destination": "/docs/domains/files/#directories",
+      "englishSource": "domains/files/directories.md",
+      "frenchSource": "domains/files/directories/index.md",
+      "fragments": {
+        "directories": "directories",
+        "creating-a-directory": "directories--creating-a-directory",
+        "permissions-and-partial-creation": "directories--permissions-and-partial-creation",
+        "opening-a-directory-for-traversal": "directories--opening-a-directory-for-traversal",
+        "directory-entries": "directories--directory-entries",
+        "type-hints": "directories--type-hints",
+        "native-filenames": "directories--native-filenames",
+        "ending-a-traversal": "directories--ending-a-traversal",
+        "traversing-a-changing-directory": "directories--traversing-a-changing-directory",
+        "resource-use": "directories--resource-use",
+        "source-code": "directories--source-code",
+        "related-documentation": "directories--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/copying-and-renaming/",
+      "destination": "/docs/domains/files/#copying-and-renaming",
+      "englishSource": "domains/files/copying-and-renaming.md",
+      "frenchSource": "domains/files/copying-and-renaming/index.md",
+      "fragments": {
+        "copying-and-renaming": "copying-and-renaming",
+        "copying-a-file": "copying-and-renaming--copying-a-file",
+        "what-is-copied": "copying-and-renaming--what-is-copied",
+        "file-identity-and-symbolic-links": "copying-and-renaming--file-identity-and-symbolic-links",
+        "copy-failures-and-cleanup": "copying-and-renaming--copy-failures-and-cleanup",
+        "renaming-an-entry": "copying-and-renaming--renaming-an-entry",
+        "moving-across-filesystems": "copying-and-renaming--moving-across-filesystems",
+        "renaming-and-open-files": "copying-and-renaming--renaming-and-open-files",
+        "atomicity-and-durability": "copying-and-renaming--atomicity-and-durability",
+        "source-code": "copying-and-renaming--source-code",
+        "related-documentation": "copying-and-renaming--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/removing/",
+      "destination": "/docs/domains/files/#removing",
+      "englishSource": "domains/files/removing.md",
+      "frenchSource": "domains/files/removing/index.md",
+      "fragments": {
+        "removing-files-and-directories": "removing",
+        "removing-a-file": "removing--removing-a-file",
+        "removing-an-empty-directory": "removing--removing-an-empty-directory",
+        "recursive-removal": "removing--recursive-removal",
+        "an-absent-root": "removing--an-absent-root",
+        "failure-and-partial-removal": "removing--failure-and-partial-removal",
+        "open-files-and-filesystem-entries": "removing--open-files-and-filesystem-entries",
+        "resource-use-and-execution-time": "removing--resource-use-and-execution-time",
+        "safety-boundaries": "removing--safety-boundaries",
+        "source-code": "removing--source-code",
+        "related-documentation": "removing--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/concurrency-and-consistency/",
+      "destination": "/docs/domains/files/#concurrency-and-consistency",
+      "englishSource": "domains/files/concurrency-and-consistency.md",
+      "frenchSource": "domains/files/concurrency-and-consistency/index.md",
+      "fragments": {
+        "concurrency-and-consistency": "concurrency-and-consistency",
+        "paths-objects-and-open-files": "concurrency-and-consistency--paths-objects-and-open-files",
+        "observing-a-replacement-on-linux": "concurrency-and-consistency--observing-a-replacement-on-linux",
+        "sharing-a-file-between-threads": "concurrency-and-consistency--sharing-a-file-between-threads",
+        "independent-opens-and-concurrent-writes": "concurrency-and-consistency--independent-opens-and-concurrent-writes",
+        "append-mode": "concurrency-and-consistency--append-mode",
+        "checking-and-acting": "concurrency-and-consistency--checking-and-acting",
+        "metadata-and-directory-traversal": "concurrency-and-consistency--metadata-and-directory-traversal",
+        "atomicity-and-durability": "concurrency-and-consistency--atomicity-and-durability",
+        "known-implementation-restrictions": "concurrency-and-consistency--known-implementation-restrictions",
+        "source-code": "concurrency-and-consistency--source-code",
+        "related-documentation": "concurrency-and-consistency--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/security/",
+      "destination": "/docs/domains/files/#security",
+      "englishSource": "domains/files/security.md",
+      "frenchSource": "domains/files/security/index.md",
+      "fragments": {
+        "security-considerations": "security",
+        "path-validation-and-authorization": "security--path-validation-and-authorization",
+        "selecting-an-application-owned-resource": "security--selecting-an-application-owned-resource",
+        "filesystem-permissions": "security--filesystem-permissions",
+        "symbolic-links-and-native-path-resolution": "security--symbolic-links-and-native-path-resolution",
+        "creation-replacement-and-removal": "security--creation-replacement-and-removal",
+        "resource-limits-and-untrusted-contents": "security--resource-limits-and-untrusted-contents",
+        "resource-ownership-and-child-processes": "security--resource-ownership-and-child-processes",
+        "diagnostics": "security--diagnostics",
+        "restricted-execution-environments": "security--restricted-execution-environments",
+        "source-code": "security--source-code",
+        "related-documentation": "security--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/memory-and-performance/",
+      "destination": "/docs/domains/files/#memory-and-performance",
+      "englishSource": "domains/files/memory-and-performance.md",
+      "frenchSource": "domains/files/memory-and-performance/index.md",
+      "fragments": {
+        "memory-and-performance": "memory-and-performance",
+        "whole-file-reads": "memory-and-performance--whole-file-reads",
+        "reading-text": "memory-and-performance--reading-text",
+        "working-with-reusable-buffers": "memory-and-performance--working-with-reusable-buffers",
+        "comparing-read-strategies": "memory-and-performance--comparing-read-strategies",
+        "writing-and-copying": "memory-and-performance--writing-and-copying",
+        "directory-traversal-and-native-resources": "memory-and-performance--directory-traversal-and-native-resources",
+        "allocation-failures": "memory-and-performance--allocation-failures",
+        "cost-model": "memory-and-performance--cost-model",
+        "source-code": "memory-and-performance--source-code",
+        "related-documentation": "memory-and-performance--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/platform-support/",
+      "destination": "/docs/domains/files/#platform-support",
+      "englishSource": "domains/files/platform-support.md",
+      "frenchSource": "domains/files/platform-support/index.md",
+      "fragments": {
+        "platform-support": "platform-support",
+        "target-selection": "platform-support--target-selection",
+        "native-providers": "platform-support--native-providers",
+        "paths-and-filenames": "platform-support--paths-and-filenames",
+        "permissions-and-opening-files": "platform-support--permissions-and-opening-files",
+        "android": "platform-support--android",
+        "wasi-preview-2": "platform-support--wasi-preview-2",
+        "metadata-and-file-positioning": "platform-support--metadata-and-file-positioning",
+        "errors-and-native-behavior": "platform-support--errors-and-native-behavior",
+        "filesystem-capabilities": "platform-support--filesystem-capabilities",
+        "choosing-a-deployment-target": "platform-support--choosing-a-deployment-target",
+        "source-code": "platform-support--source-code",
+        "related-documentation": "platform-support--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/files/guarantees-and-limitations/",
+      "destination": "/docs/domains/files/#guarantees-and-limitations",
+      "englishSource": "domains/files/guarantees-and-limitations.md",
+      "frenchSource": "domains/files/guarantees-and-limitations/index.md",
+      "fragments": {
+        "guarantees-and-limitations": "guarantees-and-limitations",
+        "paths-and-filesystem-identity": "guarantees-and-limitations--paths-and-filesystem-identity",
+        "resource-ownership": "guarantees-and-limitations--resource-ownership",
+        "reading-and-writing": "guarantees-and-limitations--reading-and-writing",
+        "filesystem-changes-on-failure": "guarantees-and-limitations--filesystem-changes-on-failure",
+        "atomicity-and-durability": "guarantees-and-limitations--atomicity-and-durability",
+        "failure-reporting": "guarantees-and-limitations--failure-reporting",
+        "resource-and-execution-limits": "guarantees-and-limitations--resource-and-execution-limits",
+        "security-boundaries": "guarantees-and-limitations--security-boundaries",
+        "version-history": "guarantees-and-limitations--version-history",
+        "vix-3-0-0": "guarantees-and-limitations--vix-3-0-0",
+        "vix-3-0-1": "guarantees-and-limitations--vix-3-0-1",
+        "functionality-outside-the-current-interface": "guarantees-and-limitations--functionality-outside-the-current-interface",
+        "platform-dependent-behavior": "guarantees-and-limitations--platform-dependent-behavior",
+        "applicability": "guarantees-and-limitations--applicability",
+        "source-code": "guarantees-and-limitations--source-code",
+        "related-documentation": "guarantees-and-limitations--related-documentation",
+        "validation-scope": "guarantees-and-limitations--validation-scope"
+      }
+    },
+    {
+      "source": "/docs/domains/process/getting-started/",
+      "destination": "/docs/domains/process/#getting-started",
+      "englishSource": "domains/process/getting-started.md",
+      "frenchSource": "domains/process/getting-started/index.md",
+      "fragments": {
+        "getting-started": "getting-started",
+        "two-executable-targets": "getting-started--two-executable-targets",
+        "source-code": "getting-started--source-code",
+        "related-documentation": "getting-started--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/executables-and-arguments/",
+      "destination": "/docs/domains/process/#executables-and-arguments",
+      "englishSource": "domains/process/executables-and-arguments.md",
+      "frenchSource": "domains/process/executables-and-arguments/index.md",
+      "fragments": {
+        "executables-and-arguments": "executables-and-arguments",
+        "source-code": "executables-and-arguments--source-code",
+        "related-documentation": "executables-and-arguments--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/environment-and-directory/",
+      "destination": "/docs/domains/process/#environment-and-directory",
+      "englishSource": "domains/process/environment-and-directory.md",
+      "frenchSource": "domains/process/environment-and-directory/index.md",
+      "fragments": {
+        "environment-and-working-directory": "environment-and-directory",
+        "source-code": "environment-and-directory--source-code",
+        "related-documentation": "environment-and-directory--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/streams-and-pipes/",
+      "destination": "/docs/domains/process/#streams-and-pipes",
+      "englishSource": "domains/process/streams-and-pipes.md",
+      "frenchSource": "domains/process/streams-and-pipes/index.md",
+      "fragments": {
+        "standard-streams-and-pipes": "streams-and-pipes",
+        "byte-stream-contract": "streams-and-pipes--byte-stream-contract",
+        "capture-stdout-and-stderr-separately": "streams-and-pipes--capture-stdout-and-stderr-separately",
+        "blocking-and-deadlock": "streams-and-pipes--blocking-and-deadlock",
+        "source-code": "streams-and-pipes--source-code",
+        "related-documentation": "streams-and-pipes--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/waiting-and-outcomes/",
+      "destination": "/docs/domains/process/#waiting-and-outcomes",
+      "englishSource": "domains/process/waiting-and-outcomes.md",
+      "frenchSource": "domains/process/waiting-and-outcomes/index.md",
+      "fragments": {
+        "waiting-and-outcomes": "waiting-and-outcomes",
+        "three-separate-results": "waiting-and-outcomes--three-separate-results",
+        "exitstatus-and-exitkind": "waiting-and-outcomes--exitstatus-and-exitkind",
+        "waiting-with-constraints": "waiting-and-outcomes--waiting-with-constraints",
+        "pipes-and-repeated-observation": "waiting-and-outcomes--pipes-and-repeated-observation",
+        "source-code": "waiting-and-outcomes--source-code",
+        "related-documentation": "waiting-and-outcomes--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/cancellation-and-deadlines/",
+      "destination": "/docs/domains/process/#cancellation-and-deadlines",
+      "englishSource": "domains/process/cancellation-and-deadlines.md",
+      "frenchSource": "domains/process/cancellation-and-deadlines/index.md",
+      "fragments": {
+        "cancellation-and-deadlines": "cancellation-and-deadlines",
+        "source-code": "cancellation-and-deadlines--source-code",
+        "related-documentation": "cancellation-and-deadlines--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/termination-and-cleanup/",
+      "destination": "/docs/domains/process/#termination-and-cleanup",
+      "englishSource": "domains/process/termination-and-cleanup.md",
+      "frenchSource": "domains/process/termination-and-cleanup/index.md",
+      "fragments": {
+        "termination-and-cleanup": "termination-and-cleanup",
+        "separate-lifecycle-decisions": "termination-and-cleanup--separate-lifecycle-decisions",
+        "source-code": "termination-and-cleanup--source-code",
+        "related-documentation": "termination-and-cleanup--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/ownership-and-thread-safety/",
+      "destination": "/docs/domains/process/#ownership-and-thread-safety",
+      "englishSource": "domains/process/ownership-and-thread-safety.md",
+      "frenchSource": "domains/process/ownership-and-thread-safety/index.md",
+      "fragments": {
+        "ownership-and-thread-safety": "ownership-and-thread-safety",
+        "configuration-and-borrowed-resources": "ownership-and-thread-safety--configuration-and-borrowed-resources",
+        "process-handle-and-pipe-endpoints": "ownership-and-thread-safety--process-handle-and-pipe-endpoints",
+        "ownership-at-a-glance": "ownership-and-thread-safety--ownership-at-a-glance",
+        "concurrent-access": "ownership-and-thread-safety--concurrent-access",
+        "source-code": "ownership-and-thread-safety--source-code",
+        "related-documentation": "ownership-and-thread-safety--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/platform-security/",
+      "destination": "/docs/domains/process/#platform-security",
+      "englishSource": "domains/process/platform-security.md",
+      "frenchSource": "domains/process/platform-security/index.md",
+      "fragments": {
+        "platform-support-and-security": "platform-security",
+        "availability-by-target": "platform-security--availability-by-target",
+        "trust-boundary": "platform-security--trust-boundary",
+        "resource-limits": "platform-security--resource-limits",
+        "source-code": "platform-security--source-code",
+        "related-documentation": "platform-security--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/process/guarantees-and-limitations/",
+      "destination": "/docs/domains/process/#guarantees-and-limitations",
+      "englishSource": "domains/process/guarantees-and-limitations.md",
+      "frenchSource": "domains/process/guarantees-and-limitations/index.md",
+      "fragments": {
+        "process-guarantees-and-limitations": "guarantees-and-limitations",
+        "launch-and-child-outcome": "guarantees-and-limitations--launch-and-child-outcome",
+        "waiting-constraints": "guarantees-and-limitations--waiting-constraints",
+        "resources-and-communication": "guarantees-and-limitations--resources-and-communication",
+        "termination-and-cleanup": "guarantees-and-limitations--termination-and-cleanup",
+        "platform-boundary": "guarantees-and-limitations--platform-boundary",
+        "see-also": "guarantees-and-limitations--see-also"
+      }
+    },
+    {
+      "source": "/docs/domains/process/troubleshooting/",
+      "destination": "/docs/domains/process/#troubleshooting",
+      "englishSource": "domains/process/troubleshooting.md",
+      "frenchSource": "domains/process/troubleshooting/index.md",
+      "fragments": {
+        "troubleshooting": "troubleshooting",
+        "check-a-process-error": "troubleshooting--check-a-process-error",
+        "source-code": "troubleshooting--source-code",
+        "related-documentation": "troubleshooting--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/network/getting-started/",
+      "destination": "/docs/domains/network/#getting-started",
+      "englishSource": "domains/network/getting-started.md",
+      "frenchSource": "domains/network/getting-started/index.md",
+      "fragments": {
+        "getting-started": "getting-started",
+        "exchange-bytes-on-loopback": "getting-started--exchange-bytes-on-loopback",
+        "continue": "getting-started--continue"
+      }
+    },
+    {
+      "source": "/docs/domains/network/addresses-and-endpoints/",
+      "destination": "/docs/domains/network/#addresses-and-endpoints",
+      "englishSource": "domains/network/addresses-and-endpoints.md",
+      "frenchSource": "domains/network/addresses-and-endpoints/index.md",
+      "fragments": {
+        "addresses-and-endpoints": "addresses-and-endpoints",
+        "choose-an-address-deliberately": "addresses-and-endpoints--choose-an-address-deliberately"
+      }
+    },
+    {
+      "source": "/docs/domains/network/providers-and-progress/",
+      "destination": "/docs/domains/network/#providers-and-progress",
+      "englishSource": "domains/network/providers-and-progress.md",
+      "frenchSource": "domains/network/providers-and-progress/index.md",
+      "fragments": {
+        "providers-and-progress": "providers-and-progress",
+        "drive-two-operations-on-one-thread": "providers-and-progress--drive-two-operations-on-one-thread"
+      }
+    },
+    {
+      "source": "/docs/domains/network/connections-and-listeners/",
+      "destination": "/docs/domains/network/#connections-and-listeners",
+      "englishSource": "domains/network/connections-and-listeners.md",
+      "frenchSource": "domains/network/connections-and-listeners/index.md",
+      "fragments": {
+        "connections-and-listeners": "connections-and-listeners",
+        "listener-restart-in-vix-3-0-1": "connections-and-listeners--listener-restart-in-vix-3-0-1",
+        "version-history": "connections-and-listeners--version-history",
+        "continue": "connections-and-listeners--continue"
+      }
+    },
+    {
+      "source": "/docs/domains/network/client-and-server/",
+      "destination": "/docs/domains/network/#client-and-server",
+      "englishSource": "domains/network/client-and-server.md",
+      "frenchSource": "domains/network/client-and-server/index.md",
+      "fragments": {
+        "client-and-server-project": "client-and-server",
+        "create-the-native-project": "client-and-server--create-the-native-project",
+        "build-and-run": "client-and-server--build-and-run",
+        "what-the-exchange-establishes": "client-and-server--what-the-exchange-establishes"
+      }
+    },
+    {
+      "source": "/docs/domains/network/streams-and-framing/",
+      "destination": "/docs/domains/network/#streams-and-framing",
+      "englishSource": "domains/network/streams-and-framing.md",
+      "frenchSource": "domains/network/streams-and-framing/index.md",
+      "fragments": {
+        "streams-and-framing": "streams-and-framing",
+        "choose-a-framing-rule": "streams-and-framing--choose-a-framing-rule",
+        "two-directions-separate-policies": "streams-and-framing--two-directions-separate-policies"
+      }
+    },
+    {
+      "source": "/docs/domains/network/operation-outcomes/",
+      "destination": "/docs/domains/network/#operation-outcomes",
+      "englishSource": "domains/network/operation-outcomes.md",
+      "frenchSource": "domains/network/operation-outcomes/index.md",
+      "fragments": {
+        "operation-outcomes-and-partial-progress": "operation-outcomes",
+        "operation-lifecycle": "operation-outcomes--operation-lifecycle"
+      }
+    },
+    {
+      "source": "/docs/domains/network/cancellation-and-deadlines/",
+      "destination": "/docs/domains/network/#cancellation-and-deadlines",
+      "englishSource": "domains/network/cancellation-and-deadlines.md",
+      "frenchSource": "domains/network/cancellation-and-deadlines/index.md",
+      "fragments": {
+        "cancellation-and-deadlines": "cancellation-and-deadlines"
+      }
+    },
+    {
+      "source": "/docs/domains/network/ownership-and-concurrency/",
+      "destination": "/docs/domains/network/#ownership-and-concurrency",
+      "englishSource": "domains/network/ownership-and-concurrency.md",
+      "frenchSource": "domains/network/ownership-and-concurrency/index.md",
+      "fragments": {
+        "ownership-lifetime-and-simultaneous-operations": "ownership-and-concurrency",
+        "borrowed-spans-and-terminal-completion": "ownership-and-concurrency--borrowed-spans-and-terminal-completion"
+      }
+    },
+    {
+      "source": "/docs/domains/network/shutdown-and-cleanup/",
+      "destination": "/docs/domains/network/#shutdown-and-cleanup",
+      "englishSource": "domains/network/shutdown-and-cleanup.md",
+      "frenchSource": "domains/network/shutdown-and-cleanup/index.md",
+      "fragments": {
+        "shutdown-and-cleanup": "shutdown-and-cleanup"
+      }
+    },
+    {
+      "source": "/docs/domains/network/resource-limits/",
+      "destination": "/docs/domains/network/#resource-limits",
+      "englishSource": "domains/network/resource-limits.md",
+      "frenchSource": "domains/network/resource-limits/index.md",
+      "fragments": {
+        "resource-limits-and-long-running-programs": "resource-limits"
+      }
+    },
+    {
+      "source": "/docs/domains/network/security/",
+      "destination": "/docs/domains/network/#security",
+      "englishSource": "domains/network/security.md",
+      "frenchSource": "domains/network/security/index.md",
+      "fragments": {
+        "security-boundaries": "security",
+        "limit-exposure-and-untrusted-work": "security--limit-exposure-and-untrusted-work"
+      }
+    },
+    {
+      "source": "/docs/domains/network/guarantees-and-limitations/",
+      "destination": "/docs/domains/network/#guarantees-and-limitations",
+      "englishSource": "domains/network/guarantees-and-limitations.md",
+      "frenchSource": "domains/network/guarantees-and-limitations/index.md",
+      "fragments": {
+        "network-guarantees-and-limitations": "guarantees-and-limitations",
+        "transport-and-application-responsibilities": "guarantees-and-limitations--transport-and-application-responsibilities",
+        "execution-and-resources": "guarantees-and-limitations--execution-and-resources",
+        "scope": "guarantees-and-limitations--scope"
+      }
+    },
+    {
+      "source": "/docs/domains/network/platform-support/",
+      "destination": "/docs/domains/network/#platform-support",
+      "englishSource": "domains/network/platform-support.md",
+      "frenchSource": "domains/network/platform-support/index.md",
+      "fragments": {
+        "platform-support-and-portability": "platform-support",
+        "source-code": "platform-support--source-code"
+      }
+    },
+    {
+      "source": "/docs/domains/network/troubleshooting/",
+      "destination": "/docs/domains/network/#troubleshooting",
+      "englishSource": "domains/network/troubleshooting.md",
+      "frenchSource": "domains/network/troubleshooting/index.md",
+      "fragments": {
+        "troubleshooting": "troubleshooting",
+        "identify-the-failing-boundary": "troubleshooting--identify-the-failing-boundary"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/getting-started/",
+      "destination": "/docs/domains/concurrency/#getting-started",
+      "englishSource": "domains/concurrency/getting-started.md",
+      "frenchSource": "domains/concurrency/getting-started/index.md",
+      "fragments": {
+        "getting-started": "getting-started",
+        "a-native-project-with-two-workers": "getting-started--a-native-project-with-two-workers",
+        "source-code": "getting-started--source-code",
+        "related-documentation": "getting-started--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/execution-model/",
+      "destination": "/docs/domains/concurrency/#execution-model",
+      "englishSource": "domains/concurrency/execution-model.md",
+      "frenchSource": "domains/concurrency/execution-model/index.md",
+      "fragments": {
+        "execution-model": "execution-model",
+        "submission-and-admission": "execution-model--submission-and-admission",
+        "execution-and-ordering": "execution-model--execution-and-ordering",
+        "work-lifecycle": "execution-model--work-lifecycle",
+        "progress": "execution-model--progress",
+        "source-code": "execution-model--source-code",
+        "related-documentation": "execution-model--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/work-and-results/",
+      "destination": "/docs/domains/concurrency/#work-and-results",
+      "englishSource": "domains/concurrency/work-and-results.md",
+      "frenchSource": "domains/concurrency/work-and-results/index.md",
+      "fragments": {
+        "work-and-results": "work-and-results",
+        "choose-a-callable": "work-and-results--choose-a-callable",
+        "observe-before-consuming": "work-and-results--observe-before-consuming",
+        "after-shutdown": "work-and-results--after-shutdown"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/capacity-and-shutdown/",
+      "destination": "/docs/domains/concurrency/#capacity-and-shutdown",
+      "englishSource": "domains/concurrency/capacity-and-shutdown.md",
+      "frenchSource": "domains/concurrency/capacity-and-shutdown/index.md",
+      "fragments": {
+        "capacity-and-shutdown": "capacity-and-shutdown",
+        "shutdown-boundary": "capacity-and-shutdown--shutdown-boundary",
+        "what-shutdown-preserves": "capacity-and-shutdown--what-shutdown-preserves",
+        "observe-without-waiting-then-stop": "capacity-and-shutdown--observe-without-waiting-then-stop",
+        "source-code": "capacity-and-shutdown--source-code",
+        "related-documentation": "capacity-and-shutdown--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/cancellation-deadlines/",
+      "destination": "/docs/domains/concurrency/#cancellation-deadlines",
+      "englishSource": "domains/concurrency/cancellation-deadlines.md",
+      "frenchSource": "domains/concurrency/cancellation-deadlines/index.md",
+      "fragments": {
+        "cancellation-and-deadlines": "cancellation-deadlines",
+        "a-running-callable-observes-the-request": "cancellation-deadlines--a-running-callable-observes-the-request",
+        "absolute-deadlines": "cancellation-deadlines--absolute-deadlines",
+        "a-deadline-expires-while-work-is-pending": "cancellation-deadlines--a-deadline-expires-while-work-is-pending",
+        "expiry-during-execution-does-not-rewrite-the-return": "cancellation-deadlines--expiry-during-execution-does-not-rewrite-the-return",
+        "source-code": "cancellation-deadlines--source-code",
+        "related-documentation": "cancellation-deadlines--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/notifications/",
+      "destination": "/docs/domains/concurrency/#notifications",
+      "englishSource": "domains/concurrency/notifications.md",
+      "frenchSource": "domains/concurrency/notifications/index.md",
+      "fragments": {
+        "readiness-notifications": "notifications",
+        "the-two-outcomes-of-registration": "notifications--the-two-outcomes-of-registration",
+        "callback-result-and-lifetime": "notifications--callback-result-and-lifetime",
+        "deactivate-before-publication": "notifications--deactivate-before-publication"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/ownership-and-synchronization/",
+      "destination": "/docs/domains/concurrency/#ownership-and-synchronization",
+      "englishSource": "domains/concurrency/ownership-and-synchronization.md",
+      "frenchSource": "domains/concurrency/ownership-and-synchronization/index.md",
+      "fragments": {
+        "ownership-and-synchronization": "ownership-and-synchronization",
+        "captures-and-result-lifetime": "ownership-and-synchronization--captures-and-result-lifetime",
+        "visibility-and-shared-state": "ownership-and-synchronization--visibility-and-shared-state",
+        "per-object-access-rules": "ownership-and-synchronization--per-object-access-rules",
+        "ordinary-c-interoperability": "ownership-and-synchronization--ordinary-c-interoperability",
+        "a-synchronized-shared-counter": "ownership-and-synchronization--a-synchronized-shared-counter",
+        "source-code": "ownership-and-synchronization--source-code",
+        "related-documentation": "ownership-and-synchronization--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/memory-and-resources/",
+      "destination": "/docs/domains/concurrency/#memory-and-resources",
+      "englishSource": "domains/concurrency/memory-and-resources.md",
+      "frenchSource": "domains/concurrency/memory-and-resources/index.md",
+      "fragments": {
+        "memory-and-resources": "memory-and-resources",
+        "capacity-is-not-a-memory-budget": "memory-and-resources--capacity-is-not-a-memory-budget",
+        "blocking-workers-and-backpressure": "memory-and-resources--blocking-workers-and-backpressure",
+        "shutdown-cost": "memory-and-resources--shutdown-cost"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/correctness-and-troubleshooting/",
+      "destination": "/docs/domains/concurrency/#correctness-and-troubleshooting",
+      "englishSource": "domains/concurrency/correctness-and-troubleshooting.md",
+      "frenchSource": "domains/concurrency/correctness-and-troubleshooting/index.md",
+      "fragments": {
+        "correctness-and-troubleshooting": "correctness-and-troubleshooting",
+        "operational-errors": "correctness-and-troubleshooting--operational-errors",
+        "a-failed-callable-after-a-successful-wait": "correctness-and-troubleshooting--a-failed-callable-after-a-successful-wait",
+        "source-code": "correctness-and-troubleshooting--source-code",
+        "related-documentation": "correctness-and-troubleshooting--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/practical-examples/",
+      "destination": "/docs/domains/concurrency/#practical-examples",
+      "englishSource": "domains/concurrency/practical-examples.md",
+      "frenchSource": "domains/concurrency/practical-examples/index.md",
+      "fragments": {
+        "practical-examples": "practical-examples",
+        "value-ownership-failure-and-a-copied-handle": "practical-examples--value-ownership-failure-and-a-copied-handle",
+        "notification-result-is-independent-of-work-result": "practical-examples--notification-result-is-independent-of-work-result",
+        "independent-resources-and-nonblocking-consumption": "practical-examples--independent-resources-and-nonblocking-consumption",
+        "read-two-files-on-separate-workers": "practical-examples--read-two-files-on-separate-workers"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/results-and-notifications/",
+      "destination": "/docs/domains/concurrency/#results-and-notifications",
+      "englishSource": "domains/concurrency/results-and-notifications.md",
+      "frenchSource": "domains/concurrency/results-and-notifications/index.md",
+      "fragments": {
+        "results-and-notifications": "results-and-notifications",
+        "readiness-notification": "results-and-notifications--readiness-notification",
+        "registration-lifecycle": "results-and-notifications--registration-lifecycle",
+        "source-code": "results-and-notifications--source-code",
+        "related-documentation": "results-and-notifications--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/guarantees-and-limitations/",
+      "destination": "/docs/domains/concurrency/#guarantees-and-limitations",
+      "englishSource": "domains/concurrency/guarantees-and-limitations.md",
+      "frenchSource": "domains/concurrency/guarantees-and-limitations/index.md",
+      "fragments": {
+        "concurrency-guarantees-and-limitations": "guarantees-and-limitations",
+        "conditions-the-application-must-handle": "guarantees-and-limitations--conditions-the-application-must-handle",
+        "outside-the-public-domain": "guarantees-and-limitations--outside-the-public-domain",
+        "failure-boundaries": "guarantees-and-limitations--failure-boundaries"
+      }
+    },
+    {
+      "source": "/docs/domains/concurrency/platform-support/",
+      "destination": "/docs/domains/concurrency/#platform-support",
+      "englishSource": "domains/concurrency/platform-support.md",
+      "frenchSource": "domains/concurrency/platform-support/index.md",
+      "fragments": {
+        "platform-support-and-limitations": "platform-support",
+        "target-matrix": "platform-support--target-matrix",
+        "source-code": "platform-support--source-code",
+        "related-documentation": "platform-support--related-documentation"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/getting-started/",
+      "destination": "/docs/domains/tls/#getting-started",
+      "englishSource": "domains/tls/getting-started.md",
+      "frenchSource": "domains/tls/getting-started/index.md",
+      "fragments": {
+        "getting-started-with-authenticated-tls": "getting-started",
+        "before-the-full-program": "getting-started--before-the-full-program",
+        "source-code": "getting-started--source-code",
+        "related-documentation": "getting-started--related-documentation",
+        "specifications-and-external-references": "getting-started--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/security-model/",
+      "destination": "/docs/domains/tls/#security-model",
+      "englishSource": "domains/tls/security-model.md",
+      "frenchSource": "domains/tls/security-model/index.md",
+      "fragments": {
+        "security-model": "security-model",
+        "source-code": "security-model--source-code",
+        "related-documentation": "security-model--related-documentation",
+        "specifications-and-external-references": "security-model--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/configuration-and-trust/",
+      "destination": "/docs/domains/tls/#configuration-and-trust",
+      "englishSource": "domains/tls/configuration-and-trust.md",
+      "frenchSource": "domains/tls/configuration-and-trust/index.md",
+      "fragments": {
+        "configuration-and-trust": "configuration-and-trust",
+        "source-code": "configuration-and-trust--source-code",
+        "related-documentation": "configuration-and-trust--related-documentation",
+        "specifications-and-external-references": "configuration-and-trust--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/certificates-and-identity/",
+      "destination": "/docs/domains/tls/#certificates-and-identity",
+      "englishSource": "domains/tls/certificates-and-identity.md",
+      "frenchSource": "domains/tls/certificates-and-identity/index.md",
+      "fragments": {
+        "certificates-and-peer-identity": "certificates-and-identity",
+        "certificate-chain-and-trust-anchor": "certificates-and-identity--certificate-chain-and-trust-anchor",
+        "files-accepted-by-vix": "certificates-and-identity--files-accepted-by-vix",
+        "source-code": "certificates-and-identity--source-code",
+        "related-documentation": "certificates-and-identity--related-documentation",
+        "specifications-and-external-references": "certificates-and-identity--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/peer-identity-and-sni/",
+      "destination": "/docs/domains/tls/#peer-identity-and-sni",
+      "englishSource": "domains/tls/peer-identity-and-sni.md",
+      "frenchSource": "domains/tls/peer-identity-and-sni/index.md",
+      "fragments": {
+        "tls-peer-identity-and-sni": "peer-identity-and-sni",
+        "dns-reference-identities": "peer-identity-and-sni--dns-reference-identities",
+        "ip-reference-identities": "peer-identity-and-sni--ip-reference-identities",
+        "sni-is-independent": "peer-identity-and-sni--sni-is-independent",
+        "source-code": "peer-identity-and-sni--source-code",
+        "related-documentation": "peer-identity-and-sni--related-documentation",
+        "specifications-and-external-references": "peer-identity-and-sni--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/handshake-and-lifecycle/",
+      "destination": "/docs/domains/tls/#handshake-and-lifecycle",
+      "englishSource": "domains/tls/handshake-and-lifecycle.md",
+      "frenchSource": "domains/tls/handshake-and-lifecycle/index.md",
+      "fragments": {
+        "handshake-and-channel-lifecycle": "handshake-and-lifecycle",
+        "source-code": "handshake-and-lifecycle--source-code",
+        "related-documentation": "handshake-and-lifecycle--related-documentation",
+        "specifications-and-external-references": "handshake-and-lifecycle--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/secure-streams/",
+      "destination": "/docs/domains/tls/#secure-streams",
+      "englishSource": "domains/tls/secure-streams.md",
+      "frenchSource": "domains/tls/secure-streams/index.md",
+      "fragments": {
+        "encrypted-streams-and-transfer-boundaries": "secure-streams",
+        "source-code": "secure-streams--source-code",
+        "related-documentation": "secure-streams--related-documentation",
+        "specifications-and-external-references": "secure-streams--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/message-framing/",
+      "destination": "/docs/domains/tls/#message-framing",
+      "englishSource": "domains/tls/message-framing.md",
+      "frenchSource": "domains/tls/message-framing/index.md",
+      "fragments": {
+        "tls-message-framing": "message-framing",
+        "choose-a-completion-rule": "message-framing--choose-a-completion-rule",
+        "large-transfers": "message-framing--large-transfers",
+        "source-code": "message-framing--source-code",
+        "related-documentation": "message-framing--related-documentation",
+        "specifications-and-external-references": "message-framing--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/resources-and-performance/",
+      "destination": "/docs/domains/tls/#resources-and-performance",
+      "englishSource": "domains/tls/resources-and-performance.md",
+      "frenchSource": "domains/tls/resources-and-performance/index.md",
+      "fragments": {
+        "tls-resources-and-performance": "resources-and-performance",
+        "limits-at-different-layers": "resources-and-performance--limits-at-different-layers",
+        "streaming-without-unbounded-buffering": "resources-and-performance--streaming-without-unbounded-buffering",
+        "source-code": "resources-and-performance--source-code",
+        "related-documentation": "resources-and-performance--related-documentation",
+        "specifications-and-external-references": "resources-and-performance--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/cancellation-and-deadlines/",
+      "destination": "/docs/domains/tls/#cancellation-and-deadlines",
+      "englishSource": "domains/tls/cancellation-and-deadlines.md",
+      "frenchSource": "domains/tls/cancellation-and-deadlines/index.md",
+      "fragments": {
+        "cancellation-and-deadlines": "cancellation-and-deadlines",
+        "source-code": "cancellation-and-deadlines--source-code",
+        "related-documentation": "cancellation-and-deadlines--related-documentation",
+        "specifications-and-external-references": "cancellation-and-deadlines--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/interruption-and-recovery/",
+      "destination": "/docs/domains/tls/#interruption-and-recovery",
+      "englishSource": "domains/tls/interruption-and-recovery.md",
+      "frenchSource": "domains/tls/interruption-and-recovery/index.md",
+      "fragments": {
+        "tls-interruption-and-recovery": "interruption-and-recovery",
+        "recovery-decisions": "interruption-and-recovery--recovery-decisions",
+        "source-code": "interruption-and-recovery--source-code",
+        "related-documentation": "interruption-and-recovery--related-documentation",
+        "specifications-and-external-references": "interruption-and-recovery--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/shutdown-and-truncation/",
+      "destination": "/docs/domains/tls/#shutdown-and-truncation",
+      "englishSource": "domains/tls/shutdown-and-truncation.md",
+      "frenchSource": "domains/tls/shutdown-and-truncation/index.md",
+      "fragments": {
+        "authenticated-shutdown-and-truncation": "shutdown-and-truncation",
+        "version-history": "shutdown-and-truncation--version-history",
+        "source-code": "shutdown-and-truncation--source-code",
+        "related-documentation": "shutdown-and-truncation--related-documentation",
+        "specifications-and-external-references": "shutdown-and-truncation--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/ownership-and-concurrency/",
+      "destination": "/docs/domains/tls/#ownership-and-concurrency",
+      "englishSource": "domains/tls/ownership-and-concurrency.md",
+      "frenchSource": "domains/tls/ownership-and-concurrency/index.md",
+      "fragments": {
+        "ownership-lifetime-and-concurrency": "ownership-and-concurrency",
+        "source-code": "ownership-and-concurrency--source-code",
+        "related-documentation": "ownership-and-concurrency--related-documentation",
+        "specifications-and-external-references": "ownership-and-concurrency--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/provider-and-platform/",
+      "destination": "/docs/domains/tls/#provider-and-platform",
+      "englishSource": "domains/tls/provider-and-platform.md",
+      "frenchSource": "domains/tls/provider-and-platform/index.md",
+      "fragments": {
+        "provider-sdk-and-platform-support": "provider-and-platform",
+        "source-code": "provider-and-platform--source-code",
+        "related-documentation": "provider-and-platform--related-documentation",
+        "specifications-and-external-references": "provider-and-platform--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/production-considerations/",
+      "destination": "/docs/domains/tls/#production-considerations",
+      "englishSource": "domains/tls/production-considerations.md",
+      "frenchSource": "domains/tls/production-considerations/index.md",
+      "fragments": {
+        "production-considerations-and-limits": "production-considerations",
+        "source-code": "production-considerations--source-code",
+        "related-documentation": "production-considerations--related-documentation",
+        "specifications-and-external-references": "production-considerations--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/guarantees-and-limitations/",
+      "destination": "/docs/domains/tls/#guarantees-and-limitations",
+      "englishSource": "domains/tls/guarantees-and-limitations.md",
+      "frenchSource": "domains/tls/guarantees-and-limitations/index.md",
+      "fragments": {
+        "tls-guarantees-and-limitations": "guarantees-and-limitations",
+        "public-capabilities": "guarantees-and-limitations--public-capabilities",
+        "application-responsibilities": "guarantees-and-limitations--application-responsibilities",
+        "outside-the-public-api": "guarantees-and-limitations--outside-the-public-api",
+        "availability-and-qualification": "guarantees-and-limitations--availability-and-qualification",
+        "source-code": "guarantees-and-limitations--source-code",
+        "related-documentation": "guarantees-and-limitations--related-documentation",
+        "specifications-and-external-references": "guarantees-and-limitations--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/tls/troubleshooting/",
+      "destination": "/docs/domains/tls/#troubleshooting",
+      "englishSource": "domains/tls/troubleshooting.md",
+      "frenchSource": "domains/tls/troubleshooting/index.md",
+      "fragments": {
+        "troubleshooting": "troubleshooting",
+        "source-code": "troubleshooting--source-code",
+        "related-documentation": "troubleshooting--related-documentation",
+        "specifications-and-external-references": "troubleshooting--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/getting-started/",
+      "destination": "/docs/domains/http/#getting-started",
+      "englishSource": "domains/http/getting-started.md",
+      "frenchSource": "domains/http/getting-started/index.md",
+      "fragments": {
+        "getting-started-with-an-http-exchange": "getting-started",
+        "source-code": "getting-started--source-code",
+        "related-documentation": "getting-started--related-documentation",
+        "specifications-and-external-references": "getting-started--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/https-getting-started/",
+      "destination": "/docs/domains/http/#https-getting-started",
+      "englishSource": "domains/http/https-getting-started.md",
+      "frenchSource": "domains/http/https-getting-started/index.md",
+      "fragments": {
+        "an-authenticated-http-exchange": "https-getting-started",
+        "source-code": "https-getting-started--source-code",
+        "related-documentation": "https-getting-started--related-documentation",
+        "specifications-and-external-references": "https-getting-started--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/protocol-model/",
+      "destination": "/docs/domains/http/#protocol-model",
+      "englishSource": "domains/http/protocol-model.md",
+      "frenchSource": "domains/http/protocol-model/index.md",
+      "fragments": {
+        "http-protocol-model": "protocol-model",
+        "source-code": "protocol-model--source-code",
+        "related-documentation": "protocol-model--related-documentation",
+        "specifications-and-external-references": "protocol-model--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/messages-and-headers/",
+      "destination": "/docs/domains/http/#messages-and-headers",
+      "englishSource": "domains/http/messages-and-headers.md",
+      "frenchSource": "domains/http/messages-and-headers/index.md",
+      "fragments": {
+        "messages-headers-and-targets": "messages-and-headers",
+        "source-code": "messages-and-headers--source-code",
+        "related-documentation": "messages-and-headers--related-documentation",
+        "specifications-and-external-references": "messages-and-headers--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/framing-and-limits/",
+      "destination": "/docs/domains/http/#framing-and-limits",
+      "englishSource": "domains/http/framing-and-limits.md",
+      "frenchSource": "domains/http/framing-and-limits/index.md",
+      "fragments": {
+        "framing-and-resource-limits": "framing-and-limits",
+        "source-code": "framing-and-limits--source-code",
+        "related-documentation": "framing-and-limits--related-documentation",
+        "specifications-and-external-references": "framing-and-limits--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/sessions-and-execution/",
+      "destination": "/docs/domains/http/#sessions-and-execution",
+      "englishSource": "domains/http/sessions-and-execution.md",
+      "frenchSource": "domains/http/sessions-and-execution/index.md",
+      "fragments": {
+        "sessions-and-execution": "sessions-and-execution",
+        "source-code": "sessions-and-execution--source-code",
+        "related-documentation": "sessions-and-execution--related-documentation",
+        "specifications-and-external-references": "sessions-and-execution--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/persistence-and-streaming/",
+      "destination": "/docs/domains/http/#persistence-and-streaming",
+      "englishSource": "domains/http/persistence-and-streaming.md",
+      "frenchSource": "domains/http/persistence-and-streaming/index.md",
+      "fragments": {
+        "persistence-and-streaming": "persistence-and-streaming",
+        "source-code": "persistence-and-streaming--source-code",
+        "related-documentation": "persistence-and-streaming--related-documentation",
+        "specifications-and-external-references": "persistence-and-streaming--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/streaming-example/",
+      "destination": "/docs/domains/http/#streaming-example",
+      "englishSource": "domains/http/streaming-example.md",
+      "frenchSource": "domains/http/streaming-example/index.md",
+      "fragments": {
+        "streaming-a-response": "streaming-example",
+        "source-code": "streaming-example--source-code",
+        "related-documentation": "streaming-example--related-documentation",
+        "specifications-and-external-references": "streaming-example--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/https-and-security/",
+      "destination": "/docs/domains/http/#https-and-security",
+      "englishSource": "domains/http/https-and-security.md",
+      "frenchSource": "domains/http/https-and-security/index.md",
+      "fragments": {
+        "https-and-security-boundaries": "https-and-security",
+        "source-code": "https-and-security--source-code",
+        "related-documentation": "https-and-security--related-documentation",
+        "specifications-and-external-references": "https-and-security--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/protocol-security/",
+      "destination": "/docs/domains/http/#protocol-security",
+      "englishSource": "domains/http/protocol-security.md",
+      "frenchSource": "domains/http/protocol-security/index.md",
+      "fragments": {
+        "protocol-security-and-untrusted-input": "protocol-security",
+        "source-code": "protocol-security--source-code",
+        "related-documentation": "protocol-security--related-documentation",
+        "specifications-and-external-references": "protocol-security--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/cancellation-and-deadlines/",
+      "destination": "/docs/domains/http/#cancellation-and-deadlines",
+      "englishSource": "domains/http/cancellation-and-deadlines.md",
+      "frenchSource": "domains/http/cancellation-and-deadlines/index.md",
+      "fragments": {
+        "cancellation-deadlines-and-interrupted-exchanges": "cancellation-and-deadlines",
+        "source-code": "cancellation-and-deadlines--source-code",
+        "related-documentation": "cancellation-and-deadlines--related-documentation",
+        "specifications-and-external-references": "cancellation-and-deadlines--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/shutdown-and-closure/",
+      "destination": "/docs/domains/http/#shutdown-and-closure",
+      "englishSource": "domains/http/shutdown-and-closure.md",
+      "frenchSource": "domains/http/shutdown-and-closure/index.md",
+      "fragments": {
+        "message-completion-tls-shutdown-and-connection-closure": "shutdown-and-closure",
+        "persistent-https-client-closure-in-vix-3-0-1": "shutdown-and-closure--persistent-https-client-closure-in-vix-3-0-1",
+        "version-history": "shutdown-and-closure--version-history",
+        "source-code": "shutdown-and-closure--source-code",
+        "related-documentation": "shutdown-and-closure--related-documentation",
+        "specifications-and-external-references": "shutdown-and-closure--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/ownership-and-concurrency/",
+      "destination": "/docs/domains/http/#ownership-and-concurrency",
+      "englishSource": "domains/http/ownership-and-concurrency.md",
+      "frenchSource": "domains/http/ownership-and-concurrency/index.md",
+      "fragments": {
+        "ownership-lifetime-and-concurrent-use": "ownership-and-concurrency",
+        "source-code": "ownership-and-concurrency--source-code",
+        "related-documentation": "ownership-and-concurrency--related-documentation",
+        "specifications-and-external-references": "ownership-and-concurrency--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/interoperability-and-platform/",
+      "destination": "/docs/domains/http/#interoperability-and-platform",
+      "englishSource": "domains/http/interoperability-and-platform.md",
+      "frenchSource": "domains/http/interoperability-and-platform/index.md",
+      "fragments": {
+        "interoperability-and-platform-support": "interoperability-and-platform",
+        "source-code": "interoperability-and-platform--source-code",
+        "related-documentation": "interoperability-and-platform--related-documentation",
+        "specifications-and-external-references": "interoperability-and-platform--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/errors-and-troubleshooting/",
+      "destination": "/docs/domains/http/#errors-and-troubleshooting",
+      "englishSource": "domains/http/errors-and-troubleshooting.md",
+      "frenchSource": "domains/http/errors-and-troubleshooting/index.md",
+      "fragments": {
+        "errors-and-troubleshooting": "errors-and-troubleshooting",
+        "source-code": "errors-and-troubleshooting--source-code",
+        "related-documentation": "errors-and-troubleshooting--related-documentation",
+        "specifications-and-external-references": "errors-and-troubleshooting--specifications-and-external-references"
+      }
+    },
+    {
+      "source": "/docs/domains/http/production-considerations/",
+      "destination": "/docs/domains/http/#production-considerations",
+      "englishSource": "domains/http/production-considerations.md",
+      "frenchSource": "domains/http/production-considerations/index.md",
+      "fragments": {
+        "production-considerations": "production-considerations",
+        "source-code": "production-considerations--source-code",
+        "related-documentation": "production-considerations--related-documentation",
+        "specifications-and-external-references": "production-considerations--specifications-and-external-references"
+      }
+    }
+  ]
+}

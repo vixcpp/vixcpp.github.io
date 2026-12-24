@@ -1,10 +1,10 @@
-# Cancellation callbacks and lifetime
+## Cancellation callbacks and lifetime {#callbacks}
 
 [`CancellationToken::on_cancel()`](/docs/reference/standard/types/cancellationtoken/#on-cancel) registers a nonempty `std::function<void()>` and returns a move-only [`CancellationRegistration`](/docs/reference/standard/types/cancellationregistration/). Keep the registration alive while notification is needed. A default token returns an empty registration without invoking the callback.
 
 If cancellation was already requested, `on_cancel()` invokes the callback synchronously on the registering thread before returning an empty registration. Otherwise, the first successful request invokes selected callbacks synchronously on the requesting thread. Each callback runs at most once; their order is unspecified. An exception escaping a callback terminates the process. Registration and callback storage may allocate.
 
-## Teardown and concurrent invocation
+### Teardown and concurrent invocation {#callbacks--teardown-and-concurrent-invocation}
 
 `reset()` or destruction prevents a new invocation. Outside a cancellation callback, teardown normally waits for a callback already running. From *any* cancellation callback, reset does not wait, avoiding self-deadlock and wait cycles. An invocation already running may continue after such a reset returns and retains its captures until it finishes.
 

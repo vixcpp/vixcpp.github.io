@@ -6,6 +6,9 @@ import { sourceFingerprint } from './i18n-fingerprint.mjs';
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');
 const inventory = JSON.parse(await read('content/validation/i18n-pages.json'));
+const learningChapters = (await Promise.all(['standard', 'domain'].map(async (kind) =>
+  JSON.parse(await read(`content/${kind}-route-migration.json`)))))
+  .flatMap((migration) => migration.routes);
 const locales = JSON.parse(await read('src/i18n/locales.json'));
 assert.deepEqual(locales, { default: 'en', locales: { en: { prefix: '' }, fr: { prefix: '/fr' } } });
 const en = JSON.parse(await read('src/i18n/en.json'));
@@ -53,7 +56,8 @@ for (const page of inventory.pages) {
     const translations = JSON.parse(source);
     assert.ok(Object.keys(translations).length > 0, 'French release strings missing');
   } else assert.ok(source.includes('# '), `French page has no title: ${page.frSource}`);
-  assert.ok(!/\b(?:TODO|TRANSLATE|TBD|PLACEHOLDER)\b/i.test(source), `Translation placeholder: ${page.frSource}`);
+  assert.ok(!/\b(?:TODO|TRANSLATE|TBD|PLACEHOLDER)\b/i.test(source.replace(/\{#[a-z0-9_-]+\}/g, '')),
+    `Translation placeholder: ${page.frSource}`);
   const frHtml = await read(`dist/${page.frUrl.slice(1)}index.html`);
   assert.match(frHtml, /<html lang="fr">/);
   const frenchTitle = frHtml.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -81,7 +85,14 @@ for (const page of inventory.pages) {
       .map((match) => match[0]).filter((fence) =>
         !(page.enUrl.startsWith('/docs/standard/results/') || page.enUrl.startsWith('/docs/standard/errors/') || page.enUrl.startsWith('/docs/standard/completion/')) ||
         !fence.startsWith('```text\n'));
-    assert.deepEqual(code(source), code(await read(page.enSource)), `Code fence changed in translation: ${page.frUrl}`);
+    const chapters = learningChapters.filter((entry) => entry.destination.startsWith(`${page.enUrl}#`));
+    const englishSource = (await read(page.enSource)) + await Promise.all(chapters.map((entry) =>
+      read(`src/content/docs/${entry.englishSource}`))).then((parts) => parts.join('\n'));
+    const frenchSource = source + await Promise.all(chapters.map((entry) =>
+      read(`src/translations/fr/docs/${entry.frenchSource}`))).then((parts) => parts.join('\n'));
+    assert.ok(!/\b(?:TODO|TRANSLATE|TBD|PLACEHOLDER)\b/i.test(frenchSource.replace(/\{#[a-z0-9_-]+\}/g, '')),
+      `Translation placeholder in chapter: ${page.frUrl}`);
+    assert.deepEqual(code(frenchSource), code(englishSource), `Code fence changed in translation: ${page.frUrl}`);
   }
   const mainTextNodes = (html) => {
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || '';
@@ -104,6 +115,8 @@ for (const page of inventory.pages) {
   publishedFrench++;
 }
 assert.equal(inventory.pages.length, seen.size);
+for (const chapter of learningChapters)
+  translationFiles.add(`src/translations/fr/docs/${chapter.frenchSource}`);
 async function markdownFiles(dir) {
   const entries = await readdir(join(root, dir), { withFileTypes: true });
   return (await Promise.all(entries.map((entry) => {
