@@ -1,0 +1,5 @@
+# GitHub Pages serves the repository root as a legacy landing page.
+# The maintained site is built from vix-site by Vercel; its Markdown is source
+# material and must not be interpreted as Jekyll/Liquid templates.
+exclude:
+  - vix-site/
