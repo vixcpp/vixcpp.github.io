@@ -43,9 +43,9 @@ Corrigez l’identité, la source de confiance, les limites de version, la chaî
 
 ## Code source
 
-- [Errors.hpp, lignes 16](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L16) déclare l’identité.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L149) contient un chemin de signalement pertinent.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L195) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 16](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/Errors.hpp#L16) déclare l’identité.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L117-L149) contient un chemin de signalement pertinent.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L171-L195) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

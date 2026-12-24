@@ -221,9 +221,9 @@ La négociation exige une progression Network. Consultez l’[échange authentif
 
 Les liens ci-dessous identifient une version antérieure de l’inventaire de référence. L’historique ci-dessus renvoie à l’intégration HTTP publiée avec Vix 3.0.1 ; il ne décrit aucune modification du contrat public du canal TLS.
 
-- [TlsChannel.hpp, lignes 23–65](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp#L23-L65) déclare le canal et les exigences de durée de vie des tampons.
-- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsChannel.cpp) crée les canaux et transmet les opérations publiques.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp) implémente la progression des opérations, l’annulation, la fermeture et la propriété.
+- [TlsChannel.hpp, lignes 23–65](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp#L23-L65) déclare le canal et les exigences de durée de vie des tampons.
+- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsChannel.cpp) crée les canaux et transmet les opérations publiques.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp) implémente la progression des opérations, l’annulation, la fermeture et la propriété.
 
 ## Documentation associée
 

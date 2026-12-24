@@ -14,7 +14,7 @@ Ces déclarations décrivent Vix 3.0.2. Utilisez les en-têtes du SDK correspond
 
 ## Code source
 
-- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp)
+- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp)
 
 ## Documentation associée
 

@@ -221,9 +221,9 @@ The handshake is an operation requiring Network progress. See the [complete auth
 
 The links below identify the earlier reference inventory snapshot. The version history above links to the published Vix 3.0.1 HTTP integration; it does not describe a change to the public TLS channel contract.
 
-- [TlsChannel.hpp, lines 23–65](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp#L23-L65) declares the channel and buffer lifetime requirements.
-- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsChannel.cpp) creates channels and forwards public operations.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp) implements operation progress, cancellation, closure, and ownership.
+- [TlsChannel.hpp, lines 23–65](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp#L23-L65) declares the channel and buffer lifetime requirements.
+- [TlsChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsChannel.cpp) creates channels and forwards public operations.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp) implements operation progress, cancellation, closure, and ownership.
 
 ## Related documentation
 

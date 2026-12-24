@@ -10,9 +10,9 @@ La séquence habituelle consiste à créer une configuration client ou serveur, 
 
 ## Code source
 
-- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp) déclare les types d’identité, de version, d’options et de configuration.
-- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp) déclare les opérations de création du canal et de communication.
-- [Errors.hpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp) déclare les identités d’erreur TLS à l’exécution.
+- [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp) déclare les types d’identité, de version, d’options et de configuration.
+- [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp) déclare les opérations de création du canal et de communication.
+- [Errors.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/Errors.hpp) déclare les identités d’erreur TLS à l’exécution.
 
 ## Documentation associée
 

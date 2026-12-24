@@ -62,8 +62,8 @@ Cette valeur n’effectue aucune vérification. Affectez-la à `TlsClientOptions
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 29–33](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L29-L33) déclare le type valeur.
-- [TlsConfig.cpp, lignes 28–73 and 117–158](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L28-L158) valide et conserve l’identité de référence.
+- [TlsConfig.hpp, lignes 29–33](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L29-L33) déclare le type valeur.
+- [TlsConfig.cpp, lignes 28–73 and 117–158](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L28-L158) valide et conserve l’identité de référence.
 
 ## Documentation associée
 

@@ -113,8 +113,8 @@ Vérifiez `config` avant d’accéder à sa valeur. Le chemin de l’autorité d
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 35–49](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L35-L49) déclare les champs et les valeurs par défaut.
-- [TlsConfig.cpp, lignes 117–168](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L168) valide les options et crée le contexte du fournisseur.
+- [TlsConfig.hpp, lignes 35–49](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L35-L49) déclare les champs et les valeurs par défaut.
+- [TlsConfig.cpp, lignes 117–168](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L117-L168) valide les options et crée le contexte du fournisseur.
 
 ## Documentation associée
 

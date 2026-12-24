@@ -44,9 +44,9 @@ N’utilisez pas le canal pour des données applicatives ; corrigez la configura
 
 ## Code source
 
-- [Errors.hpp, lignes 7](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L7) déclare l’identité.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L294-L305) contient un chemin de signalement pertinent.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L376-L389) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 7](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/Errors.hpp#L7) déclare l’identité.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/OpenSslDriver.cpp#L294-L305) contient un chemin de signalement pertinent.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/OpenSslDriver.cpp#L376-L389) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

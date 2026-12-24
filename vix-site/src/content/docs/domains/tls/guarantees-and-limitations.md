@@ -27,8 +27,8 @@ The published TLS component is selected separately in the native SDK. The stable
 
 ## Source code
 
-- [Public TLS declarations](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsChannel.hpp).
-- [TLS build dependencies](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/CMakeLists.txt).
+- [Public TLS declarations](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp).
+- [TLS build dependencies](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/CMakeLists.txt).
 
 ## Related documentation
 

@@ -11,10 +11,10 @@ const reference = join(site, 'src/content/docs/reference/tls');
 const chapters = join(site, 'src/content/docs/domains/tls');
 const errors = [];
 const sha = (value) => createHash('sha256').update(value).digest('hex');
-const revision = execFileSync('git', ['rev-parse', 'v3.0.2'], { cwd: source, encoding: 'utf8' }).trim();
+const revision = execFileSync('git', ['rev-parse', 'v3.0.2^{commit}'], { cwd: source, encoding: 'utf8' }).trim();
 if (revision !== inventory.sourceRevision || revision !== evidence.sourceRevision) errors.push('documented TLS release revision differs from the stable tag');
 for (const [header, digest] of Object.entries(inventory.headerSha256)) {
-  const bytes = execFileSync('git', ['show', `v3.0.2:domains/tls/include/${header}`], { cwd: source });
+  const bytes = execFileSync('git', ['show', `${revision}:domains/tls/include/${header}`], { cwd: source });
   if (sha(bytes) !== digest) errors.push(`stable public header differs: ${header}`);
 }
 const kinds = { type: 6, member: 34, enum: 2, enumerator: 4, error: 11 };

@@ -11,8 +11,8 @@ Par exemple, un client attendant une identité de certificat par adresse IP peut
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 17–27](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L27) déclare les deux énumérations.
-- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp) valide les choix d’identité et transmet les limites de version au fournisseur.
+- [TlsConfig.hpp, lignes 17–27](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L27) déclare les deux énumérations.
+- [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp) valide les choix d’identité et transmet les limites de version au fournisseur.
 
 ## Documentation associée
 

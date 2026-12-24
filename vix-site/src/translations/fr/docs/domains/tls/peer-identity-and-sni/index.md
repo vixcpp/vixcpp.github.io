@@ -29,8 +29,8 @@ TLS ne résout pas DNS et ne déduit pas la bonne identité de référence de l�
 
 ## Code source
 
-- [Déclarations de l’identité et des options](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp).
-- [Validation de l’identité et valeur par défaut de SNI](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp).
+- [Déclarations de l’identité et des options](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp).
+- [Validation de l’identité et valeur par défaut de SNI](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp).
 
 ## Documentation associée
 

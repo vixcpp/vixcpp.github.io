@@ -62,8 +62,8 @@ This value does not perform verification. Pass it as `TlsClientOptions::expected
 
 ## Source code
 
-- [TlsConfig.hpp, lines 29–33](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L29-L33) declares the value type.
-- [TlsConfig.cpp, lines 28–73 and 117–158](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L28-L158) validates and stores the reference identity.
+- [TlsConfig.hpp, lines 29–33](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L29-L33) declares the value type.
+- [TlsConfig.cpp, lines 28–73 and 117–158](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L28-L158) validates and stores the reference identity.
 
 ## Related documentation
 

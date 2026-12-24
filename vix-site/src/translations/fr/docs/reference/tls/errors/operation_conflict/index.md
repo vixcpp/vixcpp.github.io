@@ -44,9 +44,9 @@ Coordonnez les opérations sur le même canal : terminez d’abord la négociati
 
 ## Code source
 
-- [Errors.hpp, lignes 11](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/Errors.hpp#L11) déclare l’identité.
-- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/PrivateChannel.cpp#L1350-L1548) contient un chemin de signalement pertinent.
-- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L155-L192) contient un autre chemin de signalement ou de classification pertinent.
+- [Errors.hpp, lignes 11](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/Errors.hpp#L11) déclare l’identité.
+- [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp#L1350-L1548) contient un chemin de signalement pertinent.
+- [OpenSslDriver.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/OpenSslDriver.cpp#L155-L192) contient un autre chemin de signalement ou de classification pertinent.
 
 ## Documentation associée
 

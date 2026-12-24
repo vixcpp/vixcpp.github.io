@@ -16,7 +16,6 @@
     "/docs/domains/concurrency/"
   ],
   "historicalExamples": [
-    "/docs/domains/tls/",
     "/docs/toolchain/commands/build/",
     "/docs/toolchain/commands/run/"
   ]

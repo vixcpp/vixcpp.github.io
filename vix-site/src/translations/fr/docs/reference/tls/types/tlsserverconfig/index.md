@@ -108,8 +108,8 @@ Vérifiez un résultat en échec avant d’accepter des connexions. Les copies p
 
 ## Code source
 
-- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L75-L89)
-- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L207)
+- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L75-L89)
+- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L171-L207)
 
 ## Documentation associée
 

@@ -47,8 +47,8 @@ Cette configuration demande uniquement TLS 1.3. `TlsClientConfig::create()` exig
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 17–57](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L57) déclare les valeurs et les options par défaut.
-- [TlsConfig.cpp, lignes 75–95](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L75-L95) valide et applique les limites.
+- [TlsConfig.hpp, lignes 17–57](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L17-L57) déclare les valeurs et les options par défaut.
+- [TlsConfig.cpp, lignes 75–95](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L75-L95) valide et applique les limites.
 
 ## Documentation associée
 

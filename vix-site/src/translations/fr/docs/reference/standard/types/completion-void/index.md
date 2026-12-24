@@ -66,7 +66,7 @@ Une réussite ne comporte aucune valeur à consulter. Un échec possède une `Er
 
 `static Completion<void> success() noexcept`
 
-`[[nodiscard]]`, `noexcept`. Construit Success sans aucune valeur. Cette spécialisation n'a ni `value()` ni `take()`. Appeler cette fabrique n'exécute aucune opération.
+`[[nodiscard]]`, `noexcept`. Construit Success sans aucune valeur. Cette spécialisation ne possède ni accesseur de valeur ni membre de transfert de valeur. Appeler cette fabrique n'exécute aucune opération.
 
 ### Cancelled
 

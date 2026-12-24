@@ -66,7 +66,7 @@ Success has no value to access. Failure owns an `Error`; cancellation owns neith
 
 `static Completion<void> success() noexcept`
 
-`[[nodiscard]]`, `noexcept`. Construct Success without any payload. No `value()` or `take()` exists on this specialization. Calling this factory does not perform an operation.
+`[[nodiscard]]`, `noexcept`. Construct Success without any payload. This specialization has no value accessor or payload transfer member. Calling this factory does not perform an operation.
 
 ### Cancelled
 

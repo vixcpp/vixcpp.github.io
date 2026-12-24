@@ -108,8 +108,8 @@ Les deux handles désignent le même état de contexte immuable. La création du
 
 ## Code source
 
-- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
-- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L168)
+- [TlsConfig.hpp : déclaration publique](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
+- [TlsConfig.cpp : création de la configuration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L117-L168)
 
 ## Documentation associée
 

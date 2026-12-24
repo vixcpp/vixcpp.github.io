@@ -17,7 +17,7 @@ Les emplacements de vérification par défaut d’OpenSSL et la découverte des 
 
 ## Code source
 
-- [CMakeLists.txt](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/CMakeLists.txt)
+- [CMakeLists.txt](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/CMakeLists.txt)
 
 ## Documentation associée
 

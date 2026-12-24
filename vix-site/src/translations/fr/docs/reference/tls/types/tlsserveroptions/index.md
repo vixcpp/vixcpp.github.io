@@ -85,8 +85,8 @@ Vérifiez `config` avant usage. Les fichiers sont chargés lors de l’appel à 
 
 ## Code source
 
-- [TlsConfig.hpp, lignes 51–57](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) déclare les champs et les valeurs par défaut.
-- [TlsConfig.cpp, lignes 171–207](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L207) valide les chemins, charge les éléments d’identification et crée le contexte.
+- [TlsConfig.hpp, lignes 51–57](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) déclare les champs et les valeurs par défaut.
+- [TlsConfig.cpp, lignes 171–207](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L171-L207) valide les chemins, charge les éléments d’identification et crée le contexte.
 
 ## Documentation associée
 

@@ -1,5 +1,5 @@
 {
-  "sourceRevision": "bcb5c5c453a1241ae8b1f558b215b81fe643ca05",
+  "sourceRevision": "aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0",
   "installedCliVersion": "vix 3.0.2",
   "tlsProvider": "OpenSSL 3.5.9",
   "examplePage": "domains/tls/getting-started.md",

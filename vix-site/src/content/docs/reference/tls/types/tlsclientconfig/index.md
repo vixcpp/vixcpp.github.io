@@ -108,8 +108,8 @@ Both handles refer to the same immutable context state. Handle creation does not
 
 ## Source code
 
-- [TlsConfig.hpp: public declaration](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
-- [TlsConfig.cpp: configuration creation](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L168)
+- [TlsConfig.hpp: public declaration](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L59-L73)
+- [TlsConfig.cpp: configuration creation](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L117-L168)
 
 ## Related documentation
 

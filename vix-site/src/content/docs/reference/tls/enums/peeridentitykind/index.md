@@ -47,9 +47,9 @@ The peer certificate must contain an IP address identity matching `127.0.0.1` fo
 
 ## Source code
 
-- [TlsConfig.hpp, lines 23–32](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L23-L32) declares the enum and its containing structure.
-- [TlsConfig.cpp, lines 117–158](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L117-L158) validates the choice and stores the expected identity.
-- [OpenSslDriver.cpp, lines 112–127](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/OpenSslDriver.cpp#L112-L127) configures the provider's DNS or IP identity check.
+- [TlsConfig.hpp, lines 23–32](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L23-L32) declares the enum and its containing structure.
+- [TlsConfig.cpp, lines 117–158](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L117-L158) validates the choice and stores the expected identity.
+- [OpenSslDriver.cpp, lines 112–127](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/OpenSslDriver.cpp#L112-L127) configures the provider's DNS or IP identity check.
 
 ## Related documentation
 

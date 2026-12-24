@@ -85,8 +85,8 @@ Check `config` before use. The files are loaded when `create()` runs; keep the p
 
 ## Source code
 
-- [TlsConfig.hpp, lines 51–57](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) declares the fields and defaults.
-- [TlsConfig.cpp, lines 171–207](https://github.com/vixcpp/vix/blob/bcb5c5c453a1241ae8b1f558b215b81fe643ca05/domains/tls/src/TlsConfig.cpp#L171-L207) validates paths, loads credentials, and creates the context.
+- [TlsConfig.hpp, lines 51–57](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp#L51-L57) declares the fields and defaults.
+- [TlsConfig.cpp, lines 171–207](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp#L171-L207) validates paths, loads credentials, and creates the context.
 
 ## Related documentation
 
