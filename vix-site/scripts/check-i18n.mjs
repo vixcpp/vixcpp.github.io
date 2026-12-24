@@ -36,7 +36,7 @@ for (const page of inventory.pages) {
   seen.add(page.enUrl);
   const enPath = `dist/${page.enUrl.slice(1)}index.html`;
   const enHtml = await read(enPath);
-  assert.match(enHtml, /<html lang="en">/);
+  assert.match(enHtml, /<html lang="en"(?: class="docs-page")?>/);
   const englishTitle = enHtml.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(englishTitle && !englishTitles.has(englishTitle), `Missing or duplicate English title: ${page.enUrl}`);
   englishTitles.add(englishTitle);
@@ -59,7 +59,7 @@ for (const page of inventory.pages) {
   assert.ok(!/\b(?:TODO|TRANSLATE|TBD|PLACEHOLDER)\b/i.test(source.replace(/\{#[a-z0-9_-]+\}/g, '')),
     `Translation placeholder: ${page.frSource}`);
   const frHtml = await read(`dist/${page.frUrl.slice(1)}index.html`);
-  assert.match(frHtml, /<html lang="fr">/);
+  assert.match(frHtml, /<html lang="fr"(?: class="docs-page")?>/);
   const frenchTitle = frHtml.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(frenchTitle && !frenchTitles.has(frenchTitle), `Missing or duplicate French title: ${page.frUrl}`);
   frenchTitles.add(frenchTitle);

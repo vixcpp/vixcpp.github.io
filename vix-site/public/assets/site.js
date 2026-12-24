@@ -17,17 +17,27 @@
       }
     }
   }
-  const languageSelector = document.querySelector('.language-selector');
-  languageSelector?.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      languageSelector.open = false;
-      languageSelector.querySelector('summary')?.focus();
+  const languageSelectors = [...document.querySelectorAll('.language-selector')];
+  const siteMenu = document.querySelector('.site-menu');
+  siteMenu?.addEventListener('toggle', () => {
+    siteMenu.querySelector('summary')?.setAttribute('aria-label', siteMenu.open ? ui.closeMenu : ui.menu);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const openLanguage = languageSelectors.find(selector => selector.open);
+    if (openLanguage) {
+      openLanguage.open = false;
+      openLanguage.querySelector('summary')?.focus({ preventScroll: true });
+    } else if (siteMenu?.open) {
+      siteMenu.open = false;
+      siteMenu.querySelector('summary')?.focus({ preventScroll: true });
     }
   });
   document.addEventListener('pointerdown', event => {
-    if (languageSelector && !languageSelector.contains(event.target)) languageSelector.open = false;
+    for (const selector of languageSelectors) if (!selector.contains(event.target)) selector.open = false;
+    if (siteMenu?.open && !siteMenu.contains(event.target)) siteMenu.open = false;
   });
-  languageSelector?.querySelectorAll('a[lang]')?.forEach(link => link.addEventListener('click', () => {
+  document.querySelectorAll('.language-selector a[lang]').forEach(link => link.addEventListener('click', () => {
     const target = new URL(link.href);
     if (location.search) target.search = location.search;
     if (location.hash) target.hash = location.hash;
@@ -90,31 +100,14 @@
     try { localStorage.setItem('vix-theme', next); } catch { /* browsing without storage */ }
     describeThemeAction();
   });
-  const mainNav = document.querySelector('.nav-inner');
-  const currentNav = mainNav?.querySelector('[aria-current="page"]');
-  if (mainNav && currentNav) requestAnimationFrame(() => {
-    const area = mainNav.getBoundingClientRect();
-    const item = currentNav.getBoundingClientRect();
-    if (item.left < area.left + 8) mainNav.scrollLeft -= area.left + 8 - item.left;
-    else if (item.right > area.right - 8) mainNav.scrollLeft += item.right - area.right + 8;
-  });
   const docsSidebar = document.querySelector('.sidebar');
   const docsToggle = document.querySelector('.docs-nav-toggle');
+  const docsSearchToggle = document.querySelector('.docs-search-toggle');
   if (docsSidebar && docsToggle) {
     const sidebarContent = docsSidebar.querySelector('.sidebar-inner');
     const active = docsSidebar.querySelector('a[aria-current="page"]');
-    for (const section of docsSidebar.querySelectorAll('details[data-nav-key]')) {
-      const key = `vix-nav:${section.dataset.navKey}`;
-      let saved = null;
-      try {
-        saved = sessionStorage.getItem(key);
-        if (saved) section.open = saved === 'open';
-      } catch { /* storage may be unavailable */ }
-      if (active && section.contains(active) && !(section.dataset.navKey === 'group:Toolchain' && saved === 'closed')) section.open = true;
-      section.addEventListener('toggle', () => {
-        try { sessionStorage.setItem(key, section.open ? 'open' : 'closed'); } catch { /* storage may be unavailable */ }
-      });
-    }
+    // The generated page opens its current branch before first paint. Restoring
+    // disclosure state here would move the navigation after the document loads.
     try { sidebarContent.scrollTop = Number(sessionStorage.getItem('vix-sidebar-scroll')) || 0; }
     catch { /* storage may be unavailable */ }
     requestAnimationFrame(() => {
@@ -130,15 +123,43 @@
     });
     const mobile = matchMedia('(max-width: 800px)');
     const update = () => {
-      docsToggle.hidden = !mobile.matches;
       docsSidebar.classList.toggle('mobile-nav-collapsed', mobile.matches);
-      docsToggle.setAttribute('aria-expanded', String(!mobile.matches));
+      docsToggle.setAttribute('aria-expanded', 'false');
+      docsSearchToggle?.setAttribute('aria-expanded', 'false');
     };
     update();
     mobile.addEventListener('change', update);
-    docsToggle.addEventListener('click', () => {
+    const toggleDocs = (focusSearch = false) => {
+      if (siteMenu?.open) siteMenu.open = false;
       const collapsed = docsSidebar.classList.toggle('mobile-nav-collapsed');
       docsToggle.setAttribute('aria-expanded', String(!collapsed));
+      docsSearchToggle?.setAttribute('aria-expanded', String(!collapsed));
+      if (!collapsed && focusSearch) sidebarContent.querySelector('#docs-search')?.focus({ preventScroll: true });
+    };
+    docsToggle.addEventListener('click', () => toggleDocs());
+    docsSearchToggle?.addEventListener('click', () => {
+      if (docsSidebar.classList.contains('mobile-nav-collapsed')) toggleDocs(true);
+      else sidebarContent.querySelector('#docs-search')?.focus({ preventScroll: true });
+    });
+    siteMenu?.addEventListener('toggle', () => {
+      if (!siteMenu.open || !mobile.matches) return;
+      docsSidebar.classList.add('mobile-nav-collapsed');
+      docsToggle.setAttribute('aria-expanded', 'false');
+      docsSearchToggle?.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches && !docsSidebar.classList.contains('mobile-nav-collapsed')) {
+        docsSidebar.classList.add('mobile-nav-collapsed');
+        docsToggle.setAttribute('aria-expanded', 'false');
+        docsSearchToggle?.setAttribute('aria-expanded', 'false');
+        docsToggle.focus({ preventScroll: true });
+      }
+    });
+    docsSidebar.addEventListener('click', event => {
+      if (!mobile.matches || !event.target.closest('a')) return;
+      docsSidebar.classList.add('mobile-nav-collapsed');
+      docsToggle.setAttribute('aria-expanded', 'false');
+      docsSearchToggle?.setAttribute('aria-expanded', 'false');
     });
     const chapterLinks = [...docsSidebar.querySelectorAll('.sidebar-children a[href*="#"]')]
       .filter(link => new URL(link.href).pathname === location.pathname);
@@ -175,7 +196,8 @@
         scheduled = true;
         requestAnimationFrame(() => {
           scheduled = false;
-          const visible = chapters.filter(({ heading }) => heading.getBoundingClientRect().top <= 110).at(-1);
+          const offset = parseFloat(getComputedStyle(root).getPropertyValue('--anchor-offset')) + 40;
+          const visible = chapters.filter(({ heading }) => heading.getBoundingClientRect().top <= offset).at(-1);
           activate(visible);
         });
       };
