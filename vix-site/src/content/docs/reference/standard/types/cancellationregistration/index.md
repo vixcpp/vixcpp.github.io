@@ -68,6 +68,8 @@ CancellationRegistration &operator=(CancellationRegistration &&other) noexcept;
 
 Unregister the old callback and adopt the new one. Copying is deleted.
 
+The destination's previous `reset()` runs first, so move assignment can wait for its old callback. The source becomes empty. Moving a registration transfers responsibility for unregistering; it does not trigger cancellation or invoke the callback.
+
 ### Destruction
 
 `~CancellationRegistration()`
@@ -79,6 +81,8 @@ Unregister on destruction.
 `void reset() noexcept`
 
 Prevent new invocation; wait for a running invocation outside callback context.
+
+Repeated calls on an empty registration are safe. If a callback has already started, the ordinary path waits for it to finish; this allows the caller to release captured objects afterward. From *any* cancellation callback on the calling thread, `reset()` skips that wait to avoid callback wait cycles. A concurrently running callback may then continue after `reset()` returns, so the caller must keep its captures alive independently. The method is `noexcept` and does not report whether an invocation had already begun.
 
 ## Example
 

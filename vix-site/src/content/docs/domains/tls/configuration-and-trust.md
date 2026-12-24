@@ -10,6 +10,19 @@
 | [`server_name`](/docs/reference/tls/types/tlsclientoptions/#server-name) | `optional<string>`, absent | Optional DNS SNI value. Defaults to the DNS `expected_peer`; no default SNI for an IP identity. It does not replace identity verification. |
 | [`minimum_version`](/docs/reference/tls/types/tlsclientoptions/#minimum-version), [`maximum_version`](/docs/reference/tls/types/tlsclientoptions/#maximum-version) | `TlsVersion`, 1.2 and 1.3 | Bound negotiation. Invalid enum values or a reversed range fail configuration. |
 
+### Select a trust policy {#configuration-and-trust--trust-policy}
+
+The trust policy determines which *issuers* may validate a chain; [`expected_peer`](/docs/reference/tls/types/tlsclientoptions/#expected-peer) still decides which *service identity* must appear in the leaf certificate. These are independent checks.
+
+| `use_system_trust` | `ca_file` | Effective trust source | Typical decision |
+| --- | --- | --- | --- |
+| `true` | Absent | OpenSSL default verify locations | Accept chains rooted in the deployment's configured defaults. |
+| `true` | PEM file | Defaults plus the file | Add a deliberately selected private CA without dropping the defaults. |
+| `false` | PEM file | Only the supplied file | Scope trust to a private CA whose provenance was established separately. |
+| `false` | Absent | None | Rejected as [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/); verification is never disabled by this combination. |
+
+The label “system trust” is the option name; actual default verify locations depend on the linked OpenSSL build and its environment. Do not assume that it means the native Windows or macOS certificate store on every distribution. Adding a CA broadens the set of accepted issuers and should be a deliberate deployment decision. A PEM file loaded successfully at configuration time is not proof that a particular peer's chain or identity will pass the later handshake.
+
 For a peer identified by a DNS name, the client must supply that name as its reference identity. The following fragments use `<vix/tls/TlsConfig.hpp>` and assume that `certs/ca.pem` contains a CA selected and trusted by the application:
 
 ```cpp

@@ -16,6 +16,22 @@ La configuration serveur n’expose pas le TLS mutuel. Le SNI est une indication
 
 OpenSSL traite les algorithmes cryptographiques, la validation des chemins de certification et les enregistrements TLS. Vix choisit une politique publique limitée et exprime les résultats par les valeurs Standard `Result` et `Completion`. L’application doit maintenir OpenSSL et Vix à jour, protéger les clés privées et les données déchiffrées, valider les données en clair non fiables, borner l’utilisation des ressources et définir la signification d’un échange interrompu. Un test fonctionnel réussi ne constitue ni un audit cryptographique ni une certification de conformité.
 
+### Authentification, confiance et autorisation {#security-model--authentication-and-authorization}
+
+La **confiance** détermine quelles autorités de certification le client accepte. L’**identité** désigne le service qu’il voulait joindre. Une négociation cliente réussie exige à la fois une chaîne valide jusqu’à une ancre acceptée et une correspondance avec [`expected_peer`](/docs/reference/tls/types/tlsclientoptions/#expected-peer). Un certificat valide pour un autre service ne prouve pas l’identité du service voulu. L’application doit choisir ces valeurs avant la connexion ; un certificat reçu sur cette connexion encore non authentifiée ne constitue pas, à lui seul, une source fiable pour prendre ces décisions.
+
+Le serveur présente son certificat et utilise localement sa clé privée pendant la négociation ; cette clé n’est pas envoyée au client. Les champs publics de [`TlsServerOptions`](/docs/reference/tls/types/tlsserveroptions/) ne permettent pas de demander et de vérifier un certificat client : la réussite de la négociation côté serveur n’identifie donc ni client ni utilisateur. Un service qui exige leur authentification doit la mettre en œuvre à la couche applicative appropriée ou choisir une autre interface TLS dont le contrat d’authentification mutuelle est vérifié. Même un client authentifié doit recevoir une autorisation pour les actions précises. TLS ne décide pas si un utilisateur peut lire un fichier, modifier une configuration ou lancer une commande privilégiée.
+
+| Menace ou situation | Protection du canal TLS établi | Responsabilité de l’application |
+| --- | --- | --- |
+| Observation passive et modification en transit | Enregistrements chiffrés et protégés en intégrité après une négociation réussie. | Protéger les données en clair avant chiffrement et après déchiffrement ; limiter séparément l’exposition des métadonnées. |
+| Usurpation du service | Vérification cliente de la chaîne et de l’identité DNS/IP selon la politique de confiance choisie. | Protéger la source de confiance, rejeter les identités inattendues et éviter d’élargir silencieusement la confiance. |
+| Compromission d’un endpoint, d’une clé privée ou d’une ancre | Aucune protection générale une fois l’élément concerné compromis. | Renouveler les clés, examiner la compromission et maintenir les logiciels fiables. |
+| Données applicatives mal formées ou malveillantes | TLS livre des octets authentifiés, pas un message applicatif validé. | Analyser défensivement, autoriser, délimiter les messages et borner les ressources. |
+| Saturation, négociations bloquées et analyse du trafic | Aucune garantie générale contre le déni de service ou l’observation des métadonnées. | Contrôler l’admission, fixer des échéances, surveiller et définir une politique de protocole. |
+
+La confidentialité du canal s’arrête aux buffers contenant les données en clair. Consigner une requête déchiffrée ou stocker un secret dans un fichier non protégé échappe à TLS. Une négociation réussie ne rend pas non plus une transaction résistante au rejeu et ne prouve pas que le pair a traité un [`send()`](/docs/reference/tls/types/tlschannel/#send) ultérieur. [Fermeture et troncature](/docs/domains/tls/#shutdown-and-truncation) présente la preuve distincte apportée par l’alerte de fermeture authentifiée.
+
 ### Code source {#security-model--source-code}
 
 - [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp)

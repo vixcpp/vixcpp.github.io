@@ -77,11 +77,15 @@ Give an observer a token sharing the state.
 
 Record the first request and invoke callbacks synchronously on the requesting thread. Returns true only for the first request. A concurrent observer can see the request while callbacks are still running, so observing `true` does not prove callback completion or cancellation of any operation.
 
+The first caller that changes the shared state selects callbacks registered at that point. It invokes them after releasing the state lock. A later caller returns `false` without joining those invocations. The order of selected callbacks is unspecified; an exception escaping one terminates the process. This call can therefore block on application callback code despite its `noexcept` declaration.
+
 ### Is Cancel Requested
 
 `bool is_cancel_requested() const noexcept`
 
 Observe whether a request was recorded.
+
+This observation is synchronized with the request flag, but it is not an operation-completion barrier. If the source was moved from, reassign it before calling this member; `token()` remains available and yields an empty token in that state.
 
 
 ## Special members
