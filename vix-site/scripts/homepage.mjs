@@ -2,26 +2,23 @@ const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<',
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 export const heroSource = `#include <vix/Print.hpp>
-#include <vix/Result.hpp>
-
-vix::Result<int> half(int n)
-{
-    if (n % 2 != 0)
-        return vix::Error(
-            vix::ErrorIdentity::define<"number">(1), "odd number");
-    return n / 2;
-}
+#include <array>
 
 int main()
 {
-    auto result = half(42);
-    if (!result)
-        return 1;
-    return vix::print(result.take()) ? 0 : 1;
+    const std::array<int, 4> values{1, 2, 3, 4};
+    int total = 0;
+
+    for (int value : values)
+    {
+        total += value;
+    }
+
+    return vix::print("Total:", total) ? 0 : 1;
 }`;
 
 export const heroTerminal = `$ vix main.cpp
-21`;
+Total: 10`;
 
 export function renderLatestRelease(latest, notes = {}, locale = 'en') {
   if (!latest || !/^v\d+\.\d+\.\d+$/.test(latest.tag) ||
@@ -65,7 +62,7 @@ export function renderHomepage(source, markdown, latest, notes, locale = 'en') {
   const terminal = markdown.parse(`\`\`\`console title=Terminal\n${heroTerminal}\n\`\`\``);
   const example = `<div class="home-example" aria-label="${locale === 'fr' ? 'Code C++ et exemple d’exécution' : 'C++ source and example execution'}">${code}` +
     `<p class="home-code-hint">${locale === 'fr' ? 'Faites défiler le code horizontalement pour lire la ligne entière.' : 'Scroll the source code horizontally to read the full line.'}</p>${terminal}` +
-    `<p class="home-example-note">${locale === 'fr' ? 'Sortie illustrative. La première exécution peut aussi afficher la progression de la construction.' : 'Illustrative output. The first run may also show build progress.'}</p></div>`;
+    `<p class="home-example-note">${locale === 'fr' ? 'La première exécution peut aussi afficher la progression de la construction.' : 'The first run may also show build progress.'}</p></div>`;
   return `<div class="home-hero"><div class="home-hero-copy">${markdown.parse(intro)}</div>${example}</div>` +
     markdown.parse(sections.replace(releaseMarker, renderLatestRelease(latest, notes, locale)));
 }

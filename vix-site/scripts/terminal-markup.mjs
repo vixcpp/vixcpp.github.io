@@ -19,7 +19,10 @@ export function consoleMarkup(source, escapeHtml) {
       continuing = line.endsWith('\\');
       return `<span class="terminal-command">${escapeHtml(line)}</span>`;
     }
-    return escapeHtml(line);
+    const severity = /^error(?:\[[A-Za-z0-9_-]+\])?:/.test(line) ? 'error'
+      : /^warning(?:\[[A-Za-z0-9_-]+\])?:/.test(line) ? 'warning'
+      : /^\s*(?:=\s*)?note:/.test(line) ? 'note' : null;
+    return severity ? `<span class="terminal-diagnostic--${severity}">${escapeHtml(line)}</span>` : escapeHtml(line);
   }).join('\n');
   return { html, commandCount };
 }

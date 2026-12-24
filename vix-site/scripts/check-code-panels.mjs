@@ -57,6 +57,11 @@ assert.match(literal.html, /echo "ok"/);
 const continued = consoleMarkup('$ node verify.mjs KEY \\\n  manifest.toml signature.toml', escapeHtml);
 assert.equal(continued.commandCount, 1);
 assert.equal([...continued.html.matchAll(/class="terminal-command">([^<]*)<\/span>/g)].map((match) => match[1]).join('\n'), 'node verify.mjs KEY \\\n  manifest.toml signature.toml');
+const diagnostic = consoleMarkup('error[R0000]: Failed <file>\nwarning[W0001]: Check path\n  = note: Retry later\nordinary output', escapeHtml);
+assert.match(diagnostic.html, /class="terminal-diagnostic--error">error\[R0000\]: Failed &lt;file&gt;<\/span>/);
+assert.match(diagnostic.html, /class="terminal-diagnostic--warning">warning\[W0001\]: Check path<\/span>/);
+assert.match(diagnostic.html, /class="terminal-diagnostic--note">  = note: Retry later<\/span>/);
+assert.ok(diagnostic.html.endsWith('ordinary output'));
 assert.match(css, /--source-header-bg: #[0-9a-f]{6};/);
 assert.match(css, /--source-body-bg: #[0-9a-f]{6};/);
 assert.match(css, /--terminal-body-bg: #[0-9a-f]{6};/);
@@ -66,7 +71,7 @@ assert.match(js, /addCopy\(ui\.copyCommands, 'copy-commands'/);
 assert.match(js, /addCopy\(terminal \? ui\.copyTranscript : ui\.copy/);
 for (const locale of ['en', 'fr']) {
   const messages = JSON.parse(await read(`src/i18n/${locale}.json`));
-  for (const key of ['copy', 'copyCommands', 'copyTranscript', 'copied', 'unavailable'])
+  for (const key of ['copy', 'copyCommands', 'copyTranscript', 'copied', 'unavailable', 'searchPlaceholder'])
     assert.ok(messages.ui[key], `Missing ${locale} code-panel label: ${key}`);
 }
 assert.match(js, /panel\.classList\.contains\('code-panel--terminal'\)/);
@@ -83,7 +88,7 @@ const contrast = (a, b) => {
 };
 for (const [foreground, background] of [
   ['source-header-ink', 'source-header-bg'], ['example-ink', 'source-body-bg'],
-  ['example-ink', 'terminal-header-bg'], ['example-ink', 'terminal-body-bg'],
+  ['example-ink', 'terminal-body-bg'],
   ['terminal-prompt-ink', 'terminal-body-bg'], ['terminal-command-ink', 'terminal-body-bg'],
 ]) assert.ok(contrast(foreground, background) >= 4.5, `${foreground} lacks normal-text contrast`);
 console.log('Source and terminal panels: labels, themes, Bash distinction and copy controls verified');

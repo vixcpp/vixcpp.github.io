@@ -17,6 +17,7 @@
     "themeDark": "Switch to dark theme",
     "browseDocs": "Browse documentation",
     "search": "Search docs, releases and engineering",
+    "searchPlaceholder": "Search documentation",
     "searchUnavailable": "Site search is unavailable.",
     "searchEmpty": "No matching pages.",
     "onThisPage": "On this page",

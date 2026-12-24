@@ -1,6 +1,4 @@
-# Vix.cpp
-
-**A C++ programming platform for native software development.**
+# A C++ programming platform for native software development.
 
 Write and run ordinary C++20 programs with a shared Standard, system libraries, and an integrated Toolchain.
 

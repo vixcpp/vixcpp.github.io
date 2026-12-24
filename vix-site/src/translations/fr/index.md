@@ -1,10 +1,8 @@
-# Vix.cpp
+# Une plateforme de programmation C++ pour le développement de logiciels natifs.
 
-**Une plateforme de programmation C++ pour le développement de logiciels natifs.**
+Écrivez et exécutez des programmes C++20 ordinaires avec un Standard commun, des bibliothèques système et une chaîne d'outils intégrée.
 
-Écrivez et exécutez des programmes C++20 avec un Standard commun, des bibliothèques système et un Toolchain intégré.
-
-<div class="home-actions"><a class="home-action-primary" href="/downloads/">Obtenir Vix</a><a class="home-action-secondary" href="/learn/first-program/">Premiers pas</a><a class="home-action-text" href="/docs/">Documentation</a></div>
+<div class="home-actions"><a class="home-action-primary" href="/downloads/">Télécharger Vix</a><a class="home-action-secondary" href="/learn/first-program/">Premiers pas</a><a class="home-action-text" href="/docs/">Documentation</a></div>
 
 <!-- HOME_HERO_END -->
 
