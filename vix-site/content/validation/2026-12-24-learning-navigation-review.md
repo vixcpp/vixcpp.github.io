@@ -47,6 +47,8 @@ Chrome loaded Files from localhost three times per version with cache disabled. 
 - Static checks validate all 137 old routes in both languages, their target headings and old fragment mappings, sitemap exclusion, internal links and unique IDs.
 - `npm run build` produced 1,244 canonical pages. `npm run check` and `git diff --check` passed. The localization inventory reports zero missing pages and three previously outdated Completion API translations, which already had that status at the starting Git revision.
 
-The new Vercel edge rules still require a production deployment to verify their behavior at the hosting layer. The local static server verifies generated fallback pages and client fragment mapping but does not emulate Vercel routing.
+The new Vercel edge rules still require an authenticated preview or production request to verify their behavior at the hosting layer. The preview URL returns an SSO redirect to unauthenticated GET requests. The local static server verifies generated fallback pages and client fragment mapping but does not emulate Vercel routing.
+
+The initial pull-request CI run built the site but failed in its existing external-link check because the workflow had not checked out the CLI repository referenced by pinned release links. The workflow now checks out the recorded CLI revisions before running the unmodified validation suite.
 
 The convention in the repository's `DOCUMENTATION.md` now specifies one teaching document per Standard family and Domain, modular sources where useful, stable anchors, and unchanged API reference architecture. The companion document at `~/Documents/DOCUMENTATION.md` was updated to match; that personal file is outside the site Git repository.
