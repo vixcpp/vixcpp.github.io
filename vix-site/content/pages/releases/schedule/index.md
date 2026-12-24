@@ -1,48 +1,39 @@
-# Release planning and schedule
+# Release schedule
 
-Vix releases follow defined technical objectives, review and qualification. Dates appear here only when maintainers announce them. A target date does not advance a release phase or guarantee publication.
+Vix follows a six-month feature release cycle, targeting June and December. Maintenance releases are published as needed. Major releases are scheduled when significant changes to the public programming model justify them.
+
+Release windows are targets, not deadlines. A release is published only when its applicable quality and qualification requirements are satisfied.
 
 ## Current stable release
 
 <!-- CURRENT_STABLE_RELEASE -->
 
-Read the [release history](/releases/) for previous versions or [Downloads](/downloads/) for the current signed distributions.
-
-## What versions are planned?
+## Upcoming releases
 
 <!-- RELEASE_SCHEDULE -->
 
-Only versions with a maintained public planning record appear here. A target without an approved date is shown as “Not announced.”
+A planned version is not a downloadable release. Its scope and target may change through an announced planning decision.
 
-## How does a release progress?
+## Annual release cycle
 
-| Phase | Meaning |
-| --- | --- |
-| Planned | Maintainers have recorded a proposed version and objectives. A date is optional. |
-| In development | Selected work is being implemented and reviewed. |
-| Alpha | An optional development build is available for early feedback. Interfaces may still change. |
-| Feature freeze | New feature scope is closed unless maintainers approve an exception. Unfinished work may move to another release. |
-| Beta | The intended feature set is available for broader testing. |
-| Release Candidate | A candidate is being checked for regressions, packaging and release integrity. |
-| Released | The official signed stable release is public and its artifacts have been verified. |
-| Postponed | A previously announced target has changed. The planning record explains the change. |
+<!-- ANNUAL_RELEASE_CYCLE -->
 
-Alpha, Beta and Release Candidate builds are prereleases. They do not become stable when a date arrives. [Releases](/releases/) records published versions, and [Downloads](/downloads/) identifies the latest stable distribution.
+## Release maintenance timeline
 
-## What determines the scope?
+<!-- MAINTENANCE_TIMELINE -->
 
-Maintainers select technical objectives according to project priorities, dependencies, compatibility and available evidence. A [Vix Evolution Proposal](/engineering/evolution/vep-process/) can record a technical decision without promising delivery in a particular version or on a particular date. Incomplete work may move to a later release. A qualification failure may delay publication.
+The current stable minor series receives primary maintenance. Once the next series is published, the preceding series may receive significant corrections for up to four months, subject to evidence, engineering capacity and qualification. At most two minor series are considered for maintenance at once. There is no LTS programme.
 
-Development integration, release qualification and public publication are separate events. Maintainers announce material changes to public plans through [News](/news/) and update this page.
+See the [maintenance policy](/docs/project/maintenance/) for the applicable commitments and limits.
 
-## When are maintenance releases published?
+## Release policy
 
-Maintenance patches are published when validated corrections justify a release and the applicable qualification checks pass. There is no fixed patch interval or mandatory waiting period. A correction can be developed promptly without being published on the same day. See the [maintenance policy](/docs/project/maintenance/) for how minor series are considered.
+<!-- RELEASE_CADENCE -->
 
-[Vix 3.0.1](/releases/v3.0.1/) was published on December 17, 2026 for verified safety and reliability corrections. [Vix 3.0.2](/releases/v3.0.2/) followed on December 18 for CLI corrections affecting official Registry access. These are historical publications, not a recurring patch schedule.
+Alpha is optional. Feature freeze normally closes new feature work; Beta supports evaluation; Release Candidates undergo final qualification. A blocking defect can postpone publication at any phase, including after a candidate. An unready feature can move to a later version. Neither a target window nor the passage of time changes a version's announced phase.
 
-## What is required before a stable release?
+Stable publication requires the applicable public-interface, regression, compatibility, host-distribution, target-SDK, platform, installation, metadata, signature and documentation checks. The [verification guide](/docs/installation/verification/) explains how to authenticate official downloads. Qualification does not establish the absence of defects on every configuration.
 
-The applicable release workflow requires CI and regression testing, complete-host archive and target SDK qualification, provenance attestations, SHA-256 checks, a protected publication environment, a signed release manifest and public artifact verification. [Download verification](/downloads/#release-verification) explains the published integrity checks. Passing a development test alone does not publish a stable release or establish support for every platform configuration.
+## Related documentation
 
-Discuss proposed scope and timing in [GitHub Discussions](https://github.com/vixcpp/vix/discussions/categories/ideas). Actual publication decisions are recorded in [release pages](/releases/) and [News](/news/).
+[Release history](/releases/) · [Downloads](/downloads/) · [Version numbering](/docs/project/versioning/) · [Compatibility policy](/docs/project/compatibility/) · [Maintenance policy](/docs/project/maintenance/)

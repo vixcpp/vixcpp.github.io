@@ -1,48 +1,39 @@
-# Planification et calendrier des versions
+# Calendrier des publications
 
-Les versions de Vix suivent des objectifs techniques définis, une revue et une qualification. Les dates n’apparaissent ici que lorsque les responsables les annoncent. Une date cible ne fait pas avancer une version d’une phase à l’autre et ne garantit pas sa publication.
+Vix suit un cycle semestriel de publication des nouvelles fonctionnalités, avec des périodes cibles en juin et en décembre. Les versions correctives sont publiées lorsque cela est nécessaire. Les versions majeures sont planifiées lorsque des évolutions significatives du modèle de programmation public les justifient.
+
+Les périodes de publication sont des objectifs, et non des échéances impératives. Une version n'est publiée que lorsque les exigences de qualité et de qualification applicables sont satisfaites.
 
 ## Version stable actuelle
 
 <!-- CURRENT_STABLE_RELEASE -->
 
-Consultez l’[historique des versions](/releases/) pour les versions précédentes ou les [téléchargements](/downloads/) pour les distributions signées actuelles.
-
-## Quelles versions sont prévues ?
+## Prochaines versions
 
 <!-- RELEASE_SCHEDULE -->
 
-Seules les versions ayant un dossier de planification public et maintenu figurent ici. Une cible sans date approuvée est indiquée comme « Non annoncée ».
+Une version prévue n'est pas une distribution téléchargeable. Son périmètre et sa période cible peuvent changer à la suite d'une décision de planification annoncée.
 
-## Comment une version progresse-t-elle ?
+## Cycle annuel de publication
 
-| Phase | Signification |
-| --- | --- |
-| Prévue | Les responsables ont consigné une version et des objectifs proposés. La date est facultative. |
-| En développement | Les travaux sélectionnés sont mis en œuvre et examinés. |
-| Alpha | Une version de développement facultative est disponible pour recueillir des premiers avis. Les interfaces peuvent encore changer. |
-| Gel des fonctionnalités | Le périmètre des nouvelles fonctionnalités est fermé, sauf exception approuvée par les responsables. Les travaux inachevés peuvent passer à une autre version. |
-| Bêta | L’ensemble des fonctionnalités prévues est disponible pour des tests plus larges. |
-| Version candidate | La version candidate est contrôlée pour détecter les régressions et vérifier l’empaquetage ainsi que l’intégrité de la publication. |
-| Publiée | La version stable officielle signée est publique et ses artefacts ont été vérifiés. |
-| Reportée | Une cible précédemment annoncée a changé. Le dossier de planification en explique la raison. |
+<!-- ANNUAL_RELEASE_CYCLE -->
 
-Les versions Alpha, Bêta et candidates sont des préversions. Elles ne deviennent pas stables à l’arrivée d’une date. La section [Versions](/releases/) recense les publications et les [Téléchargements](/downloads/) identifient la dernière distribution stable.
+## Cycle de maintenance des versions
 
-## Qu’est-ce qui détermine le périmètre ?
+<!-- MAINTENANCE_TIMELINE -->
 
-Les responsables choisissent les objectifs techniques selon les priorités du projet, les dépendances, la compatibilité et les éléments disponibles. Une [proposition d’évolution de Vix](/engineering/evolution/vep-process/) peut consigner une décision technique sans promettre sa livraison dans une version ou à une date précise. Les travaux inachevés peuvent être reportés. Un échec de qualification peut retarder la publication.
+La série mineure stable actuelle reçoit la maintenance principale. Après la publication de la série suivante, la série précédente peut recevoir des corrections importantes pendant quatre mois au maximum, sous réserve des éléments disponibles, des capacités d'ingénierie et de la qualification. Deux séries mineures au plus sont considérées pour la maintenance en même temps. Aucun programme LTS n'est annoncé.
 
-L’intégration pendant le développement, la qualification de la version et la publication sont des événements distincts. Les responsables annoncent les changements importants des plans publics dans les [actualités](/news/) et mettent cette page à jour.
+Consultez la [politique de maintenance](/docs/project/maintenance/) pour les engagements et leurs limites.
 
-## Quand les versions de maintenance sont-elles publiées ?
+## Politique de publication
 
-Les correctifs de maintenance sont publiés lorsque des corrections validées justifient une version et que les contrôles de qualification applicables réussissent. Il n’existe ni intervalle fixe entre les correctifs ni délai d’attente obligatoire. Une correction peut être développée rapidement sans être publiée le même jour. Consultez la [politique de maintenance](/docs/project/maintenance/) pour savoir comment les séries mineures sont examinées.
+<!-- RELEASE_CADENCE -->
 
-[Vix 3.0.1](/releases/v3.0.1/) a été publié le 17 décembre 2026 après des corrections vérifiées concernant la sûreté et la fiabilité. [Vix 3.0.2](/releases/v3.0.2/) a suivi le 18 décembre avec des corrections de la CLI liées à l’accès au Registry officiel. Ce sont des publications historiques, pas un calendrier périodique de correctifs.
+La phase Alpha est facultative. Le gel des fonctionnalités ferme normalement l'ajout de nouvelles capacités ; la Bêta permet leur évaluation ; les versions candidates font l'objet de la qualification finale. Un défaut bloquant peut reporter la publication à n'importe quelle phase, même après une version candidate. Une fonctionnalité non prête peut être reportée à une autre version. Ni la période cible ni l'écoulement du temps ne changent la phase annoncée d'une version.
 
-## Que faut-il avant une version stable ?
+La publication stable exige les contrôles applicables aux interfaces publiques, aux régressions, à la compatibilité, aux distributions hôtes, aux SDK cibles, aux plateformes, à l'installation, aux métadonnées, aux signatures et à la documentation. Le [guide de vérification](/docs/installation/verification/) explique comment authentifier les téléchargements officiels. La qualification ne prouve pas l'absence de défaut sur toute configuration.
 
-Le processus de publication applicable exige des tests CI et de régression, la qualification des archives hôtes complètes et des SDK cibles, des attestations de provenance, des contrôles SHA-256, un environnement de publication protégé, un manifeste de version signé et une vérification publique des artefacts. La [vérification des téléchargements](/downloads/#release-verification) explique les contrôles d’intégrité publiés. La réussite d’un test de développement ne publie pas à elle seule une version stable et n’établit pas la prise en charge de toutes les configurations de plateforme.
+## Documentation associée
 
-Discutez du périmètre et du calendrier proposés dans les [discussions GitHub](https://github.com/vixcpp/vix/discussions/categories/ideas). Les décisions de publication effectives sont consignées dans les [pages des versions](/releases/) et les [actualités](/news/).
+[Historique des versions](/releases/) · [Téléchargements](/downloads/) · [Versionnement](/docs/project/versioning/) · [Compatibilité](/docs/project/compatibility/) · [Politique de maintenance](/docs/project/maintenance/)

@@ -1,4 +1,27 @@
 {
-  "version": 2,
-  "entries": []
+  "version": 3,
+  "policy": {
+    "minorIntervalMonths": 6,
+    "releaseWindows": [6, 12],
+    "previousSeriesConditionalMonths": 4,
+    "maxMaintenanceSeries": 2,
+    "longTermSupport": false
+  },
+  "maintenanceDecisions": [],
+  "entries": [
+    {
+      "version": "3.1.0",
+      "type": "Minor",
+      "phase": "Planned",
+      "scope": null,
+      "targetWindow": "2027-06",
+      "betaTarget": null,
+      "candidateTarget": null,
+      "events": [
+        { "date": "2026-12-24", "phase": "Planned", "scope": null, "targetWindow": "2027-06" }
+      ],
+      "qualification": null,
+      "qualificationUrl": null
+    }
+  ]
 }

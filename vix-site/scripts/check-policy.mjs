@@ -47,6 +47,6 @@ for (const route of routes) {
 }
 const releases = await read('dist/releases/index.html');
 const downloads = await read('dist/downloads/index.html');
-for (const [page, link] of [[releases, '/docs/project/maintenance/'], [downloads, '/docs/project/versioning/']])
+for (const [page, link] of [[releases, '/docs/project/maintenance/'], [downloads, '/docs/project/compatibility/']])
   assert.ok(page.includes(`href="${link}"`));
 console.log(`Project policy: ${current} current stable, ${routes.length} published routes, separate compatibility and maintenance checks`);

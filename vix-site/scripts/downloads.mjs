@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { verifyCurrentRelease } from './verify-current-release.mjs';
+import { highestStable } from './release-versions.mjs';
 
 const repository = 'https://github.com/vixcpp/vix';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -84,12 +85,14 @@ function currentTable(rows, target = false, installer = false) {
       : `<a href="#release-verification" aria-label="Verify ${escape(row.name)}">Verify</a>`;
     return `<tr><td>${escape(target ? row.target : osName(row.os))}</td><td>${escape(row.arch)}</td>` +
       `<td class="download-filename"><a href="${escape(row.url)}" aria-label="Download ${escape(row.name)}">${escape(row.name)}</a></td>` +
-      `<td class="download-size">${size(row.size)}</td><td>${verification}</td></tr>`;
+      `<td class="download-size">${size(row.size)}</td><td>${verification}</td>` +
+      (target ? '' : `<td><a href="/docs/installation/${escape(row.os)}/">Installation guide</a></td>`) + '</tr>';
   }).join('');
   return `<p class="download-scroll-hint">Scroll horizontally to see every column.</p>` +
     `<div class="download-table-wrap" role="region" aria-label="${target ? 'Standalone target SDKs' : installer ? 'Installers' : 'Host distributions'}" tabindex="0">` +
     `<table class="download-table"><thead><tr><th scope="col">${heading}</th><th scope="col">Architecture</th>` +
-    `<th scope="col">Archive</th><th scope="col">Size</th><th scope="col">Verification</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    `<th scope="col">Archive</th><th scope="col">Size</th><th scope="col">Verification</th>` +
+    (target ? '' : '<th scope="col">Install</th>') + `</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 export async function renderDownloads(root) {
@@ -117,7 +120,7 @@ export async function renderDownloads(root) {
       releases.some((release, index) => index && releases[index - 1].published_at < release.published_at))
     throw new Error('Release catalog has duplicate or unordered entries');
 
-  const current = releases.find(release => !release.prerelease && major(release) >= 3);
+  const current = highestStable(releases, (_, parts) => parts[0] >= 3);
   const previousGeneration = releases.filter(release => !release.prerelease && major(release) < 3);
   const earlierCurrent = releases.filter(release => !release.prerelease && major(release) >= 3 && release !== current);
   const development = releases.filter(release => release.prerelease && major(release) >= 3 &&
@@ -131,6 +134,9 @@ export async function renderDownloads(root) {
   const currentNotes = current ? notes[current.tag] : null;
   const hosts = rows.filter(row => row.kind === 'host').map(row => {
     return { ...row, ...hostParts(row.target) };
+  }).sort((left, right) => {
+    const order = ['linux:x86_64', 'linux:aarch64', 'macos:aarch64', 'macos:x86_64', 'windows:x86_64'];
+    return order.indexOf(`${left.os}:${left.arch}`) - order.indexOf(`${right.os}:${right.arch}`);
   });
   const targets = rows.filter(row => row.kind === 'target-sdk').map(row =>
     ({ ...row, os: row.target, arch: row.target.startsWith('wasm32-') ? 'wasm32' : row.target.split('-')[1] }));
@@ -140,7 +146,7 @@ export async function renderDownloads(root) {
       ? [{ ...asset, ...hostParts(match[1]) }] : [];
   }) || [];
   const installer = installers[0] || null;
-  const latestLegacy = previousGeneration[0];
+  const latestLegacy = highestStable(previousGeneration);
   const legacyRows = latestLegacy ? legacyDistributions(latestLegacy) : { hosts: [], legacySdks: [] };
   const manifest = current?.assets.find(asset => asset.name === 'release-manifest.toml');
   const signature = current?.assets.find(asset => asset.name === 'release-signature.toml');
@@ -174,79 +180,59 @@ export async function renderDownloads(root) {
   };
 
   const releaseList = items => items.length
-    ? `<ol class="release-history">${items.map(release => `<li>${link(release.url, release.tag)} <time datetime="${date(release.published_at)}">${date(release.published_at)}</time></li>`).join('')}</ol>`
+    ? `<ol class="release-history">${items.map(release => `<li>${link(`/releases/${release.tag}/`, release.tag)} <time datetime="${date(release.published_at)}">${date(release.published_at)}</time></li>`).join('')}</ol>`
     : '<p>No releases are published in this group.</p>';
+  const simpleTable = (headers, rows, caption) =>
+    `<div class="download-table-wrap" role="region" aria-label="${escape(caption)}" tabindex="0"><table class="download-table"><thead><tr>${headers.map(name => `<th scope="col">${escape(name)}</th>`).join('')}</tr></thead><tbody>${rows.map(cells =>
+      `<tr>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const hostRows = hosts.map(row => {
+    const architecture = row.os === 'macos' ? row.arch === 'aarch64' ? 'Apple Silicon' : 'Intel' :
+      row.arch === 'aarch64' ? 'ARM64' : 'x86-64';
+    return [`${escape(osName(row.os))}<span class="mobile-arch">${escape(architecture)}</span>`, escape(architecture), size(row.size),
+      `<a data-host-asset data-os="${escape(row.os)}" data-arch="${escape(row.arch)}" href="${escape(row.url)}" aria-label="Download Vix ${escape(current.tag.slice(1))} for ${escape(osName(row.os))} ${escape(architecture)}">Download</a>`];
+  });
   let html = current
-    ? `<section class="release-summary" aria-labelledby="latest-stable"><p class="release-eyebrow">Latest stable release</p>` +
-      `<h2 id="latest-stable">Vix ${escape(current.tag.slice(1))}</h2>` +
-      `<p class="release-meta">${escape(currentNotes?.type || 'Stable release')} <span aria-hidden="true">·</span> ` +
-      `<time datetime="${date(current.published_at)}">${longDate(current.published_at)}</time></p>` +
-      (currentNotes ? `<p class="release-lead">${escape(currentNotes.summary)}</p>` : '') +
-      (currentNotes?.changes ? `<p>${escape(currentNotes.changes)}</p>` : '') +
-      (currentNotes?.context ? `<p class="release-context">${escape(currentNotes.context)}</p>` : '') +
-      `<p class="release-links">${link(`/releases/${current.tag}/`, 'Release details')}${link(current.url, 'Official notes')}<a href="/docs/installation/">Installation guide</a>` +
-      `<a href="/docs/">Documentation</a><a href="/docs/platforms/">Platform support</a></p></section>`
+    ? `<section class="release-summary" aria-labelledby="latest-stable"><h2 id="latest-stable">Vix ${escape(current.tag.slice(1))}</h2>` +
+      `<p class="release-meta">Latest stable release <span aria-hidden="true">·</span> <time datetime="${date(current.published_at)}">${longDate(current.published_at)}</time></p>` +
+      '<!-- HOST_PICKER -->' +
+      `<p class="release-links">${link(`/releases/${current.tag}/`, 'Release notes')}<a href="/docs/installation/">Installation guide</a></p></section>`
     : '<section><h2>Latest stable release</h2><p>No current-generation stable distribution is published.</p></section>';
   if (current) {
-    html += '<section id="host-distributions"><h2>Host distributions</h2><p>Choose the archive for the computer where you will run Vix. ' +
-      'Each complete archive contains the CLI and a matching native SDK.</p>' + currentTable(hosts) +
-      '<p class="qualification-note"><strong>Host qualification:</strong> ' +
-      (currentNotes?.host_qualification ? escape(currentNotes.host_qualification) + ' ' : 'See the recorded platform qualification. ') +
-      '<a href="/docs/platforms/">Read the platform limits</a>.</p></section>';
-    if (installers.length) {
-      html += '<section><h2>Installers</h2><p>Optional installation packages. Their GitHub SHA-256 digests identify downloaded bytes; ' +
-        'the installer bootstrap is outside the signed distribution manifest. <a href="/docs/installation/verification/#installer-bootstrap">Verification details</a>.</p>' +
-        currentTable(installers, false, true) + '</section>';
-    }
-    html += '<section id="included-targets"><h2>Included target SDKs</h2>';
-    if (targets.length) {
-      html += '<p>This release also publishes the following target SDKs as separate signed artifacts.</p>' + currentTable(targets, true);
-    } else if (currentNotes?.bundled_targets.length) {
-      html += '<p>The following target SDKs are bundled in every complete host archive. They are not separate downloads.</p>' +
-        `<ul class="bundled-targets">${currentNotes.bundled_targets.map(target =>
-          `<li><strong>${escape(target.name)}</strong><span>${escape(target.detail)}</span></li>`).join('')}</ul>` +
-        (currentNotes.target_qualification ? `<p>${escape(currentNotes.target_qualification)} ` : '<p>') +
-        '<a href="/docs/platforms/">Platform qualification details</a>.</p>';
-    } else {
-      html += `<p>This release does not list standalone target SDK downloads. ${link(current.url, 'Check its release notes')} for included targets.</p>`;
+    html += '<section id="host-distributions"><h2>Available downloads</h2>' +
+      simpleTable(['Platform', 'Architecture', 'Size', 'Download'], hostRows, 'Host distributions');
+    if (currentNotes?.bundled_targets?.length) {
+      const names = currentNotes.bundled_targets.map(item => `${item.name} (${item.detail})`).join(', ');
+      html += `<p>Complete host archives include the Vix CLI, a native SDK and target SDKs: <strong>${escape(names)}</strong>. Android and WASI are targets, not host downloads. <a href="/docs/platforms/">Platform support</a>.</p>`;
     }
     html += '</section>';
+    if (installers.length)
+      html += '<section><h2>Other installation packages</h2><p>These packages are outside the signed distribution manifest. <a href="/docs/installation/verification/#installer-bootstrap">Check their verification scope</a>.</p>' +
+        currentTable(installers, false, true) + '</section>';
+    if (targets.length)
+      html += '<section><h2>Standalone target SDKs</h2><p>These are build targets, not host distributions.</p>' +
+        currentTable(targets, true) + '</section>';
+    const series = current.tag.match(/^v(\d+\.\d+)\./)[1];
+    const members = releases.filter(release => !release.prerelease && release.tag.startsWith(`v${series}.`));
+    const first = members.at(-1);
+    html += '<section id="active-series"><h2>Active release series</h2>' +
+      simpleTable(['Series', 'Maintenance status', 'Latest release', 'First release'],
+        [[`Vix ${escape(series)}`, 'Current maintained series', link(`/releases/${current.tag}/`, current.tag),
+          `<time datetime="${date(first.published_at)}">${date(first.published_at)}</time>`]], 'Active release series') +
+      '<p class="release-links"><a href="/docs/project/maintenance/">Maintenance policy</a><a href="/releases/schedule/">Release schedule</a></p></section>';
   }
-  html += '<section id="previous-releases"><h2>Previous stable releases</h2>';
-  if (earlierCurrent.length) {
-    html += `<div class="prior-releases">${earlierCurrent.map(release =>
-      `<article class="prior-release"><h3>Vix ${escape(release.tag.slice(1))}</h3>` +
-      `<p class="release-meta">${escape(notes[release.tag]?.type || 'Stable release')} <span aria-hidden="true">·</span> ` +
-      `<time datetime="${date(release.published_at)}">${longDate(release.published_at)}</time></p>` +
-      (notes[release.tag] ? `<p>${escape(notes[release.tag].summary)}</p>` : '') +
-      `<p class="release-links">${link(`/releases/${release.tag}/`, 'Release details')}${link(release.url, 'Official notes')}${link(`${release.url}#assets`, 'Download files')}</p></article>`
-    ).join('')}</div>`;
-  } else html += '<p>No earlier Vix 3 stable release is listed.</p>';
-  html += '</section>';
-  html += '<section id="install-and-upgrade"><h2>Install or upgrade</h2><p>Follow the ' +
-    '<a href="/docs/installation/">installation guide</a> for archive extraction and host prerequisites. ' +
-    'Before replacing an existing installation, use the <a href="/docs/installation/migration/">migration guide</a> to identify the CLI on your PATH and protect your project files.</p>' +
-    '<p>The Vix 3.0.0 CLI does not provide <code>vix uninstall</code>. Vix 2.9 has a different removal procedure. ' +
-    'Do not use <code>--purge</code> for an ordinary upgrade.</p></section>';
-  if (current) {
-    html += `<section id="release-verification"><h2>Verify your download</h2><p>Download the archive, manifest, and signature from the same release. ` +
-      `The <a href="/docs/installation/verification/">verification guide</a> explains how to check the Ed25519 signature, ` +
-      `then compare the archive's signed size and SHA-256 digest. A checksum alone does not establish publisher identity.</p>` +
-      `<p class="release-links">${link(manifest.url, 'Release manifest')}${link(signature.url, 'Ed25519 signature')}` +
-      `${checksums ? link(checksums.url, 'SHA-256 checksums') : ''}<a href="/downloads/verify.mjs">Verification script</a></p>` +
-      `<p class="release-key">Public authority <code>${escape(trust.key_id)}</code>: <code>${escape(trust.public_key_hex)}</code></p>` +
-      `<p>Check the public key through an independent trusted channel before relying on a newly downloaded site or script.</p></section>`;
-    html += `<section><h2>Source code</h2><p class="release-links">${current.source_tarball_url ? link(current.source_tarball_url, 'GitHub source (.tar.gz)') : ''}${current.source_zipball_url ? link(current.source_zipball_url, 'GitHub source (.zip)') : ''}${link(`${repository}/tree/${current.tag}`, 'Tagged repository')}</p>` +
-      '<p>GitHub generates source archives from the release tag. They are separate from the signed Vix distributions.</p></section>';
-  }
-  if (development.length) {
-    html += '<section><h2>Development builds</h2><p>Published prerelease distributions for the current generation.</p>' +
-      releaseList(development) + '</section>';
-  }
-  html += '<section class="download-secondary"><h2>Complete release history</h2><p><a href="/releases/">Read the release history</a> for version-specific information, or ' +
-    '<a href="/downloads/archive/">browse the artifact archive</a> for older distributions and signing information. ' +
-    'Vix 2.x uses a different signing contract from Vix 3.x.</p>' +
-    '<p><a href="/downloads/index.json">Machine-readable JSON catalog</a></p></section>';
+  const recent = [current, ...earlierCurrent].filter(Boolean).slice(0, 8);
+  html += '<section id="recent-releases"><h2>Recent releases</h2>' +
+    (recent.length ? simpleTable(['Version', 'Release date', 'Release details'], recent.map(release => [
+      `Vix ${escape(release.tag.slice(1))}`, `<time datetime="${date(release.published_at)}">${date(release.published_at)}</time>`,
+      link(`/releases/${release.tag}/`, 'View release')]), 'Recent releases') : '<p>No current-generation releases are published.</p>') +
+    '<p><a href="/releases/">All releases</a> · <a href="/downloads/archive/">Archived distributions</a></p></section>';
+  if (development.length) html += '<section><h2>Prereleases</h2>' + releaseList(development) + '</section>';
+  html += '<section class="download-secondary"><h2>Additional resources</h2>' +
+    '<p><a href="/docs/installation/verification/">Verify a download</a>: official Vix 3 distributions use a signed release manifest.</p>' +
+    (current ? `<p><a href="${escape(`${repository}/tree/${current.tag}`)}">Tagged source</a> · <a href="${escape(current.source_tarball_url || `${repository}/tree/${current.tag}`)}">GitHub source archive</a> · <a href="${repository}">Source repository</a>. Source archives are separate from signed distributions.</p>` : '') +
+    '<p class="release-links"><a href="/docs/installation/">Installation</a><a href="/docs/installation/migration/">Migration</a>' +
+    '<a href="/docs/platforms/">Platform support</a><a href="/docs/project/compatibility/">Compatibility</a>' +
+    '<a href="https://github.com/vixcpp/vix/blob/main/LICENSE">License</a><a href="/downloads/index.json">JSON catalog</a></p></section>';
 
   let archiveHtml = '<section><h2>Previous-generation releases</h2><p>These releases use their own distribution and signing contracts. ' +
     'They are retained for historical access and should not be mixed with the current host installation.</p>';

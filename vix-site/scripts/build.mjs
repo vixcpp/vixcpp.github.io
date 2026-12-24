@@ -16,12 +16,13 @@ import python from "highlight.js/lib/languages/python";
 import lua from "highlight.js/lib/languages/lua";
 import javascript from "highlight.js/lib/languages/javascript";
 import { renderDownloads } from "./downloads.mjs";
+import { renderHostPicker } from "./download-ui.mjs";
 import { loadTechnicalStatus, renderTechnicalStatus, renderTechnicalStatusPages } from "./technical-status.mjs";
 import { renderReleasePages } from "./release-pages.mjs";
 import { addLocalizedSearchTerms, localizeGenerated } from "./localize-generated.mjs";
 import { loadVepSnapshot, renderVepIndex } from "./vep-index.mjs";
 import { loadNews, renderNewsIndex } from "./news.mjs";
-import { loadSchedule, renderCurrentStable, renderSchedule } from "./release-schedule.mjs";
+import { loadSchedule, renderCurrentStable, renderSchedule, renderAnnualCycle, renderMaintenanceTimeline, renderCadence } from "./release-schedule.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const localeConfig = JSON.parse(await readFile(join(root, "src/i18n/locales.json"), "utf8"));
@@ -648,7 +649,8 @@ async function collectPages() {
     if (!heading) throw new Error(`Missing first-level heading: ${file}`);
     const title = plainInline(heading);
     if (!title) throw new Error(`Empty first-level heading: ${file}`);
-    if (!source.replace(/^#\s+.+$/m, "").trim()) throw new Error(`Empty published page: ${file}`);
+    if (route !== "/downloads/" && !source.replace(/^#\s+.+$/m, "").trim())
+      throw new Error(`Empty published page: ${file}`);
     pages.push({ route, file, source, title });
   }
   return pages;
@@ -792,7 +794,7 @@ function shell({
     ? "https://github.com/vixcpp/vix/discussions/categories/general" : null;
   const discussHtml = discussHref ? `<aside class="discussion-invite"><h2>${esc(ui.discuss)}</h2><p>${esc(ui.discussTextBefore)} <a href="${discussHref}">Vix GitHub Discussions</a>. ${esc(ui.discussTextAfter)} <a href="${esc(localizedHref("/community/guidelines/", locale))}">${esc(ui.communityGuidelines)}</a> ${esc(ui.discussTextEnd)}</p></aside>` : "";
   return `<!doctype html>
-<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alternates}<meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_US"}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="${engineeringFeed}"><link rel="alternate" type="application/rss+xml" title="Vix News" href="${newsFeed}">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script id="ui-messages" type="application/json">${uiData}</script><script defer src="/assets/site.js"></script></head>
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alternates}<meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_US"}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin}/assets/vix-logo.svg">${articlePublication ? `<meta property="article:published_time" content="${articlePublication.published}">${engineeringPublication?.updated ? `<meta property="article:modified_time" content="${engineeringPublication.updated}">` : ""}` : ""}<link rel="alternate" type="application/rss+xml" title="Vix Engineering" href="${engineeringFeed}"><link rel="alternate" type="application/rss+xml" title="Vix News" href="${newsFeed}">${structuredData}<link rel="icon" type="image/svg+xml" href="/assets/vix-logo.svg"><script>try{let t=localStorage.getItem('vix-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'')}catch{document.documentElement.dataset.theme='dark'}</script><link rel="stylesheet" href="/assets/site.css"><script id="ui-messages" type="application/json">${uiData}</script><script defer src="/assets/site.js"></script>${sourceRoute === "/downloads/" || /^\/releases\/v\d/.test(sourceRoute) ? '<script type="module" src="/assets/download-recommendation.mjs"></script>' : ''}${/^\/releases\/\d+\/$/.test(sourceRoute) ? '<script type="module" src="/assets/release-history-filter.mjs"></script>' : ''}</head>
 <body><a class="skip" href="#main">${esc(ui.skip)}</a><header class="site-header"><div class="masthead wrap"><a class="brand" href="${esc(localizedHref("/", locale))}" aria-label="${esc(ui.home)}"><img src="/assets/vix-logo.svg" alt="" width="54" height="39"><span>Vix.cpp</span></a><nav class="mast-actions" aria-label="${esc(ui.ecosystem)}"><a href="https://registry.vixcpp.com/" class="ecosystem-link">${esc(localeData[locale].navigation.Registry)}${externalIcon}</a><a href="https://github.com/vixcpp/vix" class="ecosystem-link">${githubIcon}<span>GitHub</span></a>${languageLinks}<button id="theme-toggle" type="button" aria-label="${esc(ui.themeLight)}" title="${esc(ui.themeLight)}">${sunIcon}${moonIcon}</button></nav></div><nav class="main-nav" aria-label="${esc(ui.mainNavigation)}"><div class="wrap nav-inner">${links(sourceRoute, locale)}</div></nav></header>
 <div class="page-shell wrap ${isDocs ? "with-sidebar" : ""}">${isDocs ? sidebar(sourceRoute, available, locale) : ""}<main id="main" class="content ${isHome ? "home" : ""}${isDownloads ? " downloads" : ""}${sourceRoute.startsWith("/releases/") ? " releases" : ""}${sourceRoute.startsWith("/engineering/") ? " engineering" : ""}${sourceRoute === "/engineering/" ? " engineering-landing" : ""}${sourceRoute.startsWith("/news/") ? " news" : ""}"><article class="prose">${localizeContentLinks(articleBody, locale)}</article>${discussHtml}${neighborsHtml}</main></div>
 <aside id="analytics-notice" class="analytics-notice" aria-label="${esc(ui.analyticsSettings)}" hidden><p>${esc(ui.analyticsNotice)} <a href="${esc(localizedHref("/privacy/", locale))}">${esc(ui.privacy)}</a>.</p><div><button id="analytics-allow" type="button">${esc(ui.analyticsAllow)}</button><button id="analytics-decline" type="button">${esc(ui.analyticsDecline)}</button></div></aside>
@@ -813,7 +815,7 @@ for (const page of pageFiles) {
   try {
     const source = await readFile(file, "utf8");
     const heading = source.match(/^#\s+(.+)$/m)?.[1]?.trim();
-    if (!heading || !source.replace(/^#\s+.+$/m, "").trim())
+    if (!heading || page.route !== "/downloads/" && !source.replace(/^#\s+.+$/m, "").trim())
       throw new Error(`Empty French translation: ${file}`);
     if (source === page.source) throw new Error(`Untranslated French page: ${file}`);
     frenchSources.set(page.route, { source, title: plainInline(heading), file });
@@ -908,9 +910,20 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
   if (route === "/releases/schedule/") {
     if (!source.includes("<!-- CURRENT_STABLE_RELEASE -->")) throw new Error("Missing current stable release insertion point");
     source = source.replace("<!-- CURRENT_STABLE_RELEASE -->", locale === "fr" ? frenchCurrentStableHtml : currentStableHtml);
+    for (const [marker, html] of [
+      ["<!-- ANNUAL_RELEASE_CYCLE -->", renderAnnualCycle(scheduleEntries, locale)],
+      ["<!-- MAINTENANCE_TIMELINE -->", renderMaintenanceTimeline(scheduleEntries, downloadPages.catalog, locale)],
+      ["<!-- RELEASE_CADENCE -->", renderCadence(scheduleEntries, locale)],
+    ]) {
+      if (!source.includes(marker)) throw new Error(`Missing release schedule insertion point: ${marker}`);
+      source = source.replace(marker, html);
+    }
   }
   const description = route === "/"
     ? locale === "fr" ? "Une plateforme de programmation C++ pour le développement de logiciels natifs." : "A C++ programming platform for native software development."
+    : route === "/downloads/"
+      ? locale === "fr" ? `Télécharger Vix ${downloadPages.index.latest_stable?.tag.slice(1) || ''} pour Linux, macOS ou Windows. Distributions officielles et versions récentes.`
+        : `Download Vix ${downloadPages.index.latest_stable?.tag.slice(1) || ''} for Linux, macOS or Windows. Official distributions and recent releases.`
     : route === "/docs/statuses/"
       ? locale === "fr" ? "Problèmes et limites techniques publiés pour les versions de Vix, avec leur périmètre de version et de plateforme." : "Published technical issues and limitations for Vix releases, with version and platform scope."
       : descriptionOf(source);
@@ -1121,12 +1134,16 @@ for (const { route, source: englishSource, title: englishTitle } of pageFiles) {
     throw new Error(`French heading count differs from English page: ${route}`);
   if (route === "/downloads/" || route === "/downloads/archive/") {
     const downloads = downloadPages;
-    body += locale === "fr"
+    let generated = locale === "fr"
       ? localizeGenerated(route === "/downloads/" ? downloads.html : downloads.archiveHtml, frenchDownloads)
         .replaceAll('aria-label="Verify ', 'aria-label="Vérifier ')
         .replaceAll('aria-label="Download ', 'aria-label="Télécharger ')
         .replaceAll('aria-label="Host distributions"', 'aria-label="Distributions hôtes"')
       : route === "/downloads/" ? downloads.html : downloads.archiveHtml;
+    if (route === "/downloads/" && downloads.index.latest_stable)
+      generated = generated.replace('<!-- HOST_PICKER -->', renderHostPicker(
+        downloads.index.latest_stable.host_distributions, downloads.index.latest_stable.tag, locale));
+    body += generated;
     await mkdir(join(out, "downloads"), { recursive: true });
     if (route === "/downloads/")
       await writeFile(

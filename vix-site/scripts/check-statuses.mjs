@@ -64,9 +64,9 @@ for (const release of Object.values(details))
   for (const row of release.qualification) assert.equal(statuses.get(row.status)?.category, 'qualification');
 for (const tag of ['v3.0.0', 'v3.0.1']) {
   const html = await readFile(join(root, `dist/releases/${tag}/index.html`), 'utf8');
-  assert.ok(html.includes('href="/docs/statuses/#qualification-status"'));
-  for (const id of ['tested', 'partially-tested', 'not-verified'])
-    assert.ok(html.includes(`technical-status--${id}`));
+  assert.ok(html.includes('href="/docs/platforms/"'));
+  assert.match(html, /Qualification is limited for:/);
+  assert.doesNotMatch(html, /technical-status--(?:tested|partially-tested|not-verified)/);
   assert.doesNotMatch(html, /\b(?:critical|fatal|security vulnerability)\b/i);
 }
 const blocks = [...css.matchAll(/:root(?:\[data-theme="light"\])?\s*\{([^}]*)\}/g)].map(match => match[1]);

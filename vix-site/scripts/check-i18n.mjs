@@ -94,7 +94,7 @@ for (const page of inventory.pages) {
     const assets = [...enHtml.matchAll(/href="(https:\/\/github\.com\/vixcpp\/vix\/releases\/download\/[^\"]+)"/g)].map(match => match[1]);
     for (const asset of assets) assert.ok(frHtml.includes(`href="${asset}"`), `Release artifact changed in translation: ${page.frUrl}`);
     assert.ok(searchRoutes[1].has(page.frUrl), `French release search gap: ${page.frUrl}`);
-    if (page.enUrl === '/releases/') assert.match(frHtml, /Historique des versions de Vix/);
+    if (page.enUrl === '/releases/') assert.match(frHtml, /<h1>Historique des versions<\/h1>/);
   }
   if (page.translatedFingerprint && page.translatedFingerprint !== currentFingerprint) outdated++;
   publishedFrench++;

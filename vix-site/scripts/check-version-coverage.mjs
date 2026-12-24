@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loadStatuses } from './status-system.mjs';
 import { syncHistories } from './version-histories.mjs';
+import { releaseInlineTokens } from './release-inline.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const load = async name => JSON.parse(await readFile(join(root, 'content', name), 'utf8'));
@@ -44,9 +45,10 @@ for (const release of coverage.releases) {
     assert.ok(change.versions.includes(publishedVersion), `${key}: history excludes its release`);
     const explained = editorial.changes?.find(item => item.id === change.id);
     assert.ok(explained, `${key}: no authored release explanation`);
-    assert.ok(explained.links.some(link => change.history.includes(link.url.split('#')[0])),
+    const referenced = explained.paragraphs.flatMap(paragraph => releaseInlineTokens(paragraph).links);
+    assert.ok(referenced.some(url => change.history.includes(url.split('#')[0])),
       `${key}: release explanation needs a detailed internal history link`);
-    for (const link of explained.links) assert.ok(releaseHtml.includes(`href="${link.url}"`));
+    for (const url of referenced) assert.ok(releaseHtml.includes(`href="${url}"`));
     if (sourceRoot && sourceHead === release.sourceRevision) {
       assert.equal(execFileSync('git', ['-C', join(sourceRoot, 'modules/cli'), 'rev-parse', 'HEAD'],
         { encoding: 'utf8' }).trim(), release.cliRevision);

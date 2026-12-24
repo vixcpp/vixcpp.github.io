@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { verifyCurrentRelease } from './verify-current-release.mjs';
+import { highestStable } from './release-versions.mjs';
 
 const repository = 'vixcpp/vix';
 const output = resolve(import.meta.dirname, '../content/releases.json');
@@ -63,8 +64,7 @@ for (const release of releases) {
   release.signature_text = await readAsset(signature);
   verifyCurrentRelease(release, trust);
 }
-const latest = releases.find(release => !release.prerelease && Number(release.tag.match(/^v(\d+)/)?.[1]) >= 3) ||
-  releases.find(release => !release.prerelease);
+const latest = highestStable(releases, (_, parts) => parts[0] >= 3) || highestStable(releases);
 const latestLinks = { release_notes: null, documentation: null };
 if (latest) {
   for (const [field, path] of [['release_notes', 'CHANGELOG.md'], ['documentation', 'docs']]) {

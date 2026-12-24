@@ -2,107 +2,152 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { renderDownloads } from './downloads.mjs';
-import { renderReleasePages } from './release-pages.mjs';
+import { renderReleasePages, authoredSections } from './release-pages.mjs';
+import { renderReleaseInline, releaseInlineTokens } from './release-inline.mjs';
+import { highestStable, compareReleaseTags } from './release-versions.mjs';
+import { matchesReleaseVersion } from '../public/assets/release-history-filter.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'dist');
 const { catalog } = await renderDownloads(root);
 const releases = catalog.releases;
 const pages = await renderReleasePages(root, catalog);
+const frPages = await renderReleasePages(root, catalog, 'fr');
 const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
 const search = JSON.parse(await readFile(join(out, 'search-index.json'), 'utf8'));
 const searchRoutes = new Set(search.map(item => item.route));
-assert.equal(pages.length, releases.length + 1);
+const readPage = (tag, locale = 'en') => readFile(join(out,
+  locale === 'fr' ? 'fr' : '', 'releases', tag, 'index.html'), 'utf8');
+
+const majorVersions = [...new Set(releases.map(item => /^v(\d+)/.exec(item.tag)[1]))];
+assert.equal(pages.length, releases.length + 1 + majorVersions.length);
+assert.equal(frPages.length, pages.length);
 assert.equal(new Set(pages.map(page => page.route)).size, pages.length);
 for (const page of pages) {
   const file = join(out, page.route.slice(1), 'index.html');
-  assert.ok(await stat(file).catch(() => null), `Missing release page: ${page.route}`);
+  assert.ok(await stat(file).catch(() => null));
   const html = await readFile(file, 'utf8');
-  assert.ok(html.includes(`<link rel="canonical" href="https://vixcpp.com${page.route}">`));
-  assert.ok(searchRoutes.has(page.route), `Search omits ${page.route}`);
-  assert.ok(sitemap.includes(`<loc>https://vixcpp.com${page.route}</loc>`), `Sitemap omits ${page.route}`);
+  assert.ok(html.includes(`https://vixcpp.com${page.route}`));
+  assert.ok(searchRoutes.has(page.route));
+  assert.ok(sitemap.includes(`<loc>https://vixcpp.com${page.route}</loc>`));
+  const frHtml = await readFile(join(out, 'fr', page.route.slice(1), 'index.html'), 'utf8');
+  assert.ok(frHtml.includes(`https://vixcpp.com/fr${page.route}`));
 }
 const index = await readFile(join(out, 'releases/index.html'), 'utf8');
-assert.match(index, /Latest stable release[\s\S]*Vix 3\.0\.2/);
-assert.match(index, /Vix 3 series/);
-assert.match(index, /Earlier Vix 2 releases/);
-assert.match(index, /Earlier Vix 1 releases/);
-for (const release of releases)
-  assert.ok(index.includes(`/releases/${release.tag}/`), `History omits ${release.tag}`);
-const html300 = await readFile(join(out, 'releases/v3.0.0/index.html'), 'utf8');
-const html301 = await readFile(join(out, 'releases/v3.0.1/index.html'), 'utf8');
-const html302 = await readFile(join(out, 'releases/v3.0.2/index.html'), 'utf8');
-for (const [release, html, expectedDate, sequence, sourceCommit] of [
-  [releases.find(item => item.tag === 'v3.0.0'), html300, 'December 14, 2026', 193, '53e3ca96b8f89355fa272e1c937568025de93f05'],
-  [releases.find(item => item.tag === 'v3.0.1'), html301, 'December 17, 2026', 194, 'bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c'],
-  [releases.find(item => item.tag === 'v3.0.2'), html302, 'December 18, 2026', 195, 'aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0'],
-]) {
-  assert.ok(html.includes(expectedDate));
-  assert.ok(html.includes(sourceCommit));
-  assert.ok(html.includes(`Signed release sequence</dt><dd>${sequence}</dd>`));
+const latest = highestStable(releases, (_, parts) => parts[0] >= 3) || highestStable(releases);
+assert.ok(index.includes('Latest stable release'));
+assert.ok(index.includes(`/releases/${latest.tag}/`));
+assert.match(index, /<h1>Release history<\/h1>/);
+assert.match(index, /<h2>Recent releases<\/h2>/);
+assert.match(index, /<h2>Generations<\/h2>/);
+for (const major of majorVersions) {
+  assert.ok(index.includes(`/releases/${major}/`));
+  for (const locale of ['en', 'fr']) {
+    const html = await readPage(major, locale);
+    assert.ok(html.includes(`/releases/${major}/`));
+    assert.ok(html.includes(`https://vixcpp.com${locale === 'fr' ? '/fr' : ''}/releases/${major}/`));
+    for (const release of releases.filter(item => item.tag.startsWith(`v${major}.`)))
+      assert.ok(html.includes(`/releases/${release.tag}/`), `Generation ${major} omits ${release.tag}`);
+    assert.doesNotMatch(html, /<details class="release-series/);
+  }
+}
+for (const tag of ['v3.0.2', 'v3.0.1', 'v3.0.0'])
+  assert.ok(index.includes(`/releases/${tag}/`));
+assert.equal((index.match(/<h2>Vix \d+\.\d+<\/h2>/g) || []).length, 0);
+const release3 = await readPage('3');
+assert.doesNotMatch(release3, /data-release-filter/);
+for (const major of ['1', '2']) {
+  const html = await readPage(major);
+  assert.match(html, /data-release-filter/);
+  assert.match(html, /release-history-filter\.mjs/);
+  assert.doesNotMatch(html, /<input[^>]+type="search"/);
+}
+assert.ok(matchesReleaseVersion('2.8', 'v2.8.4'));
+assert.ok(matchesReleaseVersion('v2.8.4', 'v2.8.4'));
+assert.ok(!matchesReleaseVersion('2.8', 'v2.9.0'));
+assert.ok(compareReleaseTags('v3.0.2', 'v3.0.1') > 0);
+assert.ok(compareReleaseTags('v3.1.0', 'v3.1.0-rc.2') > 0);
+assert.ok(compareReleaseTags('v3.1.0-rc.10', 'v3.1.0-rc.2') > 0);
+assert.equal(authoredSections({ sections: [], changes: [] }), '');
+assert.match(authoredSections({ sections: [{ kind: 'improvements', title: 'Improved behavior',
+  items: ['`A` is faster to configure.'] }], changes: [] }), /<h2>Improved behavior<\/h2>.*<code>A<\/code>/);
+const ordered = [...releases].sort((a, b) => compareReleaseTags(b.tag, a.tag));
+for (const release of ordered) {
+  const html = await readPage(release.tag);
+  const position = ordered.indexOf(release);
+  if (position + 1 < ordered.length) assert.ok(html.includes(`/releases/${ordered[position + 1].tag}/`));
+  if (position > 0) assert.ok(html.includes(`/releases/${ordered[position - 1].tag}/`));
   assert.ok(html.includes(release.url));
-  assert.ok(html.includes(`https://github.com/vixcpp/vix/releases/download/${release.tag}/release-manifest.toml`));
-  assert.ok(html.includes(`https://github.com/vixcpp/vix/releases/download/${release.tag}/release-signature.toml`));
-  const rows = catalog.verifiedCurrent.get(release.tag).filter(row => row.kind === 'host');
-  assert.equal(rows.length, 5);
-  for (const row of rows) assert.ok(html.includes(row.url));
-  assert.match(html, /bundled in each complete host archive/);
-  assert.doesNotMatch(html, /href="[^"]*vix-sdk-(?:android|wasm32)/);
-  assert.match(html, /GitHub generates these archives from the tag. They are separate from Vix-signed binary distributions/);
-  assert.match(html, /Android physical devices|physical-device execution/);
-  assert.match(html, /Not verified/);
+  if (release.tag !== latest.tag) assert.doesNotMatch(html, /Previous published release|Latest stable release/);
 }
-assert.match(html300, /vix-x86_64-linux-gnu-3\.0\.0-r2\.tar\.gz/);
-assert.match(html300, /076a8be52e91219d7ed5425770acf73f28750440/);
-assert.match(html300, /53812205c13c51bdc787ba9642f3338f6a210737/);
-assert.doesNotMatch(html300, /href="[^"]*vix-x86_64-linux-gnu-3\.0\.0\.tar\.gz/);
-assert.match(html300, /initial Linux-only publication was replaced/i);
-assert.match(html300, /Behavior corrected in Vix 3\.0\.1/);
-for (const url of ['/docs/reference/files/functions/copy_file/', '/docs/reference/files/functions/remove_tree/',
-  '/docs/domains/http/shutdown-and-closure/', '/docs/reference/network/types/tcplistener/'])
-  assert.ok(html300.includes(`href="${url}"`), `3.0.0 record lacks affected contract: ${url}`);
-assert.match(html301, /adds no new public features/);
-for (const text of ['Copying and replacing files', 'Removing directory trees', 'Opening regular files on POSIX',
-  'Publishing managed OpenSSL libraries', 'Closing persistent HTTPS sessions', 'Restarting TCP listeners'])
-  assert.ok(html301.includes(text), `Missing 3.0.1 change: ${text}`);
-for (const url of ['/docs/reference/files/functions/copy_file/', '/docs/reference/files/functions/remove_tree/',
-  '/docs/reference/files/functions/open/', '/docs/toolchain/distributions/',
-  '/docs/domains/http/shutdown-and-closure/', '/docs/reference/network/types/tcplistener/'])
-  assert.ok(html301.includes(`href="${url}"`), `Missing internal release documentation: ${url}`);
-assert.ok(html301.indexOf('Platform qualification') < html301.indexOf('Complete host distributions'));
-assert.ok(html301.indexOf('Complete host distributions') < html301.indexOf('Technical release identity'));
-assert.ok(html301.indexOf('Copying and replacing files') < html301.indexOf('Platform qualification'));
-assert.ok(html300.indexOf('Platform qualification') < html300.indexOf('Complete host distributions'));
-for (const html of [html300, html301]) {
-  assert.match(html, /href="\/docs\/statuses\/#qualification-status"/);
-  for (const name of ['technical-status--tested', 'technical-status--partially-tested', 'technical-status--not-verified'])
-    assert.ok(html.includes(name), `Release qualification omits ${name}`);
-  assert.doesNotMatch(html, /release-status-(?:tested|partially-tested|not-verified)/);
-  assert.doesNotMatch(html, /\b(?:critical|fatal)\b/i);
-}
-assert.match(html301, /484e4c92819ad6144dfcc9de8dbafb5b0845359a/);
-assert.match(html301, /53812205c13c51bdc787ba9642f3338f6a210737/);
-assert.match(html302, /15c38163654edce4d7616e5342d67db317cc3a9a/);
-assert.match(html302, /Finding Linux system CA certificates/);
-assert.match(html302, /Authenticating the official Registry from a new installation/);
-assert.match(html302, /certificate-chain and hostname verification/);
-assert.match(html302, /recovery-signed trust manifest/);
-for (const url of ['/docs/toolchain/registry/', '/docs/toolchain/manifests/registries-toml/', '/docs/installation/'])
-  assert.ok(html302.includes(`href="${url}"`), `3.0.2 record lacks affected guide: ${url}`);
-assert.ok(html302.indexOf('Platform qualification') < html302.indexOf('Complete host distributions'));
-assert.ok(html302.indexOf('Complete host distributions') < html302.indexOf('Technical release identity'));
-assert.match(html302, /No new public|adds no public C\+\+ API/i);
-assert.notEqual(html300, html301);
-const historical = await readFile(join(out, 'releases/v2.9.0/index.html'), 'utf8');
-assert.match(historical, /Minisign signature/);
-assert.doesNotMatch(historical, /Signed release sequence|Verify the Ed25519 signature/);
-assert.match(historical, /Only publication metadata is available/);
-const noAssets = await readFile(join(out, 'releases/v1.16.0/index.html'), 'utf8');
-assert.match(noAssets, /No downloadable files are listed/);
-const downloads = await readFile(join(out, 'downloads/index.html'), 'utf8');
-assert.match(downloads, /href="\/releases\/"/);
 
-// An unreviewed future prerelease needs only catalog metadata for a stable route.
+for (const [tag, sequence] of [['v3.0.0', 193], ['v3.0.1', 194], ['v3.0.2', 195]]) {
+  const release = releases.find(item => item.tag === tag);
+  const rows = catalog.verifiedCurrent.get(tag).filter(row => row.kind === 'host');
+  for (const locale of ['en', 'fr']) {
+    const html = await readPage(tag, locale);
+    assert.ok(html.includes(release.url));
+    assert.ok(html.includes(`<code>${sequence}</code>`));
+    assert.ok(html.includes('<details class="release-technical">'));
+    for (const name of ['release-manifest.toml', 'release-signature.toml', 'SHA256SUMS'])
+      assert.ok(html.includes(name));
+    assert.ok(html.includes('data-host-picker'));
+    assert.ok(html.includes('class="host-picker-primary" href="#host-distributions"'));
+    assert.ok(html.includes(locale === 'fr' ? '<th scope="col">Plateforme</th>' : '<th scope="col">Platform</th>'));
+    assert.ok(html.includes('<th scope="col">Format</th>'));
+    assert.equal((html.match(/data-host-asset/g) || []).length, 5);
+    for (const row of rows) {
+      assert.ok(html.includes(`href="${row.url}"`), `${tag} ${locale} omits ${row.name}`);
+      assert.ok(html.includes(`data-filename="${row.name}"`));
+    }
+    assert.doesNotMatch(html, /href="[^"]*vix-sdk-(?:android|wasm32)/);
+    assert.doesNotMatch(html, /<h2>Platform qualification<\/h2>|<h2>Qualification des plateformes<\/h2>/);
+  }
+}
+const en300 = await readPage('v3.0.0');
+const fr300 = await readPage('v3.0.0', 'fr');
+const en301 = await readPage('v3.0.1');
+const fr301 = await readPage('v3.0.1', 'fr');
+const en302 = await readPage('v3.0.2');
+const fr302 = await readPage('v3.0.2', 'fr');
+assert.match(en300, /Vix 3 foundations/);
+assert.match(en300, /Migration from Vix 2/);
+assert.match(en300, /sequence 193/);
+assert.match(en300, /vix-x86_64-linux-gnu-3\.0\.0-r2\.tar\.gz/);
+assert.doesNotMatch(en300, /href="[^"]*vix-x86_64-linux-gnu-3\.0\.0\.tar\.gz/);
+assert.match(en300, /release-history\/v3\.0\.0-initial/);
+assert.match(fr300, /Migration depuis Vix 2/);
+assert.match(en301, /<h2>Bug fixes<\/h2>/);
+assert.match(fr301, /<h2>Corrections<\/h2>/);
+for (const component of ['Files', 'Network', 'HTTP and TLS', 'Toolchain'])
+  assert.ok(en301.includes(`<h3>${component}</h3>`));
+for (const id of ['files-copy', 'files-remove', 'files-open', 'listener-restart', 'persistent-https', 'managed-runtime'])
+  assert.ok(en301.includes(`id="${id}"`) && fr301.includes(`id="${id}"`));
+for (const url of ['/docs/reference/files/functions/copy_file/', '/docs/reference/files/functions/remove_tree/',
+  '/docs/reference/files/functions/open/', '/docs/domains/http/shutdown-and-closure/',
+  '/docs/reference/network/types/tcplistener/'])
+  assert.ok(en301.includes(`href="${url}"`) && fr301.includes(`href="/fr${url}"`));
+assert.match(en301, /<code>\.vix-runtime<\/code>/);
+assert.match(en302, /Linux system CA certificates/);
+assert.match(en302, /certificate-chain and hostname verification/);
+assert.match(en302, /<code>SSL_CERT_FILE<\/code>/);
+assert.match(fr302, /<code>SSL_CERT_DIR<\/code>/);
+assert.match(en302, /No public C\+\+ API/);
+assert.match(renderReleaseInline('Use `copy_file()` and [`open()`](/docs/reference/files/functions/open/).'),
+  /<code>copy_file\(\)<\/code>.*<a href="\/docs\/reference\/files\/functions\/open\/"><code>open\(\)<\/code><\/a>/);
+assert.match(renderReleaseInline('<script>alert(1)</script>'), /&lt;script&gt;/);
+assert.match(renderReleaseInline('[<b>](/docs/standard/)'), /&lt;b&gt;/);
+assert.throws(() => releaseInlineTokens('[unsafe](javascript:alert)'), /Unsafe release link/);
+assert.throws(() => releaseInlineTokens('[unsafe](https://example.com/)'), /Unsafe release link/);
+
+const historical = await readPage('v2.9.0');
+assert.match(historical, /Minisign signature/);
+assert.doesNotMatch(historical, /Signed release sequence/);
+const noAssets = await readPage('v1.16.0');
+assert.match(noAssets, /No downloadable files are listed/);
+assert.doesNotMatch(noAssets, /Download this release/);
+
+// Future metadata does not require a version-specific rendering branch.
 const future = structuredClone(releases[0]);
 future.tag = 'v3.1.0-rc1';
 future.url = 'https://github.com/vixcpp/vix/releases/tag/v3.1.0-rc1';
@@ -115,5 +160,12 @@ delete future.signature_text;
 const simulated = await renderReleasePages(root, { ...catalog, releases: [future, ...releases] });
 assert.ok(simulated.some(page => page.route === '/releases/v3.1.0-rc1/' &&
   page.html.includes('Only publication metadata is available')));
+const futureMajor = { ...future, tag: 'v4.0.0-rc.1',
+  url: 'https://github.com/vixcpp/vix/releases/tag/v4.0.0-rc.1' };
+const simulatedMajor = await renderReleasePages(root, { ...catalog, releases: [futureMajor, ...releases] }, 'fr');
+assert.ok(simulatedMajor.some(page => page.route === '/releases/4/' &&
+  page.html.includes('v4.0.0-rc.1') && page.html.includes('1 version')));
+assert.ok(simulatedMajor.some(page => page.route === '/releases/v4.0.0-rc.1/'));
+assert.ok(simulatedMajor.find(page => page.route === '/releases/')?.html.includes('Vix 3.0.2'));
 
-console.log(`Release history: ${releases.length} published version pages, signed Vix 3 identities, historical signing boundaries and future fallback verified`);
+console.log(`Release history: ${releases.length} EN/FR version pages, ${majorVersions.length} generations, signed data, safe notes and future routes verified`);

@@ -1,106 +1,157 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { renderCurrentStable, renderSchedule, validateSchedule } from './release-schedule.mjs';
+import { renderAnnualCycle, renderCadence, renderCurrentStable, renderMaintenanceTimeline, renderSchedule, validateSchedule } from './release-schedule.mjs';
+import { highestStable } from './release-versions.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');
 const data = JSON.parse(await read('content/release-schedule.json'));
 const catalog = JSON.parse(await read('content/releases.json'));
-const entries = validateSchedule(data, catalog);
-assert.deepEqual(entries, []);
-assert.match(renderSchedule(entries), /No future version or target date has been announced/);
-const planned = {
-  version: '3.1.0', type: 'Minor', scope: 'Reviewed compiler integration',
-  targetWindow: null, betaTarget: null, candidateTarget: null, phase: 'Planned',
-  events: [{ date: '2026-12-18', phase: 'Planned' }],
-  qualification: null, qualificationUrl: null, note: null,
-};
-const fixture = (item = planned) => ({ version: 2, entries: [structuredClone(item)] });
-assert.equal(validateSchedule(fixture(), catalog)[0].targetWindow, null);
-assert.match(renderSchedule(validateSchedule(fixture(), catalog)), /Not announced/);
-const dated = fixture();
-dated.entries[0].targetWindow = '2027-03';
-dated.entries[0].betaTarget = '2027-02-12';
-dated.entries[0].candidateTarget = '2027-03-01';
-assert.match(renderSchedule(validateSchedule(dated, catalog)), /Stable target: March 2027/);
-const progress = fixture();
-progress.entries[0].events.push(
-  { date: '2026-12-19', phase: 'In development' },
-  { date: '2027-01-10', phase: 'Feature freeze' },
-  { date: '2027-02-01', phase: 'Beta' },
-  { date: '2027-02-12', phase: 'Release Candidate' },
-);
-progress.entries[0].phase = 'Release Candidate';
-assert.equal(validateSchedule(progress, catalog)[0].phase, 'Release Candidate');
-const withAlpha = structuredClone(progress);
-withAlpha.entries[0].events.splice(2, 0, { date: '2027-01-05', phase: 'Alpha' });
-assert.equal(validateSchedule(withAlpha, catalog)[0].phase, 'Release Candidate');
+const fr = JSON.parse(await read('src/i18n/release-schedule-fr.json'));
+const schedule = validateSchedule(data, catalog);
+assert.equal(schedule.entries.length, 1);
+assert.deepEqual(schedule.entries[0].events, [{ date: '2026-12-24', phase: 'Planned', scope: null, targetWindow: '2027-06' }]);
+assert.equal(schedule.entries[0].version, '3.1.0');
+assert.equal(schedule.entries[0].phase, 'Planned');
+assert.equal(schedule.entries[0].publishedAt, null);
+assert.match(renderSchedule(schedule), /June 2027/);
+assert.match(renderSchedule(schedule), /Feature scope to be announced/);
+assert.match(renderSchedule(schedule, 'fr', fr), /juin 2027/);
+assert.match(renderSchedule(schedule, 'fr', fr), /Périmètre fonctionnel à annoncer/);
+assert.doesNotMatch(renderSchedule(schedule), /href="\/releases\/v3\.1\.0\/"/);
+const fixture = () => structuredClone(data);
+const valid = (changed) => validateSchedule(changed, catalog);
+const invalid = (mutate, pattern) => { const copy = fixture(); mutate(copy); assert.throws(() => valid(copy), pattern); };
+const empty = fixture();
+empty.entries = [];
+assert.match(renderSchedule(valid(empty)), /No upcoming release/);
+const unknown = fixture();
+unknown.entries[0].targetWindow = null;
+unknown.entries[0].events[0].targetWindow = null;
+assert.match(renderSchedule(valid(unknown)), /Not announced/);
 const postponed = fixture();
-postponed.entries[0].targetWindow = '2027-03';
-postponed.entries[0].events.push({ date: '2026-12-19', phase: 'Postponed' });
+postponed.entries[0].events.push({ date: '2027-01-01', phase: 'Postponed', targetWindow: null, note: 'The target is under review.' });
 postponed.entries[0].phase = 'Postponed';
-postponed.entries[0].note = 'The previously announced window is being reviewed.';
-assert.equal(validateSchedule(postponed, catalog)[0].phase, 'Postponed');
-const published = structuredClone(progress);
-published.entries[0].events.push({ date: '2027-03-10', phase: 'Released' });
+postponed.entries[0].targetWindow = null;
+assert.match(renderSchedule(valid(postponed)), /Postponed/);
+assert.match(renderSchedule(valid(postponed), 'fr', { '3.1.0': { note: 'La cible est réexaminée.' } }), /Reportée/);
+const retargeted = structuredClone(postponed);
+retargeted.entries[0].events.push({ date: '2027-01-02', phase: 'Planned', targetWindow: '2027-12' });
+retargeted.entries[0].phase = 'Planned';
+retargeted.entries[0].targetWindow = '2027-12';
+assert.match(renderSchedule(valid(retargeted)), /December 2027/);
+assert.equal(retargeted.entries[0].events[0].targetWindow, '2027-06');
+const beta = fixture();
+beta.entries[0].events.push({ date: '2027-02-01', phase: 'In development' }, { date: '2027-05-01', phase: 'Beta', betaTarget: '2027-05' });
+beta.entries[0].phase = 'Beta';
+beta.entries[0].betaTarget = '2027-05';
+assert.equal(valid(beta).entries[0].phase, 'Beta');
+const candidates = structuredClone(beta);
+candidates.entries[0].events.push({ date: '2027-06-01', phase: 'Release Candidate', candidateTarget: '2027-06' },
+  { date: '2027-06-03', phase: 'Release Candidate', note: 'A second candidate was prepared.' });
+candidates.entries[0].phase = 'Release Candidate';
+candidates.entries[0].candidateTarget = '2027-06';
+assert.equal(valid(candidates).entries[0].phase, 'Release Candidate');
+const patch = fixture();
+patch.entries[0].version = '3.0.3';
+patch.entries[0].type = 'Patch';
+patch.entries[0].targetWindow = null;
+patch.entries[0].events[0].targetWindow = null;
+assert.equal(valid(patch).entries[0].type, 'Patch');
+const major = fixture();
+major.entries[0].version = '4.0.0';
+major.entries[0].type = 'Major';
+assert.equal(valid(major).entries[0].type, 'Major');
+const many = fixture();
+const second = structuredClone(many.entries[0]);
+second.version = '3.2.0';
+second.targetWindow = '2027-12';
+second.events[0].targetWindow = '2027-12';
+many.entries.push(second);
+assert.equal(valid(many).entries.length, 2);
+const farFuture = fixture();
+farFuture.entries[0].targetWindow = '2046-12';
+farFuture.entries[0].events[0].targetWindow = '2046-12';
+assert.match(renderSchedule(valid(farFuture)), /December 2046/);
+const overdue = fixture();
+overdue.entries[0].targetWindow = '2026-06';
+overdue.entries[0].events[0].targetWindow = '2026-06';
+assert.equal(valid(overdue).entries[0].phase, 'Planned');
+invalid((x) => { x.version = 2; }, /Invalid release schedule/);
+invalid((x) => { x.policy.releaseWindows = [3, 9]; }, /Invalid approved/);
+invalid((x) => { x.entries.push(structuredClone(x.entries[0])); }, /Invalid version order|Invalid release schedule entry/);
+invalid((x) => { x.entries[0].targetWindow = '2027-13'; }, /Invalid release schedule entry/);
+invalid((x) => { x.entries[0].targetWindow = '2027-12'; }, /Stale plan/);
+invalid((x) => { x.entries[0].scope = 'Unannounced feature'; }, /Stale plan/);
+invalid((x) => { x.entries[0].betaTarget = '2027-05'; }, /Stale plan/);
+invalid((x) => { x.entries[0].events.push({ date: '2026-12-23', phase: 'In development' }); x.entries[0].phase = 'In development'; }, /Invalid phase transition/);
+invalid((x) => { x.entries[0].events.push({ date: '2027-01-01', phase: 'Postponed' }); x.entries[0].phase = 'Postponed'; }, /Invalid phase transition/);
+invalid((x) => { x.entries[0].phase = 'Released'; }, /Stale plan/);
+invalid((x) => { x.entries[0].qualification = 'Tested'; }, /Qualification lacks evidence/);
+invalid((x) => { x.entries[0].events[0].targetWindow = '2027-02-30'; }, /Invalid phase transition/);
+invalid((x) => { x.entries[0].events.push({ date: '2027-01-01', phase: 'Released' }); x.entries[0].phase = 'Released'; }, /Invalid phase transition/);
+const prereleaseCatalog = { releases: [{ tag: 'v4.0.0-rc.1', prerelease: true, published_at: '2027-01-01T00:00:00Z' }, ...catalog.releases] };
+assert.doesNotMatch(renderCurrentStable(prereleaseCatalog), /v4\.0\.0/);
+const futureCatalog = { releases: [{ tag: 'v3.1.0', prerelease: false, published_at: '2027-06-22T00:00:00Z' }, ...catalog.releases] };
+assert.match(renderCurrentStable(futureCatalog), /Vix 3\.1\.0/);
+assert.match(renderMaintenanceTimeline(schedule, futureCatalog), /Vix 3\.1/);
+const published = structuredClone(candidates);
+published.entries[0].events.push({ date: '2027-06-22', phase: 'Released' });
 published.entries[0].phase = 'Released';
 published.entries[0].qualification = 'Tested';
 published.entries[0].qualificationUrl = 'https://github.com/vixcpp/vix/actions/runs/50000000000';
-const futureCatalog = { releases: [
-  { tag: 'v3.1.0', published_at: '2027-03-10T12:00:00Z', prerelease: false }, ...catalog.releases] };
-assert.equal(validateSchedule(published, futureCatalog)[0].publishedAt, '2027-03-10');
+assert.equal(validateSchedule(published, futureCatalog).entries[0].publishedAt, '2027-06-22');
+const conditionalData = structuredClone(published);
+conditionalData.maintenanceDecisions.push({ series: '3.0', date: '2027-06-23', status: 'Conditional' });
+assert.match(renderMaintenanceTimeline(validateSchedule(conditionalData, futureCatalog), futureCatalog), /Conditional maintenance/);
+conditionalData.maintenanceDecisions.push({ series: '3.0', date: '2027-09-01', status: 'Ended' });
+assert.match(renderMaintenanceTimeline(validateSchedule(conditionalData, futureCatalog), futureCatalog), /Maintenance ended/);
+assert.throws(() => validateSchedule(conditionalData, catalog), /published successor/);
+const invalidDecision = structuredClone(published);
+invalidDecision.maintenanceDecisions.push({ series: '3.0', date: '2027-06-21', status: 'Conditional' });
+assert.throws(() => validateSchedule(invalidDecision, futureCatalog), /published successor/);
+const twoOverlaps = fixture();
+twoOverlaps.entries = [];
+twoOverlaps.maintenanceDecisions = [
+  { series: '3.0', date: '2027-06-23', status: 'Conditional' },
+  { series: '3.1', date: '2027-12-23', status: 'Conditional' },
+];
+const laterCatalog = { releases: [{ tag: 'v3.2.0', prerelease: false, published_at: '2027-12-22T00:00:00Z' }, ...futureCatalog.releases] };
+assert.throws(() => validateSchedule(twoOverlaps, laterCatalog), /Too many conditionally maintained series/);
+assert.match(renderSchedule(validateSchedule(published, futureCatalog)), /No upcoming release/);
 assert.throws(() => validateSchedule(published, catalog), /verified stable publication/);
-assert.match(renderSchedule(validateSchedule(published, futureCatalog)), /href="\/releases\/v3\.1\.0\/"/);
-for (const change of [
-  (copy) => { copy.entries.push(structuredClone(copy.entries[0])); },
-  (copy) => { copy.entries[0].targetWindow = '2027-13'; },
-  (copy) => { copy.entries[0].scope = null; },
-  (copy) => { copy.entries[0].betaTarget = '2027-02-30'; },
-  (copy) => { copy.entries[0].phase = 'Released'; },
-  (copy) => { copy.entries[0].events.push({ date: '2026-12-19', phase: 'Released' }); copy.entries[0].phase = 'Released'; },
-  (copy) => { copy.entries[0].qualification = 'Tested'; },
-  (copy) => { copy.entries[0].events.push({ date: '2026-12-19', phase: 'Postponed' }); copy.entries[0].phase = 'Postponed'; },
-  (copy) => { copy.entries[0].events.push({ date: '2026-12-19', phase: 'In development' }, { date: '2026-12-18', phase: 'Beta' }); copy.entries[0].phase = 'Beta'; },
-]) {
-  const copy = fixture();
-  change(copy);
-  assert.throws(() => validateSchedule(copy, catalog));
-}
-const reversed = fixture();
-reversed.entries.unshift({ ...structuredClone(planned), version: '3.2.0' });
-assert.throws(() => validateSchedule(reversed, catalog), /version order/);
-const alreadyPublished = fixture();
-alreadyPublished.entries[0].version = '3.0.2';
-alreadyPublished.entries[0].type = 'Maintenance';
-assert.throws(() => validateSchedule(alreadyPublished, catalog), /Published stable release/);
-const markedPublished = fixture();
-markedPublished.entries[0].phase = 'Released';
-markedPublished.entries[0].events.push({ date: '2026-12-18', phase: 'In development' },
-  { date: '2026-12-18', phase: 'Feature freeze' }, { date: '2026-12-18', phase: 'Beta' },
-  { date: '2026-12-18', phase: 'Release Candidate' }, { date: '2026-12-18', phase: 'Released' });
-markedPublished.entries[0].qualification = 'Tested';
-markedPublished.entries[0].qualificationUrl = 'https://github.com/vixcpp/vix/actions/runs/50000000000';
-assert.throws(() => validateSchedule(markedPublished, catalog));
-assert.match(renderCurrentStable(catalog), /href="\/releases\/v3\.0\.2\/"/);
-assert.match(renderCurrentStable(futureCatalog), /href="\/releases\/v3\.1\.0\/"/);
-assert.doesNotMatch(renderCurrentStable({ releases: [{ tag: 'v3.2.0-rc.1', prerelease: true }, ...catalog.releases] }), /v3\.2\.0/);
+assert.throws(() => validateSchedule(data, futureCatalog), /Published stable release/);
+assert.match(renderAnnualCycle(schedule), /Maintenance and patch releases/);
+assert.match(renderAnnualCycle(schedule, 'fr'), /Maintenance et versions correctives/);
+assert.match(renderMaintenanceTimeline(schedule, catalog), /Vix 3\.0/);
+assert.match(renderMaintenanceTimeline(schedule, catalog), /June 2027/);
+assert.match(renderCadence(schedule), /Every 6 months/);
+assert.match(renderCadence(schedule, 'fr'), /Tous les 6 mois/);
 const html = await read('dist/releases/schedule/index.html');
+const frenchHtml = await read('dist/fr/releases/schedule/index.html');
 const releases = await read('dist/releases/index.html');
 const downloads = await read('dist/downloads/index.html');
 const search = JSON.parse(await read('dist/search-index.json'));
 const sitemap = await read('dist/sitemap.xml');
 assert.ok(search.some((item) => item.route === '/releases/schedule/'));
 assert.ok(sitemap.includes('<loc>https://vixcpp.com/releases/schedule/</loc>'));
+assert.ok(sitemap.includes('<loc>https://vixcpp.com/fr/releases/schedule/</loc>'));
 assert.ok(releases.includes('href="/releases/schedule/"'));
 assert.ok(downloads.includes('href="/releases/schedule/"'));
-assert.match(html, /Release planning and schedule/);
-assert.match(html, /Vix 3\.0\.2/);
-assert.match(html, /No future version or target date has been announced/);
-assert.match(html, /Feature freeze/);
-assert.match(html, /Release Candidate/);
-assert.match(html, /Postponed/);
-assert.match(html, /signed release manifest/);
-assert.doesNotMatch(html, /April 2027|August 2027|December 2027|four months|six to eight weeks|three to four weeks|seven to fourteen days/);
+for (const [body, language, annual, timeline] of [[html, 'en', 'Annual release cycle', 'Release maintenance timeline'], [frenchHtml, 'fr', 'Cycle annuel de publication', 'Cycle de maintenance des versions']]) {
+  assert.match(body, new RegExp(annual));
+  assert.match(body, new RegExp(timeline));
+  assert.match(body, /2027-06|June 2027|juin 2027/i);
+  assert.match(body, /schedule-chart-scroll/g);
+  assert.match(body, /schedule-alternative/g);
+  assert.match(body, /href="\/(?:fr\/)?docs\/project\/maintenance\/"/);
+  assert.match(body, /hreflang/);
+  assert.match(body, /rel="canonical"/);
+  assert.doesNotMatch(body, /href="\/releases\/v3\.1\.0\/"/);
+  assert.doesNotMatch(body, /Vix 3\.2\.0|Vix 4\.0\.0/);
+  assert.ok(body.includes(`lang="${language}"`));
+}
 assert.ok(!downloads.includes('vix-x86_64-linux-gnu-3.1.0.tar.gz'));
-console.log('Release planning: undated and empty schedules, phase history and verified publication boundaries checked');
+assert.ok(html.includes(`Vix ${highestStable(catalog.releases, (_, number) => number[0] >= 3).tag.slice(1)}`));
+console.log('Release schedule: policy, planning history, phase transitions, two charts, localization and publication boundaries checked');
