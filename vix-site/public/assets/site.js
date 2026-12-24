@@ -161,6 +161,13 @@
       docsToggle.setAttribute('aria-expanded', 'false');
       docsSearchToggle?.setAttribute('aria-expanded', 'false');
     });
+    docsSidebar.addEventListener('click', event => {
+      const summary = event.target.closest('summary');
+      const section = summary?.parentElement;
+      if (!section?.classList.contains('sidebar-section')) return;
+      if (section.open) section.dataset.userClosed = 'true';
+      else delete section.dataset.userClosed;
+    });
     const chapterLinks = [...docsSidebar.querySelectorAll('.sidebar-children a[href*="#"]')]
       .filter(link => new URL(link.href).pathname === location.pathname);
     if (chapterLinks.length) {
@@ -177,7 +184,10 @@
         chapter.link.setAttribute('aria-current', 'location');
         for (let section = chapter.link.closest('details.sidebar-section');
           section && docsSidebar.contains(section);
-          section = section.parentElement?.closest('details.sidebar-section')) section.open = true;
+          section = section.parentElement?.closest('details.sidebar-section')) {
+          if (reveal) delete section.dataset.userClosed;
+          if (section.dataset.userClosed !== 'true') section.open = true;
+        }
         if (reveal) {
           const area = sidebarContent.getBoundingClientRect();
           const item = chapter.link.getBoundingClientRect();
@@ -258,7 +268,13 @@
         const copied = await copyText(content());
         clearTimeout(resetTimer);
         button.textContent = copied ? ui.copied : ui.unavailable;
-        resetTimer = setTimeout(() => { button.textContent = label; }, 1800);
+        button.setAttribute('aria-label', copied ? ui.copied : ui.unavailable);
+        button.dataset.copyState = copied ? 'copied' : 'unavailable';
+        resetTimer = setTimeout(() => {
+          button.textContent = label;
+          button.setAttribute('aria-label', label);
+          delete button.dataset.copyState;
+        }, 1800);
       });
       actions.append(button);
     };

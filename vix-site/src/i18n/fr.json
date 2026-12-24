@@ -17,6 +17,7 @@
     "themeDark": "Passer au thème sombre",
     "browseDocs": "Parcourir la documentation",
     "search": "Rechercher dans la documentation, les versions et l’ingénierie",
+    "searchPlaceholder": "Rechercher",
     "searchUnavailable": "La recherche est indisponible.",
     "searchEmpty": "Aucune page correspondante.",
     "onThisPage": "Sur cette page",
