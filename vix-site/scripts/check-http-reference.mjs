@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 
 const site = resolve(import.meta.dirname, '..');
-const source = resolve(site, '../../vix');
+const source = resolve(process.env.VIX_HTTP_SOURCE_ROOT ?? resolve(site, '../../vix'));
 const inventory = JSON.parse(await readFile(join(site, 'content/http-api-inventory.json'), 'utf8'));
 const evidence = JSON.parse(await readFile(join(site, 'content/validation/http-examples.json'), 'utf8'));
 const reference = join(site, 'src/content/docs/reference/http');
