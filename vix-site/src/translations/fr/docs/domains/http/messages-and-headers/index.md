@@ -1,4 +1,4 @@
-# Messages, en-têtes et cibles
+## Messages, en-têtes et cibles {#messages-and-headers}
 
 [`Request`](/docs/reference/http/types/request/) et [`Response`](/docs/reference/http/types/response/) possèdent leurs chaînes, vecteurs d’en-têtes, octets du corps et vecteurs d’en-têtes de fin. Ce sont des valeurs C++ ordinaires et modifiables. La construction établit seulement leurs valeurs par défaut ; elle ne valide pas tous les champs. Les opérations client `exchange()` et serveur `send_response()` valident et copient la valeur fournie avant de retourner l’opération différée. L’appelant peut ensuite modifier ou détruire l’original. Les valeurs reçues possèdent leurs données analysées. Les règles ordinaires d’invalidation des vecteurs et chaînes s’appliquent aux références vers leurs membres.
 
@@ -23,7 +23,7 @@ La cible n’est ni un analyseur d’URI complet ni une interface de routage. Le
 
 Un corps contient des octets ; le codage du texte et l’interprétation du contenu relèvent de l’application. Le corps entier mis en tampon doit respecter les limites de l’opération et le plafond de l’implémentation ponctuelle. Un champ `Content-Type` ne provoque aucun décodage automatique du contenu. Traitez les en-têtes et corps reçus comme des entrées non fiables, validez leur signification et évitez de journaliser les champs sensibles, tels que les identifiants ou les cookies.
 
-## Code source
+### Code source {#messages-and-headers--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -32,16 +32,16 @@ Un corps contient des octets ; le codage du texte et l’interprétation du cont
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#messages-and-headers--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#messages-and-headers--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

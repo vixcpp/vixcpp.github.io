@@ -1,4 +1,4 @@
-# E/S en flux
+## E/S en flux {#streaming-io}
 
 Utilisez `File::read_some()` et `File::write_some()` lorsque le contenu d’un fichier peut être traité par blocs. Contrairement à `read_all()` et `read_utf8()`, ces opérations n’accumulent pas le fichier entier dans un conteneur. L’application fournit la mémoire de chaque transfert et décide quoi faire des octets avant de réutiliser cette mémoire.
 
@@ -18,7 +18,7 @@ Les deux opérations de transfert sont membres de `vix::files::File` :
 
 Toutes deux renvoient le nombre d’octets effectivement transférés, pas le nombre demandé. Le fichier doit être ouvert avec le mode d’accès approprié. Appeler l’une des opérations sur un fichier fermé ou déplacé, ou avec un mode d’accès incompatible, termine le processus.
 
-## Lire dans un tampon réutilisable
+### Lire dans un tampon réutilisable {#streaming-io--reading-into-a-reusable-buffer}
 
 Une lecture commence à la position courante du fichier. En cas de réussite, cette position avance du nombre d’octets lus, et seule cette partie du tampon contient de nouvelles données. Une lecture réussie de moins d’octets que demandé n’est pas une erreur et n’établit pas, à elle seule, que la fin du fichier est atteinte.
 
@@ -84,7 +84,7 @@ Bytes: 8
 
 La boucle examine le nombre d’octets transférés et continue après une lecture courte. Elle ne teste la fin du fichier qu’après avoir fourni un tampon non vide. Un `span` ne possède pas sa mémoire ; ne conservez pas de vue sur ce tampon après sa réutilisation pour une lecture ultérieure.
 
-## Fin du fichier et lectures courtes
+### Fin du fichier et lectures courtes {#streaming-io--end-of-file-and-short-reads}
 
 Avec un tampon non vide, un résultat réussi de zéro indique que la lecture a atteint la fin du fichier à cet instant. Un tampon vide renvoie aussi zéro, sans effectuer de lecture native ; il ne permet donc pas de tester la fin du fichier.
 
@@ -98,7 +98,7 @@ Avec un tampon non vide, un résultat réussi de zéro indique que la lecture a 
 
 Pour un fichier dont la taille est un multiple exact de celle du tampon, une lecture supplémentaire est nécessaire pour observer la fin. Un fichier peut aussi grandir après l’observation de sa fin ; Files ne maintient pas d’état permanent de fin de flux. Une boucle de lecture n’est pas un instantané d’un fichier modifié simultanément.
 
-## Terminer une écriture partielle
+### Terminer une écriture partielle {#streaming-io--completing-a-partial-write}
 
 `write_some()` tente de transférer les octets fournis à la position courante, sauf en mode ajout, où les écritures sont dirigées vers la fin. L’appelant doit avancer dans le tampon selon le nombre renvoyé, pas selon le nombre demandé. Réessayer avec le `span` d’origine écrirait une deuxième fois les octets déjà transférés.
 
@@ -129,7 +129,7 @@ vix::Result<void> write_chunk(vix::files::File &file, std::span<const std::byte>
 
 Les fournisseurs actuels renvoient une erreur plutôt qu’une réussite avec zéro octet lorsqu’une écriture non vide ne progresse pas. Une écriture vide réussit avec zéro ; la boucle s’arrête donc avant d’en demander une. La fonction propage l’identité de l’erreur initiale et ses informations de diagnostic sans tenter de recommencer toute l’opération.
 
-## Transférer des données entre deux fichiers
+### Transférer des données entre deux fichiers {#streaming-io--transferring-between-two-files}
 
 Un transfert entre fichiers requiert deux boucles : la boucle externe lit un bloc, et la boucle interne termine son écriture avant la réutilisation du tampon. L’exemple suivant utilise l’interface publique `File` plutôt que `copy_file()` pour illustrer ce schéma. Il crée une nouvelle destination et refuse d’écraser une entrée existante.
 
@@ -215,15 +215,15 @@ La transcription crée une entrée binaire dans un répertoire temporaire. Un ap
 
 Si le transfert échoue après la création de la destination, l’exemple la laisse en place. Son contenu peut être incomplet. Il ne supprime pas le chemin après un échec, ne restaure pas l’ancien contenu, ne conserve pas les métadonnées de la source et ne synchronise pas durablement la destination. Le message de réussite n’est affiché qu’après la réussite des deux fermetures explicites. En cas d’erreur antérieure, la gestion automatique des ressources libère celles-ci, mais les destructeurs ne peuvent pas signaler les erreurs de fermeture secondaires.
 
-C’est un exemple de transfert d’octets entre des fichiers contrôlés par l’application. Ce n’est ni un algorithme de copie transactionnelle ni un mécanisme d’accès à des chemins non fiables. Voir [Copie et renommage](/docs/domains/files/copying-and-renaming/) pour le contrat distinct de `copy_file()` et ses limites connues.
+C’est un exemple de transfert d’octets entre des fichiers contrôlés par l’application. Ce n’est ni un algorithme de copie transactionnelle ni un mécanisme d’accès à des chemins non fiables. Voir [Copie et renommage](/docs/domains/files/#copying-and-renaming) pour le contrat distinct de `copy_file()` et ses limites connues.
 
-## Traiter les données aux frontières des tampons
+### Traiter les données aux frontières des tampons {#streaming-io--processing-data-across-buffer-boundaries}
 
 Les limites des blocs dépendent du nombre d’octets renvoyé par chaque lecture, pas du format du fichier. Une séquence UTF-8, une ligne de texte ou un enregistrement binaire peut commencer dans un bloc et se terminer dans le suivant. Ne validez pas chaque bloc comme une chaîne UTF-8 indépendante, sauf si l’application a déjà établi des frontières valides.
 
 Un décodeur progressif doit conserver les séquences incomplètes entre les lectures et vérifier son état final à la fin du fichier. De même, un analyseur d’enregistrements doit conserver assez d’état pour reconnaître les enregistrements répartis sur plusieurs blocs. Files assure les transferts d’octets ; il ne fournit ni décodeur UTF-8 incrémental ni interface de flux orientée enregistrements. `read_utf8()` valide plutôt l’ensemble du contenu accumulé.
 
-## Mémoire, limites et blocage
+### Mémoire, limites et blocage {#streaming-io--memory-limits-and-blocking-behavior}
 
 Pour un transfert de N octets utilisant un tampon réutilisable de B octets, l’espace du tampon est O(B) plutôt que O(N). Les exemples conservent également peu d’état de traitement. Cette observation décrit la mémoire utilisée par l’algorithme de transfert, pas une limite stricte de la mémoire du processus, des tampons natifs, des allocations de diagnostic ou du stockage utilisé par un analyseur en aval.
 
@@ -235,20 +235,20 @@ Sous POSIX, le fournisseur actuel appelle directement `read()` et `write()`. Sou
 
 Ces opérations n’ont aucune durée maximale de blocage. La taille du tampon contrôle la quantité de données demandée, pas le temps de réponse du système de fichiers. Files n’expose ni notification de disponibilité ni moyen d’annuler un appel natif en cours. Dans une application concurrente, coordonnez l’utilisation de chaque `File` et planifiez convenablement les opérations susceptibles de bloquer ; partager un objet ne synchronise pas ses opérations.
 
-## Échecs de transfert et achèvement
+### Échecs de transfert et achèvement {#streaming-io--transfer-failures-and-completion}
 
 Vérifiez le `Result` avant d’utiliser son nombre d’octets. Sous POSIX, le fournisseur actuel associe `EINTR` à `errors::interrupted` au lieu de réessayer automatiquement. Les applications qui choisissent de réessayer un transfert interrompu doivent distinguer cette opération d’un traitement complet qui peut déjà avoir modifié sa destination. D’autres erreurs natives peuvent être associées à des identités Files plus précises que `read_failed` ou `write_failed`.
 
 Un échec n’annule pas les transferts réussis auparavant. Si la récupération dépend du nombre d’octets écrits, l’application doit conserver elle-même cette progression ; `write_some()` ne fournit pas de rapport cumulatif. Une suite d’écritures réussies n’implique pas non plus la persistance. Appelez explicitement `flush()` lorsqu’une synchronisation native est requise, vérifiez son résultat, puis vérifiez `close()`. Même cette suite n’est pas un protocole complet de récupération après panne.
 
-Voir [Lecture des fichiers](/docs/domains/files/reading-files/) et [Écriture des fichiers](/docs/domains/files/writing-files/) pour les opérations sur les fichiers entiers, [Positionnement dans un fichier](/docs/domains/files/file-positioning/) pour les changements du décalage courant et [Mémoire et performances](/docs/domains/files/memory-and-performance/) pour le coût en ressources des différentes stratégies d’E/S.
+Voir [Lecture des fichiers](/docs/domains/files/#reading-files) et [Écriture des fichiers](/docs/domains/files/#writing-files) pour les opérations sur les fichiers entiers, [Positionnement dans un fichier](/docs/domains/files/#file-positioning) pour les changements du décalage courant et [Mémoire et performances](/docs/domains/files/#memory-and-performance) pour le coût en ressources des différentes stratégies d’E/S.
 
-## Code source
+### Code source {#streaming-io--source-code}
 
 - [File.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/File.hpp) déclare `read_some()` et `write_some()`.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent les transferts natifs.
 
-## Documentation associée
+### Documentation associée {#streaming-io--related-documentation}
 
-- [Lecture des fichiers](/docs/domains/files/reading-files/) explique la fin du fichier et les limites de lecture.
-- [Écriture des fichiers](/docs/domains/files/writing-files/) explique les écritures partielles et la persistance.
+- [Lecture des fichiers](/docs/domains/files/#reading-files) explique la fin du fichier et les limites de lecture.
+- [Écriture des fichiers](/docs/domains/files/#writing-files) explique les écritures partielles et la persistance.

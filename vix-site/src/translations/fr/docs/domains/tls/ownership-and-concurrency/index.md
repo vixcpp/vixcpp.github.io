@@ -1,4 +1,4 @@
-# Propriété, durée de vie et concurrence
+## Propriété, durée de vie et concurrence {#ownership-and-concurrency}
 
 `TlsClientConfig` et `TlsServerConfig` sont des handles copiables vers un état de contexte OpenSSL immuable et partagé. Leurs chaînes d’options sont consommées lors de la construction par la fabrique. Un canal conserve le contexte nécessaire ; modifier ensuite un fichier de certificat n’actualise ni un contexte ni une session existants. Un `TlsChannel` est seulement déplaçable et possède exclusivement un transport TCP. Déplacer le canal transfère son handle public, tandis que les opérations démarrées conservent leur état interne. Un canal déplacé peut être détruit, affecté ou fermé ; n’appelez pas `handshake`, `receive`, `send` ou `shutdown` dessus.
 
@@ -14,14 +14,14 @@
 
 Le pilote OpenSSL sérialise les entrées dans une session ; cela ne rend pas l’état applicatif arbitraire sûr entre threads. Des canaux indépendants peuvent progresser séparément, sous réserve des ressources du fournisseur et d’OpenSSL. Le même canal ne doit pas être déplacé ou détruit pendant qu’un autre thread appelle son handle public sans synchronisation applicative. L’achèvement et la libération du fournisseur peuvent se produire à des tours différents ; après un arrêt réussi du canal, l’arrêt du fournisseur peut encore retourner brièvement [`provider_in_use`](/docs/reference/network/errors/provider_in_use/) jusqu’au retrait des dépendances. Utilisez une politique de nettoyage bornée et conservez les erreurs. Ne tournez pas indéfiniment et ne détruisez pas un fournisseur avec des opérations actives.
 
-## Code source
+### Code source {#ownership-and-concurrency--source-code}
 
 - [TlsChannel.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsChannel.hpp)
 
-## Documentation associée
+### Documentation associée {#ownership-and-concurrency--related-documentation}
 
-- [Ownership and concurrency](/docs/domains/network/ownership-and-concurrency/)
+- [Ownership and concurrency](/docs/domains/network/#ownership-and-concurrency)
 
-## Spécifications et références externes
+### Spécifications et références externes {#ownership-and-concurrency--specifications-and-external-references}
 
 - [RFC 9846](https://www.rfc-editor.org/info/rfc9846/)

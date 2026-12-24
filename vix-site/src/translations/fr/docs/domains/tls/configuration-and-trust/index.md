@@ -1,4 +1,4 @@
-# Configuration et confiance
+## Configuration et confiance {#configuration-and-trust}
 
 [`TlsClientOptions`](/docs/reference/tls/types/tlsclientoptions/) et [`TlsServerOptions`](/docs/reference/tls/types/tlsserveroptions/) sont des structures valeur consommées par leurs fabriques `Config::create()` respectives. La construction valide les champs essentiels, charge les éléments nécessaires et crée un contexte OpenSSL. Les deux handles de configuration partagent un état de contexte immuable lorsqu’ils sont copiés. Les sessions existantes conservent leur contexte même si l’application modifie ensuite un fichier sur disque ; aucune opération publique de rechargement à chaud ou de renouvellement des certificats n’existe.
 
@@ -52,14 +52,14 @@ Vérifiez `server_config` avant d’accepter des connexions sécurisées. Le cer
 
 Les chemins de vérification par défaut d’OpenSSL peuvent dépendre de sa compilation et de l’environnement. Fournir `ca_file` ne supprime pas automatiquement ces chemins tant que `use_system_trust` reste vrai. Pour n’utiliser qu’une racine privée, fixez explicitement `use_system_trust = false`, uniquement avec une racine dont l’origine est établie. Un chargement de confiance échoué retourne [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). L’exemple utilise une autorité jetable dans des fichiers locaux au projet, sans modifier le magasin de confiance global.
 
-## Code source
+### Code source {#configuration-and-trust--source-code}
 
 - [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp)
 
-## Documentation associée
+### Documentation associée {#configuration-and-trust--related-documentation}
 
-- [Peer identity and sni](/docs/domains/tls/peer-identity-and-sni/)
+- [Peer identity and sni](/docs/domains/tls/#peer-identity-and-sni)
 
-## Spécifications et références externes
+### Spécifications et références externes {#configuration-and-trust--specifications-and-external-references}
 
 - [RFC 9325](https://www.rfc-editor.org/info/rfc9325/)

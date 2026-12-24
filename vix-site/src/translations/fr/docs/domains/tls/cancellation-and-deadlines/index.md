@@ -1,4 +1,4 @@
-# Annulation et échéances
+## Annulation et échéances {#cancellation-and-deadlines}
 
 Chaque opération publique du canal accepte des [`network::OperationOptions`](/docs/reference/network/types/operationoptions/) : un jeton d’annulation Standard et une échéance monotone facultative. L’opération reste paresseuse jusqu’à son démarrage. Une demande d’annulation qui l’emporte produit un achèvement `Cancelled` ; une expiration produit `Failure` avec l’identité Network [`timed_out`](/docs/reference/network/errors/timed_out/). L’annulation est une demande observée pendant la progression du fournisseur, pas une terminaison forcée d’un thread ou d’un processus. Un fournisseur coopératif doit être interrogé pour l’observer.
 
@@ -20,18 +20,18 @@ options.deadline = vix::Deadline::after(vix::Duration::milliseconds(5000));
 auto outcome = vix::network::run(provider, channel.handshake(options));
 ```
 
-Ce fragment requiert `<vix/Deadline.hpp>`, `<vix/Duration.hpp>`, `<vix/network/Provider.hpp>` et `<vix/tls/TlsChannel.hpp>`. Sa syntaxe a été vérifiée avec le SDK installé. Une négociation échouée ou annulée exige la décision de cycle de vie décrite dans [Négociation et cycle de vie du canal](/docs/domains/tls/handshake-and-lifecycle/).
+Ce fragment requiert `<vix/Deadline.hpp>`, `<vix/Duration.hpp>`, `<vix/network/Provider.hpp>` et `<vix/tls/TlsChannel.hpp>`. Sa syntaxe a été vérifiée avec le SDK installé. Une négociation échouée ou annulée exige la décision de cycle de vie décrite dans [Négociation et cycle de vie du canal](/docs/domains/tls/#handshake-and-lifecycle).
 
 L’application doit définir des échéances propres aux opérations selon son protocole, ne pas traiter une expiration comme un accusé de réception du pair et coordonner l’annulation avec sa propre séquence d’arrêt. Les courses temporelles peuvent faire prévaloir un résultat natif, l’annulation ou l’échéance. Une annulation observée ne prouve pas que le pair n’a reçu aucune donnée.
 
-## Code source
+### Code source {#cancellation-and-deadlines--source-code}
 
 - [PrivateChannel.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/PrivateChannel.cpp)
 
-## Documentation associée
+### Documentation associée {#cancellation-and-deadlines--related-documentation}
 
-- [Interruption and recovery](/docs/domains/tls/interruption-and-recovery/)
+- [Interruption and recovery](/docs/domains/tls/#interruption-and-recovery)
 
-## Spécifications et références externes
+### Spécifications et références externes {#cancellation-and-deadlines--specifications-and-external-references}
 
 - [RFC 9846](https://www.rfc-editor.org/info/rfc9846/)

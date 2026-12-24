@@ -32,9 +32,9 @@ The parent and child have separate environments and working directories. A pipe 
 <a id="contract-categories"></a>
 ## Scope and limits
 
-Process launches a child directly with separate arguments. It can configure the child's environment, working directory and standard streams, transfer pipe endpoints, observe termination and request forced termination. It does not parse shell commands or collect all output automatically. [Guarantees and limitations](/docs/domains/process/guarantees-and-limitations/) explains the precise boundary, including blocking operations, waiting deadlines and process-tree management.
+Process launches a child directly with separate arguments. It can configure the child's environment, working directory and standard streams, transfer pipe endpoints, observe termination and request forced termination. It does not parse shell commands or collect all output automatically. [Guarantees and limitations](/docs/domains/process/#guarantees-and-limitations) explains the precise boundary, including blocking operations, waiting deadlines and process-tree management.
 
-The parent selects trusted executables, limits the number of children and the volume of data it retains, closes unused pipe ends, and waits when confirmed termination matters. A deadline or cancellation token can stop one wait; neither stops the child. Platform availability and native differences are covered in [platform support and security](/docs/domains/process/platform-security/).
+The parent selects trusted executables, limits the number of children and the volume of data it retains, closes unused pipe ends, and waits when confirmed termination matters. A deadline or cancellation token can stop one wait; neither stops the child. Platform availability and native differences are covered in [platform support and security](/docs/domains/process/#platform-security).
 
 ## Relationship with ordinary C++
 
@@ -51,17 +51,17 @@ The public API uses [`files::Path`](/docs/reference/files/types/path/) for paths
 
 ## Read the model
 
-- [Getting started](/docs/domains/process/getting-started/) runs a child and observes its exit.
-- [Executables and arguments](/docs/domains/process/executables-and-arguments/) separates direct execution from shell syntax and explains lookup.
-- [Environment and working directory](/docs/domains/process/environment-and-directory/) shows controlled child configuration.
-- [Standard streams and pipes](/docs/domains/process/streams-and-pipes/) covers byte transfer, ownership, EOF and deadlocks.
-- [Waiting and outcomes](/docs/domains/process/waiting-and-outcomes/) separates process status from Process operation errors.
-- [Cancellation and deadlines](/docs/domains/process/cancellation-and-deadlines/) explains why stopping a wait leaves the child running.
-- [Termination and cleanup](/docs/domains/process/termination-and-cleanup/) covers forced termination, reaping and resource release.
-- [Ownership and thread safety](/docs/domains/process/ownership-and-thread-safety/) gives per-object rules.
-- [Platform and security](/docs/domains/process/platform-security/) describes operating-system differences and trust boundaries.
-- [Guarantees and limitations](/docs/domains/process/guarantees-and-limitations/) collects the Process contract boundaries.
-- [Troubleshooting](/docs/domains/process/troubleshooting/) maps common failures to corrections.
+- [Getting started](/docs/domains/process/#getting-started) runs a child and observes its exit.
+- [Executables and arguments](/docs/domains/process/#executables-and-arguments) separates direct execution from shell syntax and explains lookup.
+- [Environment and working directory](/docs/domains/process/#environment-and-directory) shows controlled child configuration.
+- [Standard streams and pipes](/docs/domains/process/#streams-and-pipes) covers byte transfer, ownership, EOF and deadlocks.
+- [Waiting and outcomes](/docs/domains/process/#waiting-and-outcomes) separates process status from Process operation errors.
+- [Cancellation and deadlines](/docs/domains/process/#cancellation-and-deadlines) explains why stopping a wait leaves the child running.
+- [Termination and cleanup](/docs/domains/process/#termination-and-cleanup) covers forced termination, reaping and resource release.
+- [Ownership and thread safety](/docs/domains/process/#ownership-and-thread-safety) gives per-object rules.
+- [Platform and security](/docs/domains/process/#platform-security) describes operating-system differences and trust boundaries.
+- [Guarantees and limitations](/docs/domains/process/#guarantees-and-limitations) collects the Process contract boundaries.
+- [Troubleshooting](/docs/domains/process/#troubleshooting) maps common failures to corrections.
 - [API reference](/docs/domains/process/api-reference/) indexes every public declaration and error identity.
 
 ## Source code
@@ -77,4 +77,4 @@ The public API uses [`files::Path`](/docs/reference/files/types/path/) for paths
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Files Domain](/docs/domains/files/)
-- [Platform support](/docs/domains/process/platform-security/)
+- [Platform support](/docs/domains/process/#platform-security)

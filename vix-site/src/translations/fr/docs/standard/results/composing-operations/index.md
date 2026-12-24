@@ -1,4 +1,4 @@
-# Result : Composer des opérations
+## Result : Composer des opérations {#composing-operations}
 
 Des opérations dépendantes exigent un ordre explicite. Si une première étape échoue, n'exécutez pas les étapes qui nécessitent sa valeur. Avec Vix 3.0.2, écrivez directement les vérifications : `Result` n'offre ni `map()`, ni `and_then()`, ni `or_else()`, ni macro intégrée de propagation.
 
@@ -73,9 +73,9 @@ La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce pro
 
 Le terminal montre l'ordre. L'appel réussi affiche `read`, puis `transform`, puis `result: 6`. L'appel refusé n'affiche finalement que `input rejected` : son étape `read()` retourne avant l'affichage, et `transform()` n'est jamais appelée. Si `transform()` échouait, `process()` retournerait son erreur et éviterait `take()`. La branche explicite permet aussi de choisir un repli.
 
-## Travaux indépendants et récupération
+### Travaux indépendants et récupération {#composing-operations--independent-work-and-recovery}
 
-Pour des opérations indépendantes, invoquez les deux et examinez les deux résultats avant de les combiner ; une chaîne « arrêter au premier échec » évite volontairement les étapes suivantes. Pour un échec récupérable, comparez son identité et construisez une valeur de repli documentée. Pour un échec non récupérable, préservez-le ou transformez-le au lieu de simuler une réussite. Une validation retournant [`Result<void>`](/docs/standard/results/result-void/) peut précéder la construction d'un objet propriétaire ; vérifiez son état avant de construire.
+Pour des opérations indépendantes, invoquez les deux et examinez les deux résultats avant de les combiner ; une chaîne « arrêter au premier échec » évite volontairement les étapes suivantes. Pour un échec récupérable, comparez son identité et construisez une valeur de repli documentée. Pour un échec non récupérable, préservez-le ou transformez-le au lieu de simuler une réussite. Une validation retournant [`Result<void>`](/docs/standard/results/#result-void) peut précéder la construction d'un objet propriétaire ; vérifiez son état avant de construire.
 
 ```cpp
 // Fragment: each function has an application-defined Result return type.
@@ -92,4 +92,4 @@ if (!resource)
 return resource.take();
 ```
 
-L'extrait montre le contrôle de flux, pas une API Vix inventée : `validate_configuration` et `create_resource` sont des fonctions de l'application. Le [guide de propagation](/docs/standard/results/error-propagation/) explique quand conserver une identité ou en créer une autre.
+L'extrait montre le contrôle de flux, pas une API Vix inventée : `validate_configuration` et `create_resource` sont des fonctions de l'application. Le [guide de propagation](/docs/standard/results/#error-propagation) explique quand conserver une identité ou en créer une autre.

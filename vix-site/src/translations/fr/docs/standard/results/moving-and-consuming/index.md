@@ -1,4 +1,4 @@
-# Result : Déplacement et consommation des valeurs
+## Result : Déplacement et consommation des valeurs {#moving-and-consuming}
 
 Emprunter et transférer sont deux opérations distinctes. Sur une lvalue, [`value()`](/docs/reference/standard/types/result/#value) donne `T&` et laisse l'indicateur de consommation intact. Sur une lvalue constante, il donne `const T&`. Sur une rvalue, `value()` donne `T&&` **et marque la valeur consommée**. [`take()`](/docs/reference/standard/types/result/#take) la marque consommée avant la construction par déplacement et retourne un `T`.
 
@@ -56,4 +56,4 @@ Le premier `std::move(borrowed.value())` transforme une référence lvalue empru
 | `std::move(result).value()` | L'accès rvalue marque consommé ; l'appelant doit terminer tout déplacement prévu tant que la référence est valide. |
 | `std::move(result.value())` | Forme une rvalue depuis la référence empruntée ; Result n'enregistre pas la consommation. |
 
-La construction par copie duplique l'alternative active et l'indicateur si `T` est copiable. Une copie non consommée se consomme indépendamment ; une copie d'un résultat consommé reste consommée. La construction par déplacement transporte aussi l'indicateur, mais la valeur source déplacée suit les règles propres à `T`. Si le constructeur de déplacement de `T` lève pendant `take()`, l'indicateur a déjà changé et le transfert ne peut pas être réessayé. `std::move` n'effectue pas lui-même un déplacement. Voir les [exceptions](/docs/standard/results/exceptions-and-types/).
+La construction par copie duplique l'alternative active et l'indicateur si `T` est copiable. Une copie non consommée se consomme indépendamment ; une copie d'un résultat consommé reste consommée. La construction par déplacement transporte aussi l'indicateur, mais la valeur source déplacée suit les règles propres à `T`. Si le constructeur de déplacement de `T` lève pendant `take()`, l'indicateur a déjà changé et le transfert ne peut pas être réessayé. `std::move` n'effectue pas lui-même un déplacement. Voir les [exceptions](/docs/standard/results/#exceptions-and-types).

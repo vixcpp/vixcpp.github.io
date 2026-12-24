@@ -1,4 +1,4 @@
-# Streaming I/O
+## Streaming I/O {#streaming-io}
 
 Use `File::read_some()` and `File::write_some()` when the contents of a file can be processed in pieces. Unlike `read_all()` and `read_utf8()`, these operations do not accumulate the entire file in a container. The application supplies the memory for each transfer and decides what to do with the bytes before reusing that memory.
 
@@ -18,7 +18,7 @@ The two transfer operations are members of `vix::files::File`:
 
 Both return the number of bytes actually transferred, not the number requested. The file must be open with the appropriate access mode. Calling either operation on a closed or moved-from file, or with an incompatible access mode, terminates the process.
 
-## Reading into a reusable buffer
+### Reading into a reusable buffer {#streaming-io--reading-into-a-reusable-buffer}
 
 A read starts at the current file position. On success, the position advances by the number of bytes read, and only that portion of the buffer contains newly received data. A successful read of fewer bytes than requested is not an error and does not, by itself, establish that the end of the file has been reached.
 
@@ -84,7 +84,7 @@ Bytes: 8
 
 The loop checks the transfer count and continues after a short read. It tests for EOF only after passing a nonempty buffer. A span does not own its memory; do not keep a view into this buffer after reusing it for a later read.
 
-## End of file and short reads
+### End of file and short reads {#streaming-io--end-of-file-and-short-reads}
 
 With a non-empty buffer, a successful result of zero indicates that the read reached the end of the file at that time. An empty buffer also returns zero, without performing a native read, so it cannot be used to test for EOF.
 
@@ -98,7 +98,7 @@ With a non-empty buffer, a successful result of zero indicates that the read rea
 
 For a file containing an exact multiple of the buffer size, the next read is necessary to observe EOF. A file can also grow after EOF has been observed; Files does not maintain a permanent end-of-stream state. A read loop is not a snapshot of a concurrently modified file.
 
-## Completing a partial write
+### Completing a partial write {#streaming-io--completing-a-partial-write}
 
 `write_some()` attempts to transfer the supplied bytes at the current file position, except in append mode, where writes are directed to the end of the file. The caller must advance through the buffer using the returned count, not the requested count. Retrying with the original span would write the already transferred bytes again.
 
@@ -129,7 +129,7 @@ vix::Result<void> write_chunk(vix::files::File &file, std::span<const std::byte>
 
 The current providers return an error rather than a successful zero count when a non-empty write makes no progress. An empty write succeeds with zero, so the loop stops before issuing one. The helper propagates the original error identity and diagnostic information without attempting to restart the entire operation.
 
-## Transferring between two files
+### Transferring between two files {#streaming-io--transferring-between-two-files}
 
 A file-to-file transfer needs two loops: the outer loop reads a chunk, and the inner loop completes the write of that chunk before the buffer is reused. The following example uses the public `File` interface rather than `copy_file()` to illustrate this pattern. It creates a new destination and refuses to overwrite an existing entry.
 
@@ -215,15 +215,15 @@ The transcript creates a binary input in a disposable directory. A successful `c
 
 If a transfer fails after the destination has been created, the example leaves the destination in place. Its contents may be incomplete. It does not remove a path on failure, restore previous contents, preserve source metadata or synchronize the destination to durable storage. The successful message is printed only after both explicit close operations succeed. On earlier errors, RAII releases the resources, but destructor-based cleanup cannot report secondary close failures.
 
-This is a byte-transfer example for files controlled by the application. It is not a transactional copy algorithm or a mechanism for accessing untrusted paths. See [Copying and renaming](/docs/domains/files/copying-and-renaming/) for the separate `copy_file()` contract and its known limitations.
+This is a byte-transfer example for files controlled by the application. It is not a transactional copy algorithm or a mechanism for accessing untrusted paths. See [Copying and renaming](/docs/domains/files/#copying-and-renaming) for the separate `copy_file()` contract and its known limitations.
 
-## Processing data across buffer boundaries
+### Processing data across buffer boundaries {#streaming-io--processing-data-across-buffer-boundaries}
 
 Chunk boundaries are determined by the number of bytes returned by each read, not by the format of the file. A UTF-8 sequence, a line of text or a binary record may begin in one chunk and end in the next. Do not validate each chunk as an independent UTF-8 string unless the application has already established valid boundaries.
 
 A streaming decoder needs to retain incomplete sequences between reads and check its final state at EOF. Similarly, a record parser must retain enough state to recognize records split between chunks. Files provides byte transfers; it does not provide an incremental UTF-8 decoder or a record-oriented stream interface. `read_utf8()` validates the entire accumulated content instead.
 
-## Memory, limits and blocking behavior
+### Memory, limits and blocking behavior {#streaming-io--memory-limits-and-blocking-behavior}
 
 For a transfer of N bytes using a B-byte reusable buffer, the buffer storage is O(B) rather than O(N). The examples keep their own processing state small as well. This describes the memory used by the transfer algorithm, not a strict bound on process memory, native filesystem buffers, diagnostic allocations or storage used by a downstream parser.
 
@@ -235,20 +235,20 @@ On POSIX the current provider calls `read()` and `write()` directly. On Windows 
 
 There is no maximum blocking time for these operations. A buffer size controls how much data is requested, not how long the filesystem will take to respond. Files does not expose readiness notifications or a way to cancel an in-progress native call. In a concurrent application, coordinate the use of each `File` and schedule potentially blocking work appropriately; sharing an object does not make its operations synchronized.
 
-## Transfer failures and completion
+### Transfer failures and completion {#streaming-io--transfer-failures-and-completion}
 
 Check the `Result` before using its byte count. On POSIX, the current provider maps `EINTR` to `errors::interrupted` instead of automatically retrying. Applications that decide to retry an interrupted transfer must distinguish that operation from a complete workflow that may already have modified its destination. Other native errors may be mapped to more specific Files identities rather than `read_failed` or `write_failed`.
 
 A failure does not roll back earlier successful transfers. If recovery depends on knowing how much was written, the application must retain its own progress information; `write_some()` does not provide a cumulative transfer report. A successful sequence of writes also does not imply durability. Call `flush()` explicitly when native synchronization is required, check its result, and then check `close()`. Even that sequence is not a complete crash-recovery protocol.
 
-See [Reading files](/docs/domains/files/reading-files/) and [Writing files](/docs/domains/files/writing-files/) for whole-file operations, [File positioning](/docs/domains/files/file-positioning/) for changes to the current offset, and [Memory and performance](/docs/domains/files/memory-and-performance/) for the resource costs of different I/O strategies.
+See [Reading files](/docs/domains/files/#reading-files) and [Writing files](/docs/domains/files/#writing-files) for whole-file operations, [File positioning](/docs/domains/files/#file-positioning) for changes to the current offset, and [Memory and performance](/docs/domains/files/#memory-and-performance) for the resource costs of different I/O strategies.
 
-## Source code
+### Source code {#streaming-io--source-code}
 
 - [File.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/File.hpp) declares `read_some()` and `write_some()`.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement native transfers.
 
-## Related documentation
+### Related documentation {#streaming-io--related-documentation}
 
-- [Reading files](/docs/domains/files/reading-files/) explains EOF and read limits.
-- [Writing files](/docs/domains/files/writing-files/) explains partial writes and durability.
+- [Reading files](/docs/domains/files/#reading-files) explains EOF and read limits.
+- [Writing files](/docs/domains/files/#writing-files) explains partial writes and durability.

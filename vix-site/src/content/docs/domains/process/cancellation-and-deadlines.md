@@ -1,4 +1,4 @@
-# Cancellation and deadlines
+## Cancellation and deadlines {#cancellation-and-deadlines}
 
 [`WaitOptions`](/docs/reference/process/types/waitoptions/) applies a Standard [`CancellationToken`](/docs/reference/standard/types/cancellationtoken/) or optional monotonic [`Deadline`](/docs/reference/standard/types/deadline/) to **one waiting operation**. Neither option is a child execution-time limit. They do not cancel a pipe read or write, interrupt a blocked child, send a signal, or close the process handle.
 
@@ -124,17 +124,17 @@ On the tested Linux host, the build and both runs exited zero. The transcript re
 
 A `CancellationSource` can request cancellation of a wait from another thread. The request has no authority over the child itself. The caller must retain the `Process`, decide whether to wait again or terminate it, and maintain the lifetime of pipe endpoints independently. Cancelling a wait does not undo any side effects already performed by the child.
 
-## Source code
+### Source code {#cancellation-and-deadlines--source-code}
 
 - [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Related documentation
+### Related documentation {#cancellation-and-deadlines--related-documentation}
 
 - [Process overview](/docs/domains/process/)
 - [Process API reference](/docs/reference/process/)
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Files Domain](/docs/domains/files/)
-- [Platform support](/docs/domains/process/platform-security/)
+- [Platform support](/docs/domains/process/#platform-security)

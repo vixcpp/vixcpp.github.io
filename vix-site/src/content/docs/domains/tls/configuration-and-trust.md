@@ -1,4 +1,4 @@
-# Configuration and trust
+## Configuration and trust {#configuration-and-trust}
 
 [`TlsClientOptions`](/docs/reference/tls/types/tlsclientoptions/) and [`TlsServerOptions`](/docs/reference/tls/types/tlsserveroptions/) are value structs consumed by their respective `Config::create()` factories. Construction validates basic fields, loads material and creates an OpenSSL context. Both config handles share immutable context state when copied. Existing sessions retain their context even if the application later changes a file on disk; there is no public hot-reload or certificate-renewal operation.
 
@@ -52,14 +52,14 @@ Check `server_config` before accepting secure connections. The server's certific
 
 OpenSSL default verify paths may depend on its build and environment. Supplying `ca_file` does not automatically discard those defaults while `use_system_trust` remains true. A private-root-only configuration must explicitly set `use_system_trust = false`; do so only with a root whose provenance has been established. A failed trust load returns [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). The example uses a disposable CA in a project-local fixture, not a global trust-store modification.
 
-## Source code
+### Source code {#configuration-and-trust--source-code}
 
 - [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp)
 
-## Related documentation
+### Related documentation {#configuration-and-trust--related-documentation}
 
-- [Peer identity and sni](/docs/domains/tls/peer-identity-and-sni/)
+- [Peer identity and sni](/docs/domains/tls/#peer-identity-and-sni)
 
-## Specifications and external references
+### Specifications and external references {#configuration-and-trust--specifications-and-external-references}
 
 - [RFC 9325](https://www.rfc-editor.org/info/rfc9325/)

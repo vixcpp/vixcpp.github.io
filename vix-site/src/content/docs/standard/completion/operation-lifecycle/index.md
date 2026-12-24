@@ -1,4 +1,4 @@
-# Completion and operation lifecycle
+## Completion and operation lifecycle {#operation-lifecycle}
 
 An operation handle may represent work that has not started or is still running. A Completion represents its **final** outcome. Publishing that value to another thread requires a separate handoff mechanism. Constructing `Completion<T>::cancelled()` neither requests cancellation nor stops running work.
 
@@ -7,7 +7,7 @@ Operation handle → provider runs work → one terminal Completion
                  ↑ request and deadline policy belong to the provider
 ```
 
-## Cooperative cancellation
+### Cooperative cancellation {#operation-lifecycle--cooperative-cancellation}
 
 [`CancellationSource`](/docs/reference/standard/types/cancellationsource/) requests cancellation, [`CancellationToken`](/docs/reference/standard/types/cancellationtoken/) lets work observe the request, and Completion records the selected final outcome. This deterministic example needs no thread.
 
@@ -45,7 +45,7 @@ true
 
 A request and a terminal Cancelled outcome are different facts. An operation can reach Success before observing the request; it can also have performed partial work before publishing Cancelled. The provider's contract determines how it resolves a race among completion, failure, cancellation, and deadlines. Completion cannot retroactively change its status.
 
-## Deadlines and Domain APIs
+### Deadlines and Domain APIs {#operation-lifecycle--deadlines-and-domain-apis}
 
 [`Deadline`](/docs/reference/standard/types/deadline/) is not a member of Completion. A provider may report an expired deadline as Failure with an Error, as Cancelled, or still publish an already terminal Success, according to that operation's contract. Completion has no `Timeout` status or clock.
 

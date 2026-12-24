@@ -1,8 +1,8 @@
-# Result : Mémoire et performances
+## Result : Mémoire et performances {#memory-and-performance}
 
 Un `Result<T>` stocke soit `T`, soit `Error`, et un indicateur de consommation de la valeur réussie. L'implémentation actuelle utilise `std::variant<T, Error>` et un booléen. `Result<void>` utilise un marqueur de réussite ou `Error`. La taille et l'alignement dépendent donc des alternatives et de leur ABI ; cela ne promet ni représentation fixe ni compatibilité binaire entre chaînes de compilation.
 
-## Examiner la taille localement
+### Examiner la taille localement {#memory-and-performance--inspect-object-size-locally}
 
 La sortie suivante a été observée avec Vix 3.0.2 sous Linux x86-64 et GCC 13. Les deux nombres de chaque ligne sont `sizeof` et `alignof` en octets. Réexécutez le programme pour votre cible ; ces valeurs ne sont pas des contrats ABI portables.
 
@@ -46,4 +46,4 @@ La [commande d’exécution directe](/docs/toolchain/commands/run/) lance ce pro
 
 Ne déduisez pas que Result est universellement sans allocation, plus rapide que les exceptions ou de taille constante pour toute valeur. Mesurez le parcours complet de l'application si les performances importent. Évitez de copier un grand `T` simplement pour l'examiner : empruntez par `value() const &` tant que le Result existe, ou transférez par `take()` si la propriété est nécessaire. Ne publiez pas de comparaison de performances sans charge de travail et configuration du compilateur reproductibles.
 
-La représentation actuelle aide à raisonner sur les coûts, mais le code applicatif doit dépendre du [contrat public](/docs/reference/standard/types/result/), pas de la disposition des membres privés. Voir les [garanties et limites](/docs/standard/results/guarantees-and-limitations/).
+La représentation actuelle aide à raisonner sur les coûts, mais le code applicatif doit dépendre du [contrat public](/docs/reference/standard/types/result/), pas de la disposition des membres privés. Voir les [garanties et limites](/docs/standard/results/#guarantees-and-limitations).

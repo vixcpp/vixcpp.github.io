@@ -7,6 +7,8 @@ const site = resolve(import.meta.dirname, '..');
 const source = resolve(site, '../../vix');
 const inventory = JSON.parse(await readFile(join(site, 'content/concurrency-api-inventory.json'), 'utf8'));
 const evidence = JSON.parse(await readFile(join(site, 'content/validation/concurrency-examples.json'), 'utf8'));
+const domainMigration = JSON.parse(await readFile(join(site, 'content/domain-route-migration.json'), 'utf8'));
+const migratedChapters = new Map(domainMigration.routes.map((entry) => [entry.source, entry]));
 const root = join(site, 'src/content/docs/reference/concurrency');
 const chapters = join(site, 'src/content/docs/domains/concurrency');
 const frenchChapters = join(site, 'src/translations/fr/docs/domains/concurrency');
@@ -62,9 +64,12 @@ for (const file of await walk(chapters)) {
     'correctness-and-troubleshooting', 'execution-model', 'getting-started',
     '', 'ownership-and-synchronization', 'platform-support',
     'results-and-notifications'].includes(pathname.split('/')[4] || '')) continue;
-  const html = await readFile(join(site, 'dist', pathname.slice(1), 'index.html'), 'utf8').catch(() => '');
+  const migrated = migratedChapters.get(pathname);
+  const destination = migrated ? migrated.destination.split('#')[0] : pathname;
+  const html = await readFile(join(site, 'dist', destination.slice(1), 'index.html'), 'utf8').catch(() => '');
   for (const anchor of ['source-code', 'related-documentation'])
-    if (!html.includes(`id="${anchor}"`)) errors.push(`legacy anchor missing: ${pathname}#${anchor}`);
+    if (!html.includes(`id="${migrated?.fragments[anchor] || anchor}"`))
+      errors.push(`legacy anchor missing: ${pathname}#${anchor}`);
 }
 const search = JSON.parse(await readFile(join(site, 'dist/search-index.json'), 'utf8'));
 const routes = search.filter((item) => item.route.startsWith('/docs/reference/concurrency/'));
@@ -84,7 +89,7 @@ for (const file of await walk(chapters)) {
   if (codeBlocks(text).join() !== codeBlocks(french).join())
     errors.push(`English/French example mismatch: ${page}`);
   let block = 0;
-  for (const match of text.matchAll(/```cpp\n([\s\S]*?)\n```\n\n```console\n([\s\S]*?)\n```/g)) {
+  for (const match of text.matchAll(/```cpp\n((?:(?!\n```)[\s\S])*)\n```\n\n```console\n((?:(?!\n```)[\s\S])*)\n```/g)) {
     block++;
     if (!match[1].includes('int main()')) continue;
     actual.push({ page, block, sha256: hash(match[1]), transcriptSha256: hash(match[2]) });

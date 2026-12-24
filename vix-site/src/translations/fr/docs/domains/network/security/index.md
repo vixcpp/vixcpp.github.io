@@ -1,4 +1,4 @@
-# Limites de sécurité
+## Limites de sécurité {#security}
 
 Une connexion TCP échange des octets en clair. Elle n’authentifie pas le pair et ne chiffre pas le trafic. Une connexion réussie prouve que le transport a été établi vers le point de terminaison sélectionné à ce moment-là, et non l’identité ou l’état de santé de l’application distante. La confidentialité et l’authentification cryptographiques nécessitent un transport sécurisé distinct et pris en charge, tel que le [domaine TLS](/docs/domains/tls/), avec son propre contrat de configuration et de validation. Network reste utilisable indépendamment de TLS.
 
@@ -8,10 +8,10 @@ La boucle locale limite la communication à l’hôte local, mais elle n’authe
 
 Le domaine ne confine pas les pairs distants et ne fournit ni validation de certificat, ni identifiants, ni autorisation, ni limitation du débit, ni sûreté du protocole applicatif. Un point de terminaison est une adresse numérique et un port, pas une identité authentifiée. Une écriture locale acceptée par le socket ne prouve ni l’intégrité cryptographique ni le traitement distant.
 
-## Limiter l’exposition et le travail non fiable
+### Limiter l’exposition et le travail non fiable {#security--limit-exposure-and-untrusted-work}
 
-Pour les programmes de découverte locaux, associez le socket à [`127.0.0.1`](/docs/domains/network/addresses-and-endpoints/) ou `::1`. Une association générique (`0.0.0.0` ou `::`) peut accepter des connexions depuis d’autres interfaces. Aucun de ces choix n’authentifie les pairs. Avant de déployer un socket public, déterminez qui peut se connecter, comment l’application l’authentifie et combien de sessions et d’octets chaque pair peut consommer.
+Pour les programmes de découverte locaux, associez le socket à [`127.0.0.1`](/docs/domains/network/#addresses-and-endpoints) ou `::1`. Une association générique (`0.0.0.0` ou `::`) peut accepter des connexions depuis d’autres interfaces. Aucun de ces choix n’authentifie les pairs. Avant de déployer un socket public, déterminez qui peut se connecter, comment l’application l’authentifie et combien de sessions et d’octets chaque pair peut consommer.
 
 Un champ de longueur fourni par un pair reste non fiable même si le transfert TCP a réussi. Vérifiez sa représentation et sa borne avant d’allouer la charge. Bornez la mémoire des messages incomplets et leur durée d’inactivité : un pair lent peut conserver connexion et tampon emprunté occupés. Définissez des échéances lorsque l’attente illimitée est inacceptable, en gardant à l’esprit qu’une échéance écoulée exige la progression du fournisseur et n’annule pas les octets déjà envoyés. N’enregistrez pas des données binaires reçues comme du texte fiable sans politique d’encodage et d’échappement.
 
-Network ne fournit ni confinement ni limitation automatique du débit par pair. Les règles de pare-feu, privilèges de processus, espaces réseau et authentification applicative relèvent du déploiement et des couches supérieures. [Limites de ressources](/docs/domains/network/resource-limits/) et [délimitation](/docs/domains/network/streams-and-framing/) décrivent les contrôles que l’application peut construire avec ces interfaces.
+Network ne fournit ni confinement ni limitation automatique du débit par pair. Les règles de pare-feu, privilèges de processus, espaces réseau et authentification applicative relèvent du déploiement et des couches supérieures. [Limites de ressources](/docs/domains/network/#resource-limits) et [délimitation](/docs/domains/network/#streams-and-framing) décrivent les contrôles que l’application peut construire avec ces interfaces.

@@ -1,4 +1,4 @@
-# Propagation and enrichment
+## Propagation and enrichment {#propagation-and-enrichment}
 
 Suppose a parser reports `example.parse:1` and a configuration loader calls it. There are four distinct decisions:
 
@@ -74,4 +74,4 @@ parse_limit("many") → Error(example.parse:1)
 load_limit("many")  → Error(example.config:1, cause=parser error)
 ```
 
-`identity()` never searches the chain. A caller needing the parser identity must explicitly follow [`cause()`](/docs/reference/standard/types/error/#cause) while retaining the owning error. See [reporting](/docs/standard/errors/reporting/) for such a traversal.
+`identity()` never searches the chain. A caller needing the parser identity must explicitly follow [`cause()`](/docs/reference/standard/types/error/#cause) while retaining the owning error. See [reporting](/docs/standard/errors/#reporting) for such a traversal.

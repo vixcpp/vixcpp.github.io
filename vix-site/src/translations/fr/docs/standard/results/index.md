@@ -56,4 +56,4 @@ La conversion dans `if (!count)` vérifie l'issue. [`value()`](/docs/reference/s
 | Contrat de bibliothèque fondé sur les exceptions | Exceptions |
 | Type d'erreur générique dans une API C++23 | `std::expected<T, E>` |
 
-Un `Result` décrit déjà une issue terminale : il n'a pas d'état en attente ni d'annulation. Pour une issue d'annulation distincte, voir [Completion](/docs/standard/completion/). Poursuivez avec [réussite et échec](/docs/standard/results/success-and-failure/) ; la [référence API](/docs/reference/standard/types/result/) donne les déclarations exactes.
+Un `Result` décrit déjà une issue terminale : il n'a pas d'état en attente ni d'annulation. Pour une issue d'annulation distincte, voir [Completion](/docs/standard/completion/). Poursuivez avec [réussite et échec](/docs/standard/results/#success-and-failure) ; la [référence API](/docs/reference/standard/types/result/) donne les déclarations exactes.

@@ -22,22 +22,22 @@ HTTPS composition  --handshake and records---> TLS --owns--> Network TCP
 
 ## Comprendre les contrats
 
-- [Premiers pas](/docs/domains/http/getting-started/) exécute un échange complet sur l’interface de bouclage.
-- [Exemple de HTTP authentifié](/docs/domains/http/https-getting-started/) exécute le même échange sur TLS avec vérification.
-- [Modèle protocolaire](/docs/domains/http/protocol-model/) présente les messages, méthodes, statuts et versions prises en charge.
-- [Messages et en-têtes](/docs/domains/http/messages-and-headers/) couvre les données possédées, la validation et les cibles de requête.
-- [Délimitation et limites](/docs/domains/http/framing-and-limits/) explique les frontières des messages et les budgets de ressources.
-- [Sessions et exécution](/docs/domains/http/sessions-and-execution/) suit le cycle de vie des opérations client et serveur.
-- [Persistance et traitement en flux](/docs/domains/http/persistence-and-streaming/) explique la réutilisation séquentielle et les fragments de corps bornés.
-- [Exemple de traitement en flux](/docs/domains/http/streaming-example/) construit une réponse à fragments avec une session serveur persistante.
-- [HTTPS et sécurité](/docs/domains/http/https-and-security/) distingue le traitement du protocole de l’authentification TLS.
-- [Sécurité du protocole](/docs/domains/http/protocol-security/) explique les entrées non fiables et les responsabilités de l’application.
-- [Annulation et échéances](/docs/domains/http/cancellation-and-deadlines/) décrit les échanges interrompus et l’incertitude liée aux nouvelles tentatives.
-- [Arrêt et fermeture](/docs/domains/http/shutdown-and-closure/) distingue les messages HTTP complets, les alertes TLS et la fin du flux TCP.
-- [Propriété et concurrence](/docs/domains/http/ownership-and-concurrency/) définit la durée de vie des valeurs, opérations et transports.
-- [Interopérabilité et prise en charge des plateformes](/docs/domains/http/interoperability-and-platform/) indique le périmètre vérifié et l’intégration externe.
-- [Erreurs et dépannage](/docs/domains/http/errors-and-troubleshooting/) associe les échecs à leurs couches.
-- [Considérations de production](/docs/domains/http/production-considerations/) couvre l’admission, l’observabilité et les limites.
+- [Premiers pas](/docs/domains/http/#getting-started) exécute un échange complet sur l’interface de bouclage.
+- [Exemple de HTTP authentifié](/docs/domains/http/#https-getting-started) exécute le même échange sur TLS avec vérification.
+- [Modèle protocolaire](/docs/domains/http/#protocol-model) présente les messages, méthodes, statuts et versions prises en charge.
+- [Messages et en-têtes](/docs/domains/http/#messages-and-headers) couvre les données possédées, la validation et les cibles de requête.
+- [Délimitation et limites](/docs/domains/http/#framing-and-limits) explique les frontières des messages et les budgets de ressources.
+- [Sessions et exécution](/docs/domains/http/#sessions-and-execution) suit le cycle de vie des opérations client et serveur.
+- [Persistance et traitement en flux](/docs/domains/http/#persistence-and-streaming) explique la réutilisation séquentielle et les fragments de corps bornés.
+- [Exemple de traitement en flux](/docs/domains/http/#streaming-example) construit une réponse à fragments avec une session serveur persistante.
+- [HTTPS et sécurité](/docs/domains/http/#https-and-security) distingue le traitement du protocole de l’authentification TLS.
+- [Sécurité du protocole](/docs/domains/http/#protocol-security) explique les entrées non fiables et les responsabilités de l’application.
+- [Annulation et échéances](/docs/domains/http/#cancellation-and-deadlines) décrit les échanges interrompus et l’incertitude liée aux nouvelles tentatives.
+- [Arrêt et fermeture](/docs/domains/http/#shutdown-and-closure) distingue les messages HTTP complets, les alertes TLS et la fin du flux TCP.
+- [Propriété et concurrence](/docs/domains/http/#ownership-and-concurrency) définit la durée de vie des valeurs, opérations et transports.
+- [Interopérabilité et prise en charge des plateformes](/docs/domains/http/#interoperability-and-platform) indique le périmètre vérifié et l’intégration externe.
+- [Erreurs et dépannage](/docs/domains/http/#errors-and-troubleshooting) associe les échecs à leurs couches.
+- [Considérations de production](/docs/domains/http/#production-considerations) couvre l’admission, l’observabilité et les limites.
 - [Référence API](/docs/reference/http/) répertorie les déclarations publiques explicites.
 
 ## Code source
@@ -53,9 +53,9 @@ HTTPS composition  --handshake and records---> TLS --owns--> Network TCP
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Analyse technique des limites entre transport, TLS et HTTP](/engineering/qualification/tls-http/)
 

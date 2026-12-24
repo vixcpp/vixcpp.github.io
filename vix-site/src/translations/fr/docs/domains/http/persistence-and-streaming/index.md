@@ -1,4 +1,4 @@
-# Persistance et traitement en flux
+## Persistance et traitement en flux {#persistence-and-streaming}
 
 [`accept_persistent()`](/docs/reference/http/functions/accept_persistent/) admet une connexion TCP dans une `PersistentServerSession` séquentielle. `https_handshake_persistent()` crée le même type public de session sur un canal TLS après une connexion TCP acceptée séparément et une négociation côté serveur. Une requête complète précède une réponse ; une nouvelle requête ne peut commencer qu’une fois la réponse terminée. Les octets reçus au-delà du message courant restent en attente pour le suivant. L’implémentation peut donc traiter un pair ayant envoyé les octets d’une requête ultérieure dans la même lecture TCP, sans exécuter ou répondre aux requêtes en parallèle ou dans le désordre.
 
@@ -15,7 +15,7 @@ if (!prepared)
 }
 ```
 
-La séquence complète des opérations figure dans l’[exemple de traitement en flux](/docs/domains/http/streaming-example/). Fournir `std::nullopt` choisit au contraire la délimitation par fragments lorsque la longueur du corps est inconnue à la préparation de l’en-tête. Ce choix est un contrat de délimitation, pas une promesse qu’une réponse partiellement envoyée peut être recommencée.
+La séquence complète des opérations figure dans l’[exemple de traitement en flux](/docs/domains/http/#streaming-example). Fournir `std::nullopt` choisit au contraire la délimitation par fragments lorsque la longueur du corps est inconnue à la préparation de l’en-tête. Ce choix est un contrat de délimitation, pas une promesse qu’une réponse partiellement envoyée peut être recommencée.
 
 ```text
 ready -> receive head -> read body ... end -> response ready
@@ -28,7 +28,7 @@ La politique de maintien de connexion HTTP/1.1 par défaut ne s’applique qu’
 
 Chaque opération persistante de réception, d’envoi et de traitement en flux reçoit une échéance par défaut finie de 30 secondes, plafonnée par toute échéance antérieure de l’appelant. L’échéance d’inactivité facultative s’applique uniquement jusqu’au premier octet de la *prochaine* requête ; elle ne remplace pas l’échéance de l’opération complète. Une opération échouée ou annulée met fin à la session. Les corps de requête mis en tampon restent soumis au plafond fixe de 64 Kio ; le traitement en flux change la manière dont l’application consomme les données, sans supprimer les budgets totaux configurés.
 
-## Code source
+### Code source {#persistence-and-streaming--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -37,16 +37,16 @@ Chaque opération persistante de réception, d’envoi et de traitement en flux 
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#persistence-and-streaming--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#persistence-and-streaming--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

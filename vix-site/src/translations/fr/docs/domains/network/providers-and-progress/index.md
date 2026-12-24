@@ -1,4 +1,4 @@
-# Fournisseurs et progression
+## Fournisseurs et progression {#providers-and-progress}
 
 Un [`Provider`](/docs/reference/network/types/provider/) possède le moteur qui enregistre les sockets, reçoit les événements de disponibilité, traite les échéances et l’annulation, puis planifie les continuations des opérations. La cible Network publique dépend du Standard de Vix. Pour une utilisation TCP ordinaire, elle ne nécessite pas l’édition de liens avec Concurrency, Process, TLS ou HTTP. Le moteur Linux actuel utilise `epoll` et `eventfd` ; macOS choisit `kqueue`, Windows utilise l’interrogation Winsock et Android utilise le fournisseur de la famille Linux. Il s’agit de choix d’implémentation, pas d’une promesse de délais identiques pour les applications.
 
@@ -28,7 +28,7 @@ L’utilitaire coopératif `run()` peut faire progresser une opération unique d
 
 `run()` retourne `Result<Completion<T>>`. Un échec extérieur signifie que l’admission ou la préparation par l’exécuteur a échoué, par exemple parce que le fournisseur est arrêté ou que l’appel provient d’un contexte de progression interdit. Un échec intérieur signifie que l’opération a démarré puis a rapporté une erreur de transport ou d’échéance. `run()` bloque l’appelant et n’est pas un planificateur de tâches général ; un pair distant qui ne progresse jamais peut maintenir l’attente, sauf si l’opération dispose d’une échéance ou d’une politique d’annulation effective. Ne l’appelez pas récursivement depuis une continuation du fournisseur.
 
-## Faire progresser deux opérations sur un seul thread
+### Faire progresser deux opérations sur un seul thread {#providers-and-progress--drive-two-operations-on-one-thread}
 
 Cet exemple complet utilise un [`Provider`](/docs/reference/network/types/provider/) coopératif. La petite coroutine `Observed<T>` appartient à l’application : Network ne fournit pas de type `Task` général. Son cadre possède le [`Completion<T>`](/docs/reference/standard/types/completion/) retourné et n’est détruit qu’après l’issue terminale. `connect()` et `accept()` démarrent lorsque les deux coroutines atteignent `co_await` ; le thread propriétaire appelle alors [`poll()`](/docs/reference/network/types/provider/#poll) jusqu’à leur achèvement. Une [`Deadline`](/docs/reference/standard/types/deadline/) de cinq secondes borne chaque opération, mais son expiration doit encore être observée par la progression du fournisseur.
 

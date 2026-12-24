@@ -3,6 +3,9 @@ import { join, relative, resolve } from 'node:path';
 import { sourceFingerprint } from './i18n-fingerprint.mjs';
 
 const root = resolve(import.meta.dirname, '..');
+const standardMigration = JSON.parse(await readFile(join(root, 'content/standard-route-migration.json'), 'utf8'));
+const domainMigration = JSON.parse(await readFile(join(root, 'content/domain-route-migration.json'), 'utf8'));
+const legacyLearningRoutes = new Set([...standardMigration.routes, ...domainMigration.routes].map((entry) => entry.source));
 const output = join(root, 'content/validation/i18n-pages.json');
 const dist = join(root, 'dist');
 const reviewedRoutes = new Set(process.argv.slice(2));
@@ -44,6 +47,7 @@ for (const file of (await files(dist, 'index.html')).sort()) {
   const location = relative(dist, file).replaceAll('\\', '/');
   const route = location === 'index.html' ? '/' : `/${location.replace(/\/index\.html$/, '')}/`;
   if (route.startsWith('/fr/')) continue;
+  if (legacyLearningRoutes.has(route)) continue;
   const source = sources.get(route) || (route.startsWith('/releases/') ? 'content/releases.json' : /^\/docs\/statuses\/vix-3-[a-z]\d+\/$/.test(route) ? 'content/technical-status.json' : null);
   if (!source) throw new Error(`No source identified for ${route}`);
   const fingerprint = await sourceFingerprint(root, source, route);
@@ -96,7 +100,9 @@ for (const file of (await files(dist, 'index.html')).sort()) {
     finalVerification: stale ? 'pending' : old?.finalVerification || 'pending',
   });
 }
-if (pages.length !== (await files(dist, 'index.html')).filter((file) => !relative(dist, file).startsWith('fr/')).length)
+if (pages.length !== (await files(dist, 'index.html')).filter((file) =>
+  !relative(dist, file).startsWith('fr/') &&
+  !legacyLearningRoutes.has(`/${relative(dist, file).replaceAll('\\', '/').replace(/\/index\.html$/, '')}/`)).length)
   throw new Error('Inventory omitted a published English page');
 for (const route of reviewedRoutes)
   if (!pages.some((page) => page.enUrl === route)) throw new Error(`Unknown review route: ${route}`);

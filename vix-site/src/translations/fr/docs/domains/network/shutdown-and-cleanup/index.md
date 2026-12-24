@@ -1,4 +1,4 @@
-# Arrêt et nettoyage
+## Arrêt et nettoyage {#shutdown-and-cleanup}
 
 [`TcpConnection::shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) demande une fermeture TCP dans le sens de l’envoi local. Un envoi ultérieur échoue avec [`write_shutdown`](/docs/reference/network/errors/write_shutdown/) ; la réception reste disponible. Le pair peut observer la fin du flux après avoir consommé les octets en file. Une fermeture partielle réussie ne prouve pas que l’application distante a traité ces octets. Répéter l’appel sur une connexion ouverte dont l’écriture a déjà été arrêtée réussit ; un envoi actif l’empêche avec `operation_in_progress`.
 

@@ -1,6 +1,6 @@
-# Result: Interoperability with C++
+## Result: Interoperability with C++ {#interoperability}
 
-<span id="result-and-c-error-handling"></span>
+<span id="interoperability--result-and-c-error-handling"></span>
 
 [`Result<T>`](/docs/reference/standard/types/result/) is a C++20 interface with [`vix::Error`](/docs/reference/standard/types/error/) as its fixed failure type. Keep the source abstraction's meaning when crossing an API boundary; there is no built-in conversion to or from other result-like types.
 
@@ -17,7 +17,7 @@
 
 [`std::expected::value()`](https://en.cppreference.com/cpp/utility/expected/value) has different invalid-access behavior from Vix Result; code must not assume the two are interchangeable. Do not require C++23 merely to use Vix Standard. If a third-party interface consistently uses exceptions or `std::expected`, it may be simpler to keep that contract and adapt at a deliberate boundary.
 
-## Presence is a separate choice
+### Presence is a separate choice {#interoperability--presence-is-a-separate-choice}
 
 This complete program treats an empty optional as successful in one API and as an error in another. Both choices are valid when documented.
 
@@ -63,7 +63,7 @@ required number:  number is required
 
 The [direct source execution command](/docs/toolchain/commands/run/) runs this complete program.
 
-## Adapt an optional value
+### Adapt an optional value {#interoperability--adapt-an-optional-value}
 
 ```cpp
 // Fragment: missing is an application-defined ErrorIdentity.
@@ -77,4 +77,4 @@ vix::Result<int> require_number(std::optional<int> number)
 }
 ```
 
-This fragment is not a standalone program; it shows the semantic choice. For an API where absence is normal, `Result<std::optional<int>>` could instead return an empty optional as success. See [success and failure](/docs/standard/results/success-and-failure/).
+This fragment is not a standalone program; it shows the semantic choice. For an API where absence is normal, `Result<std::optional<int>>` could instead return an empty optional as success. See [success and failure](/docs/standard/results/#success-and-failure).

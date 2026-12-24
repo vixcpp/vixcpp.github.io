@@ -8,4 +8,4 @@ Une [source et un jeton](/docs/standard/cancellation/) partagent l’état de la
 
 ## Durée de vie et concurrence des rappels
 
-Les [enregistrements de rappels](/docs/standard/cancellation/callbacks/) contrôlent la notification et exigent de l’attention lorsque l’annulation et la destruction se produisent en concurrence. La [référence CancellationRegistration](/docs/reference/standard/types/cancellationregistration/) donne les membres exacts.
+Les [enregistrements de rappels](/docs/standard/cancellation/#callbacks) contrôlent la notification et exigent de l’attention lorsque l’annulation et la destruction se produisent en concurrence. La [référence CancellationRegistration](/docs/reference/standard/types/cancellationregistration/) donne les membres exacts.

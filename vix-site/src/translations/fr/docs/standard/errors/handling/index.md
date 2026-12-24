@@ -1,4 +1,4 @@
-# Comparer et traiter les erreurs
+## Comparer et traiter les erreurs {#handling}
 
 Pour choisir une récupération, examinez [`error.identity()`](/docs/reference/standard/types/error/#identity) et comparez l'[`ErrorIdentity`](/docs/reference/standard/types/erroridentity/#operator-equal) **entière**. Deux composants peuvent attribuer le code `1` ; comparer seulement [`code()`](/docs/reference/standard/types/erroridentity/#code) confondrait des échecs indépendants.
 

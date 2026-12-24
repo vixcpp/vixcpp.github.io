@@ -46,10 +46,26 @@ jobs:
           vep_revision="$(node -p "require('./vix-site/content/vep-index.json').sourceRevision")"
           git -C "$source_directory" fetch --no-tags origin main
           git -C "$source_directory" cat-file -e "$vep_revision^{commit}"
+          http_revision="$(node -p "require('./vix-site/content/http-api-inventory.json').sourceRevision")"
+          [[ "$http_revision" =~ ^[0-9a-f]{40}$ ]]
+          git -C "$source_directory" fetch --no-tags origin "$http_revision"
+          git -C "$source_directory" worktree add --detach "$GITHUB_WORKSPACE/../vix-http" "$http_revision"
+      - name: Check out pinned CLI source for link validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cli_directory="$GITHUB_WORKSPACE/../cli"
+          git clone --filter=blob:none --no-checkout https://github.com/vixcpp/cli.git "$cli_directory"
+          while IFS= read -r revision; do
+            [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+            git -C "$cli_directory" fetch --no-tags origin "$revision"
+            git -C "$cli_directory" cat-file -e "$revision^{commit}"
+          done < <(node -e "const releases = require('./vix-site/content/release-details.json'); for (const revision of new Set(Object.values(releases).map((release) => release.cli_commit).filter(Boolean))) console.log(revision)")
       - name: Build and check site
         working-directory: vix-site
         env:
           VIX_FILES_SOURCE_ROOT: ${{ github.workspace }}/../vix-files
+          VIX_HTTP_SOURCE_ROOT: ${{ github.workspace }}/../vix-http
         run: |
           python3 scripts/generate-files-reference.py --check-descriptions
           npm run build

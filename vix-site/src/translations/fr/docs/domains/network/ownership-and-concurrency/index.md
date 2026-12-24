@@ -1,4 +1,4 @@
-# Propriété, durée de vie et opérations simultanées
+## Propriété, durée de vie et opérations simultanées {#ownership-and-concurrency}
 
 `Address` et `Endpoint` possèdent leurs données et peuvent être copiés. `Endpoint::address()` retourne une référence empruntée, valide uniquement tant que l’objet point de terminaison reste vivant et n’a pas été déplacé. `Provider`, `TcpListener` et `TcpConnection` sont des handles propriétaires, déplaçables par construction mais non copiables ; leur affectation par déplacement n’est pas disponible. Après un déplacement, la source n’est plus utilisable pour de nouvelles E/S réseau. Certains appels de nettoyage réussissent sur des sockets d’écoute ou connexions déplacés, mais cela ne rend pas leurs autres méthodes valides.
 
@@ -15,7 +15,7 @@
 
 Lorsqu’un composant de transport de niveau supérieur prend la propriété exclusive d’une connexion TCP, les opérations publiques ordinaires sur ce transport réservé peuvent rapporter [`transport_owned`](/docs/reference/network/errors/transport_owned/). Ce mécanisme interne d’emprunt exclusif n’est pas une API d’extension publique. Ne libérez pas un objet connexion ni son fournisseur tant qu’une opération en cours en dépend.
 
-## Vues empruntées et achèvement terminal
+### Vues empruntées et achèvement terminal {#ownership-and-concurrency--borrowed-spans-and-terminal-completion}
 
 [`send()`](/docs/reference/network/types/tcpconnection/#send) reçoit un `std::span<const std::byte>` : cette vue ne possède pas les octets. Un tableau local reste valide pendant l’attente d’un appel synchrone à [`run()`](/docs/reference/network/functions/run/), si aucun autre thread ne le modifie. Dans une coroutine, le tableau ou vecteur doit vivre dans un cadre ou un objet qui survit à l’opération en attente. Ne redimensionnez pas un vecteur, ne déplacez pas son stockage et ne modifiez pas ses octets avant l’achèvement. Une demande d’annulation ne met pas fin à l’emprunt ; l’observation du [`Completion`](/docs/reference/standard/types/completion/) terminal le fait.
 

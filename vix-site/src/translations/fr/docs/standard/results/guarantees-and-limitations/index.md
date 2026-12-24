@@ -1,4 +1,4 @@
-# Result : Garanties et limites
+## Result : Garanties et limites {#guarantees-and-limitations}
 
 `Result` rend explicite l'issue opérationnelle d'une opération terminée. Il convient lorsque l'appelant peut agir sur une ErrorIdentity Vix stable et lorsqu'une valeur peut posséder des ressources. Il n'impose pas une politique universelle de gestion d'erreur à toute interface C++.
 

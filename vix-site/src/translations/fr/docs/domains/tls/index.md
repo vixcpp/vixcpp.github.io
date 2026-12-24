@@ -31,27 +31,27 @@ Le client vérifie la chaîne de certificats au moyen d’OpenSSL et compare l�
 
 Créez une configuration, établissez ou acceptez une connexion avec Network, transférez-la à un canal, faites progresser et vérifiez [`handshake()`](/docs/reference/tls/types/tlschannel/#handshake), puis échangez les octets applicatifs. Terminez par [`shutdown()`](/docs/reference/tls/types/tlschannel/#shutdown) pour une fermeture authentifiée lorsque le protocole le demande, ou abandonnez la connexion avec [`close()`](/docs/reference/tls/types/tlschannel/#close). Aucune donnée applicative en clair n’est disponible avant une négociation réussie. Un envoi réussi ne prouve pas le traitement par le pair.
 
-L’API n’expose ni authentification par certificat client, ni ALPN, ni configuration de révocation, ni résolution DNS. L’application doit délimiter ses messages, autoriser ses correspondants, borner connexions et tampons, et protéger les données déchiffrées. Consultez les [garanties et limitations](/docs/domains/tls/guarantees-and-limitations/) avant d’adopter le domaine.
+L’API n’expose ni authentification par certificat client, ni ALPN, ni configuration de révocation, ni résolution DNS. L’application doit délimiter ses messages, autoriser ses correspondants, borner connexions et tampons, et protéger les données déchiffrées. Consultez les [garanties et limitations](/docs/domains/tls/#guarantees-and-limitations) avant d’adopter le domaine.
 
 ## Parcours des contrats
 
-- [Premiers pas](/docs/domains/tls/getting-started/) construit un échange en boucle locale entre deux processus avec une autorité de certification jetable.
-- [Modèle de sécurité](/docs/domains/tls/security-model/) distingue confidentialité, intégrité, authentification et autorisation applicative.
-- [Configuration et confiance](/docs/domains/tls/configuration-and-trust/) décrit les valeurs par défaut, le choix des racines, les versions du protocole et la politique du fournisseur.
-- [Certificats et identité](/docs/domains/tls/certificates-and-identity/) explique les vérifications de la chaîne et de l’identité attendue.
-- [Identité du correspondant et SNI](/docs/domains/tls/peer-identity-and-sni/) distingue acheminement, authentification et choix du certificat.
-- [Négociation et cycle de vie](/docs/domains/tls/handshake-and-lifecycle/) suit le passage de TCP aux données applicatives authentifiées.
-- [Flux sécurisés](/docs/domains/tls/secure-streams/) couvre l’emprunt, les limites des transferts, les tampons et la progression partielle.
-- [Délimitation des messages](/docs/domains/tls/message-framing/) reconstitue les messages applicatifs à partir de lectures partielles.
-- [Ressources et performances](/docs/domains/tls/resources-and-performance/) distingue les limites par opération des budgets globaux de l’application.
-- [Annulation et échéances](/docs/domains/tls/cancellation-and-deadlines/) explique les opérations interrompues et la réutilisation de la session.
-- [Interruption et reprise](/docs/domains/tls/interruption-and-recovery/) compare les décisions de reprise selon l’opération et la phase du protocole.
-- [Arrêt et troncature](/docs/domains/tls/shutdown-and-truncation/) distingue `close_notify` de la fin du flux TCP.
-- [Propriété et concurrence](/docs/domains/tls/ownership-and-concurrency/) décrit le transfert du transport, les opérations simultanées et le nettoyage.
-- [Fournisseur et plateformes](/docs/domains/tls/provider-and-platform/) traite d’OpenSSL, de l’édition de liens du SDK et des limites de validation.
-- [Considérations de production](/docs/domains/tls/production-considerations/) traite du cycle de vie de la confiance et de la politique de ressources.
-- [Garanties et limitations](/docs/domains/tls/guarantees-and-limitations/) résume le périmètre public avant l’adoption du domaine.
-- [Dépannage](/docs/domains/tls/troubleshooting/) associe les échecs à leur signification de sécurité.
+- [Premiers pas](/docs/domains/tls/#getting-started) construit un échange en boucle locale entre deux processus avec une autorité de certification jetable.
+- [Modèle de sécurité](/docs/domains/tls/#security-model) distingue confidentialité, intégrité, authentification et autorisation applicative.
+- [Configuration et confiance](/docs/domains/tls/#configuration-and-trust) décrit les valeurs par défaut, le choix des racines, les versions du protocole et la politique du fournisseur.
+- [Certificats et identité](/docs/domains/tls/#certificates-and-identity) explique les vérifications de la chaîne et de l’identité attendue.
+- [Identité du correspondant et SNI](/docs/domains/tls/#peer-identity-and-sni) distingue acheminement, authentification et choix du certificat.
+- [Négociation et cycle de vie](/docs/domains/tls/#handshake-and-lifecycle) suit le passage de TCP aux données applicatives authentifiées.
+- [Flux sécurisés](/docs/domains/tls/#secure-streams) couvre l’emprunt, les limites des transferts, les tampons et la progression partielle.
+- [Délimitation des messages](/docs/domains/tls/#message-framing) reconstitue les messages applicatifs à partir de lectures partielles.
+- [Ressources et performances](/docs/domains/tls/#resources-and-performance) distingue les limites par opération des budgets globaux de l’application.
+- [Annulation et échéances](/docs/domains/tls/#cancellation-and-deadlines) explique les opérations interrompues et la réutilisation de la session.
+- [Interruption et reprise](/docs/domains/tls/#interruption-and-recovery) compare les décisions de reprise selon l’opération et la phase du protocole.
+- [Arrêt et troncature](/docs/domains/tls/#shutdown-and-truncation) distingue `close_notify` de la fin du flux TCP.
+- [Propriété et concurrence](/docs/domains/tls/#ownership-and-concurrency) décrit le transfert du transport, les opérations simultanées et le nettoyage.
+- [Fournisseur et plateformes](/docs/domains/tls/#provider-and-platform) traite d’OpenSSL, de l’édition de liens du SDK et des limites de validation.
+- [Considérations de production](/docs/domains/tls/#production-considerations) traite du cycle de vie de la confiance et de la politique de ressources.
+- [Garanties et limitations](/docs/domains/tls/#guarantees-and-limitations) résume le périmètre public avant l’adoption du domaine.
+- [Dépannage](/docs/domains/tls/#troubleshooting) associe les échecs à leur signification de sécurité.
 - [Référence API](/docs/reference/tls/) indexe chaque déclaration publique explicite et identité d’erreur.
 
 ## Code source

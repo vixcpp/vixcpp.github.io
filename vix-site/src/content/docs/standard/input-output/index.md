@@ -6,8 +6,8 @@ The shell arranges redirection and pipelines before the program runs. Vix Standa
 
 ## Choose an operation
 
-- [Print](/docs/standard/input-output/print/) explains supported types, formatting, write failures and call synchronization.
-- [Input](/docs/standard/input-output/input/) explains lines, typed tokens, prompts, limits and recovery from invalid input.
+- [Print](/docs/standard/input-output/#print) explains supported types, formatting, write failures and call synchronization.
+- [Input](/docs/standard/input-output/#input) explains lines, typed tokens, prompts, limits and recovery from invalid input.
 - [Result and Error](/docs/standard/results/) explain how to handle a failed input operation.
 
 For a POSIX shell on Linux or macOS, `vix main.cpp < values.txt` reads a file, `vix main.cpp > output.txt` redirects stdout, and `producer | vix main.cpp` connects a pipeline. PowerShell does not use shell input redirection `<` in the same way. Use `Get-Content values.txt | vix main.cpp` to pipe file content and `vix main.cpp > output.txt` to redirect output. In every case, the shell supplies the stream connection; the program's input and print calls are unchanged.

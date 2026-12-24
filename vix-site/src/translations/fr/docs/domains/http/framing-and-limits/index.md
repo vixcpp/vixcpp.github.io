@@ -1,4 +1,4 @@
-# Délimitation et limites de ressources
+## Délimitation et limites de ressources {#framing-and-limits}
 
 La délimitation HTTP/1.1 sépare les messages transportés sur un flux d’octets. L’analyseur accepte les longueurs fixes, le codage de transfert par fragments et, si l’opération le permet, les corps de réponse délimités par une fermeture propre du transport. Le client HTTPS exige une délimitation explicite des réponses et rejette un corps délimité par la fermeture. Une requête sans longueur ni codage de transfert n’a pas de corps. Une réponse à HEAD, ainsi que les réponses de statut 1xx, 204 ou 304, ne transmettent pas de corps. L’analyseur privé reconnaît la transition vers un tunnel `CONNECT`, mais l’échange public rejette un tunnel réussi ; la mise à niveau `101` n’est pas non plus prise en charge.
 
@@ -33,7 +33,7 @@ La limite de 8 Kio s’applique au contenu décodé de la requête, non au messa
 
 La sérialisation ponctuelle sortante génère `Content-Length` et `Connection: close`, valide l’en-tête entier et la taille du corps avant de retourner l’opération, et rejette les champs invalides sans envoyer d’octets. L’appel persistant `begin_response()` utilise `Content-Length` si la longueur du corps est fournie, sinon une délimitation par fragments, sauf si les règles liées au statut ou à HEAD imposent l’absence de corps. Si un flux à longueur fixe déclarée se termine trop tôt, `finish_response()` échoue et met fin à la session. Une écriture qui dépasserait la longueur déclarée ou le budget configuré du corps échoue ; une réponse déjà partiellement envoyée ne peut pas être remplacée par un nouveau statut.
 
-## Code source
+### Code source {#framing-and-limits--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -42,16 +42,16 @@ La sérialisation ponctuelle sortante génère `Content-Length` et `Connection: 
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#framing-and-limits--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#framing-and-limits--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

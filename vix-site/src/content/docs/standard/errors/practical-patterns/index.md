@@ -1,6 +1,6 @@
-# Practical patterns
+## Practical patterns {#practical-patterns}
 
-The same Error model works in a compiler, build tool, command-line application or native library. The [configuration example](/docs/standard/errors/propagation-and-enrichment/) introduces two layers: parsing identifies a bad integer, and loading identifies an unusable configuration while retaining the parser failure. Extend that pattern only when a new layer has a distinct public contract.
+The same Error model works in a compiler, build tool, command-line application or native library. The [configuration example](/docs/standard/errors/#propagation-and-enrichment) introduces two layers: parsing identifies a bad integer, and loading identifies an unusable configuration while retaining the parser failure. Extend that pattern only when a new layer has a distinct public contract.
 
 ```text
 Build project                   → example.build:1
@@ -13,7 +13,7 @@ At each boundary, decide whether the current identity is meaningful to the next 
 
 Handle an expected failure locally only when the fallback is valid. For example, an optional configuration file can be absent if the application explicitly defines defaults; a malformed required file cannot be silently treated the same way. Before reporting, choose which contexts are safe for the audience and apply limits to untrusted text.
 
-For the executable construction and traversal, see [propagation](/docs/standard/errors/propagation-and-enrichment/) and [reporting](/docs/standard/errors/reporting/). For the source of real filesystem identities, use the [Files error reference](/docs/reference/files/errors/); example domains in this chapter are application-defined and do not claim to be Files API identities.
+For the executable construction and traversal, see [propagation](/docs/standard/errors/#propagation-and-enrichment) and [reporting](/docs/standard/errors/#reporting). For the source of real filesystem identities, use the [Files error reference](/docs/reference/files/errors/); example domains in this chapter are application-defined and do not claim to be Files API identities.
 
 **main.cpp**
 

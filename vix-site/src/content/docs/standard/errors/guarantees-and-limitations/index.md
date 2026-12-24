@@ -1,4 +1,4 @@
-# Error guarantees and limitations
+## Error guarantees and limitations {#guarantees-and-limitations}
 
 Use the full identity for program decisions; use messages, contexts and causes to explain a failure. The distinction makes errors stable enough to handle while allowing richer diagnostics. The following limits matter when designing a library contract.
 

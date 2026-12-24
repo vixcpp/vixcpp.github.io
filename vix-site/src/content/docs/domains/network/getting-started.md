@@ -1,10 +1,10 @@
-# Getting started
+## Getting started {#getting-started}
 
 A TCP connection carries bytes between two endpoints. This first program keeps both endpoints inside one process and binds the listener to IPv4 loopback, so it does not open a service on external interfaces. It asks the operating system for a free port instead of assuming one is available.
 
 Before the code, keep these roles separate: an [`Address`](/docs/reference/network/types/address/) represents numeric IP text, an [`Endpoint`](/docs/reference/network/types/endpoint/) combines an address and port, a [`TcpListener`](/docs/reference/network/types/tcplistener/) accepts a connection, and each [`TcpConnection`](/docs/reference/network/types/tcpconnection/) transfers bytes in one or both directions. The [`Provider`](/docs/reference/network/types/provider/) progresses the operations. None of these types parses an application protocol for you.
 
-## Exchange bytes on loopback
+### Exchange bytes on loopback {#getting-started--exchange-bytes-on-loopback}
 
 Save the complete program as `main.cpp` and use [direct source execution](/docs/toolchain/commands/run/). The installed SDK supplies Network for this command.
 
@@ -115,10 +115,10 @@ The sender supplies six bytes, while the receive buffer holds only two. The loop
 
 The observed Linux x86-64 run with Vix 3.0.2 exited with code zero and printed `sample`. Compilation progress may appear separately on stderr. The port is intentionally absent from the transcript because the operating system selects it. Each connection and the listener is closed before the provider shuts down. Each cleanup call runs independently, so an earlier close failure cannot skip later cleanup.
 
-## Continue
+### Continue {#getting-started--continue}
 
-- [Addresses and endpoints](/docs/domains/network/addresses-and-endpoints/) explains IPv4, IPv6 and port selection.
-- [Providers and progress](/docs/domains/network/providers-and-progress/) explains background and cooperative execution.
-- [Streams and framing](/docs/domains/network/streams-and-framing/) explains how to define message boundaries above TCP.
-- [Connections and listeners](/docs/domains/network/connections-and-listeners/) develops the listener and connection lifecycle.
-- [Client and server](/docs/domains/network/client-and-server/) moves the exchange into two native executable targets.
+- [Addresses and endpoints](/docs/domains/network/#addresses-and-endpoints) explains IPv4, IPv6 and port selection.
+- [Providers and progress](/docs/domains/network/#providers-and-progress) explains background and cooperative execution.
+- [Streams and framing](/docs/domains/network/#streams-and-framing) explains how to define message boundaries above TCP.
+- [Connections and listeners](/docs/domains/network/#connections-and-listeners) develops the listener and connection lifecycle.
+- [Client and server](/docs/domains/network/#client-and-server) moves the exchange into two native executable targets.

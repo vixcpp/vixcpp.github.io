@@ -1,4 +1,4 @@
-# Production considerations
+## Production considerations {#production-considerations}
 
 An application operating HTTP continuously needs admission limits, connection ownership, request budgets, deadlines, cancellation, error observation and a shutdown policy. The public `Limits` object bounds individual message work; it does not bound the number of sessions, application handlers, provider workers, TLS handshakes or kernel socket buffers. Persistent keep-alive can retain resources while a peer is idle. Supply an idle deadline and close sessions that your application no longer wants to serve.
 
@@ -16,7 +16,7 @@ An interrupted request can have remote effects without a complete response. Trea
 
 The documented Linux x86-64 exchanges do not establish complete protocol compliance, a security audit, a performance guarantee or universal production qualification. Re-evaluate provider support, OpenSSL maintenance, trust configuration, resource limits and failure policy for each deployment platform.
 
-## Source code
+### Source code {#production-considerations--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
 - [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
@@ -25,16 +25,16 @@ The documented Linux x86-64 exchanges do not establish complete protocol complia
 - [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
 - [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
-## Related documentation
+### Related documentation {#production-considerations--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 
-## Specifications and external references
+### Specifications and external references {#production-considerations--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.

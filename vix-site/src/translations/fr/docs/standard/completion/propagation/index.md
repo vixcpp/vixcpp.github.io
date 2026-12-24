@@ -1,4 +1,4 @@
-# Propager les issues de Completion
+## Propager les issues de Completion {#propagation}
 
 Une couche supérieure doit décider ce que chaque issue terminale signifie pour son propre travail. Elle peut retourner la valeur réussie, préserver une Error ou propager l'annulation. Completion ne fournit ni `map()`, ni `and_then()`, ni `or_else()`, ni `when_all()`, ni réessai ou rollback automatique.
 
@@ -114,4 +114,4 @@ Failure processing failed
 Cancelled
 ```
 
-`load()` et `process()` retournent des issues terminales. Dans les deux derniers cas, le chargement a déjà réussi ; un vrai chargement peut avoir laissé des effets observables. Retourner Cancelled depuis `execute()` ne les annule pas. Si une nouvelle Error de niveau supérieur est nécessaire, conserver l'Error initiale comme [cause](/fr/docs/standard/errors/context-and-causes/). Ne pas renommer un Failure en Cancelled pour éviter de le traiter. Un `Completion<Result<U>>` intentionnel peut porter les rapports individuels d'un lot réussi, mais le Success externe signifie seulement que le traitement global a atteint son propre objectif.
+`load()` et `process()` retournent des issues terminales. Dans les deux derniers cas, le chargement a déjà réussi ; un vrai chargement peut avoir laissé des effets observables. Retourner Cancelled depuis `execute()` ne les annule pas. Si une nouvelle Error de niveau supérieur est nécessaire, conserver l'Error initiale comme [cause](/fr/docs/standard/errors/#context-and-causes). Ne pas renommer un Failure en Cancelled pour éviter de le traiter. Un `Completion<Result<U>>` intentionnel peut porter les rapports individuels d'un lot réussi, mais le Success externe signifie seulement que le traitement global a atteint son propre objectif.

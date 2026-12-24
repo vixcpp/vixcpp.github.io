@@ -1,4 +1,4 @@
-# Provider, SDK and platform support
+## Provider, SDK and platform support {#provider-and-platform}
 
 Vix delegates TLS cryptography, certificate path verification and record processing to OpenSSL. The Vix 3.0.2 build requires OpenSSL **3.5.9 or later in the 3.5 line** for this component. The `openssl` command used to create development certificates may have a different version from the libraries linked to an application. Maintain the deployed provider and its trust material as part of the application deployment.
 
@@ -15,14 +15,14 @@ Native `vix.toml` targets select `private = ["TLS"]` in `[targets.sdk]`. The ins
 
 OpenSSL default verify locations and runtime library discovery depend on its packaging and the host. A relocated shared-library executable needs compatible OpenSSL runtime libraries available to the loader. The Vix CLI's native build integration selects libraries from its SDK, but distribution of the built program still requires runtime dependency management. The source's platform branches and a Linux loopback test do not establish equivalent trust stores, entropy, error text or cleanup behavior elsewhere. See the [TLS and HTTP qualification](/engineering/qualification/tls-http/) for its revision and test scope and the [release page](/releases/v3.0.2/) for published distributions.
 
-## Source code
+### Source code {#provider-and-platform--source-code}
 
 - [CMakeLists.txt](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/CMakeLists.txt)
 
-## Related documentation
+### Related documentation {#provider-and-platform--related-documentation}
 
-- [Guarantees and limitations](/docs/domains/tls/guarantees-and-limitations/)
+- [Guarantees and limitations](/docs/domains/tls/#guarantees-and-limitations)
 
-## Specifications and external references
+### Specifications and external references {#provider-and-platform--specifications-and-external-references}
 
 - [RFC 9325](https://www.rfc-editor.org/info/rfc9325/)

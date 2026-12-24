@@ -1,4 +1,4 @@
-# Certificats et identité du pair
+## Certificats et identité du pair {#certificates-and-identity}
 
 Un certificat X.509 final associe une clé publique à des identifiants et à des contraintes de validité. Un certificat intermédiaire peut relier ce certificat à une racine. Une ancre de confiance est acceptée parce que le client l’a volontairement installée ou choisie, non parce qu’elle figurait dans une chaîne fournie par le pair. OpenSSL valide la chaîne selon les racines chargées et sa politique de certificats pendant la négociation. L’application fournit l’identité de référence attendue ; une chaîne valide pour une autre identité est refusée.
 
@@ -22,11 +22,11 @@ options.ca_file = "certs/ca.pem";
 options.use_system_trust = false;
 ```
 
-Ce fragment requiert `<vix/tls/TlsConfig.hpp>` et a été vérifié syntaxiquement avec le SDK installé. Le fichier de l’autorité de certification doit provenir d’une source digne de confiance ; ces affectations ne le chargent pas et n’authentifient pas un pair. [`TlsClientConfig::create()`](/docs/reference/tls/types/tlsclientconfig/#create) charge le matériel de confiance, et la [négociation](/docs/domains/tls/handshake-and-lifecycle/) vérifie le pair.
+Ce fragment requiert `<vix/tls/TlsConfig.hpp>` et a été vérifié syntaxiquement avec le SDK installé. Le fichier de l’autorité de certification doit provenir d’une source digne de confiance ; ces affectations ne le chargent pas et n’authentifient pas un pair. [`TlsClientConfig::create()`](/docs/reference/tls/types/tlsclientconfig/#create) charge le matériel de confiance, et la [négociation](/docs/domains/tls/#handshake-and-lifecycle) vérifie le pair.
 
 OpenSSL vérifie les périodes de validité lors de la vérification du chemin de certification. Cela dépend d’une horloge système correcte. L’API publique ne configure ni CRL ni OCSP et ne promet aucune vérification de révocation. Un certificat accepté selon les racines configurées peut encore ne pas convenir à l’objectif de l’application. Celle-ci est responsable de l’origine des racines, de leur renouvellement, de la protection des clés et de sa politique d’autorisation. La [RFC 5280](https://www.rfc-editor.org/info/rfc5280/) définit les concepts de chemins PKIX ; la [RFC 9525](https://www.rfc-editor.org/info/rfc9525/) décrit l’identité de service. Vix implémente les vérifications DNS/IP plus restreintes décrites ci-dessus.
 
-## Chaîne de certification et ancre de confiance
+### Chaîne de certification et ancre de confiance {#certificates-and-identity--certificate-chain-and-trust-anchor}
 
 Un certificat terminal serveur associe une clé publique à des identités et des contraintes de validité. Le certificat de son autorité intermédiaire peut être suivi d’autres intermédiaires jusqu’à une racine de confiance. Le client n’approuve **pas** une racine du seul fait que le serveur l’a transmise ; elle doit venir de la source de confiance qu’il a choisie. La validation de la chaîne vérifie signatures, périodes de validité et contraintes applicables selon la politique OpenSSL. La validation de l’identité compare ensuite l’identité DNS ou IP de référence au SAN approprié. Les deux contrôles sont nécessaires.
 
@@ -36,20 +36,20 @@ Trusted root CA -> intermediate CA -> server leaf -> expected DNS/IP identity
 
 Une demande de signature de certificat (CSR) est transmise à une autorité émettrice ; ce n’est pas un certificat accepté par un client TLS. Un certificat auto-signé peut servir d’ancre privée installée délibérément pour le développement, mais sa réception sur une connexion non authentifiée ne lui confère aucune confiance. Les contrôles de validité exigent une horloge hôte significative. Les options publiques de Vix n’exposent aucune politique CRL, OCSP ou d’épinglage ; ne supposez pas qu’une validation de chaîne réussie prouve une vérification de révocation.
 
-## Fichiers acceptés par Vix
+### Fichiers acceptés par Vix {#certificates-and-identity--files-accepted-by-vix}
 
-`TlsServerOptions::certificate_chain_file` est chargé par OpenSSL comme une chaîne de certificats PEM : certificat terminal d’abord, puis certificats des autorités intermédiaires dans l’ordre de la chaîne. `private_key_file` est chargé comme une clé privée PEM et comparé au certificat. Côté client, `ca_file` charge du matériel de confiance PEM. Vix n’expose ni tous les formats d’OpenSSL, ni callback interactif de mot de passe pour la clé, ni rechargement automatique des fichiers d’identifiants. Protégez l’accès aux clés privées et gardez-les hors du contrôle de version. Le [projet des premiers pas](/docs/domains/tls/getting-started/) crée localement une autorité et un certificat serveur jetables sans ajouter l’autorité à la confiance du système.
+`TlsServerOptions::certificate_chain_file` est chargé par OpenSSL comme une chaîne de certificats PEM : certificat terminal d’abord, puis certificats des autorités intermédiaires dans l’ordre de la chaîne. `private_key_file` est chargé comme une clé privée PEM et comparé au certificat. Côté client, `ca_file` charge du matériel de confiance PEM. Vix n’expose ni tous les formats d’OpenSSL, ni callback interactif de mot de passe pour la clé, ni rechargement automatique des fichiers d’identifiants. Protégez l’accès aux clés privées et gardez-les hors du contrôle de version. Le [projet des premiers pas](/docs/domains/tls/#getting-started) crée localement une autorité et un certificat serveur jetables sans ajouter l’autorité à la confiance du système.
 
 Un certificat expiré ou pas encore valide est refusé par la vérification du fournisseur si l’horloge est correcte. Un intermédiaire absent peut empêcher la construction de la chaîne. Une clé serveur incompatible fait échouer la création de la configuration avec [`invalid_configuration`](/docs/reference/tls/errors/invalid_configuration/). Un client peut charger un fichier de confiance avec succès, puis rejeter le serveur pendant la négociation parce que sa chaîne ou son identité est incorrecte. Dans aucun de ces cas il ne faut désactiver la vérification pour contourner le problème.
 
-## Code source
+### Code source {#certificates-and-identity--source-code}
 
 - [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp)
 
-## Documentation associée
+### Documentation associée {#certificates-and-identity--related-documentation}
 
-- [Peer identity and sni](/docs/domains/tls/peer-identity-and-sni/)
+- [Peer identity and sni](/docs/domains/tls/#peer-identity-and-sni)
 
-## Spécifications et références externes
+### Spécifications et références externes {#certificates-and-identity--specifications-and-external-references}
 
 - [RFC 5280](https://www.rfc-editor.org/info/rfc5280/)

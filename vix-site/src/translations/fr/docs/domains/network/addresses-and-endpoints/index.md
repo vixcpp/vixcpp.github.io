@@ -1,4 +1,4 @@
-# Adresses et points de terminaison
+## Adresses et points de terminaison {#addresses-and-endpoints}
 
 Une adresse IP désigne une position dans la couche réseau ; un point de terminaison associe cette adresse à un port TCP. Aucune de ces valeurs n’ouvre de socket ni ne garantit l’accessibilité. [`Address::parse()`](/docs/reference/network/types/address/#parse) accepte une adresse numérique IPv4 ou IPv6. Il rejette les noms d’hôte : ce domaine n’expose aucune opération publique de recherche DNS ou de résolution de noms. Une adresse IPv6 peut comporter une portée numérique décimale comme `fe80::1%2` ; les noms d’interfaces ne sont pas résolus. `Address::display()` peut normaliser l’écriture de l’adresse et ajoute une portée numérique non nulle. L’égalité compare la famille, les octets de l’adresse et la portée, et non le texte d’origine.
 
@@ -43,7 +43,7 @@ $ vix main.cpp
 
 La transcription montre la sortie standard du programme. Lors d’une exécution sans cache, le Toolchain peut également afficher la progression de la compilation sur stderr.
 
-## Choisir une adresse délibérément
+### Choisir une adresse délibérément {#addresses-and-endpoints--choose-an-address-deliberately}
 
 | Objectif | IPv4 | IPv6 | Effet |
 | --- | --- | --- | --- |

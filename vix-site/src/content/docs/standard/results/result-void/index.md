@@ -1,4 +1,4 @@
-# Result: Results without values
+## Result: Results without values {#result-void}
 
 Initialization, validation and cleanup can succeed without producing a data value. A `void` return cannot explain an ordinary failure; a `bool` can signal failure but not identify it. [`Result<void>`](/docs/reference/standard/types/result-void/) expresses either success without a payload or failure with an [`Error`](/docs/reference/standard/types/error/).
 

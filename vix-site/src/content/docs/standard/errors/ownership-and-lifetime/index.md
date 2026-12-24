@@ -1,4 +1,4 @@
-# Ownership and lifetime
+## Ownership and lifetime {#ownership-and-lifetime}
 
 `Error` owns its identity value, its message string and its context records. It retains a cause through shared ownership of an immutable `Error`. The accessors deliberately expose **borrowed** observations, so an accessor result is not a lifetime extension.
 
@@ -25,4 +25,4 @@ std::string independent_text = std::string(error.message()); // Copies character
 auto borrowed_text = error.message();                         // Does not copy characters.
 ```
 
-These are excerpts assuming `error` remains alive. The second view must not escape that lifetime. No dangling-view example is executed; reading one would have undefined C++ behavior. See [copying and moving](/docs/standard/errors/copying-and-moving/) for ownership transfer.
+These are excerpts assuming `error` remains alive. The second view must not escape that lifetime. No dangling-view example is executed; reading one would have undefined C++ behavior. See [copying and moving](/docs/standard/errors/#copying-and-moving) for ownership transfer.

@@ -1,4 +1,4 @@
-# Modèle protocolaire HTTP
+## Modèle protocolaire HTTP {#protocol-model}
 
 Un échange HTTP comprend une requête suivie d’une réponse. La méthode et la cible de la requête expriment l’intention du client ; le statut de la réponse décrit le traitement effectué par le serveur. La réussite d’un envoi Network n’est qu’un événement de transport. Une réponse correctement analysée avec un statut 404 ou 500 reste une valeur de réponse HTTP, et non un échec de l’opération Vix. L’appelant interprète son statut et son corps selon les besoins de l’application.
 
@@ -28,7 +28,7 @@ GET et HEAD sont définies comme méthodes sûres par la sémantique HTTP ; GET,
 
 Le client reçoit une réponse finale complète ou une erreur. Il ne suit pas automatiquement les redirections, n’implémente pas de cache HTTP, ne négocie pas le contenu, ne conserve pas les cookies, n’authentifie pas un champ `Authorization` et n’interprète pas le corps applicatif. Les applications ou d’autres bibliothèques peuvent construire ces fonctions à partir des valeurs protocolaires, sous leurs propres contrats.
 
-## Code source
+### Code source {#protocol-model--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -37,16 +37,16 @@ Le client reçoit une réponse finale complète ou une erreur. Il ne suit pas au
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#protocol-model--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#protocol-model--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

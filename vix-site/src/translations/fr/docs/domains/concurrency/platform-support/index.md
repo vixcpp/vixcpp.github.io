@@ -1,4 +1,4 @@
-# Plateformes prises en charge et limites
+## Plateformes prises en charge et limites {#platform-support}
 
 Vix 3.0.2 fournit des travailleurs natifs Concurrency sous Linux, macOS, Windows et Android ARM64 ou x86-64 à partir du niveau d’API 21. Sous WASI Preview 2, la création de ressource retourne [`execution_unavailable`](/docs/reference/concurrency/errors/execution_unavailable/) ; le fournisseur n’émule pas les travailleurs. La configuration de compilation peut refuser d’autres cibles. La présence d’un fournisseur et une compilation réussie n’établissent pas un comportement identique sur toutes les cibles. Les programmes complets de cette section ont été exécutés sous Linux x86-64 avec `vix 3.0.2` ; les autres cibles citées n’ont pas été testées à l’exécution pour cette mise à jour.
 
@@ -8,7 +8,7 @@ Pour un service de longue durée, choisissez une politique d’admission finie, 
 
 Concurrency est indépendant des opérations synchrones du domaine Files. Network, Process, TLS et HTTP exposent leurs propres contrats d’opérations ou de ressources ; l’emploi commun de `Completion`, de jetons d’annulation ou d’échéances de Standard ne place pas leurs opérations dans le groupe de travailleurs de cette ressource.
 
-## Matrice des cibles
+### Matrice des cibles {#platform-support--target-matrix}
 
 La [sélection des fournisseurs dans la construction publiée](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/concurrency/CMakeLists.txt) établit l'implémentation choisie. La présence d'un en-tête ou d'un fournisseur dans le code ne qualifie pas l'exécution pour un compilateur, une architecture ou un hôte particulier.
 
@@ -23,4 +23,4 @@ La [sélection des fournisseurs dans la construction publiée](https://github.co
 
 La bibliothèque C++20, les threads, la Toolchain et le SDK installé doivent aussi être disponibles pour la cible. Le thread privé d'observation existe dans les fournisseurs natifs même si aucun travail n'a d'échéance. Sous WASI, aucun repli coopératif, travailleur ou observateur n'est créé.
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="platform-support--source-code"></a><a id="platform-support--related-documentation"></a>

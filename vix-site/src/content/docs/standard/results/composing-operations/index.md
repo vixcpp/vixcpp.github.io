@@ -1,4 +1,4 @@
-# Result: Composing operations
+## Result: Composing operations {#composing-operations}
 
 Dependent operations need an explicit order. If an early step fails, do not run later steps that require its value. For Vix 3.0.2, write the checks directly: `Result` has no `map()`, `and_then()`, `or_else()` or built-in propagation macro.
 
@@ -73,9 +73,9 @@ The [direct source execution command](/docs/toolchain/commands/run/) runs this c
 
 The terminal proves the order. The successful call prints `read`, then `transform`, then `result: 6`. The rejected call prints only `input rejected` at the end; its `read()` step returns before printing, and `transform()` is never invoked. If `transform()` failed instead, `process()` would return that error and skip `take()`. The explicit branch is also the place to choose a fallback.
 
-## Independent work and recovery
+### Independent work and recovery {#composing-operations--independent-work-and-recovery}
 
-For independent operations, invoke both and inspect both results before combining them; a fail-fast chain intentionally skips later operations. For a recoverable error, compare its identity and construct a documented fallback value. For a nonrecoverable error, preserve or translate it rather than pretending the operation succeeded. A validation step returning [`Result<void>`](/docs/standard/results/result-void/) can precede construction of an owned object; check its status before starting construction.
+For independent operations, invoke both and inspect both results before combining them; a fail-fast chain intentionally skips later operations. For a recoverable error, compare its identity and construct a documented fallback value. For a nonrecoverable error, preserve or translate it rather than pretending the operation succeeded. A validation step returning [`Result<void>`](/docs/standard/results/#result-void) can precede construction of an owned object; check its status before starting construction.
 
 ```cpp
 // Fragment: each function has an application-defined Result return type.
@@ -92,4 +92,4 @@ if (!resource)
 return resource.take();
 ```
 
-The fragment shows control flow, not an invented Vix API: `validate_configuration` and `create_resource` are application functions. The [propagation guide](/docs/standard/results/error-propagation/) explains when to keep an identity or create a new one.
+The fragment shows control flow, not an invented Vix API: `validate_configuration` and `create_resource` are application functions. The [propagation guide](/docs/standard/results/#error-propagation) explains when to keep an identity or create a new one.

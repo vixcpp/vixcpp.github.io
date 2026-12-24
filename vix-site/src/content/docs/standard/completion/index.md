@@ -58,18 +58,3 @@ The constructor accepts a `T`, so the integer becomes a successful completion. T
 | Success, failure, or cancellation, without a value | `Completion<void>` |
 
 An asynchronous API does not automatically need Completion, and a synchronous calculation may legitimately be cancellable. The deciding question is whether cancellation is a distinct terminal outcome in that API's contract. Neither `Result` nor `Completion` performs the work or represents an operation in progress.
-
-## Learning path
-
-1. [Terminal outcomes](/docs/standard/completion/terminal-outcomes/) constructs and handles each outcome.
-2. [Values and ownership](/docs/standard/completion/values-and-ownership/) explains borrowing, transfer, and lifetime.
-3. [Value-free completions](/docs/standard/completion/without-values/) covers `Completion<void>`.
-4. [Result conversion](/docs/standard/completion/result-conversion/) explains copy and move conversion.
-5. [Propagation and composition](/docs/standard/completion/propagation/) makes application decisions explicit.
-6. [Operation lifecycle](/docs/standard/completion/operation-lifecycle/) relates outcomes to cancellation, deadlines, and Domain operations.
-7. [Exceptions and contracts](/docs/standard/completion/exceptions-and-contracts/) separates operational failure from C++ exceptions and invalid access.
-8. [Concurrency and cost](/docs/standard/completion/concurrency-and-cost/) discusses publication, synchronization, and representation.
-9. [Practical patterns](/docs/standard/completion/practical-patterns/) applies the model to native programs.
-10. [Guarantees and limitations](/docs/standard/completion/guarantees-and-limitations/) supports API design decisions.
-
-The [API references](/docs/reference/standard/types/completion/) give exact overload contracts. The existing [Completion and cancellation](/docs/standard/completion-cancellation/) route remains available for older links.

@@ -1,4 +1,4 @@
-# Streams and framing
+## Streams and framing {#streams-and-framing}
 
 TCP presents an ordered byte stream in each direction. It does not expose application messages. A `send()` of five bytes can be observed as several receives; one receive can contain bytes from several sends. Applications that need records must define framing, such as a fixed width, length prefix or delimiter, and parse incrementally. Validate lengths before allocating storage and impose an application-defined maximum. Vix Network does not provide an automatic framing or text-encoding layer.
 
@@ -41,7 +41,7 @@ while (filled < record.size())
 
 The record buffer stays alive through every `run()` call, including a pending receive. This loop consumes one record; if the peer sent more bytes, they remain in the TCP stream for later receives. A real protocol should also specify how to handle a truncated final record and how to bound any variable-length payload.
 
-## Choose a framing rule
+### Choose a framing rule {#streams-and-framing--choose-a-framing-rule}
 
 | Rule | How to decide a record is complete | Important boundary |
 | --- | --- | --- |
@@ -52,8 +52,8 @@ The record buffer stays alive through every `run()` call, including a pending re
 
 These are application protocols built from [`receive()`](/docs/reference/network/types/tcpconnection/#receive), not separate Network APIs. A parser has to retain incomplete state across calls because a receive can contain half a prefix, several records or any other split. For a binary prefix, specify width, signedness and network byte order explicitly. Treat the prefix as untrusted input. A fixed maximum bounds retained payload memory; a buffer capacity alone does not bound the number of fragments an application might accumulate.
 
-## Two directions, separate policies
+### Two directions, separate policies {#streams-and-framing--two-directions-separate-policies}
 
 A [`TcpConnection`](/docs/reference/network/types/tcpconnection/) can have one active send and one active receive at the same time. Each direction carries an independent ordered byte stream. Full duplex does not authorize two simultaneous sends or two simultaneous receives on the same connection. If a request and response protocol waits for a complete response before sending further input, verify that the peer can make progress under that rule. Otherwise both peers may wait for data or for the other side to drain a full socket buffer.
 
-[`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) can signal that the local program will send no more bytes while retaining the receiving side. It is useful for a protocol delimited by EOF, but its success does not prove that the peer read, decoded or accepted the bytes. [Shutdown and cleanup](/docs/domains/network/shutdown-and-cleanup/) explains the resource sequence.
+[`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) can signal that the local program will send no more bytes while retaining the receiving side. It is useful for a protocol delimited by EOF, but its success does not prove that the peer read, decoded or accepted the bytes. [Shutdown and cleanup](/docs/domains/network/#shutdown-and-cleanup) explains the resource sequence.

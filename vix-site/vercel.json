@@ -276,6 +276,266 @@
       "source": "/blog",
       "destination": "/news/",
       "permanent": true
+    },
+    {
+      "source": "/docs/standard/results/:chapter(success-and-failure|returning-results|inspecting-results|result-void|ownership|moving-and-consuming|error-propagation|composing-operations|contract-violations|exceptions-and-types|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)/",
+      "destination": "/docs/standard/results/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/results/:chapter(success-and-failure|returning-results|inspecting-results|result-void|ownership|moving-and-consuming|error-propagation|composing-operations|contract-violations|exceptions-and-types|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)",
+      "destination": "/docs/standard/results/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/results/:chapter(success-and-failure|returning-results|inspecting-results|result-void|ownership|moving-and-consuming|error-propagation|composing-operations|contract-violations|exceptions-and-types|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)/",
+      "destination": "/fr/docs/standard/results/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/results/:chapter(success-and-failure|returning-results|inspecting-results|result-void|ownership|moving-and-consuming|error-propagation|composing-operations|contract-violations|exceptions-and-types|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)",
+      "destination": "/fr/docs/standard/results/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/errors/:chapter(understanding|identities|defining-domains|creating|handling|messages|context-and-causes|propagation-and-enrichment|ownership-and-lifetime|copying-and-moving|reporting|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)/",
+      "destination": "/docs/standard/errors/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/errors/:chapter(understanding|identities|defining-domains|creating|handling|messages|context-and-causes|propagation-and-enrichment|ownership-and-lifetime|copying-and-moving|reporting|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)",
+      "destination": "/docs/standard/errors/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/errors/:chapter(understanding|identities|defining-domains|creating|handling|messages|context-and-causes|propagation-and-enrichment|ownership-and-lifetime|copying-and-moving|reporting|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)/",
+      "destination": "/fr/docs/standard/errors/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/errors/:chapter(understanding|identities|defining-domains|creating|handling|messages|context-and-causes|propagation-and-enrichment|ownership-and-lifetime|copying-and-moving|reporting|interoperability|thread-safety|memory-and-performance|practical-patterns|guarantees-and-limitations)",
+      "destination": "/fr/docs/standard/errors/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/completion/:chapter(terminal-outcomes|values-and-ownership|without-values|result-conversion|propagation|operation-lifecycle|exceptions-and-contracts|concurrency-and-cost|practical-patterns|guarantees-and-limitations)/",
+      "destination": "/docs/standard/completion/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/completion/:chapter(terminal-outcomes|values-and-ownership|without-values|result-conversion|propagation|operation-lifecycle|exceptions-and-contracts|concurrency-and-cost|practical-patterns|guarantees-and-limitations)",
+      "destination": "/docs/standard/completion/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/completion/:chapter(terminal-outcomes|values-and-ownership|without-values|result-conversion|propagation|operation-lifecycle|exceptions-and-contracts|concurrency-and-cost|practical-patterns|guarantees-and-limitations)/",
+      "destination": "/fr/docs/standard/completion/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/completion/:chapter(terminal-outcomes|values-and-ownership|without-values|result-conversion|propagation|operation-lifecycle|exceptions-and-contracts|concurrency-and-cost|practical-patterns|guarantees-and-limitations)",
+      "destination": "/fr/docs/standard/completion/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/cancellation/:chapter(callbacks)/",
+      "destination": "/docs/standard/cancellation/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/cancellation/:chapter(callbacks)",
+      "destination": "/docs/standard/cancellation/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/cancellation/:chapter(callbacks)/",
+      "destination": "/fr/docs/standard/cancellation/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/cancellation/:chapter(callbacks)",
+      "destination": "/fr/docs/standard/cancellation/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/time/:chapter(clocks|deadlines)/",
+      "destination": "/docs/standard/time/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/time/:chapter(clocks|deadlines)",
+      "destination": "/docs/standard/time/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/time/:chapter(clocks|deadlines)/",
+      "destination": "/fr/docs/standard/time/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/time/:chapter(clocks|deadlines)",
+      "destination": "/fr/docs/standard/time/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/input-output/:chapter(print|input)/",
+      "destination": "/docs/standard/input-output/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/input-output/:chapter(print|input)",
+      "destination": "/docs/standard/input-output/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/input-output/:chapter(print|input)/",
+      "destination": "/fr/docs/standard/input-output/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/input-output/:chapter(print|input)",
+      "destination": "/fr/docs/standard/input-output/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/arguments/:chapter(validation)/",
+      "destination": "/docs/standard/arguments/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/standard/arguments/:chapter(validation)",
+      "destination": "/docs/standard/arguments/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/arguments/:chapter(validation)/",
+      "destination": "/fr/docs/standard/arguments/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/standard/arguments/:chapter(validation)",
+      "destination": "/fr/docs/standard/arguments/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/files/:chapter(getting-started|paths|resource-ownership|error-handling|opening-files|reading-files|writing-files|streaming-io|file-positioning|metadata|directories|copying-and-renaming|removing|concurrency-and-consistency|security|memory-and-performance|platform-support|guarantees-and-limitations)/",
+      "destination": "/docs/domains/files/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/files/:chapter(getting-started|paths|resource-ownership|error-handling|opening-files|reading-files|writing-files|streaming-io|file-positioning|metadata|directories|copying-and-renaming|removing|concurrency-and-consistency|security|memory-and-performance|platform-support|guarantees-and-limitations)",
+      "destination": "/docs/domains/files/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/files/:chapter(getting-started|paths|resource-ownership|error-handling|opening-files|reading-files|writing-files|streaming-io|file-positioning|metadata|directories|copying-and-renaming|removing|concurrency-and-consistency|security|memory-and-performance|platform-support|guarantees-and-limitations)/",
+      "destination": "/fr/docs/domains/files/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/files/:chapter(getting-started|paths|resource-ownership|error-handling|opening-files|reading-files|writing-files|streaming-io|file-positioning|metadata|directories|copying-and-renaming|removing|concurrency-and-consistency|security|memory-and-performance|platform-support|guarantees-and-limitations)",
+      "destination": "/fr/docs/domains/files/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/process/:chapter(getting-started|executables-and-arguments|environment-and-directory|streams-and-pipes|waiting-and-outcomes|cancellation-and-deadlines|termination-and-cleanup|ownership-and-thread-safety|platform-security|guarantees-and-limitations|troubleshooting)/",
+      "destination": "/docs/domains/process/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/process/:chapter(getting-started|executables-and-arguments|environment-and-directory|streams-and-pipes|waiting-and-outcomes|cancellation-and-deadlines|termination-and-cleanup|ownership-and-thread-safety|platform-security|guarantees-and-limitations|troubleshooting)",
+      "destination": "/docs/domains/process/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/process/:chapter(getting-started|executables-and-arguments|environment-and-directory|streams-and-pipes|waiting-and-outcomes|cancellation-and-deadlines|termination-and-cleanup|ownership-and-thread-safety|platform-security|guarantees-and-limitations|troubleshooting)/",
+      "destination": "/fr/docs/domains/process/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/process/:chapter(getting-started|executables-and-arguments|environment-and-directory|streams-and-pipes|waiting-and-outcomes|cancellation-and-deadlines|termination-and-cleanup|ownership-and-thread-safety|platform-security|guarantees-and-limitations|troubleshooting)",
+      "destination": "/fr/docs/domains/process/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/network/:chapter(getting-started|addresses-and-endpoints|providers-and-progress|connections-and-listeners|client-and-server|streams-and-framing|operation-outcomes|cancellation-and-deadlines|ownership-and-concurrency|shutdown-and-cleanup|resource-limits|security|guarantees-and-limitations|platform-support|troubleshooting)/",
+      "destination": "/docs/domains/network/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/network/:chapter(getting-started|addresses-and-endpoints|providers-and-progress|connections-and-listeners|client-and-server|streams-and-framing|operation-outcomes|cancellation-and-deadlines|ownership-and-concurrency|shutdown-and-cleanup|resource-limits|security|guarantees-and-limitations|platform-support|troubleshooting)",
+      "destination": "/docs/domains/network/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/network/:chapter(getting-started|addresses-and-endpoints|providers-and-progress|connections-and-listeners|client-and-server|streams-and-framing|operation-outcomes|cancellation-and-deadlines|ownership-and-concurrency|shutdown-and-cleanup|resource-limits|security|guarantees-and-limitations|platform-support|troubleshooting)/",
+      "destination": "/fr/docs/domains/network/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/network/:chapter(getting-started|addresses-and-endpoints|providers-and-progress|connections-and-listeners|client-and-server|streams-and-framing|operation-outcomes|cancellation-and-deadlines|ownership-and-concurrency|shutdown-and-cleanup|resource-limits|security|guarantees-and-limitations|platform-support|troubleshooting)",
+      "destination": "/fr/docs/domains/network/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/concurrency/:chapter(getting-started|execution-model|work-and-results|capacity-and-shutdown|cancellation-deadlines|notifications|ownership-and-synchronization|memory-and-resources|correctness-and-troubleshooting|practical-examples|results-and-notifications|guarantees-and-limitations|platform-support)/",
+      "destination": "/docs/domains/concurrency/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/concurrency/:chapter(getting-started|execution-model|work-and-results|capacity-and-shutdown|cancellation-deadlines|notifications|ownership-and-synchronization|memory-and-resources|correctness-and-troubleshooting|practical-examples|results-and-notifications|guarantees-and-limitations|platform-support)",
+      "destination": "/docs/domains/concurrency/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/concurrency/:chapter(getting-started|execution-model|work-and-results|capacity-and-shutdown|cancellation-deadlines|notifications|ownership-and-synchronization|memory-and-resources|correctness-and-troubleshooting|practical-examples|results-and-notifications|guarantees-and-limitations|platform-support)/",
+      "destination": "/fr/docs/domains/concurrency/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/concurrency/:chapter(getting-started|execution-model|work-and-results|capacity-and-shutdown|cancellation-deadlines|notifications|ownership-and-synchronization|memory-and-resources|correctness-and-troubleshooting|practical-examples|results-and-notifications|guarantees-and-limitations|platform-support)",
+      "destination": "/fr/docs/domains/concurrency/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/tls/:chapter(getting-started|security-model|configuration-and-trust|certificates-and-identity|peer-identity-and-sni|handshake-and-lifecycle|secure-streams|message-framing|resources-and-performance|cancellation-and-deadlines|interruption-and-recovery|shutdown-and-truncation|ownership-and-concurrency|provider-and-platform|production-considerations|guarantees-and-limitations|troubleshooting)/",
+      "destination": "/docs/domains/tls/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/tls/:chapter(getting-started|security-model|configuration-and-trust|certificates-and-identity|peer-identity-and-sni|handshake-and-lifecycle|secure-streams|message-framing|resources-and-performance|cancellation-and-deadlines|interruption-and-recovery|shutdown-and-truncation|ownership-and-concurrency|provider-and-platform|production-considerations|guarantees-and-limitations|troubleshooting)",
+      "destination": "/docs/domains/tls/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/tls/:chapter(getting-started|security-model|configuration-and-trust|certificates-and-identity|peer-identity-and-sni|handshake-and-lifecycle|secure-streams|message-framing|resources-and-performance|cancellation-and-deadlines|interruption-and-recovery|shutdown-and-truncation|ownership-and-concurrency|provider-and-platform|production-considerations|guarantees-and-limitations|troubleshooting)/",
+      "destination": "/fr/docs/domains/tls/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/tls/:chapter(getting-started|security-model|configuration-and-trust|certificates-and-identity|peer-identity-and-sni|handshake-and-lifecycle|secure-streams|message-framing|resources-and-performance|cancellation-and-deadlines|interruption-and-recovery|shutdown-and-truncation|ownership-and-concurrency|provider-and-platform|production-considerations|guarantees-and-limitations|troubleshooting)",
+      "destination": "/fr/docs/domains/tls/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/http/:chapter(getting-started|https-getting-started|protocol-model|messages-and-headers|framing-and-limits|sessions-and-execution|persistence-and-streaming|streaming-example|https-and-security|protocol-security|cancellation-and-deadlines|shutdown-and-closure|ownership-and-concurrency|interoperability-and-platform|errors-and-troubleshooting|production-considerations)/",
+      "destination": "/docs/domains/http/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/docs/domains/http/:chapter(getting-started|https-getting-started|protocol-model|messages-and-headers|framing-and-limits|sessions-and-execution|persistence-and-streaming|streaming-example|https-and-security|protocol-security|cancellation-and-deadlines|shutdown-and-closure|ownership-and-concurrency|interoperability-and-platform|errors-and-troubleshooting|production-considerations)",
+      "destination": "/docs/domains/http/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/http/:chapter(getting-started|https-getting-started|protocol-model|messages-and-headers|framing-and-limits|sessions-and-execution|persistence-and-streaming|streaming-example|https-and-security|protocol-security|cancellation-and-deadlines|shutdown-and-closure|ownership-and-concurrency|interoperability-and-platform|errors-and-troubleshooting|production-considerations)/",
+      "destination": "/fr/docs/domains/http/?legacy=:chapter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/docs/domains/http/:chapter(getting-started|https-getting-started|protocol-model|messages-and-headers|framing-and-limits|sessions-and-execution|persistence-and-streaming|streaming-example|https-and-security|protocol-security|cancellation-and-deadlines|shutdown-and-closure|ownership-and-concurrency|interoperability-and-platform|errors-and-troubleshooting|production-considerations)",
+      "destination": "/fr/docs/domains/http/?legacy=:chapter",
+      "permanent": true
     }
   ]
 }

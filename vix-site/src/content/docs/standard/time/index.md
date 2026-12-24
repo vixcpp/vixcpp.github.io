@@ -38,4 +38,4 @@ $ vix main.cpp
 9250000000
 ```
 
-This is arithmetic on intervals, without reading a clock. For clock observations and their valid scope, see [two clocks](/docs/standard/time/clocks/). To carry the same time limit through several functions, see [deadlines and budgets](/docs/standard/time/deadlines/). The [time API reference](/docs/reference/standard/types/) contains exact overloads and comparisons.
+This is arithmetic on intervals, without reading a clock. For clock observations and their valid scope, see [two clocks](/docs/standard/time/#clocks). To carry the same time limit through several functions, see [deadlines and budgets](/docs/standard/time/#deadlines). The [time API reference](/docs/reference/standard/types/) contains exact overloads and comparisons.

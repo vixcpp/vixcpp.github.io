@@ -21,9 +21,3 @@ Operation → Result<T> → success: T
 | Process exit code | A decision made by the application when it exits. |
 
 An application may map an error identity to an exit code or diagnostic. The identity itself is neither an exception nor an exit status. A human-readable message is useful for reporting but must not drive recovery logic.
-
-## Learning path
-
-Start with [understanding errors](/docs/standard/errors/understanding/), then learn [identities](/docs/standard/errors/identities/), [construction](/docs/standard/errors/creating/), [context and causes](/docs/standard/errors/context-and-causes/) and [propagation](/docs/standard/errors/propagation-and-enrichment/). [Ownership](/docs/standard/errors/ownership-and-lifetime/) and [limitations](/docs/standard/errors/guarantees-and-limitations/) matter before errors cross component boundaries.
-
-The public references describe [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), [`Error`](/docs/reference/standard/types/error/) and [`Error::Context`](/docs/reference/standard/types/error-context/) independently.

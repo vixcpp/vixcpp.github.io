@@ -2,6 +2,21 @@
   const root = document.documentElement;
   const ui = JSON.parse(document.querySelector('#ui-messages')?.textContent || '{}');
   const locale = root.lang === 'fr' ? 'fr' : 'en';
+  const legacyMap = document.querySelector('#learning-legacy-map');
+  if (legacyMap) {
+    const chapter = new URLSearchParams(location.search).get('legacy');
+    const fragments = chapter && JSON.parse(legacyMap.textContent)[chapter];
+    if (fragments) {
+      let oldFragment = '';
+      try { oldFragment = decodeURIComponent(location.hash.slice(1)); } catch { /* invalid fragment */ }
+      const id = oldFragment ? fragments[oldFragment] || chapter : chapter;
+      const heading = document.getElementById(id);
+      if (heading) {
+        history.replaceState(history.state, '', `${location.pathname}#${id}`);
+        requestAnimationFrame(() => heading.scrollIntoView({ block: 'start' }));
+      }
+    }
+  }
   const languageSelector = document.querySelector('.language-selector');
   languageSelector?.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -125,6 +140,51 @@
       const collapsed = docsSidebar.classList.toggle('mobile-nav-collapsed');
       docsToggle.setAttribute('aria-expanded', String(!collapsed));
     });
+    const chapterLinks = [...docsSidebar.querySelectorAll('.sidebar-children a[href*="#"]')]
+      .filter(link => new URL(link.href).pathname === location.pathname);
+    if (chapterLinks.length) {
+      const chapters = chapterLinks.map(link => ({ link, heading: document.getElementById(new URL(link.href).hash.slice(1)) }))
+        .filter(chapter => chapter.heading);
+      const overview = docsSidebar.querySelector('.sidebar-overview[aria-current="page"]');
+      const activate = (chapter, reveal = false) => {
+        for (const { link } of chapters) link.removeAttribute('aria-current');
+        if (overview) {
+          if (chapter) overview.removeAttribute('aria-current');
+          else overview.setAttribute('aria-current', 'page');
+        }
+        if (!chapter) return;
+        chapter.link.setAttribute('aria-current', 'location');
+        for (let section = chapter.link.closest('details.sidebar-section');
+          section && docsSidebar.contains(section);
+          section = section.parentElement?.closest('details.sidebar-section')) section.open = true;
+        if (reveal) {
+          const area = sidebarContent.getBoundingClientRect();
+          const item = chapter.link.getBoundingClientRect();
+          if (item.top < area.top + 16) sidebarContent.scrollTop -= area.top + 16 - item.top;
+          else if (item.bottom > area.bottom - 16) sidebarContent.scrollTop += item.bottom - area.bottom + 16;
+        }
+      };
+      const fromHash = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const chapter = chapters.find(({ heading }) => id === heading.id || id.startsWith(`${heading.id}--`));
+        if (chapter) activate(chapter, true);
+      };
+      let scheduled = false;
+      const fromScroll = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+          scheduled = false;
+          const visible = chapters.filter(({ heading }) => heading.getBoundingClientRect().top <= 110).at(-1);
+          activate(visible);
+        });
+      };
+      fromHash();
+      if (!location.hash) fromScroll();
+      window.addEventListener('hashchange', fromHash);
+      window.addEventListener('popstate', fromHash);
+      window.addEventListener('scroll', fromScroll, { passive: true });
+    }
   }
   const copyWithSelection = value => {
     const previousFocus = document.activeElement;
@@ -243,6 +303,13 @@
       const title = normalized(page.title);
       const body = normalized(page.text);
       const headings = page.headings || [];
+      const sections = page.sections || [];
+      const labelMatch = sections.find(section => terms.every(term => normalized(section.label).includes(term)));
+      const titledMatch = labelMatch || sections.find(section =>
+        terms.every(term => normalized(`${page.title} ${section.label}`).includes(term)));
+      const section = titledMatch || sections.find(section =>
+        terms.every(term => normalized(`${section.label} ${section.text}`).includes(term)));
+      if (section) return [{ page, heading: section, score: labelMatch ? 4 : titledMatch ? 3 : 2 }];
       if (!terms.every(term => `${title} ${body}`.includes(term))) return [];
       const matchedHeading = headings.find(heading => terms.every(term => normalized(heading.label).includes(term)));
       const score = terms.every(term => title.includes(term)) ? 3 : matchedHeading ? 2 : 1;

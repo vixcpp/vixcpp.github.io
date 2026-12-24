@@ -1,4 +1,4 @@
-# Completion et cycle de vie d'une opération
+## Completion et cycle de vie d'une opération {#operation-lifecycle}
 
 Un handle d'opération peut représenter un travail qui n'a pas commencé ou qui est encore en cours. Un Completion représente son issue **finale**. Publier cette valeur à un autre thread exige un mécanisme de transmission distinct. Construire `Completion<T>::cancelled()` ne demande aucune annulation et n'arrête aucun travail en cours.
 
@@ -7,7 +7,7 @@ Handle d'opération → travail du fournisseur → un Completion terminal
                    ↑ demande et politique d'échéance du fournisseur
 ```
 
-## Annulation coopérative
+### Annulation coopérative {#operation-lifecycle--cooperative-cancellation}
 
 [`CancellationSource`](/fr/docs/reference/standard/types/cancellationsource/) demande une annulation, [`CancellationToken`](/fr/docs/reference/standard/types/cancellationtoken/) permet au travail d'observer cette demande et Completion enregistre l'issue finale choisie. Cet exemple déterministe ne nécessite aucun thread.
 
@@ -45,7 +45,7 @@ true
 
 Une demande et une issue Cancelled sont deux faits distincts. Une opération peut atteindre Success avant d'observer la demande ; elle peut aussi avoir effectué une partie du travail avant de publier Cancelled. Le contrat du fournisseur décide comment départager réussite, échec, annulation et échéance. Completion ne peut pas modifier rétroactivement son statut.
 
-## Échéances et API des Domains
+### Échéances et API des Domains {#operation-lifecycle--deadlines-and-domain-apis}
 
 [`Deadline`](/fr/docs/reference/standard/types/deadline/) n'est pas un membre de Completion. Selon le contrat de l'opération, un fournisseur peut rapporter une échéance atteinte comme Failure avec une Error, comme Cancelled ou publier un Success déjà terminal. Completion n'a ni statut `Timeout` ni horloge.
 

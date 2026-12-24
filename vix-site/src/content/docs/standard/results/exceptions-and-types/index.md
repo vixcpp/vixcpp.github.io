@@ -1,10 +1,10 @@
-# Result: Exceptions and supported types
+## Result: Exceptions and supported types {#exceptions-and-types}
 
 `Result` makes *operational* failure explicit; it does not abolish C++ exceptions, compiler diagnostics or process termination. If a function throws before returning its Result, no Result is produced. If copying or moving `T` throws during construction, construction fails by exception rather than by a new `Error`. `take()` is `noexcept` only when `T` is nothrow move constructible; otherwise a throwing move leaves the value marked consumed and cannot be retried. The Result move constructor is conditionally `noexcept` according to the contained `std::variant<T, Error>`.
 
 The Error type has a separate allocation policy: Vix-controlled diagnostic allocation exhaustion terminates rather than becoming an Error. Caller work performed before entering a Vix API follows ordinary C++ rules. Do not promise that a Result operation is universally exception-free or allocation-free.
 
-## A throwing move
+### A throwing move {#exceptions-and-types--a-throwing-move}
 
 This example requires C++ exceptions. The first move throws before a Result exists. The second throws during `take()`; the Result still reports success, but its value has been marked consumed. Do not retry `take()`.
 
@@ -71,7 +71,7 @@ take threw; outcome success:  true
 
 The [direct source execution command](/docs/toolchain/commands/run/) runs this complete program.
 
-## Type requirements
+### Type requirements {#exceptions-and-types--type-requirements}
 
 | `T` | Result in Vix 3.0.2 |
 | --- | --- |
@@ -85,7 +85,7 @@ The [direct source execution command](/docs/toolchain/commands/run/) runs this c
 
 A copyable `T` permits copying an unconsumed Result. The copy constructor is defaulted and may be unavailable or may throw according to `T`. Neither copy nor move assignment exists. This avoids replacing an active alternative through an assignment that could break the two-state invariant when construction throws.
 
-## Different failure channels
+### Different failure channels {#exceptions-and-types--different-failure-channels}
 
 | Event | What the caller observes |
 | --- | --- |
@@ -95,4 +95,4 @@ A copyable `T` permits copying an unconsumed Result. The copy constructor is def
 | Forbidden `Result<T>` or deleted assignment | Compiler diagnostic; no program. |
 | Program returns nonzero from `main()` | Process exit status chosen by the application. |
 
-The stable Standard also compiles a Result contract probe with exceptions disabled. This does not make an exception-throwing `T` usable in such a build. See [contract violations](/docs/standard/results/contract-violations/).
+The stable Standard also compiles a Result contract probe with exceptions disabled. This does not make an exception-throwing `T` usable in such a build. See [contract violations](/docs/standard/results/#contract-violations).

@@ -1,10 +1,10 @@
-# Concurrence et cohérence
+## Concurrence et cohérence {#concurrency-and-consistency}
 
 L’état du système de fichiers est partagé avec les autres threads, processus et applications. Une opération réussie décrit ce qui s’est produit pendant cette opération ; elle ne garantit généralement pas que les mêmes conditions resteront vraies pour la suivante. Un fichier peut être renommé, remplacé ou modifié pendant qu’un programme utilise Files.
 
 Files fournit des opérations synchrones et des types propriétaires de ressources. Il ne fournit ni verrouillage de fichiers, ni isolation par instantané, ni transactions. Les applications doivent coordonner les accès lorsque la correction de leur travail dépend de plusieurs opérations sur le système de fichiers.
 
-## Chemins, objets et fichiers ouverts
+### Chemins, objets et fichiers ouverts {#concurrency-and-consistency--paths-objects-and-open-files}
 
 Un `Path` stocke un chemin du système de fichiers. Il ne conserve pas de référence ouverte à l’objet désigné. Chaque opération fondée sur un chemin résout à nouveau le nom auprès du système de fichiers natif.
 
@@ -14,7 +14,7 @@ Deux chemins peuvent désigner le même objet, par exemple par des liens matéri
 
 Sous Linux, renommer un fichier sur une destination existante peut laisser un descripteur ouvert auparavant associé à l’ancien objet de destination. Une nouvelle ouverture par le chemin de destination accède au remplacement. Supprimer un nom peut de même laisser le fichier déjà ouvert accessible par son descripteur. Il s’agit de la sémantique native du système de fichiers, pas de garanties supplémentaires de durée de vie fournies par Files. Windows applique ses propres règles de partage et de suppression.
 
-### Observer un remplacement sous Linux
+#### Observer un remplacement sous Linux {#concurrency-and-consistency--observing-a-replacement-on-linux}
 
 Le programme suivant illustre la distinction entre un chemin et un fichier ouvert. Exécutez-le dans un répertoire vide appartenant à l’application. Il crée deux fichiers d’exemple et remplace l’un d’eux en renommant l’autre. Les deux écritures initiales utilisent la création exclusive ; elles n’écrasent donc aucun fichier existant.
 
@@ -98,7 +98,7 @@ Previously opened file: old
 
 Le programme laisse `current.txt` avec le contenu `new`. Il montre une observation de la sémantique native du renommage, pas un algorithme portable de publication atomique ou de récupération après panne. Le fournisseur Windows demande le partage en lecture, en écriture et en suppression à l’ouverture, mais cette demande ne supplante pas les restrictions imposées par d’autres handles ou par le système de fichiers. L’exemple n’a pas été validé sous Windows.
 
-## Partager un File entre threads
+### Partager un File entre threads {#concurrency-and-consistency--sharing-a-file-between-threads}
 
 `File` ne peut pas être copié. Cela empêche des enveloppes indépendantes de devenir propriétaires du même descripteur par une copie ordinaire, mais n’empêche pas plusieurs threads de référencer le même objet C++. La propriété exclusive d’un descripteur n’implique pas non plus un accès exclusif au contenu du fichier.
 
@@ -112,7 +112,7 @@ La portée de la synchronisation importe. Par exemple, un lecteur peut se placer
 
 Un mutex interne au processus ne coordonne que les participants qui l’utilisent. Il ne peut empêcher un autre processus, un handle indépendant ou une application externe de modifier le système de fichiers.
 
-## Ouvertures indépendantes et écritures concurrentes
+### Ouvertures indépendantes et écritures concurrentes {#concurrency-and-consistency--independent-opens-and-concurrent-writes}
 
 Ouvrir séparément le même fichier ordinaire crée normalement des positions natives indépendantes. Sous Linux, se déplacer avec un descripteur ne repositionne pas un autre descripteur ouvert indépendamment. Le contenu reste partagé ; les positions séparées n’empêchent ni les écritures qui se chevauchent ni les lectures incohérentes.
 
@@ -120,7 +120,7 @@ Une lecture peut observer des données modifiées par un autre écrivain. `read_
 
 Si l’application exige une vue cohérente, maintenez l’entrée immuable pendant sa lecture ou établissez un protocole de synchronisation ou d’instantané approprié en dehors de Files. Vérifier la taille et l’heure de modification avant et après peut détecter certains changements, mais des observations identiques ne prouvent pas que le contenu est resté inchangé.
 
-### Mode ajout
+#### Mode ajout {#concurrency-and-consistency--append-mode}
 
 `OpenOptions::append_existing()` et `OpenOptions::append_or_create()` dirigent les écritures vers la fin du fichier. Le fournisseur POSIX utilise `O_APPEND` ; le fournisseur Windows définit `_O_APPEND` sur son descripteur CRT.
 
@@ -130,7 +130,7 @@ Un appel à `write_some()` peut transférer moins d’octets que demandé. Si un
 
 Files n’expose ni opération d’E/S positionnée acceptant un décalage indépendant de la position courante du fichier ouvert, ni API publique de verrouillage.
 
-## Vérifier puis agir
+### Vérifier puis agir {#concurrency-and-consistency--checking-and-acting}
 
 `exists()` et `info()` servent à observer l’état du système de fichiers. Ils ne réservent rien. Une opération ultérieure peut échouer malgré la réussite de l’observation ou agir sur un autre objet.
 
@@ -217,7 +217,7 @@ La création exclusive protège la décision de créer un nouveau nom selon la s
 
 Les chemins relatifs introduisent un autre état partagé : le répertoire de travail du processus. Construire un `Path` relatif ne capture pas ce répertoire. Évitez de le modifier pendant que d’autres threads effectuent des opérations relatives sur le système de fichiers. Un chemin absolu supprime cette dépendance particulière, mais n’établit toujours ni l’identité de l’objet ni une autorisation.
 
-## Métadonnées et parcours des répertoires
+### Métadonnées et parcours des répertoires {#concurrency-and-consistency--metadata-and-directory-traversal}
 
 `FileInfo` contient des observations du type, de la taille facultative et de l’heure de modification facultative d’un objet. Ces valeurs peuvent devenir immédiatement obsolètes. Le fournisseur POSIX les obtient par `stat()`, tandis que Windows utilise des consultations distinctes de l’état, de la taille et de l’heure de modification. Si le fichier change pendant l’inspection, ces consultations peuvent ne pas décrire le même état.
 
@@ -225,7 +225,7 @@ Les chemins relatifs introduisent un autre état partagé : le répertoire de tr
 
 L’ordre d’énumération et la stabilité de la vue d’un répertoire changeant ne sont pas garantis. Un programme qui construit un index ou une sauvegarde doit prévoir les entrées absentes, le contenu modifié et les échecs lors des ouvertures ultérieures. Si une vue complète et cohérente est nécessaire, coordonnez le parcours avec les écrivains ou utilisez une fonction d’instantané de l’environnement sous-jacent.
 
-## Atomicité et persistance
+### Atomicité et persistance {#concurrency-and-consistency--atomicity-and-durability}
 
 Le mot *atomique* exige une portée précise. Une décision de création exclusive, un renommage natif individuel, une mise à jour complète d’un fichier et une transaction applicative sont des opérations différentes. Une garantie pour l’une n’en implique aucune pour les autres.
 
@@ -242,21 +242,21 @@ Le fournisseur POSIX appelle `rename()` et Windows utilise `MoveFileExW()` en de
 
 Une suite d’appels Files réussis n’est pas une transaction. Les applications exigeant la cohérence après panne ont besoin d’un protocole de publication et de récupération défini et testé indépendamment, y compris une éventuelle synchronisation des métadonnées de répertoire. Files n’expose aucune opération publique de synchronisation de répertoire.
 
-## Restrictions connues de l’implémentation
+### Restrictions connues de l’implémentation {#concurrency-and-consistency--known-implementation-restrictions}
 
 Vix 3.0.1 corrige les défauts documentés de copie d’un même objet, de nettoyage après une copie échouée et de parcours récursif POSIX. Ces opérations ne garantissent toujours pas une protection générale face aux modifications concurrentes de l’espace de noms ou une récupération après panne.
 
 Ne vous fiez pas à ces opérations pour des données critiques ou des arborescences sensibles pour la sécurité tant que les défauts pertinents n’ont pas été corrigés et validés. Une sérialisation au niveau de l’application peut réduire certaines courses entre participants coopérants, mais elle ne corrige pas les défauts sous-jacents de l’implémentation et ne protège pas des acteurs indépendants.
 
-Voir [Copie et renommage](/docs/domains/files/copying-and-renaming/), [Suppression des fichiers et des répertoires](/docs/domains/files/removing/) et [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) pour les restrictions correspondantes. [Considérations de sécurité](/docs/domains/files/security/) décrit la frontière de confiance des opérations fondées sur les chemins.
+Voir [Copie et renommage](/docs/domains/files/#copying-and-renaming), [Suppression des fichiers et des répertoires](/docs/domains/files/#removing) et [Garanties et limites](/docs/domains/files/#guarantees-and-limitations) pour les restrictions correspondantes. [Considérations de sécurité](/docs/domains/files/#security) décrit la frontière de confiance des opérations fondées sur les chemins.
 
-## Code source
+### Code source {#concurrency-and-consistency--source-code}
 
 - [File.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/File.hpp) déclare le handle propriétaire et ses opérations mutables.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) implémente les opérations natives sous POSIX.
 - [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémente les opérations natives sous Windows.
 
-## Documentation associée
+### Documentation associée {#concurrency-and-consistency--related-documentation}
 
-- [Propriété des ressources](/docs/domains/files/resource-ownership/) traite de la durée de vie des descripteurs et itérateurs.
-- [Considérations de sécurité](/docs/domains/files/security/) traite de la résolution des chemins et des modifications non fiables.
+- [Propriété des ressources](/docs/domains/files/#resource-ownership) traite de la durée de vie des descripteurs et itérateurs.
+- [Considérations de sécurité](/docs/domains/files/#security) traite de la résolution des chemins et des modifications non fiables.

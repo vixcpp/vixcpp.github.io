@@ -1,4 +1,4 @@
-# Production considerations and limits
+## Production considerations and limits {#production-considerations}
 
 A long-running TLS program needs an explicit policy for trust anchors, certificate renewal, private-key access, handshake and I/O deadlines, session count, memory, unexpected closure and error reporting. The current public API does not hot-reload contexts, rotate certificates, automatically renew keys, impose a global session limit, retry exchanges or reconnect. Recreate configuration and new channels when trust or credentials change; established sessions retain their original context and negotiated state.
 
@@ -8,14 +8,14 @@ The client authenticates a server only when the expected identity and trust poli
 
 The component is implemented and installed in the tested Linux SDK, but these local tests are not an independent security audit, FIPS validation, certification or blanket production qualification. Evaluate the documented contracts against your own threat model and platform. Keep Vix, OpenSSL and trust material maintained; preserve authentication failures rather than weakening verification to make a connection succeed.
 
-## Source code
+### Source code {#production-considerations--source-code}
 
 - [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp)
 
-## Related documentation
+### Related documentation {#production-considerations--related-documentation}
 
-- [Resources and performance](/docs/domains/tls/resources-and-performance/)
+- [Resources and performance](/docs/domains/tls/#resources-and-performance)
 
-## Specifications and external references
+### Specifications and external references {#production-considerations--specifications-and-external-references}
 
 - [RFC 9325](https://www.rfc-editor.org/info/rfc9325/)

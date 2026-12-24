@@ -1,6 +1,6 @@
-# Getting started with an HTTP exchange
+## Getting started with an HTTP exchange {#getting-started}
 
-This project runs one program in two roles. The receiver listens on an operating-system-assigned loopback port and writes that port to a `ready` file. The sender reads the port, sends one `GET /sample` request and receives an owned `Response`. HTTP operates over plain TCP here; use the separate [HTTPS composition](/docs/domains/http/https-and-security/) when confidentiality and server authentication are required. The `Host` field in this example is HTTP metadata, not a TLS identity check.
+This project runs one program in two roles. The receiver listens on an operating-system-assigned loopback port and writes that port to a `ready` file. The sender reads the port, sends one `GET /sample` request and receives an owned `Response`. HTTP operates over plain TCP here; use the separate [HTTPS composition](/docs/domains/http/#https-and-security) when confidentiality and server authentication are required. The `Host` field in this example is HTTP metadata, not a TLS identity check.
 
 ```text
 http-peer/
@@ -225,23 +225,23 @@ sender status: 200 body: OK
 
 The sender sets the HTTP/1.1 `Host` field explicitly. If it omits that field, `exchange()` rejects the request during preparation with [`invalid_message`](/docs/reference/http/errors/invalid_message/) before sending any bytes. This validation is separate from connecting to the selected endpoint.
 
-Remove the generated `ready` file after use. The port and relative scheduling of the two processes may vary; the protocol message and printed values are fixed for this example. [Interoperability and platform support](/docs/domains/http/interoperability-and-platform/) describes independent peer validation separately.
+Remove the generated `ready` file after use. The port and relative scheduling of the two processes may vary; the protocol message and printed values are fixed for this example. [Interoperability and platform support](/docs/domains/http/#interoperability-and-platform) describes independent peer validation separately.
 
-## Source code
+### Source code {#getting-started--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message values and exchange/session operations.
 - [HTTP API implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpApi.cpp): validation, snapshots and one-shot progression.
 - [HTTP/1 parser](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): syntax and framing.
 
-## Related documentation
+### Related documentation {#getting-started--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
-- [Messages and headers](/docs/domains/http/messages-and-headers/)
-- [Sessions and execution](/docs/domains/http/sessions-and-execution/)
+- [Messages and headers](/docs/domains/http/#messages-and-headers)
+- [Sessions and execution](/docs/domains/http/#sessions-and-execution)
 - [HTTP API reference](/docs/reference/http/)
 - [Network Domain](/docs/domains/network/)
 
-## Specifications and external references
+### Specifications and external references {#getting-started--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): request and response semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire messages and framing.

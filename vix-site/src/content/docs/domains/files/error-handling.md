@@ -1,8 +1,8 @@
-# Error handling
+## Error handling {#error-handling}
 
 Filesystem operations fail for reasons that are often outside the application's control. A file may be absent, permissions may have changed, or a device may no longer be able to accept writes. Files reports these operational failures through `vix::Result` and uses the error model defined by Vix Standard.
 
-## Checking an operation
+### Checking an operation {#error-handling--checking-an-operation}
 
 A `Result<T>` contains either a successful value of type `T` or a `vix::Error`. Operations that do not produce a value, such as `create_directory()` and `write_utf8()`, return `Result<void>`. In both cases, the boolean conversion tells you whether the operation succeeded.
 
@@ -40,9 +40,9 @@ Not found
 
 Both `Found` and `Not found` are normal outcomes in this program. An inaccessible path is not necessarily an absent path. Also, a successful existence check does not establish that the next operation on the path will succeed. If the application needs to open the file, it must check the result of `open()` independently.
 
-Access the value or error only after checking the result. `value()` on an lvalue borrows a successful value, whereas `take()` transfers it. A result still reports success after `take()`, but its payload can no longer be accessed. `Result<void>` has no value to extract. See [Resource ownership](/docs/domains/files/resource-ownership/) for the relationship between results and open filesystem resources.
+Access the value or error only after checking the result. `value()` on an lvalue borrows a successful value, whereas `take()` transfers it. A result still reports success after `take()`, but its payload can no longer be accessed. `Result<void>` has no value to extract. See [Resource ownership](/docs/domains/files/#resource-ownership) for the relationship between results and open filesystem resources.
 
-## Error identities
+### Error identities {#error-handling--error-identities}
 
 An `Error` has an identity consisting of a domain and a numeric code. Files defines its identities in `<vix/files/Errors.hpp>` under `vix::files::errors`. They belong to the `vix.files` domain. Published identities are intended to retain their domain, code and meaning across compatible releases.
 
@@ -112,7 +112,7 @@ Run this example from a directory containing no `optional.txt`. It prints `defau
 
 The call to `with_context()` returns an enriched error without changing its identity or cause. Here the application chooses the key `path` for its diagnostics; Standard does not define a universal set of context keys. The `Error` owns these strings, but the views returned by `message()` and `contexts()` must not outlive their underlying storage.
 
-## Errors reported by Files
+### Errors reported by Files {#error-handling--errors-reported-by-files}
 
 The following identities are declared by the current public header. Their presence in the header does not imply that every provider can distinguish every condition.
 
@@ -148,7 +148,7 @@ The following identities are declared by the current public header. Their presen
 | 28 | [`device_failure`](/docs/reference/files/errors/device_failure/) | A device reported a failure. |
 | 29 | [`io_failure`](/docs/reference/files/errors/io_failure/) | A general filesystem I/O failure. |
 
-### Native failures
+#### Native failures {#error-handling--native-failures}
 
 Files translates errors from its native providers into the identities above. If there is no specific translation for a native error, the provider uses an operation-specific fallback. Consequently, `close()` can return an identity other than `close_failed`, and `copy_file()` can propagate an error originating in opening, reading, writing or closing a file.
 
@@ -156,9 +156,9 @@ For example, the current POSIX provider maps `EACCES` and `EPERM` to `permission
 
 The Windows provider translates errors from Win32, the C runtime and `std::filesystem`. Its mappings are not identical to the POSIX mappings; in particular, the current Windows code has no dedicated translation for every POSIX-specific storage or device failure. Native diagnostics may contain the operation name and a system message or numeric Windows error code. These are diagnostic details, not a structured native-error interface.
 
-Handle the specific identities relevant to the application, but always retain a general failure path. The mapping examples above describe the current implementation, not an exhaustive guarantee for every native error. See [Platform support](/docs/domains/files/platform-support/) for platform differences.
+Handle the specific identities relevant to the application, but always retain a general failure path. The mapping examples above describe the current implementation, not an exhaustive guarantee for every native error. See [Platform support](/docs/domains/files/#platform-support) for platform differences.
 
-## Propagating an error
+### Propagating an error {#error-handling--propagating-an-error}
 
 A function returning `Result<T>` or `Result<void>` can return an `Error` directly. If a higher-level function exposes Files failures as part of its contract, preserve the original identity, as `load_config()` does. Add diagnostic context when it helps the caller understand the operation that failed.
 
@@ -182,7 +182,7 @@ The returned error has identity `example.config:1`. Its `cause()` points to an i
 
 Files itself uses this mechanism when a copy fails and the subsequent destination cleanup also fails. The resulting `cleanup_failed` error retains the initial transfer or close error as its cause. Not every error contains a cause or context, and the cleanup error does not necessarily contain all native details of the secondary failure.
 
-## Failure does not imply rollback
+### Failure does not imply rollback {#error-handling--failure-does-not-imply-rollback}
 
 A failed result says that an operation did not complete successfully. It does not, in general, say that the filesystem is unchanged.
 
@@ -196,28 +196,28 @@ A failed result says that an operation did not complete successfully. It does no
 | `File::flush()` | Synchronization failed; the file remains open, but durability is not established. |
 | `File::close()` | The wrapper releases ownership even when native closing reports an error. |
 
-Vix 3.0.1 corrects the documented copy identity, destination cleanup and POSIX recursive-traversal defects. A copy or removal error can still leave partial effects, and concurrent path changes remain relevant. See [Guarantees and limitations](/docs/domains/files/guarantees-and-limitations/) for the remaining boundaries.
+Vix 3.0.1 corrects the documented copy identity, destination cleanup and POSIX recursive-traversal defects. A copy or removal error can still leave partial effects, and concurrent path changes remain relevant. See [Guarantees and limitations](/docs/domains/files/#guarantees-and-limitations) for the remaining boundaries.
 
 Retry policies must account for side effects. Repeating a failed creation may encounter the entry created during the first attempt. Repeating a replacement can truncate data again. A write that reports insufficient space may have transferred some data before the failure; the original contents are not restored. Files does not provide a transactional recovery or automatic retry policy.
 
 When a high-level read or write fails before its final explicit close, RAII releases the resource, but a secondary close error is not necessarily returned. Where an operation needs to observe synchronization and closing separately, use an owning `File`, check `flush()` when appropriate, and check `close()` explicitly. A failed `close()` does not make the original descriptor available for another closing attempt through the same object; subsequent `close()` calls return the recorded error.
 
-## Contract violations and allocation failure
+### Contract violations and allocation failure {#error-handling--contract-violations-and-allocation-failure}
 
 An operational error is different from a programming fault. Calling `error()` on a successful result, accessing an unsuccessful or consumed value, reading from a closed file, or requesting access incompatible with the file's mode violates a contract. The current implementation calls `std::terminate()` for these violations. There is no failed `Result` to inspect afterward.
 
 Heap exhaustion is also outside the ordinary Files error model. Allocations guarded by Standard's internal allocation policy terminate on allocation failure instead of producing an `Error`. This is distinct from exhausting native descriptors, which may be reported as `resource_exhausted`. Not all C++ allocations in or around Files are covered by that internal policy, so the result-based interface should not be interpreted as a universal guarantee that no exception can propagate or that all resource failures are recoverable.
 
-Choose an appropriate `ReadLimit` for whole-file reads and use caller-provided buffers for large or unpredictable inputs. See [Memory and performance](/docs/domains/files/memory-and-performance/) for the costs and limits of these approaches.
+Choose an appropriate `ReadLimit` for whole-file reads and use caller-provided buffers for large or unpredictable inputs. See [Memory and performance](/docs/domains/files/#memory-and-performance) for the costs and limits of these approaches.
 
-The two complete programs on this page run with Vix 3.0.2 on Linux x86-64. The application error helper is an excerpt for composition; it is not a standalone program. Native error translation can differ between providers; see [Platform support](/docs/domains/files/platform-support/).
+The two complete programs on this page run with Vix 3.0.2 on Linux x86-64. The application error helper is an excerpt for composition; it is not a standalone program. Native error translation can differ between providers; see [Platform support](/docs/domains/files/#platform-support).
 
-## Source code
+### Source code {#error-handling--source-code}
 
 - [Errors.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/Errors.hpp) defines the Files error identities.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) translate native failures.
 
-## Related documentation
+### Related documentation {#error-handling--related-documentation}
 
 - [Files error reference](/docs/reference/files/errors/) lists each identity.
 - [Results and errors](/docs/standard/results-errors/) explains the shared Standard model.

@@ -1,4 +1,4 @@
-# Contexte et causes
+## Contexte et causes {#context-and-causes}
 
 L'identité décrit la sorte d'échec ; un [`Context`](/docs/reference/standard/types/error-context/) enregistre une circonstance. `Context` contient deux chaînes possédées, `key` et `value`. [`with_context()`](/docs/reference/standard/types/error/#with-context) ajoute une entrée sans changer l'identité ni la cause. [`contexts()`](/docs/reference/standard/types/error/#contexts) expose un `span` ordonné et emprunté. Il s'agit d'une séquence, pas d'une map : les clés répétées et les valeurs vides sont conservées, sans recherche ni règle d'unicité intégrée.
 
@@ -38,7 +38,7 @@ detail=
 
 La surcharge lvalue `with_context(Context) const &` copie l'original avant l'ajout. La surcharge rvalue `with_context(Context) &&` ajoute à une erreur déplaçable et la retourne par déplacement. Ces expressions peuvent allouer ; la seconde ne supprime pas universellement les allocations. La sortie conserve l'ordre d'insertion et les deux clés `field`.
 
-## La cause répond à une autre question
+### La cause répond à une autre question {#context-and-causes--a-cause-answers-a-different-question}
 
 Si une opération de configuration échoue *parce que* l'accès au fichier a échoué, créez une `Error` de niveau supérieur avec sa propre identité et passez-lui l'erreur du fichier comme cause. [`has_cause()`](/docs/reference/standard/types/error/#has-cause) détecte sa présence ; [`cause()`](/docs/reference/standard/types/error/#cause) retourne un pointeur emprunté éventuellement nul.
 
@@ -76,4 +76,4 @@ cannot load configuration
 permission denied
 ```
 
-L'`identity()` externe vaut `example.config:1` ; elle ne devient jamais automatiquement celle de la cause. Chaque `Error` possède au maximum une cause directe : plusieurs couches forment une chaîne, et non un ensemble d'échecs indépendants. Les copies partagent une cause immuable, tandis que messages et contextes sont copiés par valeur. Gardez l'erreur externe propriétaire en vie pendant l'inspection du pointeur de cause. Continuez avec [propagation et enrichissement](/docs/standard/errors/propagation-and-enrichment/).
+L'`identity()` externe vaut `example.config:1` ; elle ne devient jamais automatiquement celle de la cause. Chaque `Error` possède au maximum une cause directe : plusieurs couches forment une chaîne, et non un ensemble d'échecs indépendants. Les copies partagent une cause immuable, tandis que messages et contextes sont copiés par valeur. Gardez l'erreur externe propriétaire en vie pendant l'inspection du pointeur de cause. Continuez avec [propagation et enrichissement](/docs/standard/errors/#propagation-and-enrichment).

@@ -1,4 +1,4 @@
-# Shutdown and cleanup
+## Shutdown and cleanup {#shutdown-and-cleanup}
 
 [`TcpConnection::shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) requests a TCP half-close of the local sending direction. A subsequent send fails with [`write_shutdown`](/docs/reference/network/errors/write_shutdown/); receive remains available. A peer can observe EOF after consuming queued bytes. A successful half-close does not prove the remote application processed those bytes. Repeating the call on a write-shutdown open connection succeeds; an active send prevents it with `operation_in_progress`.
 

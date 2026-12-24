@@ -1,16 +1,16 @@
-# Résultats et notifications
+## Résultats et notifications {#results-and-notifications}
 
 Une soumission a deux issues. Un `Result<WorkHandle<T>>` en échec signifie qu’aucun travail n’a été admis. Une soumission réussie fournit un handle, pas un calcul réussi. Le travail accepté publie ensuite un [`Completion<T>`](/docs/reference/standard/types/completion/) terminal qui contient une réussite, un échec ou une annulation. Une fonction peut retourner `T`, `void`, `Result<T>` ou `Completion<T>` ; la ressource normalise ces formes. Si elle accepte à la fois `WorkContext&` et aucun argument, la forme avec contexte est choisie. Les retours par référence, `Error` comme donnée de réussite et les charges utiles imbriquant des résultats ou des achèvements sont refusés à la compilation. Les charges utiles non `void` et les fonctions doivent pouvoir être déplacées sans lancer d’exception ; les fonctions doivent pouvoir être détruites sans lancer d’exception.
 
 [`wait()`](/docs/reference/concurrency/types/workhandle/#wait) signale seulement que la publication a eu lieu ; il ne transforme pas un achèvement en échec en résultat d’attente en échec. [`try_take_completion()`](/docs/reference/concurrency/types/workhandle/#try-take-completion) retourne un optional vide si le travail n’est pas terminé. [`take_completion()`](/docs/reference/concurrency/types/workhandle/#take-completion) attend et consomme le résultat une seule fois parmi toutes les copies du handle. Un handle par défaut ou déplacé ne peut ni attendre ni consommer.
 
-## Notification de disponibilité
+### Notification de disponibilité {#results-and-notifications--readiness-notification}
 
 `on_ready(callback)` vérifie atomiquement l’état terminal ou réserve l’unique emplacement de rappel du travail. Si le travail est déjà prêt, la [`ReadySubscription`](/docs/reference/concurrency/types/readysubscription/) retournée indique `already_ready() == true` et le rappel n’est pas appelé. Sinon, extrayez la [`NotificationRegistration`](/docs/reference/concurrency/types/notificationregistration/) propriétaire avant la destruction de la souscription. Le rappel s’exécute au plus une fois sur un travailleur de la ressource après l’état terminal du travail ; il n’est jamais appelé directement pendant l’enregistrement. Même désactivé, l’emplacement n’est pas réutilisable. Un travail peut être prêt alors que son rappel est encore dans la file ou en cours.
 
 Le rappel ne reçoit aucun argument et retourne `void` ou `Result<void>`. Son échec ou une exception interceptable sont signalés par `wait()` ou `reset()` de l’enregistrement, pas par l’achèvement immuable du travail. La capacité d’enregistrement est limitée séparément par la capacité de travail de la ressource. Ne bloquez pas un travailleur en attendant une notification inachevée sur la même ressource.
 
-## Cycle de vie de l’enregistrement
+### Cycle de vie de l’enregistrement {#results-and-notifications--registration-lifecycle}
 
 ```text
 work unfinished -> callback slot claimed -> queued after work publication -> running -> done
@@ -87,4 +87,4 @@ $ vix main.cpp
 
 Le travail peut déjà être terminé avant l’enregistrement. Dans ce cas, le rappel est correctement ignoré et `notified` reste faux. Si l’enregistrement est accepté, `wait()` établit la fin du rappel avant la destruction du drapeau local. La compilation initiale peut ajouter des lignes de progression au transcript.
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="results-and-notifications--source-code"></a><a id="results-and-notifications--related-documentation"></a>

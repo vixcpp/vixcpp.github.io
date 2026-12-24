@@ -1,10 +1,10 @@
-# Rappels d’annulation et durée de vie
+## Rappels d’annulation et durée de vie {#callbacks}
 
 [`CancellationToken::on_cancel()`](/docs/reference/standard/types/cancellationtoken/#on-cancel) enregistre une `std::function<void()>` non vide et retourne une [`CancellationRegistration`](/docs/reference/standard/types/cancellationregistration/) déplaçable mais non copiable. Conservez l’enregistrement tant que la notification est nécessaire. Un jeton par défaut retourne un enregistrement vide sans invoquer le rappel.
 
 Si l’annulation a déjà été demandée, `on_cancel()` invoque le rappel de manière synchrone sur le thread d’enregistrement avant de retourner un enregistrement vide. Sinon, la première demande réussie invoque les rappels sélectionnés de manière synchrone sur le thread demandeur. Chaque rappel s’exécute au plus une fois ; leur ordre n’est pas spécifié. Une exception qui s’échappe d’un rappel termine le programme. L’enregistrement et le stockage des rappels peuvent allouer.
 
-## Destruction et invocation concurrente
+### Destruction et invocation concurrente {#callbacks--teardown-and-concurrent-invocation}
 
 `reset()` ou la destruction empêche une nouvelle invocation. Hors d’un rappel d’annulation, la destruction attend normalement la fin d’un rappel déjà en cours. Depuis *n’importe quel* rappel d’annulation, `reset()` n’attend pas, afin d’éviter les blocages du rappel sur lui-même et les cycles d’attente. Une invocation déjà lancée peut continuer après ce retour et conserve ses captures jusqu’à sa fin.
 

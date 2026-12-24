@@ -6,8 +6,8 @@ Le shell établit les redirections et les tubes avant le démarrage du programme
 
 ## Choisir une opération
 
-- [Print](/docs/standard/input-output/print/) explique les types acceptés, le formatage, les échecs d’écriture et la synchronisation des appels.
-- [Input](/docs/standard/input-output/input/) explique les lignes, les tokens typés, les invites, les limites et la récupération après une entrée invalide.
+- [Print](/docs/standard/input-output/#print) explique les types acceptés, le formatage, les échecs d’écriture et la synchronisation des appels.
+- [Input](/docs/standard/input-output/#input) explique les lignes, les tokens typés, les invites, les limites et la récupération après une entrée invalide.
 - [Result et Error](/docs/standard/results/) expliquent le traitement d’une opération d’entrée en échec.
 
 Dans un shell POSIX sous Linux ou macOS, `vix main.cpp < values.txt` lit un fichier, `vix main.cpp > output.txt` redirige stdout et `producer | vix main.cpp` établit un tube. PowerShell ne prend pas en charge la redirection d’entrée `<` de la même façon. Utilisez `Get-Content values.txt | vix main.cpp` pour transmettre le contenu du fichier et `vix main.cpp > output.txt` pour rediriger la sortie. Dans chaque cas, le shell fournit la connexion aux flux ; les appels à input et print ne changent pas.

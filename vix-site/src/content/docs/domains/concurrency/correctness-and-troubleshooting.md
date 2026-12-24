@@ -1,4 +1,4 @@
-# Correctness and troubleshooting
+## Correctness and troubleshooting {#correctness-and-troubleshooting}
 
 Concurrency is about operations that can overlap; parallel execution is possible only when workers and hardware allow it. Asynchronous submission means the caller does not wait for the work body to finish in `submit()`. It does not make every API call nonblocking: submission allocates and locks, cancellation may run callbacks, and shutdown joins threads. A task is a submitted callable, not a dedicated thread.
 
@@ -15,13 +15,13 @@ A *data race* is conflicting unsynchronized access to shared memory and has unde
 
 For example, two accepted callables may print in either order. A terminal transcript showing one order is one observation, not a promise. Prefer a latch or other deterministic coordination for required ordering. Repeating a program successfully does not establish that all interleavings are safe. An absence of ThreadSanitizer findings is useful evidence, not a proof of correctness.
 
-## Operational errors
+### Operational errors {#correctness-and-troubleshooting--operational-errors}
 
 Errors in `vix::concurrency::errors` are [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) values with domain `vix.concurrency` and numeric codes. They are runtime values, not Toolchain diagnostic IDs or C++ exceptions. Creation and admission failures appear in `Result`; accepted work failures appear in `Completion`; notification failures appear through registration `wait()` or `reset()`. See the [error identity reference](/docs/reference/concurrency/errors/) for each code and correction.
 
 A callable exception is translated to [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/) in an exception-enabled build. A notification callback exception is reported separately as [`notification_exception`](/docs/reference/concurrency/errors/notification_exception/). In builds without exceptions, user callables must not throw. Process termination from violated contracts or allocation policy is not a recoverable `Result`.
 
-## A failed callable after a successful wait
+### A failed callable after a successful wait {#correctness-and-troubleshooting--a-failed-callable-after-a-successful-wait}
 
 In an exception-enabled build, a catchable exception leaving an accepted callable becomes a failed [`Completion<int>`](/docs/reference/standard/types/completion/) with [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/). The separate [`wait()`](/docs/reference/concurrency/types/workhandle/#wait) result succeeds because terminal publication was observed. This complete program was compiled and run on Linux x86-64 with Vix 3.0.2, exiting with status zero. It requires C++ exceptions; it is not a no-exceptions example.
 
@@ -66,4 +66,4 @@ $ vix main.cpp
 wait succeeded: true worker exception: true
 ```
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="correctness-and-troubleshooting--source-code"></a><a id="correctness-and-troubleshooting--related-documentation"></a>

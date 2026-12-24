@@ -1,10 +1,10 @@
-# Plateformes prises en charge
+## Plateformes prises en charge {#platform-support}
 
 Files expose la même interface C++ publique sur ses cibles configurées, mais les opérations de système de fichiers sont effectuées par le fournisseur natif choisi à la compilation. Celui-ci détermine l'interprétation des chemins, l'ouverture des fichiers, l'obtention des entrées de répertoire et la traduction des erreurs natives en erreurs Vix. Un programme qui compile sur deux cibles peut néanmoins rencontrer des comportements différents de leurs systèmes de fichiers. Cette page décrit Vix 3.0.2.
 
 Files nécessite C++20 et se lie à Vix Standard. Il ne dépend pas des domaines Network, Process, Concurrency, HTTP ou TLS.
 
-## Sélection de la cible
+### Sélection de la cible {#platform-support--target-selection}
 
 Le fournisseur est choisi par le `CMakeLists.txt` du domaine. L'interface publique ne permet pas de changer de fournisseur à l'exécution.
 
@@ -30,9 +30,9 @@ add_executable(app main.cpp)
 target_link_libraries(app PRIVATE vix::vix_files)
 ```
 
-Configurez ce projet externe en indiquant le préfixe du SDK voulu dans `CMAKE_PREFIX_PATH`. Les applications Vix natives utilisent [`vix.toml`](/docs/toolchain/manifests/vix-toml/) et [`vix build`](/docs/toolchain/commands/build/) ou [`vix run`](/docs/toolchain/commands/run/), comme indiqué dans [Premiers pas](/docs/domains/files/getting-started/).
+Configurez ce projet externe en indiquant le préfixe du SDK voulu dans `CMAKE_PREFIX_PATH`. Les applications Vix natives utilisent [`vix.toml`](/docs/toolchain/manifests/vix-toml/) et [`vix build`](/docs/toolchain/commands/build/) ou [`vix run`](/docs/toolchain/commands/run/), comme indiqué dans [Premiers pas](/docs/domains/files/#getting-started).
 
-## Fournisseurs natifs
+### Fournisseurs natifs {#platform-support--native-providers}
 
 Linux, macOS et Android utilisent `FilesPosix.cpp`. Sur WASI, ce même fichier source est compilé avec les fonctions de système de fichiers exposées par wasi-libc. Windows utilise `FilesWindows.cpp`, qui combine les API Win32, la bibliothèque d'exécution C et `std::filesystem`. Les lectures et écritures de fichiers entiers ainsi que la validation UTF-8 sont implémentées dans le fichier commun `FilesCommon.cpp`.
 
@@ -53,7 +53,7 @@ Ces correspondances expliquent certaines différences observables. Sur POSIX, pa
 
 Le fournisseur Windows ouvre les fichiers en mode binaire. Files ne traduit pas les fins de ligne en mode texte et ne convertit pas le contenu des fichiers dans un encodage texte propre à la plateforme. `read_utf8()` et `write_utf8()` valident l'UTF-8 indépendamment de la représentation native des chemins.
 
-## Chemins et noms de fichiers
+### Chemins et noms de fichiers {#platform-support--paths-and-filenames}
 
 Sur POSIX, un chemin est stocké sous forme d'une suite d'octets natifs. Le constructeur public `Path::from_utf8()` accepte un texte UTF-8 valide sans caractère NUL incorporé. Un parcours de répertoire peut néanmoins découvrir un nom natif impossible à représenter en UTF-8. L'entrée correspondante peut être conservée comme `Path` et utilisée dans des opérations ultérieures du système de fichiers ; l'appel de `to_utf8()` sur ce chemin échoue avec `errors::path_not_utf8`.
 
@@ -74,9 +74,9 @@ Sur Windows, un séparateur initial ne désigne pas nécessairement un chemin pl
 
 Pour construire des chemins dans une application, préférez `Path::joined()` à la concaténation manuelle de séparateurs. L'argument de droite doit respecter la précondition imposant un chemin relatif. La jointure et la normalisation ne vérifient pas les permissions du système de fichiers, n'établissent pas de confinement et ne résolvent pas les liens symboliques.
 
-Les restrictions sur les noms de fichiers, les longueurs maximales des chemins, les noms réservés, la sensibilité à la casse et la normalisation Unicode dépendent de l'environnement cible. Le système d'exploitation peut rejeter un chemin UTF-8 pourtant valide. De même, deux représentations différentes peuvent désigner le même objet natif. Voir [Chemins](/docs/domains/files/paths/) pour les opérations lexicales et leurs cas limites actuels.
+Les restrictions sur les noms de fichiers, les longueurs maximales des chemins, les noms réservés, la sensibilité à la casse et la normalisation Unicode dépendent de l'environnement cible. Le système d'exploitation peut rejeter un chemin UTF-8 pourtant valide. De même, deux représentations différentes peuvent désigner le même objet natif. Voir [Chemins](/docs/domains/files/#paths) pour les opérations lexicales et leurs cas limites actuels.
 
-## Permissions et ouverture de fichiers
+### Permissions et ouverture de fichiers {#platform-support--permissions-and-opening-files}
 
 Sur POSIX, le fournisseur demande le mode `0666` à la création d'un fichier et le mode `0777` à celle d'un répertoire. Les permissions obtenues dépendent de l'umask du processus, des permissions héritées et des règles du système de fichiers. Les options publiques ne permettent pas d'indiquer explicitement un mode ou une ACL.
 
@@ -84,9 +84,9 @@ Sur Windows, le fournisseur utilise les attributs de sécurité par défaut lors
 
 Le fournisseur POSIX utilise `O_APPEND` pour les modes d'ajout. Le fournisseur Windows transmet `_O_APPEND` à la bibliothèque d'exécution C. Les applications ne doivent pas en déduire une garantie portable qu'un enregistrement écrit en plusieurs appels restera indivisible en présence de plusieurs rédacteurs.
 
-Les ouvertures en écriture demandent une protection contre les liens sur le dernier composant du chemin, au moyen de `O_NOFOLLOW` sur POSIX et de `FILE_FLAG_OPEN_REPARSE_POINT` sur Windows, suivie de vérifications du type natif. Ces mécanismes n'établissent pas de frontière de sécurité pour le chemin entier. Certaines vérifications interviennent après l'ouverture de la ressource, et les modifications concurrentes de l'espace des noms ne sont pas couvertes par la garantie Files. Consultez les [considérations de sécurité](/docs/domains/files/security/) avant d'utiliser des chemins influencés par des données externes.
+Les ouvertures en écriture demandent une protection contre les liens sur le dernier composant du chemin, au moyen de `O_NOFOLLOW` sur POSIX et de `FILE_FLAG_OPEN_REPARSE_POINT` sur Windows, suivie de vérifications du type natif. Ces mécanismes n'établissent pas de frontière de sécurité pour le chemin entier. Certaines vérifications interviennent après l'ouverture de la ressource, et les modifications concurrentes de l'espace des noms ne sont pas couvertes par la garantie Files. Consultez les [considérations de sécurité](/docs/domains/files/#security) avant d'utiliser des chemins influencés par des données externes.
 
-## Android
+### Android {#platform-support--android}
 
 Android utilise le fournisseur POSIX au moyen du NDK et de Bionic. La configuration de compilation accepte `arm64-v8a` et `x86_64`, et rejette un niveau d'API inférieur à 21. Elle rejette également les configurations où le niveau d'API ne peut pas être déterminé à partir de la chaîne d'outils active.
 
@@ -96,7 +96,7 @@ Choisissez un emplacement de stockage avec les fonctions de l'environnement appl
 
 La compilation pour la cible ne prouve pas l’accès aux emplacements de stockage d’une application déployée. Testez ces emplacements avec les permissions et l’environnement d’exécution réels de l’application Android.
 
-## WASI Preview 2
+### WASI Preview 2 {#platform-support--wasi-preview-2}
 
 WASI est un environnement d'exécution fondé sur des capacités. Les appels de système de fichiers d'apparence POSIX employés par Files sont associés par wasi-libc aux ressources rendues disponibles par l'hôte. Un chemin invité commençant par `/` n'implique pas l'accès à la racine du système de fichiers hôte.
 
@@ -108,27 +108,27 @@ La disponibilité d’un SDK WASI n’établit pas que toutes les opérations Fi
 
 Les autorisations accordées par l'hôte et son comportement à l'exécution déterminent quelles opérations de système de fichiers peuvent réussir. Files ne crée pas ces autorisations et ne fournit pas de second mécanisme d'isolation.
 
-## Métadonnées et positionnement dans les fichiers
+### Métadonnées et positionnement dans les fichiers {#platform-support--metadata-and-file-positioning}
 
 Le fournisseur POSIX obtient l'horodatage de modification à partir de `st_mtimespec` sur macOS et de `st_mtim` sur ses autres cibles. Windows utilise `std::filesystem::last_write_time()` et convertit l'horloge du système de fichiers en horloge système. Cette conversion repose actuellement sur des observations des deux horloges et ne doit pas être considérée comme une conversion exacte entre plateformes.
 
-`FileInfo::last_modified()` est facultatif. Sa représentation `WallInstant` utilise un nombre signé de nanosecondes sur 64 bits depuis l'époque Unix, mais la précision et la plage natives de l'horodatage peuvent différer. La conversion POSIX présente encore un cas limite arithmétique près des bornes de cette représentation. La conversion Windows demande aussi une validation supplémentaire pour les valeurs extrêmes. Voir [Métadonnées](/docs/domains/files/metadata/).
+`FileInfo::last_modified()` est facultatif. Sa représentation `WallInstant` utilise un nombre signé de nanosecondes sur 64 bits depuis l'époque Unix, mais la précision et la plage natives de l'horodatage peuvent différer. La conversion POSIX présente encore un cas limite arithmétique près des bornes de cette représentation. La conversion Windows demande aussi une validation supplémentaire pour les valeurs extrêmes. Voir [Métadonnées](/docs/domains/files/#metadata).
 
 `File::seek()` accepte un décalage signé sur 64 bits et retourne une position non signée sur 64 bits en cas de réussite. Le fournisseur POSIX convertit le décalage en `off_t` natif ; Windows le transmet à `_lseeki64()`. La prise en charge de toutes les valeurs possibles du décalage public n'est pas garantie. Le type de décalage natif, la taille maximale du système de fichiers et les restrictions du système d'exploitation peuvent imposer des bornes plus étroites.
 
 Le positionnement dans de grands fichiers et des fichiers clairsemés a été exercé sur Linux x86-64. Le comportement sur les grands fichiers reste non vérifié sur les autres cibles configurées. Files expose la taille logique du fichier, pas son allocation physique sur disque ni une interface portable de gestion des fichiers clairsemés.
 
-## Erreurs et comportement natif
+### Erreurs et comportement natif {#platform-support--errors-and-native-behavior}
 
 Les identités d'erreur publiques sont communes aux fournisseurs. Les implémentations actuelles traduisent les échecs natifs à partir de différents ensembles de codes : POSIX utilise `errno`, tandis que Windows utilise, selon l'opération, des erreurs Win32, des erreurs de la bibliothèque d'exécution C et des valeurs `std::error_code`.
 
 Par exemple, la traduction POSIX comporte des correspondances explicites pour les opérations interrompues, les échecs d'entrée-sortie du périphérique, les systèmes de fichiers en lecture seule et, lorsque ces codes existent, l'épuisement du quota. Toutes ces conditions n'ont pas de correspondance équivalente dans l'implémentation Windows. Les échecs natifs non reconnus peuvent conserver l'identité de repli propre à l'opération.
 
-Traitez une identité d'erreur lorsque l'application dispose d'une politique de récupération définie pour cette condition, et prévoyez un traitement de repli pour les autres échecs. Les messages de diagnostic ne constituent pas une interface portable de classification des erreurs. Voir [Gestion des erreurs](/docs/domains/files/error-handling/).
+Traitez une identité d'erreur lorsque l'application dispose d'une politique de récupération définie pour cette condition, et prévoyez un traitement de repli pour les autres échecs. Les messages de diagnostic ne constituent pas une interface portable de classification des erreurs. Voir [Gestion des erreurs](/docs/domains/files/#error-handling).
 
 Le fournisseur POSIX utilise `rename()` ; le fournisseur Windows utilise `MoveFileExW()` avec les indicateurs de remplacement et d'écriture immédiate, sans activer de repli par copie. Files n'implémente pas les déplacements entre systèmes de fichiers sous forme de copie suivie d'une suppression. Les indicateurs Windows n'établissent pas de garantie portable de durabilité du renommage après un incident.
 
-## Capacités du système de fichiers
+### Capacités du système de fichiers {#platform-support--filesystem-capabilities}
 
 Un système d'exploitation pris en charge peut monter des systèmes de fichiers aux comportements très différents. Les limites de taille des fichiers, les types d'entrées de répertoire, la précision des horodatages, la prise en charge des liens, la mise en cache et le comportement des opérations concurrentes peuvent dépendre du système de fichiers monté, et pas seulement du système d'exploitation.
 
@@ -136,18 +136,18 @@ Ne déduisez pas de la seule plateforme la prise en charge des liens symboliques
 
 Files est synchrone sur tous les fournisseurs configurés. Aucune de ces cibles n'ajoute d'interface Files d'annulation, d'échéance, de verrouillage portable des fichiers ou de garantie de latence en temps réel strict.
 
-## Choisir une cible de déploiement
+### Choisir une cible de déploiement {#platform-support--choosing-a-deployment-target}
 
 La [fiche de version Vix 3.0.2](/releases/v3.0.2/) indique les distributions hôtes et cibles publiées. Une compilation croisée réussie établit que le programme se compile pour sa cible ; l’accès au stockage et le comportement des opérations dépendent aussi de l’environnement d’exécution déployé, des permissions et du système de fichiers. Les exemples Files de ces guides ont été exécutés sous Linux x86-64 avec Vix 3.0.2. Ils n’établissent pas un comportement équivalent à l’exécution sur macOS, Windows, Android ou WASI.
 
-Vix 3.0.1 a corrigé les défauts de Vix 3.0.0 concernant les copies de la source sur elle-même, la préservation de la destination et la suppression récursive POSIX ; ces corrections subsistent dans 3.0.2. Files présente encore des limites propres aux fournisseurs concernant la gestion des ressources, les modifications concurrentes des chemins, les suppressions partielles et la durabilité. Consultez [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) et les [historiques des versions](/docs/reference/files/) avant de déployer des opérations destructives.
+Vix 3.0.1 a corrigé les défauts de Vix 3.0.0 concernant les copies de la source sur elle-même, la préservation de la destination et la suppression récursive POSIX ; ces corrections subsistent dans 3.0.2. Files présente encore des limites propres aux fournisseurs concernant la gestion des ressources, les modifications concurrentes des chemins, les suppressions partielles et la durabilité. Consultez [Garanties et limites](/docs/domains/files/#guarantees-and-limitations) et les [historiques des versions](/docs/reference/files/) avant de déployer des opérations destructives.
 
-## Code source
+### Code source {#platform-support--source-code}
 
 - La [configuration CMake de Files](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/CMakeLists.txt) sélectionne les fournisseurs et les exigences des cibles.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) et [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implémentent les opérations natives de Vix 3.0.2.
 
-## Documentation associée
+### Documentation associée {#platform-support--related-documentation}
 
 - La [présentation des plateformes](/docs/platforms/) décrit les cibles des distributions publiées.
-- [Garanties et limites](/docs/domains/files/guarantees-and-limitations/) présente les restrictions actuelles et les distingue des comportements historiques corrigés.
+- [Garanties et limites](/docs/domains/files/#guarantees-and-limitations) présente les restrictions actuelles et les distingue des comportements historiques corrigés.

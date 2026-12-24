@@ -1,8 +1,8 @@
-# Connections and listeners
+## Connections and listeners {#connections-and-listeners}
 
 `Provider::listen(endpoint, ListenOptions)` synchronously creates, binds and starts a TCP listener. `ListenOptions::backlog` defaults to 128 and must be nonzero; the native platform may limit the effective queue. Port zero requests an OS-assigned port. Binding can fail because an address is in use, unavailable or inaccessible. The returned [`TcpListener`](/docs/reference/network/types/tcplistener/) owns the listening resource. `local_endpoint()` is a snapshot of the actual bound endpoint; its value remains usable after the listener closes.
 
-### Listener restart in Vix 3.0.1
+#### Listener restart in Vix 3.0.1 {#connections-and-listeners--listener-restart-in-vix-3-0-1}
 
 On supported POSIX hosts, a Vix 3.0.0 listener could fail to bind again immediately to its previous endpoint with `EADDRINUSE` after an accepted connection closed. For example, a server that sent the first TCP close and then stopped its listener could leave the endpoint temporarily unavailable. Vix 3.0.1 configures address reuse on listening sockets before `bind()`, allowing that restart when the prior listener is closed. A second live listener on the same endpoint still conflicts; Vix does not enable shared-port listening. Windows uses a separate socket policy. See the [`TcpListener` reference](/docs/reference/network/types/tcplistener/) for ownership and closure.
 
@@ -38,10 +38,10 @@ The returned port is a local endpoint fact, not proof that a remote program can 
 
 `listener.accept(options)` is also lazy. Success transfers one independent connection while the listener stays open for further accepts. Closing the listener does not close connections that were already accepted. Only one accept may be active on one listener; starting a second active accept violates the contract and the current implementation terminates. Closing a listener with an active accept returns [`operation_in_progress`](/docs/reference/network/errors/operation_in_progress/). Let the operation reach terminal completion through a peer, cancellation or deadline before closure.
 
-The order in the [loopback example](/docs/domains/network/getting-started/) works because `listen()` finishes binding before `connect()` starts, and the OS can queue a pending connection before the application calls `accept()`. It is not a general guarantee about relative scheduling of independent network operations. Listener closure releases its own socket; accepted connections need their own closure policy.
+The order in the [loopback example](/docs/domains/network/#getting-started) works because `listen()` finishes binding before `connect()` starts, and the OS can queue a pending connection before the application calls `accept()`. It is not a general guarantee about relative scheduling of independent network operations. Listener closure releases its own socket; accepted connections need their own closure policy.
 
 <!-- version-history:listener-restart:start -->
-## Version history
+### Version history {#connections-and-listeners--version-history}
 
 <p class="technical-scroll-hint">Scroll horizontally to see every column.</p>
 <div class="technical-table-scroll" role="region" aria-label="listener-restart version history" tabindex="0"><table class="technical-table version-history-table"><thead><tr><th scope="col">Version</th><th scope="col">Applies to</th><th scope="col"><a href="/docs/statuses/#behavior-status">Status</a></th><th scope="col">Observable behavior</th><th scope="col">Remaining limits</th></tr></thead><tbody><tr><td>3.0.0</td><td>POSIX TCP listeners after accepted connections close</td><td><span class="technical-status technical-status--known-issue technical-status-tone-caution">Known issue</span></td><td>An immediate bind to the same endpoint could fail with EADDRINUSE when earlier connections left TCP state behind.</td><td>The failure required a closed listener and relevant prior connection state; it did not affect every bind.</td></tr><tr><td>3.0.1</td><td>Supported POSIX TCP listeners</td><td><span class="technical-status technical-status--addressed technical-status-tone-positive">Addressed</span></td><td>Provider::listen() configures listener address reuse before bind, allowing restart after the earlier listener closes.</td><td>A conflicting live listener remains rejected. No shared-port behavior is enabled. Windows retains its separate socket policy.</td></tr></tbody></table></div>
@@ -49,7 +49,7 @@ The order in the [loopback example](/docs/domains/network/getting-started/) work
 Source for the behavior above: [Vix 3.0.0](https://github.com/vixcpp/vix/blob/53e3ca96b8f89355fa272e1c937568025de93f05/domains/network/src/PosixSocket.cpp) · [Vix 3.0.1](https://github.com/vixcpp/vix/blob/bc804a0c9bdea0f810c4eb67fb7c0a21eb87619c/domains/network/src/PosixSocket.cpp). Execution examples elsewhere on this page retain their stated versions.
 <!-- version-history:listener-restart:end -->
 
-## Continue
+### Continue {#connections-and-listeners--continue}
 
-- [Client and server](/docs/domains/network/client-and-server/) applies listeners and connections in separate executables.
-- [Shutdown and cleanup](/docs/domains/network/shutdown-and-cleanup/) explains closure after active operations.
+- [Client and server](/docs/domains/network/#client-and-server) applies listeners and connections in separate executables.
+- [Shutdown and cleanup](/docs/domains/network/#shutdown-and-cleanup) explains closure after active operations.

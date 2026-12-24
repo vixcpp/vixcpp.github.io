@@ -56,4 +56,4 @@ The conversion in `if (!count)` checks the outcome. [`value()`](/docs/reference/
 | A library contract based on exceptions | Exceptions |
 | A generic error type in a C++23 API | `std::expected<T, E>` |
 
-A `Result` is already terminal: it has no pending or cancellation state. For a distinct cancellation outcome, see [Completion](/docs/standard/completion/). Read [success and failure](/docs/standard/results/success-and-failure/) next; the [API reference](/docs/reference/standard/types/result/) contains exact declarations.
+A `Result` is already terminal: it has no pending or cancellation state. For a distinct cancellation outcome, see [Completion](/docs/standard/completion/). Read [success and failure](/docs/standard/results/#success-and-failure) next; the [API reference](/docs/reference/standard/types/result/) contains exact declarations.

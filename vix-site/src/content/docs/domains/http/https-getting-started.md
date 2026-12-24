@@ -1,4 +1,4 @@
-# An authenticated HTTP exchange
+## An authenticated HTTP exchange {#https-getting-started}
 
 This example uses the same HTTP/1.1 request and response model as the plain TCP example. The sender connects to a loopback IP address but expects the certificate DNS identity `peer.example`. A disposable CA certificate is its only trust anchor. `https_exchange()` completes TCP connection and verified TLS handshake before it transmits the HTTP request. The receiver uses its certificate and private key to accept one HTTPS session. It does not authenticate the sender as a client.
 
@@ -309,21 +309,21 @@ sender status: 200 body: OK
 
 The sender's completed operation includes server-chain and expected-name verification under its TLS configuration; the printed HTTP status is a protocol value. The HTTP `Host` field is not the certificate identity check. If trust or name verification fails, do not send a plaintext retry or weaken verification. A failed operation can leave the remote side with partial protocol work; inspect its actual result and retire the session. Remove the `ready` file and generated certificates and private keys when finished.
 
-## Source code
+### Source code {#https-getting-started--source-code}
 
 - [HTTPS public declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): authenticated exchange and session API.
 - [HTTPS implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): TLS composition and lifecycle.
 - [TLS configuration](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/tls/src/TlsConfig.cpp): trust and expected identity.
 
-## Related documentation
+### Related documentation {#https-getting-started--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
-- [HTTPS and security](/docs/domains/http/https-and-security/)
-- [TLS configuration and trust](/docs/domains/tls/configuration-and-trust/)
-- [TLS peer identity](/docs/domains/tls/certificates-and-identity/)
+- [HTTPS and security](/docs/domains/http/#https-and-security)
+- [TLS configuration and trust](/docs/domains/tls/#configuration-and-trust)
+- [TLS peer identity](/docs/domains/tls/#certificates-and-identity)
 - [HTTPS API reference](/docs/reference/http/functions/https_exchange/)
 
-## Specifications and external references
+### Specifications and external references {#https-getting-started--specifications-and-external-references}
 
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): message framing.
 - [Service identity in TLS, RFC 9525](https://www.rfc-editor.org/info/rfc9525/): background for reference identities.

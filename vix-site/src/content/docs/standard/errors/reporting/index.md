@@ -1,4 +1,4 @@
-# Reporting errors
+## Reporting errors {#reporting}
 
 Vix stores error information; it does not impose a formatter, logger or exit policy. Start a report with [`identity().domain()`](/docs/reference/standard/types/erroridentity/#domain), [`identity().code()`](/docs/reference/standard/types/erroridentity/#code) and [`message()`](/docs/reference/standard/types/error/#message). Then include useful contexts and, when appropriate, traverse the cause chain. Each pointer is borrowed from the current owning error.
 

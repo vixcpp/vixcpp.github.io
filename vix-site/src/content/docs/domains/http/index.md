@@ -22,22 +22,22 @@ HTTPS composition  --handshake and records---> TLS --owns--> Network TCP
 
 ## Read the contracts
 
-- [Getting started](/docs/domains/http/getting-started/) runs a complete loopback exchange.
-- [Authenticated HTTP example](/docs/domains/http/https-getting-started/) runs the same exchange over verified TLS.
-- [Protocol model](/docs/domains/http/protocol-model/) introduces messages, methods, statuses and supported versions.
-- [Messages and headers](/docs/domains/http/messages-and-headers/) covers owned data, validation and request targets.
-- [Framing and limits](/docs/domains/http/framing-and-limits/) explains message boundaries and resource budgets.
-- [Sessions and execution](/docs/domains/http/sessions-and-execution/) traces client and server operation lifecycles.
-- [Persistence and streaming](/docs/domains/http/persistence-and-streaming/) explains serial reuse and bounded body chunks.
-- [Streaming example](/docs/domains/http/streaming-example/) builds a chunked response with a persistent server session.
-- [HTTPS and security](/docs/domains/http/https-and-security/) separates protocol processing from TLS authentication.
-- [Protocol security](/docs/domains/http/protocol-security/) explains untrusted input and application responsibilities.
-- [Cancellation and deadlines](/docs/domains/http/cancellation-and-deadlines/) describes interrupted exchanges and retry uncertainty.
-- [Shutdown and closure](/docs/domains/http/shutdown-and-closure/) distinguishes complete HTTP messages from TLS alerts and TCP EOF.
-- [Ownership and concurrency](/docs/domains/http/ownership-and-concurrency/) defines value, operation and transport lifetimes.
-- [Interoperability and platform support](/docs/domains/http/interoperability-and-platform/) records verified scope and external integration.
-- [Errors and troubleshooting](/docs/domains/http/errors-and-troubleshooting/) maps failures to layers.
-- [Production considerations](/docs/domains/http/production-considerations/) covers admission, observability and limits.
+- [Getting started](/docs/domains/http/#getting-started) runs a complete loopback exchange.
+- [Authenticated HTTP example](/docs/domains/http/#https-getting-started) runs the same exchange over verified TLS.
+- [Protocol model](/docs/domains/http/#protocol-model) introduces messages, methods, statuses and supported versions.
+- [Messages and headers](/docs/domains/http/#messages-and-headers) covers owned data, validation and request targets.
+- [Framing and limits](/docs/domains/http/#framing-and-limits) explains message boundaries and resource budgets.
+- [Sessions and execution](/docs/domains/http/#sessions-and-execution) traces client and server operation lifecycles.
+- [Persistence and streaming](/docs/domains/http/#persistence-and-streaming) explains serial reuse and bounded body chunks.
+- [Streaming example](/docs/domains/http/#streaming-example) builds a chunked response with a persistent server session.
+- [HTTPS and security](/docs/domains/http/#https-and-security) separates protocol processing from TLS authentication.
+- [Protocol security](/docs/domains/http/#protocol-security) explains untrusted input and application responsibilities.
+- [Cancellation and deadlines](/docs/domains/http/#cancellation-and-deadlines) describes interrupted exchanges and retry uncertainty.
+- [Shutdown and closure](/docs/domains/http/#shutdown-and-closure) distinguishes complete HTTP messages from TLS alerts and TCP EOF.
+- [Ownership and concurrency](/docs/domains/http/#ownership-and-concurrency) defines value, operation and transport lifetimes.
+- [Interoperability and platform support](/docs/domains/http/#interoperability-and-platform) records verified scope and external integration.
+- [Errors and troubleshooting](/docs/domains/http/#errors-and-troubleshooting) maps failures to layers.
+- [Production considerations](/docs/domains/http/#production-considerations) covers admission, observability and limits.
 - [API reference](/docs/reference/http/) indexes the explicit public declarations.
 
 ## Source code
@@ -53,9 +53,9 @@ HTTPS composition  --handshake and records---> TLS --owns--> Network TCP
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Engineering analysis of transport, TLS, and HTTP boundaries](/engineering/qualification/tls-http/)
 

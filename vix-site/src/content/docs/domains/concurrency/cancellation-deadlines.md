@@ -1,4 +1,4 @@
-# Cancellation and deadlines
+## Cancellation and deadlines {#cancellation-deadlines}
 
 A handle's [`request_cancel()`](/docs/reference/concurrency/types/workhandle/#request-cancel) records a cooperative request. Its boolean return says whether this call newly recorded one; it does not say the callable has stopped. A pending item can terminalize as `Cancelled` without invocation. A running callable receives the request through [`WorkContext::stop_requested()`](/docs/reference/concurrency/types/workcontext/#stop-requested) or its [`CancellationToken`](/docs/reference/standard/types/cancellationtoken/). It must decide whether to return, clean up, or continue. Its eventual return value or result is authoritative. Repeated or late requests return false. A request can block while synchronous cancellation callbacks run. Such callbacks run on the thread delivering cancellation, which may be an application thread or the resource deadline observer. An exception escaping a Standard cancellation callback follows Standard’s fatal callback policy; it is not translated into a work failure.
 
@@ -73,7 +73,7 @@ true 0 true
 
 The three values mean this call recorded cancellation, the pending callable was never invoked, and its completion was cancelled. Initial compilation may print progress. In a race with work start, a running callable could still execute and return a different status.
 
-## A running callable observes the request
+### A running callable observes the request {#cancellation-deadlines--a-running-callable-observes-the-request}
 
 A running callable can inspect the context and choose its terminal outcome. This example uses latches to ensure the request is recorded before the callable checks it. The latch is ordinary C++ synchronization; cancellation itself does not unblock `release.wait()`.
 
@@ -129,7 +129,7 @@ true true
 
 The first value reports a newly recorded request. The second reports the `Cancelled` completion explicitly returned by the callable. If it returned `42` instead, the completion would be successful despite the request. Initial compilation may print progress lines.
 
-## Absolute deadlines
+### Absolute deadlines {#cancellation-deadlines--absolute-deadlines}
 
 [`WorkOptions::deadline`](/docs/reference/concurrency/types/workoptions/#deadline) holds an optional [`Deadline`](/docs/reference/standard/types/deadline/) using the monotonic clock. No deadline means no time constraint. Submission with an already reached deadline fails immediately with [`deadline_expired`](/docs/reference/concurrency/errors/deadline_expired/) and does not admit work. If pending work expires, it is not invoked and publishes a failed completion with that identity. If running work expires, the observer requests cancellation; it cannot interrupt arbitrary C++ code. Successful completion can race with expiry. Expiry observation has no real-time bound, and a timed-out running callable may continue to hold references and produce side effects.
 
@@ -175,7 +175,7 @@ An initial invocation may show compilation progress. `submitted` contains no han
 
 A deadline and a cancellation request are distinct: a deadline is a time boundary, while cancellation is a request recorded in shared state. Neither is a rollback mechanism. Do not release a captured resource merely because a deadline passed; wait for terminal work and, separately, callback quiescence.
 
-## A deadline expires while work is pending
+### A deadline expires while work is pending {#cancellation-deadlines--a-deadline-expires-while-work-is-pending}
 
 The only worker waits on a latch. The second accepted item has a short absolute deadline, so it can expire without being invoked. The private deadline observer publishes its failure while the worker is still occupied. The main thread then releases the first worker and checks both completions. This program was run four times with Vix 3.0.2 on Linux x86-64; each run exited with status zero and printed the output below. On a severely delayed system, the deadline could already expire during submission, which produces the distinct admission failure described above. The 100 ms value is a test constraint, not a guaranteed observation latency.
 
@@ -242,7 +242,7 @@ pending expired: true invoked: false
 
 The failed `Completion<void>` carries [`deadline_expired`](/docs/reference/concurrency/errors/deadline_expired/). The atomic flag proves this observed run did not invoke the pending body. `release.count_down()` happens even after the second work item has terminalized, allowing the first worker and [`shutdown()`](/docs/reference/concurrency/types/executionresource/#shutdown) to finish.
 
-## Expiry during execution does not rewrite the return
+### Expiry during execution does not rewrite the return {#cancellation-deadlines--expiry-during-execution-does-not-rewrite-the-return}
 
 The next callable periodically checks its [`WorkContext`](/docs/reference/concurrency/types/workcontext/) while waiting on a C++ condition variable. Its deadline prompts a cooperative stop request, but the callable returns `17`, so its `Completion<int>` is successful. Four bounded Linux x86-64 runs with Vix 3.0.2 printed the result below. The scheduler could instead leave a work item pending until expiry; the pending-failure case is documented above. The 250 ms interval is an example input, not a maximum cancellation latency.
 
@@ -298,4 +298,4 @@ $ vix main.cpp
 running returned success: true
 ```
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="cancellation-deadlines--source-code"></a><a id="cancellation-deadlines--related-documentation"></a>

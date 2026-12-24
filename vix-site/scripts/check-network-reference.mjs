@@ -95,7 +95,10 @@ for (const project of evidence.projects || []) {
   if (sessions.join() !== project.transcriptSha256.join()) errors.push(`project transcript changed after execution: ${project.page}`);
 }
 for (const locale of ['', 'fr/']) {
-  const html = await readFile(join(site, 'dist', locale, 'docs/domains/network/getting-started/index.html'), 'utf8').catch(() => '');
+  const networkGuide = await readFile(join(site, 'dist', locale, 'docs/domains/network/index.html'), 'utf8').catch(() => '');
+  const start = networkGuide.indexOf('<h2 id="getting-started">');
+  const end = networkGuide.indexOf('<h2', start + 1);
+  const html = start >= 0 ? networkGuide.slice(start, end >= 0 ? end : undefined) : '';
   for (const [label, destination] of [
     ['Endpoint::create()', '/docs/reference/network/types/endpoint/#create'],
     ['accept()', '/docs/reference/network/types/tcplistener/#accept'],

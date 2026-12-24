@@ -1,4 +1,4 @@
-# Monotonic and wall clocks
+## Monotonic and wall clocks {#clocks}
 
 [`MonotonicClock::now()`](/docs/reference/standard/types/monotonicclock/#now) produces a [`MonotonicInstant`](/docs/reference/standard/types/monotonicinstant/) from the implementation's steady clock. Subtract two observations from the same clock domain to measure elapsed [`Duration`](/docs/reference/standard/types/duration/). Consecutive observations may be equal. A default-constructed instant is zero, not "now". Its origin is not a portable calendar date: do not serialize it as a timestamp or compare observations from unrelated process and clock contexts.
 
@@ -29,4 +29,4 @@ $ vix main.cpp
 
 Both printed numbers depend on the run; this guide makes no claim about their values. The two instant types are deliberately distinct. Checked `try_add` and `try_subtract` on instants return `std::nullopt` if the signed nanosecond result is unrepresentable. Ordinary arithmetic and an overflowing difference terminate. Choose checked forms when inputs are not bounded by your application.
 
-For time limits, use a monotonic [Deadline](/docs/standard/time/deadlines/) rather than repeatedly comparing wall timestamps. For interchange with ordinary C++ code, use the documented `std::chrono` conversions on [Duration](/docs/reference/standard/types/duration/) and [WallInstant](/docs/reference/standard/types/wallinstant/).
+For time limits, use a monotonic [Deadline](/docs/standard/time/#deadlines) rather than repeatedly comparing wall timestamps. For interchange with ordinary C++ code, use the documented `std::chrono` conversions on [Duration](/docs/reference/standard/types/duration/) and [WallInstant](/docs/reference/standard/types/wallinstant/).

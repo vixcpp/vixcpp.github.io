@@ -1,4 +1,4 @@
-# Flux et délimitation
+## Flux et délimitation {#streams-and-framing}
 
 TCP présente un flux d’octets ordonné dans chaque direction. Il n’expose pas de messages applicatifs. Un `send()` de cinq octets peut être observé par plusieurs réceptions ; une seule réception peut contenir les octets de plusieurs envois. Les applications qui ont besoin d’enregistrements doivent définir leur délimitation, par exemple une largeur fixe, un préfixe de longueur ou un séparateur, puis analyser les données progressivement. Validez les longueurs avant d’allouer du stockage et imposez une taille maximale définie par l’application. Vix Network ne fournit aucune couche automatique de délimitation ou d’encodage du texte.
 
@@ -41,7 +41,7 @@ while (filled < record.size())
 
 Le tampon de l’enregistrement reste valide pendant chaque appel à `run()`, y compris lorsqu’une réception est en attente. Cette boucle consomme un enregistrement ; si le pair a envoyé d’autres octets, ils restent dans le flux TCP pour de futures réceptions. Un protocole réel doit aussi préciser le traitement d’un dernier enregistrement tronqué et limiter la taille de toute charge utile variable.
 
-## Choisir une règle de délimitation
+### Choisir une règle de délimitation {#streams-and-framing--choose-a-framing-rule}
 
 | Règle | Déterminer qu’un enregistrement est complet | Limite importante |
 | --- | --- | --- |
@@ -52,8 +52,8 @@ Le tampon de l’enregistrement reste valide pendant chaque appel à `run()`, y 
 
 Il s’agit de protocoles applicatifs construits à partir de [`receive()`](/docs/reference/network/types/tcpconnection/#receive), et non d’API Network supplémentaires. L’analyseur conserve son état incomplet entre les appels : une lecture peut contenir la moitié d’un préfixe, plusieurs enregistrements ou tout autre découpage. Pour un préfixe binaire, définissez explicitement la largeur, le signe et l’ordre réseau des octets. Considérez le préfixe comme une entrée non fiable. Une taille maximale borne la charge retenue ; la capacité d’un tampon ne borne pas le nombre de fragments accumulés.
 
-## Deux sens, des politiques distinctes
+### Deux sens, des politiques distinctes {#streams-and-framing--two-directions-separate-policies}
 
 Une [`TcpConnection`](/docs/reference/network/types/tcpconnection/) peut avoir un envoi et une réception actifs en même temps. Chaque sens transporte un flux ordonné indépendant. Le caractère bidirectionnel n’autorise ni deux envois ni deux réceptions simultanés sur la même connexion. Si un protocole requête-réponse attend une réponse complète avant d’envoyer d’autres données, vérifiez que le pair peut progresser ainsi. Sinon, les deux participants peuvent attendre des données ou que l’autre vide un tampon de socket plein.
 
-[`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) peut signaler que le programme local n’enverra plus d’octets tout en conservant la réception. C’est utile pour un protocole délimité par EOF, mais sa réussite ne prouve pas que le pair a lu, décodé ou accepté les octets. [Arrêt et nettoyage](/docs/domains/network/shutdown-and-cleanup/) explique la séquence de libération.
+[`shutdown_write()`](/docs/reference/network/types/tcpconnection/#shutdown-write) peut signaler que le programme local n’enverra plus d’octets tout en conservant la réception. C’est utile pour un protocole délimité par EOF, mais sa réussite ne prouve pas que le pair a lu, décodé ou accepté les octets. [Arrêt et nettoyage](/docs/domains/network/#shutdown-and-cleanup) explique la séquence de libération.

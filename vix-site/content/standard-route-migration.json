@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "source": "/docs/standard/results/success-and-failure/",
+      "destination": "/docs/standard/results/#success-and-failure",
+      "fragments": {
+        "result-success-and-failure": "success-and-failure",
+        "construct-each-alternative": "success-and-failure--construct-each-alternative"
+      },
+      "englishSource": "standard/results/success-and-failure/index.md",
+      "frenchSource": "standard/results/success-and-failure/index.md"
+    },
+    {
+      "source": "/docs/standard/results/returning-results/",
+      "destination": "/docs/standard/results/#returning-results",
+      "fragments": {
+        "result-returning-results": "returning-results",
+        "more-return-types": "returning-results--more-return-types",
+        "choose-a-payload": "returning-results--choose-a-payload"
+      },
+      "englishSource": "standard/results/returning-results/index.md",
+      "frenchSource": "standard/results/returning-results/index.md"
+    },
+    {
+      "source": "/docs/standard/results/inspecting-results/",
+      "destination": "/docs/standard/results/#inspecting-results",
+      "fragments": {
+        "result-inspecting-results": "inspecting-results"
+      },
+      "englishSource": "standard/results/inspecting-results/index.md",
+      "frenchSource": "standard/results/inspecting-results/index.md"
+    },
+    {
+      "source": "/docs/standard/results/result-void/",
+      "destination": "/docs/standard/results/#result-void",
+      "fragments": {
+        "result-results-without-values": "result-void"
+      },
+      "englishSource": "standard/results/result-void/index.md",
+      "frenchSource": "standard/results/result-void/index.md"
+    },
+    {
+      "source": "/docs/standard/results/ownership/",
+      "destination": "/docs/standard/results/#ownership",
+      "fragments": {
+        "result-ownership-and-lifetime": "ownership",
+        "transfer-a-resource": "ownership--transfer-a-resource",
+        "borrowed-data-needs-a-separate-lifetime": "ownership--borrowed-data-needs-a-separate-lifetime",
+        "copy-and-move-constraints": "ownership--copy-and-move-constraints",
+        "owning-and-consuming-a-result": "ownership--owning-and-consuming-a-result",
+        "borrow-or-transfer": "ownership--borrow-or-transfer"
+      },
+      "englishSource": "standard/results/ownership/index.md",
+      "frenchSource": "standard/results/ownership/index.md"
+    },
+    {
+      "source": "/docs/standard/results/moving-and-consuming/",
+      "destination": "/docs/standard/results/#moving-and-consuming",
+      "fragments": {
+        "result-moving-and-consuming-values": "moving-and-consuming"
+      },
+      "englishSource": "standard/results/moving-and-consuming/index.md",
+      "frenchSource": "standard/results/moving-and-consuming/index.md"
+    },
+    {
+      "source": "/docs/standard/results/error-propagation/",
+      "destination": "/docs/standard/results/#error-propagation",
+      "fragments": {
+        "result-error-propagation-and-recovery": "error-propagation",
+        "translate-while-retaining-the-cause": "error-propagation--translate-while-retaining-the-cause",
+        "decide-at-the-responsible-layer": "error-propagation--decide-at-the-responsible-layer",
+        "propagate-and-recover-from-errors": "error-propagation--propagate-and-recover-from-errors"
+      },
+      "englishSource": "standard/results/error-propagation/index.md",
+      "frenchSource": "standard/results/error-propagation/index.md"
+    },
+    {
+      "source": "/docs/standard/results/composing-operations/",
+      "destination": "/docs/standard/results/#composing-operations",
+      "fragments": {
+        "result-composing-operations": "composing-operations",
+        "independent-work-and-recovery": "composing-operations--independent-work-and-recovery"
+      },
+      "englishSource": "standard/results/composing-operations/index.md",
+      "frenchSource": "standard/results/composing-operations/index.md"
+    },
+    {
+      "source": "/docs/standard/results/contract-violations/",
+      "destination": "/docs/standard/results/#contract-violations",
+      "fragments": {
+        "result-contract-violations": "contract-violations",
+        "isolated-test-observations": "contract-violations--isolated-test-observations"
+      },
+      "englishSource": "standard/results/contract-violations/index.md",
+      "frenchSource": "standard/results/contract-violations/index.md"
+    },
+    {
+      "source": "/docs/standard/results/exceptions-and-types/",
+      "destination": "/docs/standard/results/#exceptions-and-types",
+      "fragments": {
+        "result-exceptions-and-supported-types": "exceptions-and-types",
+        "a-throwing-move": "exceptions-and-types--a-throwing-move",
+        "type-requirements": "exceptions-and-types--type-requirements",
+        "different-failure-channels": "exceptions-and-types--different-failure-channels"
+      },
+      "englishSource": "standard/results/exceptions-and-types/index.md",
+      "frenchSource": "standard/results/exceptions-and-types/index.md"
+    },
+    {
+      "source": "/docs/standard/results/interoperability/",
+      "destination": "/docs/standard/results/#interoperability",
+      "fragments": {
+        "result-interoperability-with-c": "interoperability",
+        "presence-is-a-separate-choice": "interoperability--presence-is-a-separate-choice",
+        "adapt-an-optional-value": "interoperability--adapt-an-optional-value",
+        "result-and-c-error-handling": "interoperability--result-and-c-error-handling"
+      },
+      "englishSource": "standard/results/interoperability/index.md",
+      "frenchSource": "standard/results/interoperability/index.md"
+    },
+    {
+      "source": "/docs/standard/results/thread-safety/",
+      "destination": "/docs/standard/results/#thread-safety",
+      "fragments": {
+        "result-thread-safety": "thread-safety",
+        "synchronized-observation": "thread-safety--synchronized-observation"
+      },
+      "englishSource": "standard/results/thread-safety/index.md",
+      "frenchSource": "standard/results/thread-safety/index.md"
+    },
+    {
+      "source": "/docs/standard/results/memory-and-performance/",
+      "destination": "/docs/standard/results/#memory-and-performance",
+      "fragments": {
+        "result-memory-and-performance": "memory-and-performance",
+        "inspect-object-size-locally": "memory-and-performance--inspect-object-size-locally"
+      },
+      "englishSource": "standard/results/memory-and-performance/index.md",
+      "frenchSource": "standard/results/memory-and-performance/index.md"
+    },
+    {
+      "source": "/docs/standard/results/practical-patterns/",
+      "destination": "/docs/standard/results/#practical-patterns",
+      "fragments": {
+        "result-practical-patterns": "practical-patterns",
+        "validate-before-constructing": "practical-patterns--validate-before-constructing",
+        "a-local-fallback": "practical-patterns--a-local-fallback",
+        "recover-from-an-expected-failure": "practical-patterns--recover-from-an-expected-failure"
+      },
+      "englishSource": "standard/results/practical-patterns/index.md",
+      "frenchSource": "standard/results/practical-patterns/index.md"
+    },
+    {
+      "source": "/docs/standard/results/guarantees-and-limitations/",
+      "destination": "/docs/standard/results/#guarantees-and-limitations",
+      "fragments": {
+        "result-guarantees-and-limitations": "guarantees-and-limitations"
+      },
+      "englishSource": "standard/results/guarantees-and-limitations/index.md",
+      "frenchSource": "standard/results/guarantees-and-limitations/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/understanding/",
+      "destination": "/docs/standard/errors/#understanding",
+      "fragments": {
+        "understanding-errors": "understanding"
+      },
+      "englishSource": "standard/errors/understanding/index.md",
+      "frenchSource": "standard/errors/understanding/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/identities/",
+      "destination": "/docs/standard/errors/#identities",
+      "fragments": {
+        "error-identities": "identities",
+        "definitions-rejected-at-compilation": "identities--definitions-rejected-at-compilation"
+      },
+      "englishSource": "standard/errors/identities/index.md",
+      "frenchSource": "standard/errors/identities/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/defining-domains/",
+      "destination": "/docs/standard/errors/#defining-domains",
+      "fragments": {
+        "defining-error-domains": "defining-domains"
+      },
+      "englishSource": "standard/errors/defining-domains/index.md",
+      "frenchSource": "standard/errors/defining-domains/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/creating/",
+      "destination": "/docs/standard/errors/#creating",
+      "fragments": {
+        "creating-errors": "creating"
+      },
+      "englishSource": "standard/errors/creating/index.md",
+      "frenchSource": "standard/errors/creating/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/handling/",
+      "destination": "/docs/standard/errors/#handling",
+      "fragments": {
+        "comparing-and-handling-errors": "handling"
+      },
+      "englishSource": "standard/errors/handling/index.md",
+      "frenchSource": "standard/errors/handling/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/messages/",
+      "destination": "/docs/standard/errors/#messages",
+      "fragments": {
+        "error-messages": "messages"
+      },
+      "englishSource": "standard/errors/messages/index.md",
+      "frenchSource": "standard/errors/messages/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/context-and-causes/",
+      "destination": "/docs/standard/errors/#context-and-causes",
+      "fragments": {
+        "context-and-causes": "context-and-causes",
+        "a-cause-answers-a-different-question": "context-and-causes--a-cause-answers-a-different-question"
+      },
+      "englishSource": "standard/errors/context-and-causes/index.md",
+      "frenchSource": "standard/errors/context-and-causes/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/propagation-and-enrichment/",
+      "destination": "/docs/standard/errors/#propagation-and-enrichment",
+      "fragments": {
+        "propagation-and-enrichment": "propagation-and-enrichment"
+      },
+      "englishSource": "standard/errors/propagation-and-enrichment/index.md",
+      "frenchSource": "standard/errors/propagation-and-enrichment/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/ownership-and-lifetime/",
+      "destination": "/docs/standard/errors/#ownership-and-lifetime",
+      "fragments": {
+        "ownership-and-lifetime": "ownership-and-lifetime"
+      },
+      "englishSource": "standard/errors/ownership-and-lifetime/index.md",
+      "frenchSource": "standard/errors/ownership-and-lifetime/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/copying-and-moving/",
+      "destination": "/docs/standard/errors/#copying-and-moving",
+      "fragments": {
+        "copying-and-moving-errors": "copying-and-moving"
+      },
+      "englishSource": "standard/errors/copying-and-moving/index.md",
+      "frenchSource": "standard/errors/copying-and-moving/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/reporting/",
+      "destination": "/docs/standard/errors/#reporting",
+      "fragments": {
+        "reporting-errors": "reporting"
+      },
+      "englishSource": "standard/errors/reporting/index.md",
+      "frenchSource": "standard/errors/reporting/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/interoperability/",
+      "destination": "/docs/standard/errors/#interoperability",
+      "fragments": {
+        "interoperability-with-c": "interoperability"
+      },
+      "englishSource": "standard/errors/interoperability/index.md",
+      "frenchSource": "standard/errors/interoperability/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/thread-safety/",
+      "destination": "/docs/standard/errors/#thread-safety",
+      "fragments": {
+        "thread-safety": "thread-safety"
+      },
+      "englishSource": "standard/errors/thread-safety/index.md",
+      "frenchSource": "standard/errors/thread-safety/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/memory-and-performance/",
+      "destination": "/docs/standard/errors/#memory-and-performance",
+      "fragments": {
+        "error-memory-and-performance": "memory-and-performance"
+      },
+      "englishSource": "standard/errors/memory-and-performance/index.md",
+      "frenchSource": "standard/errors/memory-and-performance/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/practical-patterns/",
+      "destination": "/docs/standard/errors/#practical-patterns",
+      "fragments": {
+        "practical-patterns": "practical-patterns"
+      },
+      "englishSource": "standard/errors/practical-patterns/index.md",
+      "frenchSource": "standard/errors/practical-patterns/index.md"
+    },
+    {
+      "source": "/docs/standard/errors/guarantees-and-limitations/",
+      "destination": "/docs/standard/errors/#guarantees-and-limitations",
+      "fragments": {
+        "error-guarantees-and-limitations": "guarantees-and-limitations"
+      },
+      "englishSource": "standard/errors/guarantees-and-limitations/index.md",
+      "frenchSource": "standard/errors/guarantees-and-limitations/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/terminal-outcomes/",
+      "destination": "/docs/standard/completion/#terminal-outcomes",
+      "fragments": {
+        "completion-terminal-outcomes": "terminal-outcomes",
+        "failure": "terminal-outcomes--failure",
+        "cancellation": "terminal-outcomes--cancellation",
+        "handle-all-three": "terminal-outcomes--handle-all-three"
+      },
+      "englishSource": "standard/completion/terminal-outcomes/index.md",
+      "frenchSource": "standard/completion/terminal-outcomes/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/values-and-ownership/",
+      "destination": "/docs/standard/completion/#values-and-ownership",
+      "fragments": {
+        "completion-values-and-ownership": "values-and-ownership",
+        "borrow-before-transfer": "values-and-ownership--borrow-before-transfer",
+        "transfer-once": "values-and-ownership--transfer-once",
+        "outcome-and-availability-are-different-dimensions": "values-and-ownership--outcome-and-availability-are-different-dimensions",
+        "rvalue-access": "values-and-ownership--rvalue-access"
+      },
+      "englishSource": "standard/completion/values-and-ownership/index.md",
+      "frenchSource": "standard/completion/values-and-ownership/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/without-values/",
+      "destination": "/docs/standard/completion/#without-values",
+      "fragments": {
+        "completion-without-a-value": "without-values"
+      },
+      "englishSource": "standard/completion/without-values/index.md",
+      "frenchSource": "standard/completion/without-values/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/result-conversion/",
+      "destination": "/docs/standard/completion/#result-conversion",
+      "fragments": {
+        "converting-result-to-completion": "result-conversion"
+      },
+      "englishSource": "standard/completion/result-conversion/index.md",
+      "frenchSource": "standard/completion/result-conversion/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/propagation/",
+      "destination": "/docs/standard/completion/#propagation",
+      "fragments": {
+        "propagating-completion-outcomes": "propagation"
+      },
+      "englishSource": "standard/completion/propagation/index.md",
+      "frenchSource": "standard/completion/propagation/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/operation-lifecycle/",
+      "destination": "/docs/standard/completion/#operation-lifecycle",
+      "fragments": {
+        "completion-and-operation-lifecycle": "operation-lifecycle",
+        "cooperative-cancellation": "operation-lifecycle--cooperative-cancellation",
+        "deadlines-and-domain-apis": "operation-lifecycle--deadlines-and-domain-apis"
+      },
+      "englishSource": "standard/completion/operation-lifecycle/index.md",
+      "frenchSource": "standard/completion/operation-lifecycle/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/exceptions-and-contracts/",
+      "destination": "/docs/standard/completion/#exceptions-and-contracts",
+      "fragments": {
+        "completion-exceptions-and-contracts": "exceptions-and-contracts",
+        "access-matrix": "exceptions-and-contracts--access-matrix",
+        "an-exception-during-transfer": "exceptions-and-contracts--an-exception-during-transfer",
+        "compile-time-restrictions": "exceptions-and-contracts--compile-time-restrictions"
+      },
+      "englishSource": "standard/completion/exceptions-and-contracts/index.md",
+      "frenchSource": "standard/completion/exceptions-and-contracts/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/concurrency-and-cost/",
+      "destination": "/docs/standard/completion/#concurrency-and-cost",
+      "fragments": {
+        "completion-concurrency-and-cost": "concurrency-and-cost",
+        "publish-a-terminal-value": "concurrency-and-cost--publish-a-terminal-value",
+        "representation-and-resource-usage": "concurrency-and-cost--representation-and-resource-usage"
+      },
+      "englishSource": "standard/completion/concurrency-and-cost/index.md",
+      "frenchSource": "standard/completion/concurrency-and-cost/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/practical-patterns/",
+      "destination": "/docs/standard/completion/#practical-patterns",
+      "fragments": {
+        "completion-practical-patterns": "practical-patterns",
+        "process-a-collection-cooperatively": "practical-patterns--process-a-collection-cooperatively",
+        "batch-reports": "practical-patterns--batch-reports",
+        "owned-resources-and-no-value-operations": "practical-patterns--owned-resources-and-no-value-operations",
+        "a-real-domain-boundary": "practical-patterns--a-real-domain-boundary"
+      },
+      "englishSource": "standard/completion/practical-patterns/index.md",
+      "frenchSource": "standard/completion/practical-patterns/index.md"
+    },
+    {
+      "source": "/docs/standard/completion/guarantees-and-limitations/",
+      "destination": "/docs/standard/completion/#guarantees-and-limitations",
+      "fragments": {
+        "completion-guarantees-and-limitations": "guarantees-and-limitations"
+      },
+      "englishSource": "standard/completion/guarantees-and-limitations/index.md",
+      "frenchSource": "standard/completion/guarantees-and-limitations/index.md"
+    },
+    {
+      "source": "/docs/standard/cancellation/callbacks/",
+      "destination": "/docs/standard/cancellation/#callbacks",
+      "fragments": {
+        "cancellation-callbacks-and-lifetime": "callbacks",
+        "teardown-and-concurrent-invocation": "callbacks--teardown-and-concurrent-invocation"
+      },
+      "englishSource": "standard/cancellation/callbacks/index.md",
+      "frenchSource": "standard/cancellation/callbacks/index.md"
+    },
+    {
+      "source": "/docs/standard/time/clocks/",
+      "destination": "/docs/standard/time/#clocks",
+      "fragments": {
+        "monotonic-and-wall-clocks": "clocks"
+      },
+      "englishSource": "standard/time/clocks/index.md",
+      "frenchSource": "standard/time/clocks/index.md"
+    },
+    {
+      "source": "/docs/standard/time/deadlines/",
+      "destination": "/docs/standard/time/#deadlines",
+      "fragments": {
+        "deadlines-and-shared-time-budgets": "deadlines",
+        "pass-one-budget-through-several-steps": "deadlines--pass-one-budget-through-several-steps",
+        "combine-constraints-safely": "deadlines--combine-constraints-safely"
+      },
+      "englishSource": "standard/time/deadlines/index.md",
+      "frenchSource": "standard/time/deadlines/index.md"
+    },
+    {
+      "source": "/docs/standard/input-output/print/",
+      "destination": "/docs/standard/input-output/#print",
+      "fragments": {
+        "print-to-standard-output": "print"
+      },
+      "englishSource": "standard/input-output/print/index.md",
+      "frenchSource": "standard/input-output/print/index.md"
+    },
+    {
+      "source": "/docs/standard/input-output/input/",
+      "destination": "/docs/standard/input-output/#input",
+      "fragments": {
+        "read-standard-input": "input",
+        "recover-from-invalid-input": "input--recover-from-invalid-input",
+        "limits-and-repeated-reads": "input--limits-and-repeated-reads"
+      },
+      "englishSource": "standard/input-output/input/index.md",
+      "frenchSource": "standard/input-output/input/index.md"
+    },
+    {
+      "source": "/docs/standard/arguments/validation/",
+      "destination": "/docs/standard/arguments/#validation",
+      "fragments": {
+        "validate-a-command-line-interface": "validation"
+      },
+      "englishSource": "standard/arguments/validation/index.md",
+      "frenchSource": "standard/arguments/validation/index.md"
+    }
+  ]
+}

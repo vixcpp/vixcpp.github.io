@@ -1,4 +1,4 @@
-# Thread safety
+## Thread safety {#thread-safety}
 
 An immutable `ErrorIdentity` can be read concurrently. Different copies of an `Error` can be observed independently. Concurrent const observation of one unchanged `Error`, including its immutable cause, is supported. This does not make an `Error` a synchronized mutable container.
 

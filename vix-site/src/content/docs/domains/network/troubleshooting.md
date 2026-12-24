@@ -1,4 +1,4 @@
-# Troubleshooting
+## Troubleshooting {#troubleshooting}
 
 Network failures can be returned by a synchronous `Result`, placed in an asynchronous `Completion`, or arise as an application-level protocol error. A contract violation, such as abandoning an incomplete started awaiter or starting a second same-direction operation, can terminate the process rather than produce an `Error`. A missing CLI diagnostic is not proof of a correct networking program.
 
@@ -16,9 +16,9 @@ Network failures can be returned by a synchronous `Result`, placed in an asynchr
 | Cooperative operation appears stalled | No owner-thread poll or `run()` turn is driving the provider. | Call `poll()` as required and respect its thread and reentrancy restrictions. |
 | Memory or sockets grow | Application admission, framing or output accumulation is unbounded. | Set explicit per-peer and total limits and ensure cleanup paths run after failure. |
 
-The [address example](/docs/domains/network/addresses-and-endpoints/) verifies two validation identities; the [deadline example](/docs/domains/network/cancellation-and-deadlines/) verifies `timed_out` and `provider_in_use` without depending on incidental OS error text. Preserve errors and completion status when diagnosing other cases. A connection object can be locally valid while the peer has already failed; the next transfer is the point at which that failure may become observable.
+The [address example](/docs/domains/network/#addresses-and-endpoints) verifies two validation identities; the [deadline example](/docs/domains/network/#cancellation-and-deadlines) verifies `timed_out` and `provider_in_use` without depending on incidental OS error text. Preserve errors and completion status when diagnosing other cases. A connection object can be locally valid while the peer has already failed; the next transfer is the point at which that failure may become observable.
 
-## Identify the failing boundary
+### Identify the failing boundary {#troubleshooting--identify-the-failing-boundary}
 
 First determine whether the call returned a synchronous [`Result`](/docs/reference/standard/types/result/) or an asynchronous [`Completion`](/docs/reference/standard/types/completion/). For [`run()`](/docs/reference/network/functions/run/), inspect the outer result before the completion. Preserve the [`Error`](/docs/reference/standard/types/error/) identity and context. Then compare the phase of failure with the table below; a successful TCP connection does not prove that the application protocol succeeded.
 
@@ -34,4 +34,4 @@ First determine whether the call returned a synchronous [`Result`](/docs/referen
 | Operation fails with [`timed_out`](/docs/reference/network/errors/timed_out/) | Check the absolute deadline and whether cooperative progression was driven. | Distinguish expiry from cancellation; observe terminal completion before releasing buffers. |
 | Resource creation reports [`resource_exhausted`](/docs/reference/network/errors/resource_exhausted/) | Inspect connection count, open sockets, buffers and OS limits. | Apply admission and memory limits; close idle resources. Do not assume immediate retry succeeds. |
 
-If the error is a Toolchain build or link diagnostic rather than a `vix.network` identity, check the [Network SDK component](/docs/domains/network/) in [`vix.toml`](/docs/toolchain/manifests/vix-toml/) and consult [Toolchain diagnostics](/docs/diagnostics/). A TCP `receive()` returning fewer bytes than expected is not necessarily an error; [framing](/docs/domains/network/streams-and-framing/) determines when a record is complete.
+If the error is a Toolchain build or link diagnostic rather than a `vix.network` identity, check the [Network SDK component](/docs/domains/network/) in [`vix.toml`](/docs/toolchain/manifests/vix-toml/) and consult [Toolchain diagnostics](/docs/diagnostics/). A TCP `receive()` returning fewer bytes than expected is not necessarily an error; [framing](/docs/domains/network/#streams-and-framing) determines when a record is complete.

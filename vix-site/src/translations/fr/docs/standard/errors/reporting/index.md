@@ -1,4 +1,4 @@
-# Signaler les erreurs
+## Signaler les erreurs {#reporting}
 
 Vix stocke les informations d'erreur ; il n'impose ni formatage, ni journalisation, ni politique de sortie. Commencez un diagnostic avec [`identity().domain()`](/docs/reference/standard/types/erroridentity/#domain), [`identity().code()`](/docs/reference/standard/types/erroridentity/#code) et [`message()`](/docs/reference/standard/types/error/#message). Ajoutez ensuite les contextes utiles et, si nécessaire, parcourez la chaîne des causes. Chaque pointeur est emprunté à l'erreur propriétaire courante.
 

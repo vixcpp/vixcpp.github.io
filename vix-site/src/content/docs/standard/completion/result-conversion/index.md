@@ -1,4 +1,4 @@
-# Converting Result to Completion
+## Converting Result to Completion {#result-conversion}
 
 [`Result<T>`](/docs/reference/standard/types/result/) describes success or failure. [`Completion<T>`](/docs/reference/standard/types/completion/) can be built from either alternative: success becomes Success, failure becomes Failure. Conversion never produces Cancelled.
 

@@ -21,9 +21,3 @@ Opération → Result<T> → réussite : T
 | Code de sortie | Une décision de l'application à sa terminaison. |
 
 L'application peut associer une identité à un code de sortie ou à un diagnostic. L'identité n'est ni une exception ni un état de sortie. Le message destiné à l'humain aide au signalement, mais ne doit pas décider de la récupération.
-
-## Parcours de lecture
-
-Commencez par [comprendre les erreurs](/docs/standard/errors/understanding/), puis étudiez [les identités](/docs/standard/errors/identities/), [la construction](/docs/standard/errors/creating/), [le contexte et les causes](/docs/standard/errors/context-and-causes/) et [la propagation](/docs/standard/errors/propagation-and-enrichment/). [La propriété](/docs/standard/errors/ownership-and-lifetime/) et [les limites](/docs/standard/errors/guarantees-and-limitations/) sont essentielles avant de faire traverser une frontière de composant aux erreurs.
-
-Les références publiques décrivent séparément [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/), [`Error`](/docs/reference/standard/types/error/) et [`Error::Context`](/docs/reference/standard/types/error-context/).

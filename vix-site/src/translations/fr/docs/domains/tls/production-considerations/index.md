@@ -1,4 +1,4 @@
-# Considérations et limites de production
+## Considérations et limites de production {#production-considerations}
 
 Un programme TLS de longue durée nécessite une politique explicite pour les ancres de confiance, le renouvellement des certificats, l’accès aux clés privées, les échéances de négociation et d’entrées et sorties, le nombre de sessions, la mémoire, les fermetures inattendues et le signalement des erreurs. L’API publique actuelle ne recharge pas les contextes à chaud, ne renouvelle ni les certificats ni les clés automatiquement, n’impose pas de limite globale de sessions, ne réessaie pas les échanges et ne se reconnecte pas. Recréez la configuration et de nouveaux canaux lorsque la confiance ou les identifiants changent ; les sessions établies conservent leur contexte d’origine et leur état négocié.
 
@@ -8,14 +8,14 @@ Le client n’authentifie un serveur que si l’identité attendue et la politiq
 
 Le composant est implémenté et installé dans le SDK Linux testé, mais ces tests locaux ne constituent ni un audit de sécurité indépendant, ni une validation FIPS, ni une certification, ni une qualification générale pour la production. Évaluez les contrats documentés selon votre modèle de menace et votre plateforme. Maintenez Vix, OpenSSL et le matériel de confiance ; conservez les échecs d’authentification au lieu d’affaiblir la vérification pour réussir une connexion.
 
-## Code source
+### Code source {#production-considerations--source-code}
 
 - [TlsConfig.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/src/TlsConfig.cpp)
 
-## Documentation associée
+### Documentation associée {#production-considerations--related-documentation}
 
-- [Resources and performance](/docs/domains/tls/resources-and-performance/)
+- [Resources and performance](/docs/domains/tls/#resources-and-performance)
 
-## Spécifications et références externes
+### Spécifications et références externes {#production-considerations--specifications-and-external-references}
 
 - [RFC 9325](https://www.rfc-editor.org/info/rfc9325/)

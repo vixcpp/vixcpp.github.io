@@ -1,4 +1,4 @@
-# Sessions and execution
+## Sessions and execution {#sessions-and-execution}
 
 The client `exchange(provider, endpoint, request, options)` validates and snapshots the request synchronously, then returns a lazy `network::Operation<Response>`. Starting it through `network::run` or `co_await` causes TCP connection, message transmission, response parsing and transport retirement. The operation succeeds only when it has a complete supported final response. The returned `Response` owns its fields and body. A non-2xx status does not turn a complete HTTP response into a failed completion.
 
@@ -42,7 +42,7 @@ One-shot `exchange()` and `accept()` use an absolute deadline at most 30 seconds
 
 For repeated requests on one connection, use the separate [`PersistentServerSession`](/docs/reference/http/types/persistentserversession/) model. It is serial rather than multiplexed and has its own per-operation deadline policy. The public client convenience API is one-shot; it does not expose a persistent client pool.
 
-## Source code
+### Source code {#sessions-and-execution--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
 - [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
@@ -51,16 +51,16 @@ For repeated requests on one connection, use the separate [`PersistentServerSess
 - [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
 - [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
-## Related documentation
+### Related documentation {#sessions-and-execution--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 
-## Specifications and external references
+### Specifications and external references {#sessions-and-execution--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.

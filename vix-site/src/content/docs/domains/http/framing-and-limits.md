@@ -1,4 +1,4 @@
-# Framing and resource limits
+## Framing and resource limits {#framing-and-limits}
 
 HTTP/1.1 framing separates messages carried on a byte stream. The parser supports fixed lengths, chunked transfer coding, and response bodies delimited by a clean transport closure where the operation permits it. The HTTPS client requires explicit response framing and rejects a close-delimited body. A request without a length or transfer coding has no body. A response to HEAD, and responses with 1xx, 204 or 304 status, have no transmitted body. The private parser recognizes a `CONNECT` tunnel transition but the public exchange rejects successful tunnelling; `101` upgrade is also unsupported.
 
@@ -33,7 +33,7 @@ The 8 KiB limit applies to decoded request content, not to the entire wire messa
 
 Outgoing one-shot serialization generates `Content-Length` and `Connection: close`, validates the complete head and body size before returning the operation, and rejects invalid fields without sending any bytes. Persistent `begin_response()` uses `Content-Length` when a body length is supplied and chunked framing when it is absent, except where status/HEAD rules require no body. If a declared fixed-length stream ends early, `finish_response()` fails and retires the session. If a write would exceed the declared length or configured body budget, it fails; a response already partly sent cannot be replaced with a new status.
 
-## Source code
+### Source code {#framing-and-limits--source-code}
 
 - [Public HTTP declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): message, session, operation and error interfaces.
 - [HTTPS declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): HTTP and TLS composition interfaces.
@@ -42,16 +42,16 @@ Outgoing one-shot serialization generates `Content-Length` and `Connection: clos
 - [Persistent sessions](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): serial exchanges and streaming.
 - [HTTPS API](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): authenticated transport composition.
 
-## Related documentation
+### Related documentation {#framing-and-limits--related-documentation}
 
 - [HTTP overview](/docs/domains/http/)
 - [HTTP API reference](/docs/reference/http/)
-- [HTTP framing and limits](/docs/domains/http/framing-and-limits/)
+- [HTTP framing and limits](/docs/domains/http/#framing-and-limits)
 - [Network Domain](/docs/domains/network/)
-- [TLS security model](/docs/domains/tls/security-model/)
+- [TLS security model](/docs/domains/tls/#security-model)
 - [Standard results and errors](/docs/standard/results-errors/)
 
-## Specifications and external references
+### Specifications and external references {#framing-and-limits--specifications-and-external-references}
 
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): methods, statuses and field semantics.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): wire framing and connection behavior.

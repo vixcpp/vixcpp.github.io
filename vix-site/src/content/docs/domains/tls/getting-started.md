@@ -1,10 +1,10 @@
-# Getting started with authenticated TLS
+## Getting started with authenticated TLS {#getting-started}
 
 This example runs two independent instances of one native C++ program. The receiver binds an OS-assigned loopback port and writes that port to a small `ready` file; the sender reads it, connects by IP, and verifies the receiver certificate against the DNS identity `peer.example`. A disposable CA is generated locally and is the sender's only trust anchor. Neither peer exchanges application plaintext until its explicit handshake succeeds.
 
 The certificate files below are for local learning only. Generate fresh material, keep private keys outside version control, and delete it after use. These steps do not change system trust. The native target requests the `TLS` SDK component; TLS and Network libraries come from the selected Vix SDK.
 
-## Before the full program
+### Before the full program {#getting-started--before-the-full-program}
 
 Start with a trust decision. The client below expects the DNS service `peer.example` and trusts only a project-local CA. This is a **fragment**, not a standalone program; creating the configuration validates and loads the CA but does not contact or authenticate a server.
 
@@ -27,7 +27,7 @@ auto server_config = vix::tls::TlsServerConfig::create(server_options);
 
 Next, Network establishes TCP. [`create_client()`](/docs/reference/tls/types/tlschannel/#create-client) or [`create_server()`](/docs/reference/tls/types/tlschannel/#create-server) transfers that connected transport to TLS. Drive the lazy [`handshake()`](/docs/reference/tls/types/tlschannel/#handshake) with [`network::run()`](/docs/reference/network/functions/run/) and inspect both the outer `Result` and inner `Completion`. Only a successful handshake permits application data. [`send()`](/docs/reference/tls/types/tlschannel/#send) writes bytes, while [`receive()`](/docs/reference/tls/types/tlschannel/#receive) may yield any positive fragment. Finish with [`shutdown()`](/docs/reference/tls/types/tlschannel/#shutdown) for authenticated bidirectional closure or [`close()`](/docs/reference/tls/types/tlschannel/#close) to abandon the channel.
 
-The complete example below joins those stages, limits each wait, and receives a fixed number of bytes through repeated reads. See [message framing](/docs/domains/tls/message-framing/) for other protocols.
+The complete example below joins those stages, limits each wait, and receives a fixed number of bytes through repeated reads. See [message framing](/docs/domains/tls/#message-framing) for other protocols.
 
 
 ```text
@@ -381,14 +381,14 @@ program exited with status 9
 
 The receiver is started separately as above for that failure test; its exact failure classification can depend on which alert or transport event it observes. Remove the generated `ready` file and disposable certificates/keys when finished. The example's bounded provider-cleanup loop handles a transient `provider_in_use` result after successful channel shutdown; it does not promise that all remote peers shut down within five seconds.
 
-## Source code
+### Source code {#getting-started--source-code}
 
 - [TlsConfig.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/tls/include/vix/tls/TlsConfig.hpp)
 
-## Related documentation
+### Related documentation {#getting-started--related-documentation}
 
-- [Message framing](/docs/domains/tls/message-framing/)
+- [Message framing](/docs/domains/tls/#message-framing)
 
-## Specifications and external references
+### Specifications and external references {#getting-started--specifications-and-external-references}
 
 - [RFC 9525](https://www.rfc-editor.org/info/rfc9525/)

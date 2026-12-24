@@ -1,6 +1,6 @@
-# Execution model
+## Execution model {#execution-model}
 
-## Submission and admission
+### Submission and admission {#execution-model--submission-and-admission}
 
 `submit(callable)` and `submit(WorkOptions, callable)` first prepare work state. A successful reservation under the resource's admission mutex is the point at which work becomes accepted. The capacity is the checked sum of `max_concurrency` workers and `max_pending` additional waiting slots. Once committed, a worker may begin executing the callable even before `submit()` returns its handle.
 
@@ -16,7 +16,7 @@ Rejection because of capacity, shutdown or an already expired deadline never inv
 
 Successful submission is an ownership boundary for an rvalue callable: its captures move into the accepted work state. A reference capture remains a reference. The caller must keep every referenced object alive until the work reaches terminal completion. If the callable needs to outlive its originating scope, capture owned values or shared ownership instead. Moving or destroying the handle does not terminate accepted work; the work state and resource retain what is needed for its execution.
 
-## Execution and ordering
+### Execution and ordering {#execution-model--execution-and-ordering}
 
 Workers take accepted work from the resource queue. Neither FIFO execution nor fair scheduling is part of the public contract. Two accepted callables can run concurrently when there are multiple workers. A callable may submit further work, but waiting on unfinished work from a worker of the same resource returns [`would_deadlock`](/docs/reference/concurrency/errors/would_deadlock/), even if another worker could happen to make progress. Arrange dependencies so the worker returns before another operation must be waited upon.
 
@@ -26,7 +26,7 @@ There is no suspension or coroutine migration in this API. A callable runs as an
 
 No application thread has to pump the resource's worker queue after successful creation: the resource owns its worker threads. An asynchronous work body is still ordinary synchronous C++ while that worker calls it. A blocking system call inside the body occupies that worker. The resource does not create an additional worker for each submitted item, and a deadline cannot forcibly interrupt arbitrary blocking code.
 
-## Work lifecycle
+### Work lifecycle {#execution-model--work-lifecycle}
 
 ```text
                  +-> running ---------+
@@ -42,10 +42,10 @@ The terminal publication and successful wait or completion observation synchroni
 
 The public status is the three-way [`CompletionStatus`](/docs/reference/standard/enums/completionstatus/) of `Success`, `Failure` or `Cancelled`. There is no public `Pending` completion. A failed `Result<T>` or returned `Completion<T>` from a callable determines the work outcome; a worker exception becomes a failure with [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/) when exceptions are enabled.
 
-## Progress
+### Progress {#execution-model--progress}
 
 Workers must remain available and user code must return or cooperate. The resource makes no starvation-freedom or bounded-latency promise. “Accepted” does not mean the result will be successful, and shutdown can cancel pending work before it starts. Blocking in all workers while waiting for other work on the same resource prevents progress; the handle's wait guard detects direct worker waits on unfinished work but cannot detect every application-level dependency cycle.
 
-`shutdown()` closes admission, asks accepted work to stop, and waits for workers, notifications, and the deadline observer to become quiescent. A running callable remains responsible for returning. Destruction of the resource invokes shutdown when needed, so a noncooperative callable can also block destruction. Explicit shutdown lets an external owner inspect errors from an invalid call context; see [capacity and shutdown](/docs/domains/concurrency/capacity-and-shutdown/).
+`shutdown()` closes admission, asks accepted work to stop, and waits for workers, notifications, and the deadline observer to become quiescent. A running callable remains responsible for returning. Destruction of the resource invokes shutdown when needed, so a noncooperative callable can also block destruction. Explicit shutdown lets an external owner inspect errors from an invalid call context; see [capacity and shutdown](/docs/domains/concurrency/#capacity-and-shutdown).
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="execution-model--source-code"></a><a id="execution-model--related-documentation"></a>

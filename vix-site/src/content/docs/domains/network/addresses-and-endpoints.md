@@ -1,4 +1,4 @@
-# Addresses and endpoints
+## Addresses and endpoints {#addresses-and-endpoints}
 
 An IP address names a network-layer location; an endpoint combines that address with a TCP port. Neither value opens a socket or establishes reachability. [`Address::parse()`](/docs/reference/network/types/address/#parse) accepts numeric IPv4 and IPv6 text. It rejects hostnames: there is no public DNS lookup or name-resolution operation in this Domain. IPv6 may include a decimal numeric scope such as `fe80::1%2`; interface names are not resolved. `Address::display()` may normalize the textual spelling and appends a nonzero numeric scope. Equality compares family, address bytes and scope, not original text.
 
@@ -43,7 +43,7 @@ $ vix main.cpp
 
 The transcript shows program stdout. On an uncached run, the Toolchain may also print compilation progress to stderr.
 
-## Choose an address deliberately
+### Choose an address deliberately {#addresses-and-endpoints--choose-an-address-deliberately}
 
 | Purpose | IPv4 | IPv6 | Effect |
 | --- | --- | --- | --- |

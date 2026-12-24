@@ -1,6 +1,6 @@
-# Modèles pratiques
+## Modèles pratiques {#practical-patterns}
 
-Le même modèle d'Error convient à un compilateur, à un outil de construction, à une application en ligne de commande ou à une bibliothèque native. [L'exemple de configuration](/docs/standard/errors/propagation-and-enrichment/) introduit deux couches : l'analyse identifie un entier invalide ; le chargement identifie une configuration inutilisable et conserve la cause issue de l'analyse. N'ajoutez une couche que lorsqu'elle possède un contrat public distinct.
+Le même modèle d'Error convient à un compilateur, à un outil de construction, à une application en ligne de commande ou à une bibliothèque native. [L'exemple de configuration](/docs/standard/errors/#propagation-and-enrichment) introduit deux couches : l'analyse identifie un entier invalide ; le chargement identifie une configuration inutilisable et conserve la cause issue de l'analyse. N'ajoutez une couche que lorsqu'elle possède un contrat public distinct.
 
 ```text
 Construire le projet             → example.build:1
@@ -13,7 +13,7 @@ Construire le projet             → example.build:1
 
 Traitez localement un échec attendu seulement si le repli est valide. L'absence d'un fichier de configuration facultatif peut être admissible si l'application définit explicitement des valeurs par défaut ; un fichier requis mal formé ne doit pas être traité de la même façon. Avant le signalement, choisissez les contextes adaptés au destinataire et imposez des limites aux textes non fiables.
 
-Pour la construction et le parcours exécutables, voir [propagation](/docs/standard/errors/propagation-and-enrichment/) et [signalement](/docs/standard/errors/reporting/). Pour les véritables identités de fichiers, utilisez la [référence Files](/docs/reference/files/errors/) ; les domaines d'exemple de ce chapitre sont définis par l'application et ne prétendent pas être des identités de l'API Files.
+Pour la construction et le parcours exécutables, voir [propagation](/docs/standard/errors/#propagation-and-enrichment) et [signalement](/docs/standard/errors/#reporting). Pour les véritables identités de fichiers, utilisez la [référence Files](/docs/reference/files/errors/) ; les domaines d'exemple de ce chapitre sont définis par l'application et ne prétendent pas être des identités de l'API Files.
 
 **main.cpp**
 

@@ -1,4 +1,4 @@
-# Streaming a response
+## Streaming a response {#streaming-example}
 
 A persistent server session can expose a request head before the body is buffered and can send a response in bounded chunks. This example handles one request, reads its empty body to completion, and sends `OK` with chunked HTTP/1.1 framing. The client uses the one-shot buffered `exchange()` API; the server's streaming choice is independent of how the client receives the complete response.
 
@@ -266,19 +266,19 @@ sender body: OK
 
 `receive_request_head()` returns before body completion. The subsequent `read_request_body()` reports `end = true` and zero bytes for this empty request. The response head chooses chunked framing because `begin_response()` receives no known body length. `write_response_body()` snapshots the two supplied bytes, and `finish_response()` emits terminal framing. The server requests connection closure after this response, so it does not enter another request cycle. The session handles one operation at a time; streaming does not make the body unbounded or make concurrent exchanges valid. Remove `ready` when finished.
 
-## Source code
+### Source code {#streaming-example--source-code}
 
 - [Persistent session declarations](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): streaming operations and result values.
 - [Persistent session implementation](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): state and chunk progression.
 - [HTTP/1 parser and serializer](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/Http1.cpp): body and chunk framing.
 
-## Related documentation
+### Related documentation {#streaming-example--related-documentation}
 
-- [Persistence and streaming](/docs/domains/http/persistence-and-streaming/)
-- [Framing and limits](/docs/domains/http/framing-and-limits/)
+- [Persistence and streaming](/docs/domains/http/#persistence-and-streaming)
+- [Framing and limits](/docs/domains/http/#framing-and-limits)
 - [PersistentServerSession API](/docs/reference/http/types/persistentserversession/)
 - [Network Domain](/docs/domains/network/)
 
-## Specifications and external references
+### Specifications and external references {#streaming-example--specifications-and-external-references}
 
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): chunked transfer coding and persistence.

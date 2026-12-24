@@ -1,4 +1,4 @@
-# Annulation, échéances et échanges interrompus
+## Annulation, échéances et échanges interrompus {#cancellation-and-deadlines}
 
 Les opérations HTTP portent des `network::OperationOptions`, comprenant l’annulation Standard et une échéance facultative. Les échanges et admissions ponctuels sont plafonnés à 30 secondes à partir de la préparation ; chaque opération persistante de réception ou d’envoi reçoit un nouveau plafond de 30 secondes. Une échéance antérieure de l’appelant prévaut. HTTPS applique cette borne à la négociation TLS et au travail sur les messages. L’échéance est une limite temporelle observée par les opérations enfants, non une promesse d’ordonnancement en temps réel. Un fournisseur Network coopératif nécessite toujours que son propriétaire le fasse progresser.
 
@@ -31,7 +31,7 @@ Une `CancellationSource` fournit le jeton à l’opération, tandis que la sourc
 
 Vix ne relance ni n’annule automatiquement un échange HTTP. La politique de nouvelle tentative de l’application doit tenir compte de la sémantique de la méthode, des clés d’idempotence ou d’un autre mécanisme applicatif approprié. Même une méthode nominalement idempotente ne prouve pas qu’un pair arbitraire l’a correctement implémentée. Une nouvelle requête peut nécessiter une nouvelle connexion après une interruption ; ne réutilisez pas une session terminée.
 
-## Code source
+### Code source {#cancellation-and-deadlines--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -40,16 +40,16 @@ Vix ne relance ni n’annule automatiquement un échange HTTP. La politique de n
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#cancellation-and-deadlines--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#cancellation-and-deadlines--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

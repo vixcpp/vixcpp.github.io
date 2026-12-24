@@ -1,16 +1,16 @@
-# Results and notifications
+## Results and notifications {#results-and-notifications}
 
 Submission has two outcomes. A failed `Result<WorkHandle<T>>` means no work was admitted. A successful submission yields a handle, not a successful calculation. The accepted work later publishes one terminal [`Completion<T>`](/docs/reference/standard/types/completion/) with success, failure or cancellation. A callable may return `T`, `void`, `Result<T>` or `Completion<T>`; the resource normalizes these forms. If it accepts both `WorkContext&` and no arguments, the context form is selected. Reference returns, `Error` as successful data and nested result or completion payloads are rejected at compile time. Non-void payloads and callables must be nothrow movable; callables must be nothrow destructible.
 
 [`wait()`](/docs/reference/concurrency/types/workhandle/#wait) reports only that publication occurred; it does not turn a failed completion into a failed wait result. [`try_take_completion()`](/docs/reference/concurrency/types/workhandle/#try-take-completion) returns an empty optional when unfinished. [`take_completion()`](/docs/reference/concurrency/types/workhandle/#take-completion) waits and consumes the outcome once across all handle copies. A default or moved-from handle cannot wait or take.
 
-## Readiness notification
+### Readiness notification {#results-and-notifications--readiness-notification}
 
 `on_ready(callback)` atomically checks terminal readiness or claims the work item's single callback slot. If already ready, the returned [`ReadySubscription`](/docs/reference/concurrency/types/readysubscription/) reports `already_ready() == true` and the callback is not called. Otherwise, extract its owning [`NotificationRegistration`](/docs/reference/concurrency/types/notificationregistration/) before the subscription is destroyed. A callback runs at most once on a resource worker after work terminalizes; it is never invoked inline during registration. Even a deactivated slot cannot be reused. A work item can be ready while its callback is still queued or running.
 
 The callback takes no arguments and returns `void` or `Result<void>`. Its failure or catchable exception is reported by registration `wait()` or `reset()`, not by the immutable work completion. Registration capacity is bounded separately by the resource's work capacity. Do not block a worker while waiting for unfinished notification work on the same resource.
 
-## Registration lifecycle
+### Registration lifecycle {#results-and-notifications--registration-lifecycle}
 
 ```text
 work unfinished -> callback slot claimed -> queued after work publication -> running -> done
@@ -87,4 +87,4 @@ $ vix main.cpp
 
 The work may already have finished before registration. In that case the callback is correctly skipped and `notified` remains false. If registration was accepted, `wait()` establishes callback quiescence before the local flag is destroyed. Initial compilation may add progress lines to the transcript.
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="results-and-notifications--source-code"></a><a id="results-and-notifications--related-documentation"></a>

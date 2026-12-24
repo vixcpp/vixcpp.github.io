@@ -1,4 +1,4 @@
-# Result: Guarantees and limitations
+## Result: Guarantees and limitations {#guarantees-and-limitations}
 
 `Result` makes a completed operational outcome explicit. It is useful when the caller can act on a stable Vix ErrorIdentity and when a value may own resources. It does not impose one universal error-handling policy on every C++ interface.
 

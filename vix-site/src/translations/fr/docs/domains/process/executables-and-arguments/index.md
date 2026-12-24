@@ -1,4 +1,4 @@
-# Exécutables et arguments
+## Exécutables et arguments {#executables-and-arguments}
 
 Un fichier exécutable contient un programme ; un processus est une instance en cours d’exécution de ce programme. [`Executable::path()`](/docs/reference/process/types/executable/#path) stocke un `files::Path` non vide. Un chemin absolu désigne un emplacement sans recherche dans `PATH`. Un chemin relatif est interprété par rapport au répertoire de travail de l’enfant lors de son lancement par le fournisseur. Aucune de ces formes ne prouve que la cible existe au moment de la construction. [`Executable::search_path()`](/docs/reference/process/types/executable/#search-path) stocke un nom UTF-8 sans `/` ni `\` ; le `PATH` effectif de l’enfant est consulté lors de `spawn()`.
 
@@ -32,19 +32,19 @@ Le second argument reste une seule valeur malgré son espace. `worker` n’est q
 
 Un lancement direct n’interprète pas `|`, `>`, `&&`, `*`, `$NAME` ni les commandes intégrées d’un shell. Transmettre l’une de ces chaînes comme argument remet cette chaîne à l’enfant. L’interprétation par un shell exige de sélectionner explicitement un exécutable de shell de confiance et de lui fournir ses propres arguments documentés. Les arguments structurés évitent une expansion accidentelle par un shell, mais ne rendent pas inoffensifs un programme non fiable ou une option dangereuse propre à l’enfant.
 
-L’[exemple relatif à l’environnement et au répertoire](/docs/domains/process/environment-and-directory/) transmet `"two words"` et un argument vide à un enfant qui affiche les limites des deux. Son résultat est produit par le programme enfant, pas par un analyseur de shell. Un enfant Windows doté d’un analyseur de ligne de commande personnalisé peut interpréter la chaîne de `CreateProcessW` autrement que la convention de la bibliothèque d’exécution C Microsoft utilisée par la fonction de citation de Vix ; les limites des arguments sont vérifiées pour un destinataire conforme à cette convention, pas pour tous les analyseurs Windows possibles.
+L’[exemple relatif à l’environnement et au répertoire](/docs/domains/process/#environment-and-directory) transmet `"two words"` et un argument vide à un enfant qui affiche les limites des deux. Son résultat est produit par le programme enfant, pas par un analyseur de shell. Un enfant Windows doté d’un analyseur de ligne de commande personnalisé peut interpréter la chaîne de `CreateProcessW` autrement que la convention de la bibliothèque d’exécution C Microsoft utilisée par la fonction de citation de Vix ; les limites des arguments sont vérifiées pour un destinataire conforme à cette convention, pas pour tous les analyseurs Windows possibles.
 
-## Code source
+### Code source {#executables-and-arguments--source-code}
 
 - [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Documentation associée
+### Documentation associée {#executables-and-arguments--related-documentation}
 
 - [Présentation de Process](/docs/domains/process/)
 - [Référence API de Process](/docs/reference/process/)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
 - [Domaine Files](/docs/domains/files/)
-- [Plateformes prises en charge](/docs/domains/process/platform-security/)
+- [Plateformes prises en charge](/docs/domains/process/#platform-security)

@@ -1,4 +1,4 @@
-# Result: Success and failure
+## Result: Success and failure {#success-and-failure}
 
 A returned value is not a status flag. In particular, `false`, zero, an empty string or container, a null pointer, and an empty `std::optional` can all be valid *successful payloads*. Only the [`Result<T>` conversion to bool](/docs/reference/standard/types/result/#operator-bool) answers whether the operation succeeded.
 
@@ -48,8 +48,8 @@ The [direct source execution command](/docs/toolchain/commands/run/) runs this c
 
 The printed `flag` status is true while its value is false. The empty payloads are successful because their `Result` objects contain values, even though those values are empty or null. `failed` contains an [`Error`](/docs/reference/standard/types/error/) and therefore converts to false. Do not use the payload as a substitute for the result's status.
 
-## Construct each alternative
+### Construct each alternative {#success-and-failure--construct-each-alternative}
 
 A `T` constructs success by copy from an lvalue or by move from an rvalue. An `Error` constructs failure in the same way. These constructors are *implicit*, so a function returning `Result<int>` may write `return 12;` or `return vix::Error(identity);`. The exact failure identity is supplied by [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/); compare identities, not diagnostic message strings.
 
-After a true status check, [`value()`](/docs/reference/standard/types/result/#value) borrows the value or [`take()`](/docs/reference/standard/types/result/#take) transfers it. After a false check, [`error()`](/docs/reference/standard/types/result/#error) accesses the error. Accessing the other alternative is a [contract violation](/docs/standard/results/contract-violations/), not another operational failure. For a function returning both alternatives, continue to [returning results](/docs/standard/results/returning-results/).
+After a true status check, [`value()`](/docs/reference/standard/types/result/#value) borrows the value or [`take()`](/docs/reference/standard/types/result/#take) transfers it. After a false check, [`error()`](/docs/reference/standard/types/result/#error) accesses the error. Accessing the other alternative is a [contract violation](/docs/standard/results/#contract-violations), not another operational failure. For a function returning both alternatives, continue to [returning results](/docs/standard/results/#returning-results).

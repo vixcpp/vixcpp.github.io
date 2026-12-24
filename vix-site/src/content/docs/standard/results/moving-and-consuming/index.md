@@ -1,4 +1,4 @@
-# Result: Moving and consuming values
+## Result: Moving and consuming values {#moving-and-consuming}
 
 Borrowing and transferring are different operations. On an lvalue, [`value()`](/docs/reference/standard/types/result/#value) gives `T&` and leaves the Result's consumption flag unchanged. On a const lvalue it gives `const T&`. On an rvalue, `value()` gives `T&&` **and marks the value consumed**. [`take()`](/docs/reference/standard/types/result/#take) marks it consumed before move construction and returns a `T`.
 
@@ -56,4 +56,4 @@ The first `std::move(borrowed.value())` converts a borrowed lvalue reference to 
 | `std::move(result).value()` | Rvalue access marks consumed; caller must complete any intended move while the reference is valid. |
 | `std::move(result.value())` | Forms an rvalue from a borrowed reference; Result does not record consumption. |
 
-Copy construction duplicates the active alternative and consumption flag when `T` is copyable. A copied unconsumed value is independently consumable; a copied consumed result remains consumed. Move construction also carries the flag, but the moved-from payload follows `T`'s own move semantics. If `T`'s move constructor throws during `take()`, the flag has already changed and the transfer cannot be retried. `std::move` itself does not perform a move. See [exceptions](/docs/standard/results/exceptions-and-types/).
+Copy construction duplicates the active alternative and consumption flag when `T` is copyable. A copied unconsumed value is independently consumable; a copied consumed result remains consumed. Move construction also carries the flag, but the moved-from payload follows `T`'s own move semantics. If `T`'s move constructor throws during `take()`, the flag has already changed and the transfer cannot be retried. `std::move` itself does not perform a move. See [exceptions](/docs/standard/results/#exceptions-and-types).

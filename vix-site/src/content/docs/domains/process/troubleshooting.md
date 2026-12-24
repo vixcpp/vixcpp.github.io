@@ -1,4 +1,4 @@
-# Troubleshooting
+## Troubleshooting {#troubleshooting}
 
 A Process failure is generally a failed [`Result`](/docs/reference/standard/types/result/) or [`Completion`](/docs/reference/standard/types/completion/) carrying an [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) in the `vix.process` domain. Child stdout and stderr are separate data from Vix errors, and child exit codes follow that child's own contract. The [error reference](/docs/reference/process/errors/) lists all 20 identities and their emission sites. No Toolchain diagnostic code is implied by one of these runtime errors.
 
@@ -14,7 +14,7 @@ A Process failure is generally a failed [`Result`](/docs/reference/standard/type
 | Large output consumes memory | `read_some()` has no collection cap; the application's accumulation grows. | Stream or impose a byte limit. |
 | A descendant remains after termination | `terminate()` targets one managed child. | Use an application-specific hierarchy policy; no Vix process-tree API is exposed. |
 
-## Check a Process error
+### Check a Process error {#troubleshooting--check-a-process-error}
 
 Match an [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) before deciding how to recover. The same native condition need not map to the same Process identity on every provider; consult the linked identity and inspect the error context where available.
 
@@ -112,17 +112,17 @@ The four `true` values correspond to [`invalid_argument`](/docs/reference/proces
 
 An OS can fail process creation because of permissions or resource limits even with a valid spec. A program can fail after launch because its runtime dependencies are unavailable. Tests that repeatedly pass do not establish that all child and parent scheduling interleavings are safe. Separate the launch, communication, waiting and child-outcome decisions in error handling.
 
-## Source code
+### Source code {#troubleshooting--source-code}
 
 - [Process.hpp: process handle, waiting, termination and pipe transfer](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp: Linux, macOS and Android provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp: Windows provider](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Related documentation
+### Related documentation {#troubleshooting--related-documentation}
 
 - [Process overview](/docs/domains/process/)
 - [Process API reference](/docs/reference/process/)
 - [Standard results and errors](/docs/standard/results-errors/)
 - [Standard completion and cancellation](/docs/standard/completion-cancellation/)
 - [Files Domain](/docs/domains/files/)
-- [Platform support](/docs/domains/process/platform-security/)
+- [Platform support](/docs/domains/process/#platform-security)

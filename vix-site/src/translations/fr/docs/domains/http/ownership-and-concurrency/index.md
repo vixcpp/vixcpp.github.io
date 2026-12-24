@@ -1,4 +1,4 @@
-# Propriété, durée de vie et utilisation concurrente
+## Propriété, durée de vie et utilisation concurrente {#ownership-and-concurrency}
 
 `Request`, `Response`, `HeaderField` et les valeurs reçues d’en-tête ou de fragment en flux possèdent leurs chaînes et vecteurs. Les opérations publiques d’envoi client et serveur valident et copient les messages sortants avant de retourner, de sorte que les modifications ultérieures de l’original sont indépendantes. `PersistentServerSession::write_response_body()` copie jusqu’à 16 Kio avant de retourner. En revanche, `read_request_body()` emprunte la plage modifiable jusqu’à l’achèvement terminal. Conservez ce stockage, évitez d’y accéder simultanément et examinez le nombre d’octets retourné avant de le réutiliser.
 
@@ -30,7 +30,7 @@ Une session persistante impose un échange requête-réponse séquentiel. Démar
 
 Les opérations HTTP sont des opérations Network différées. `network::run` les mène à l’achèvement terminal ; les utilisateurs de coroutines doivent respecter la règle de durée de vie de l’attente Network. Une opération retournée ne peut pas être considérée comme terminée parce que sa préparation a réussi. Un `exchange()` ponctuel possède sa connexion pour cette opération. La socket d’écoute serveur reste distincte de la propriété de la session acceptée ; sa fermeture empêche les nouvelles acceptations, sans terminer à elle seule le travail existant.
 
-## Code source
+### Code source {#ownership-and-concurrency--source-code}
 
 - [Déclarations publiques HTTP](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Http.hpp): interfaces des messages, sessions, opérations et erreurs.
 - [Déclarations HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/include/vix/http/Https.hpp): interfaces de composition HTTP et TLS.
@@ -39,16 +39,16 @@ Les opérations HTTP sont des opérations Network différées. `network::run` le
 - [Sessions persistantes](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/PersistentSession.cpp): échanges séquentiels et traitement en flux.
 - [API HTTPS](https://github.com/vixcpp/vix/blob/1f9d541ee29ba9f6fe1ffe2585546ed8bbee46f6/domains/http/src/HttpsApi.cpp): composition avec un transport authentifié.
 
-## Documentation associée
+### Documentation associée {#ownership-and-concurrency--related-documentation}
 
 - [Présentation de HTTP](/docs/domains/http/)
 - [Référence API de HTTP](/docs/reference/http/)
-- [Délimitation et limites HTTP](/docs/domains/http/framing-and-limits/)
+- [Délimitation et limites HTTP](/docs/domains/http/#framing-and-limits)
 - [Domaine Network](/docs/domains/network/)
-- [Modèle de sécurité TLS](/docs/domains/tls/security-model/)
+- [Modèle de sécurité TLS](/docs/domains/tls/#security-model)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 
-## Spécifications et références externes
+### Spécifications et références externes {#ownership-and-concurrency--specifications-and-external-references}
 
 - [Sémantique HTTP, RFC 9110](https://www.rfc-editor.org/info/rfc9110/): sémantique des méthodes, statuts et champs.
 - [HTTP/1.1, RFC 9112](https://www.rfc-editor.org/info/rfc9112/): délimitation sur le réseau et comportement des connexions.

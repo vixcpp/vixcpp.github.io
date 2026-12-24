@@ -1,4 +1,4 @@
-# Environnement et répertoire de travail
+## Environnement et répertoire de travail {#environment-and-directory}
 
 [`Environment::inherit()`](/docs/reference/process/types/environment/#inherit) part de l’environnement du parent capturé lors de la préparation de l’enfant pour `spawn()`. [`Environment::empty()`](/docs/reference/process/types/environment/#empty) ne reprend aucune variable héritée. [`with(name, value)`](/docs/reference/process/types/environment/#with) et [`without(name)`](/docs/reference/process/types/environment/#without) retournent de nouvelles configurations ; elles ne modifient ni l’original ni le processus parent. L’UTF-8 invalide, un caractère NUL incorporé, un nom vide ou le signe `=` dans un nom sont rejetés. Les valeurs vides sont valides. La comparaison des noms est sensible à la casse sur POSIX et insensible à la casse sur Windows. Un environnement vide supprime également le `PATH` hérité : rechercher un exécutable par son nom exige alors un `PATH` explicite et utilisable.
 
@@ -174,17 +174,17 @@ Le parent lit jusqu’à la fin de flux, puis attend. L’unique petite sortie e
 
 L’exemple utilise `std::filesystem::absolute(argv[0]).string()` pour se relancer après avoir modifié le répertoire de travail de l’enfant. Cette conversion de chemin a été validée sur Linux x86-64. D’autres plateformes peuvent nécessiter une conversion du chemin de l’exécutable en UTF-8 adaptée. Les variables d’environnement peuvent contenir des secrets ; choisissez consciemment ce que l’enfant hérite et évitez d’afficher des valeurs sensibles.
 
-## Code source
+### Code source {#environment-and-directory--source-code}
 
 - [Process.hpp : handle du processus, attente, terminaison et transfert des tubes](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/include/vix/process/Process.hpp)
 - [ProcessPosix.cpp : fournisseur Linux, macOS et Android](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessPosix.cpp)
 - [ProcessWindows.cpp : fournisseur Windows](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/process/src/ProcessWindows.cpp)
 
-## Documentation associée
+### Documentation associée {#environment-and-directory--related-documentation}
 
 - [Présentation de Process](/docs/domains/process/)
 - [Référence API de Process](/docs/reference/process/)
 - [Résultats et erreurs de Standard](/docs/standard/results-errors/)
 - [Achèvement et annulation dans Standard](/docs/standard/completion-cancellation/)
 - [Domaine Files](/docs/domains/files/)
-- [Plateformes prises en charge](/docs/domains/process/platform-security/)
+- [Plateformes prises en charge](/docs/domains/process/#platform-security)

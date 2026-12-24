@@ -1,4 +1,4 @@
-# Limites de ressources et programmes de longue durée
+## Limites de ressources et programmes de longue durée {#resource-limits}
 
 Chaque socket d’écoute, connexion, opération en attente, tampon, continuation en file et thread du fournisseur consomme des ressources. Le système d’exploitation impose des limites sur les sockets et les files d’attente ; `ListenOptions::backlog` est une demande, pas une garantie de capacité exacte. L’API Network n’expose ni plafond global de connexions, ni règle d’admission par pair, ni limite de file de messages, ni quota de bande passante, ni politique de nouvelle tentative, ni reconnexion automatique, ni regroupement de connexions. L’application doit les borner en fonction de sa charge.
 

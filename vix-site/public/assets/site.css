@@ -141,7 +141,10 @@ button, input { font: inherit; }
 .page-shell { min-height: calc(100vh - 210px); padding-block: 2.2rem 4rem; }
 .content { min-width: 0; }
 .prose { max-width: 1080px; min-width: 0; }
-.prose h1, .prose h2, .prose h3 { line-height: 1.25; letter-spacing: -.02em; scroll-margin-top: 1.5rem; }
+.prose h1, .prose h2, .prose h3, .prose h4 { line-height: 1.25; letter-spacing: -.02em; scroll-margin-top: 1.5rem; }
+.prose .heading-permalink { margin-left: .3rem; color: var(--muted); font-size: .75em; font-weight: 400; text-decoration: none; opacity: .65; }
+.prose .heading-permalink:hover, .prose .heading-permalink:focus-visible { color: var(--link); opacity: 1; }
+.learning-unit .prose > h2 { margin-top: 3.3rem; }
 .prose h1 { margin: 0 0 1rem; font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 700; overflow-wrap: normal; }
 .prose h1.symbol-heading { max-width: 100%; overflow-wrap: normal; word-break: normal; }
 .prose h2 { margin: 2.6rem 0 .8rem; font-size: 1.5rem; font-weight: 680; }
@@ -333,10 +336,10 @@ button, input { font: inherit; }
 .sidebar-group > nav { padding-top: .25rem; }
 .sidebar a { display: block; min-width: 0; margin: .05rem 0; padding: .22rem .45rem; color: var(--muted); border-left: 2px solid transparent; border-radius: 2px; font-size: .84rem; line-height: 1.5; text-decoration: none; overflow-wrap: normal; }
 .sidebar a:hover { color: var(--ink); background: var(--code); }
-.sidebar a[aria-current="page"] { color: var(--ink); background: var(--active); border-left-color: var(--accent); font-weight: 640; }
+.sidebar a[aria-current] { color: var(--ink); background: var(--active); border-left-color: var(--accent); font-weight: 640; }
 .sidebar-section { margin: .12rem 0; }
 .sidebar-section > summary { color: var(--muted); font-size: .82rem; font-weight: 520; }
-.sidebar-section:has(a[aria-current="page"]) > summary { color: var(--ink); }
+.sidebar-section:has(a[aria-current]) > summary { color: var(--ink); }
 .sidebar-children { margin: .15rem 0 .35rem .42rem; padding-left: .52rem; border-left: 1px solid var(--line); }
 .sidebar-overview { font-style: normal; }
 .sidebar .search-results { max-height: 17rem; margin: .3rem 0 0; padding: 0; overflow-y: auto; list-style: none; }

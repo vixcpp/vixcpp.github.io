@@ -1,4 +1,4 @@
-# Metadata
+## Metadata {#metadata}
 
 Use `info()` to inspect a filesystem object without opening it for reading or writing. It returns the object's type, its size when available, and its last modification time when available. Use `exists()` when the only information required is whether a target can be found.
 
@@ -15,7 +15,7 @@ The functions are declared in `vix::files`:
 [[nodiscard]] vix::Result<bool> exists(const Path &path);
 ```
 
-## Inspecting a filesystem object
+### Inspecting a filesystem object {#metadata--inspecting-a-filesystem-object}
 
 `info()` returns a `FileInfo` on success. The object stores the observed metadata by value; it does not own a native descriptor and has no operation to refresh its contents. To obtain another observation, call `info()` again.
 
@@ -120,17 +120,17 @@ Modified: available
 
 The transcript uses a three-byte regular file. For a directory, the current providers return `FileType::directory` with no size. Whether modification time is available depends on the file and provider.
 
-## File size
+### File size {#metadata--file-size}
 
 The size of a regular file is expressed in bytes as an unsigned 64-bit integer. An empty regular file can have a present size of zero. This is different from `std::nullopt`, which means a size was not obtained. In the current POSIX and Windows providers, directory sizes are not returned; do not interpret a missing directory size as the sum of its contents or as evidence that it is empty.
 
 The reported size is the logical length of a file, not its physical disk usage. A sparse file may have a large logical length while occupying relatively few storage blocks. Files does not expose block allocation information or recursive directory sizes.
 
-A size obtained through `info()` can be useful for reporting or for rejecting input that is already larger than an application limit. It cannot replace a `ReadLimit`: a file may grow after the metadata lookup, or the path may be replaced with another file before the read starts. Pass the intended limit to `read_all()` or `read_utf8()` even if the observed size was acceptable. See [Reading files](/docs/domains/files/reading-files/).
+A size obtained through `info()` can be useful for reporting or for rejecting input that is already larger than an application limit. It cannot replace a `ReadLimit`: a file may grow after the metadata lookup, or the path may be replaced with another file before the read starts. Pass the intended limit to `read_all()` or `read_utf8()` even if the observed size was acceptable. See [Reading files](/docs/domains/files/#reading-files).
 
-The size also differs from the position of an open `File`. A successful seek beyond the current end does not extend the file until a subsequent write does so. See [File positioning](/docs/domains/files/file-positioning/).
+The size also differs from the position of an open `File`. A successful seek beyond the current end does not extend the file until a subsequent write does so. See [File positioning](/docs/domains/files/#file-positioning).
 
-## Modification time
+### Modification time {#metadata--modification-time}
 
 `last_modified()` returns an optional `vix::WallInstant`, defined by Vix Standard in `<vix/WallInstant.hpp>`. It represents wall-clock time using signed 64-bit nanoseconds relative to the Unix epoch. Negative values denote instants before the epoch. A present timestamp of zero is a valid instant, not a marker for missing metadata.
 
@@ -197,7 +197,7 @@ The program compares two observations, not the current contents of the files. Eq
 
 Wall-clock time is not monotonic and must not be used to measure elapsed execution time or enforce deadlines. Arithmetic on `WallInstant` has representability limits; use `try_add()` and `try_subtract()` for duration adjustments when an unrepresentable result must be handled rather than terminating the process.
 
-## Checking existence
+### Checking existence {#metadata--checking-existence}
 
 `exists()` has three outcomes. A successful result containing `true` means the target was found, while a successful result containing `false` means the target was not found. A failed result indicates that the lookup could not be completed. In particular, a permission error must not be treated as evidence that a file is absent.
 
@@ -223,15 +223,15 @@ On POSIX, the implementation calls `stat()` and returns `false` for `ENOENT` or 
 
 A dangling symbolic link can therefore produce `false` even when the link itself is present. Neither `exists()` nor `info()` provides a no-follow option for inspecting the link itself. To create a file only when it does not already exist, use `OpenOptions::create_new()` or `WriteOptions::create_new()` rather than checking existence and then issuing a separate creation request.
 
-## Directory entry hints
+### Directory entry hints {#metadata--directory-entry-hints}
 
 During directory traversal, `DirectoryEntry::type_hint()` may provide a lightweight classification without a separate metadata lookup. Its type is `DirectoryEntryTypeHint`, not `FileType`.
 
 The hint has the values `regular`, `directory`, `symlink`, `other` and `unknown`. The last value indicates that the provider could not determine the entry type. A symbolic-link hint describes the entry; a subsequent `info(entry.path())` describes the link's target instead. The two classifications can therefore legitimately differ even when the directory is unchanged.
 
-Use hints for display or preliminary classification. If current target metadata is required, call `info()`, handle its failure, and remember that the resulting information may become outdated too. See [Directories](/docs/domains/files/directories/) for iteration and ownership.
+Use hints for display or preliminary classification. If current target metadata is required, call `info()`, handle its failure, and remember that the resulting information may become outdated too. See [Directories](/docs/domains/files/#directories) for iteration and ownership.
 
-## Consistency and provider differences
+### Consistency and provider differences {#metadata--consistency-and-provider-differences}
 
 The POSIX provider obtains type, size and modification time from a single `stat()` result. The Windows provider queries status, file size (for regular files) and last-write time separately. A failed status or size query is an operational error on Windows; a failed last-write-time query instead produces an absent timestamp. A successful lookup can therefore contain incomplete metadata. The separate queries on Windows also mean that fields need not describe the same state of a concurrently changing path.
 
@@ -239,16 +239,16 @@ On POSIX, the current timestamp conversion checks the seconds component against 
 
 Neither provider offers an immutable snapshot of a file. In particular, if a path has been renamed or replaced since a `File` was opened, `info(path)` may describe an object other than the one held by that `File`. There is no public descriptor-based metadata query on `File` in the current API.
 
-Metadata queries do not establish authorization, verify content integrity or ensure subsequent operations will succeed. Handle the result of each subsequent operation separately. See [Concurrency and consistency](/docs/domains/files/concurrency-and-consistency/) and [Security considerations](/docs/domains/files/security/) for the associated constraints.
+Metadata queries do not establish authorization, verify content integrity or ensure subsequent operations will succeed. Handle the result of each subsequent operation separately. See [Concurrency and consistency](/docs/domains/files/#concurrency-and-consistency) and [Security considerations](/docs/domains/files/#security) for the associated constraints.
 
-Files does not expose ownership identifiers, permission bits, ACLs, creation or access times, extended attributes, native filesystem object identities or physical allocation sizes through `FileInfo`. Applications requiring these fields need additional platform-specific facilities. Availability and failure behavior also depend on filesystem and host capabilities; see [Platform support](/docs/domains/files/platform-support/) and [Error handling](/docs/domains/files/error-handling/).
+Files does not expose ownership identifiers, permission bits, ACLs, creation or access times, extended attributes, native filesystem object identities or physical allocation sizes through `FileInfo`. Applications requiring these fields need additional platform-specific facilities. Availability and failure behavior also depend on filesystem and host capabilities; see [Platform support](/docs/domains/files/#platform-support) and [Error handling](/docs/domains/files/#error-handling).
 
-## Source code
+### Source code {#metadata--source-code}
 
 - [FileInfo.hpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/include/vix/files/FileInfo.hpp) defines metadata values and entry hints.
 - [FilesPosix.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesPosix.cpp) and [FilesWindows.cpp](https://github.com/vixcpp/vix/blob/aa9ec37f11ebe646bcc13a3debfdb1e462dacdb0/domains/files/src/FilesWindows.cpp) implement metadata queries.
 
-## Related documentation
+### Related documentation {#metadata--related-documentation}
 
 - [FileInfo](/docs/reference/files/types/fileinfo/) defines the metadata accessors.
-- [Directories](/docs/domains/files/directories/) explains entry type hints.
+- [Directories](/docs/domains/files/#directories) explains entry type hints.

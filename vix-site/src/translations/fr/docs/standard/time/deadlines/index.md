@@ -1,10 +1,10 @@
-# Échéances et budgets temporels partagés
+## Échéances et budgets temporels partagés {#deadlines}
 
 Une [`Deadline`](/docs/reference/standard/types/deadline/) est une limite monotone. Construisez-la avec `at(instant)`, `after(start, duration)` ou `after(duration)`. La dernière forme lit elle-même l’horloge monotone. Une durée nulle ou négative peut produire une échéance déjà atteinte. `reached(now)` vérifie une observation fournie ; `remaining(now)` retourne zéro à la limite et après. Utiliser une seule observation pour ces deux appels rend la décision cohérente.
 
 Une échéance est une valeur, pas une minuterie. Elle ne réveille pas le travail, ne demande pas l’[annulation](/docs/standard/cancellation/) et ne crée pas d’[achèvement](/docs/standard/completion/). Le fournisseur de l’opération doit l’observer et l’appliquer.
 
-## Transmettre un budget unique à plusieurs étapes
+### Transmettre un budget unique à plusieurs étapes {#deadlines--pass-one-budget-through-several-steps}
 
 Si une tâche globale dispose de dix secondes, ne donnez pas un nouveau délai de dix secondes à chaque étape. Créez une échéance et transmettez-la à chacune. Si la première étape prend trois secondes et la deuxième quatre, les étapes suivantes héritent seulement du budget restant.
 
@@ -49,7 +49,7 @@ true
 
 Le `true` affiché provient d’une exécution ; un retard suffisant pour atteindre l’échéance pourrait produire `false`. Cet exemple vérifie l’échéance avant chaque étape ; il n’interrompt pas une étape déjà en cours. Le résultat de `do_work` relève de la politique de cet exemple, et ne définit pas une issue universelle après dépassement. Les véritables fournisseurs précisent leur réponse à l’expiration et à l’annulation.
 
-## Combiner les contraintes sans danger
+### Combiner les contraintes sans danger {#deadlines--combine-constraints-safely}
 
 `try_after(start, duration)` retourne `std::nullopt` si la limite n’est pas représentable. Les formes `after` non vérifiées terminent sur dépassement. Représentez l’absence d’échéance avec `std::optional<Deadline>`. `earlier(left, right)` choisit la plus proche de deux échéances présentes ; `earliest(optional_left, optional_right)` traite aussi les contraintes absentes. Transmettre la plus proche des limites parent et enfant empêche l’enfant de prolonger le budget du parent.
 

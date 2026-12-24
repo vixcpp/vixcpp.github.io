@@ -1,4 +1,4 @@
-# Correction et dépannage
+## Correction et dépannage {#correctness-and-troubleshooting}
 
 La concurrence concerne des opérations qui peuvent se chevaucher ; l’exécution parallèle n’est possible que si les travailleurs et le matériel le permettent. Une soumission asynchrone signifie que `submit()` n’attend pas la fin du corps de la fonction. Elle ne rend pas tous les appels non bloquants : la soumission alloue et verrouille, l’annulation peut exécuter des rappels et l’arrêt attend la fin des threads. Une tâche est une fonction soumise, pas un thread qui lui est réservé.
 
@@ -15,13 +15,13 @@ Une *course de données* est un accès concurrent conflictuel et non synchronis�
 
 Par exemple, deux fonctions acceptées peuvent afficher dans n’importe quel ordre. Un transcript montrant un ordre donné constitue une observation, pas une promesse. Utilisez un verrou de synchronisation ou un autre mécanisme déterministe si l’ordre est nécessaire. Répéter un programme avec succès ne démontre pas la sûreté de tous les entrelacements. L’absence de signalement par ThreadSanitizer constitue un indice utile, pas une preuve de correction.
 
-## Erreurs opérationnelles
+### Erreurs opérationnelles {#correctness-and-troubleshooting--operational-errors}
 
 Les erreurs de `vix::concurrency::errors` sont des valeurs [`ErrorIdentity`](/docs/reference/standard/types/erroridentity/) du domaine `vix.concurrency`, avec un code numérique. Elles représentent des erreurs à l’exécution, pas des identifiants de diagnostic du Toolchain ni des exceptions C++. Les échecs de création et d’admission apparaissent dans `Result`, ceux d’un travail accepté dans `Completion`, et ceux des notifications dans `wait()` ou `reset()` de l’enregistrement. La [référence des identités d’erreur](/docs/reference/concurrency/errors/) décrit chaque code et les corrections possibles.
 
 Dans une compilation avec exceptions, une exception lancée par la fonction soumise devient [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/). L’exception d’un rappel de notification est signalée séparément comme [`notification_exception`](/docs/reference/concurrency/errors/notification_exception/). Sans exceptions, les fonctions soumises ne doivent pas en lancer. Une terminaison de processus due à la violation d’un contrat ou à la politique d’allocation ne constitue pas un `Result` récupérable.
 
-## Une fonction en échec après une attente réussie
+### Une fonction en échec après une attente réussie {#correctness-and-troubleshooting--a-failed-callable-after-a-successful-wait}
 
 Dans une compilation avec exceptions, une exception interceptable quittant une fonction acceptée devient un [`Completion<int>`](/docs/reference/standard/types/completion/) en échec avec [`worker_exception`](/docs/reference/concurrency/errors/worker_exception/). Le résultat distinct de [`wait()`](/docs/reference/concurrency/types/workhandle/#wait) réussit car la publication terminale a été observée. Ce programme complet a été compilé et exécuté sous Linux x86-64 avec Vix 3.0.2, avec le code de sortie zéro. Il exige les exceptions C++ ; il ne représente pas une compilation sans exceptions.
 
@@ -66,4 +66,4 @@ $ vix main.cpp
 wait succeeded: true worker exception: true
 ```
 
-<a id="source-code"></a><a id="related-documentation"></a>
+<a id="correctness-and-troubleshooting--source-code"></a><a id="correctness-and-troubleshooting--related-documentation"></a>
