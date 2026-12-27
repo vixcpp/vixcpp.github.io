@@ -41,3 +41,19 @@ Ce fragment écrit sur la sortie standard du processus courant. La valeur `true`
 
 - [Présentation du Standard](/docs/standard/)
 - [Entrées et sorties](/docs/standard/input-output/)
+
+## Branche de développement (`next`, Vix 3.0.3)
+
+L’[implémentation en développement](https://github.com/vixcpp/vix/blob/df6e3412dee0113b9ea91dc335aa8ebd130a566b/standard/include/vix/Print.hpp) ajoute les tableaux natifs bornés, `forward_list`, les conteneurs séquentiels avec allocateur, les ensembles et dictionnaires ordonnés ou non, les paires, tuples, optionnels, variantes, énumérations, `std::byte`, les adresses de pointeurs d’objets, `nullptr` et le texte UTF-8 de C++20. Les comportements existants des scalaires, du texte étroit, du tampon, de la synchronisation et des erreurs sont conservés.
+
+| Forme | Représentation |
+| --- | --- |
+| Tableau natif, séquence ou ensemble fini | `[1, 2, 3]` dans l’ordre d’itération |
+| Dictionnaire | `{"x": 10}` dans l’ordre d’itération, sans supprimer les clés dupliquées |
+| Paire ou tuple | `(10, 20)` ou `(42, true, "Vix")` |
+| Optionnel | `optional(42)` ou `nullopt` |
+| Variante | `variant[0](42)` ou `<valueless>` |
+| Énumération ou `std::byte` | Valeur sous-jacente décimale ou octet décimal non signé |
+| Pointeur nul | `<null>` |
+
+Les pointeurs d’objets et `void*` affichent une adresse sans déréférencement. Un `char8_t` isolé affiche la valeur numérique de son unité de code. Le texte étroit et `char8_t` émet les octets fournis sans validation UTF-8 ni transcodage ; les entrées bornées conservent les octets NUL internes, et le texte imbriqué est cité et échappé. Les pointeurs de chaînes C non nuls doivent être terminés. Les textes larges, UTF-16 et UTF-32, les pointeurs de fonctions ou de membres, les objets arbitraires et les plages non bornées restent non pris en charge. Ce comportement en développement ne fait pas partie de la version publiée Vix 3.0.2.
