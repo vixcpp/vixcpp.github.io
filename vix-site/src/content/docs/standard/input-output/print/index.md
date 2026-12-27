@@ -32,3 +32,30 @@ Top-level strings are written as text. Strings inside a container are quoted and
 Container nesting is limited to 16 levels. At the limit, the call can return `false` after writing a prefix. Every call uses a shared stdout mutex and a bounded staging buffer, so Vix print calls in the process are serialized with one another. Writes from `std::cout`, `printf` or other libraries are outside that lock. Input prompts use the same stdout mutex, but arbitrary external writers remain uncoordinated. The staging buffer is an implementation resource, not a guarantee that a whole printed line is atomic to an external pipe reader.
 
 When a complete output record matters, handle `false` and design for partial output; do not retry blindly because the prefix may already be visible. [Input and streams](/docs/standard/input-output/) explain shell redirection. `Print.hpp` is unavailable on Android and WASI in Vix 3.0.2.
+
+### Development preview: Vix 3.0.3
+
+On the `next` branch, `vix::print` accepts everyday compound values in addition to the Vix 3.0.2 forms above:
+
+```cpp
+#include <vix/Print.hpp>
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
+
+int main()
+{
+    vix::print(std::vector<int>{1, 2, 3});
+    vix::print(std::map<std::string, int>{{"x", 10}});
+    vix::print(std::optional<int>{42});
+}
+```
+
+```text
+[1, 2, 3]
+{"x": 10}
+optional(42)
+```
+
+Bounded native arrays, `forward_list`, sets, maps, pairs, tuples, optionals, variants, enums, `std::byte`, object pointer addresses, and C++20 UTF-8 text are covered. Unordered containers retain their actual iteration order; maps are display syntax rather than JSON. UTF-8 bytes are preserved, including invalid sequences and embedded NULs in bounded values. Wide, UTF-16, and UTF-32 text remains unsupported. See the [development function reference](/docs/reference/standard/functions/print/) for exact forms and limits. This preview does not change the published Vix 3.0.2 contract.
