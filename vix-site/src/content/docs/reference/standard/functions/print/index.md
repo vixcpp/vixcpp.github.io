@@ -41,3 +41,19 @@ This fragment writes to the current process's standard output. `true` does not p
 
 - [Standard overview](/docs/standard/)
 - [Input and output](/docs/standard/input-output/)
+
+## Development branch (`next`, Vix 3.0.3)
+
+The [development implementation](https://github.com/vixcpp/vix/blob/df6e3412dee0113b9ea91dc335aa8ebd130a566b/standard/include/vix/Print.hpp) adds bounded native arrays, `forward_list`, allocator-aware sequence containers, ordered and unordered sets and maps, pairs, tuples, optionals, variants, enums, `std::byte`, object pointer addresses, `nullptr`, and C++20 UTF-8 text. Existing scalar, narrow-text, buffering, synchronization, and failure behavior remains in effect.
+
+| Form | Representation |
+| --- | --- |
+| Native array or finite sequence/set | `[1, 2, 3]` in iteration order |
+| Map | `{"x": 10}` in iteration order, retaining duplicate keys |
+| Pair or tuple | `(10, 20)` or `(42, true, "Vix")` |
+| Optional | `optional(42)` or `nullopt` |
+| Variant | `variant[0](42)` or `<valueless>` |
+| Enum or `std::byte` | Underlying decimal value or unsigned decimal byte value |
+| Null pointer | `<null>` |
+
+Object and void pointers print an address without dereferencing. A standalone `char8_t` prints its numeric code unit. Narrow and `char8_t` text writes the supplied bytes without UTF-8 validation or transcoding; bounded inputs retain embedded NUL bytes, and nested text is quoted and escaped. Non-null C-string pointers must be terminated. Wide, UTF-16, and UTF-32 text, function/member pointers, arbitrary objects, and unbounded ranges remain unsupported. This development behavior is not part of the Vix 3.0.2 release.
