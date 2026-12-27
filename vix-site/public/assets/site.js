@@ -44,12 +44,15 @@
     link.href = target.href;
   }));
   const analyticsNotice = document.querySelector('#analytics-notice');
-  const analyticsId = 'G-1B67VYZMXF';
+  const analyticsId = 'G-NBM0D6FDJR';
+  const analyticsDisableKey = `ga-disable-${analyticsId}`;
   const productionHost = location.protocol === 'https:' && !location.port &&
     ['vixcpp.com', 'www.vixcpp.com'].includes(location.hostname);
   let analyticsLoaded = false;
   const loadAnalytics = () => {
-    if (!productionHost || analyticsLoaded) return;
+    if (!productionHost) return;
+    window[analyticsDisableKey] = false;
+    if (analyticsLoaded) return;
     analyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
@@ -69,8 +72,9 @@
   let analyticsChoice = null;
   try { analyticsChoice = localStorage.getItem('vix-analytics-consent'); }
   catch { /* browsing without storage */ }
+  window[analyticsDisableKey] = !productionHost || analyticsChoice !== 'granted';
   if (analyticsChoice === 'granted') loadAnalytics();
-  else if (!analyticsChoice && analyticsNotice) analyticsNotice.hidden = false;
+  else if (analyticsChoice !== 'denied' && analyticsNotice) analyticsNotice.hidden = false;
   document.querySelector('#analytics-settings')?.addEventListener('click', () => {
     if (analyticsNotice) {
       analyticsNotice.hidden = false;
@@ -84,7 +88,7 @@
   });
   document.querySelector('#analytics-decline')?.addEventListener('click', () => {
     try { localStorage.setItem('vix-analytics-consent', 'denied'); } catch { /* browsing without storage */ }
-    window[`ga-disable-${analyticsId}`] = true;
+    window[analyticsDisableKey] = true;
     if (analyticsNotice) analyticsNotice.hidden = true;
   });
   const themeButton = document.querySelector('#theme-toggle');
